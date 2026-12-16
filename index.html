@@ -6547,24 +6547,52 @@ document.head.insertAdjacentHTML("beforeend",`<style>.mwkp{display:grid;grid-tem
 .mwh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.mwt{width:100%;border-collapse:collapse;font-size:14px}.mwt th{text-align:left;font-weight:600;color:var(--muted);border-bottom:2px solid #d5dde7;padding:8px 6px}.mwt td{border-bottom:1px solid #e3e8ef;padding:8px 6px;vertical-align:top}.mwt td small{display:block;color:var(--muted);font-size:11.5px}.mwv{white-space:pre-wrap;max-width:420px}.mww{color:#b8720c!important}
 .mwpb{display:inline-block;width:90px;height:8px;border-radius:4px;background:#e3e8ef;vertical-align:middle;overflow:hidden}.mwpb{background:#e3e8ef!important}.mwbf{display:block;height:8px}.mwrow{display:grid;grid-template-columns:minmax(160px,260px) 1fr 50px;gap:10px;align-items:center;padding:6px 0}.mwrow .mwpb{width:100%}</style>`);
 
-/* ===== Responses explorer: Grade → Class → Lesson → Activity → Student (school grades and Mawhiba) ===== */
-const RX={rows:[],f:{g:"",c:"",l:"",a:"",s:""},at:0};
+/* ===== Responses explorer: Course → Unit → Grade → Lesson → Activity → Student (Biology / Science 8 and Mawhiba curricula) ===== */
+const RX={rows:[],f:{k:"",u:"",g:"",l:"",a:"",s:""},at:0,cur:null,mwcur:null};
 const MWLT={"g5-2-5":"Keeping drinks at the right temperature","games":"Vocabulary games","nb":"Notes"};
+const RXPARTS=["launch","lab","sims","practice","flash","check"];
 function rxLessonT(k){if(MWLT[k])return MWLT[k];const m=k.match(/^g(\d)-(\d+)-(\d+)$/);return m?`Grade ${m[1]} · Unit ${+m[2]+1} · Lesson ${+m[3]+1}`:k.startsWith("task-")?"Tasks":k;}
-async function rxLoad(force){if(!force&&Date.now()-RX.at<20000&&RX.rows.length)return;RX.at=Date.now();const out=[];
-  try{const S=await subApi("subs")||[];S.forEach(s=>{const Ls=subLesson(s.lesson)[1];out.push({src:"sg",g:s.g||"—",c:s.g||"—",l:s.lesson,lt:Ls?.title||s.lesson,a:s.lesson+"|"+s.part,at2:subPartName(Ls,s.part),st:s.n,sid:(s.g||"")+"|"+s.i+"|"+s.n,v:s.pv||"",sc:s.max?Math.round(s.score/s.max*100):null,t:s.at?new Date(s.at).getTime():0,rev:s.status==="reviewed",fb:s.feedback||"",mk:s.mark!=null?`${s.mark}/${s.mark_max??""}`:"",id:s.id});});}catch(_){}
+async function rxCurLoad(){if(RX.cur)return RX.cur;const C=[],L2={};
+  // school courses from the McGraw Hill tables of contents
+  [["bio",PROGS.bio],["sci8",PROGS.sci8]].forEach(([ck,P])=>{if(!P||!P.toc||(typeof nmLim==="function"&&nmLim(ck)))return;const U=[];
+    const lessonsOf=n=>{const out=[];(function w(x){(x.c||[]).forEach(y=>{if(y.k==="lesson"){const LX=LXLESSONS[y.id],key=LX?.key||y.id;out.push({id:key,t:y.t,acts:LX?RXPARTS.map(p=>({a:key+"|"+p,t:subPartName(LX,p)})):[]});}else w(y);});})(n);return out;};
+    P.toc.filter(n=>n.k!=="program").forEach(n=>{const ls=lessonsOf(n);if(!ls.length)return;U.push({id:ck+":"+n.id,t:n.t,lessons:ls});ls.forEach(l=>L2[l.id]={k:ck,u:ck+":"+n.id});});
+    C.push({id:ck,t:COURSES[ck]?.t||P.name,src:"sg",units:U,grades:ck==="sci8"?["Grade 8"]:Object.keys(CURR.grades).filter(g=>g!=="Grade 8"&&(typeof admGradeAllowed!=="function"||admGradeAllowed(g)))});});
+  // Mawhiba courses from its curriculum file
+  try{if(typeof nmLim!=="function"||!nmLim("mawh")){const j=await (await fetch("/mawhiba/curriculum.json",{cache:"no-store"})).json();RX.mwcur=j;
+    j.courses.filter(c=>c.u.length).forEach(c=>{const U=c.u.map((u,i)=>({id:"mw:"+c.id+"-"+i,t:"Unit "+(i+1)+": "+u.t[1],lessons:u.l.map(l=>({id:l.k,t:l.t[1],acts:l.a.map(a=>({a:l.k+"|"+a.a,t:a.t[1]}))}))}));
+      if(/^g\d$/.test(c.id))U.push({id:"mw:"+c.id+"-x",t:"Notes & games",lessons:j.extra.map(x=>({id:x.k,t:x.t[1],acts:x.a.map(a=>({a:x.k+"|"+a.a,t:a.t[1]}))}))});
+      U.forEach(u=>u.lessons.forEach(l=>{if(!L2[l.id])L2[l.id]={k:"mw:"+c.id,u:u.id};}));
+      C.push({id:"mw:"+c.id,t:"Mawhiba · "+c.t[1],src:"mw",cid:c.id,units:U,grades:null});});}}catch(_){}
+  RX.cur={C,L2};return RX.cur;}
+async function rxLoad(force){if(!force&&Date.now()-RX.at<20000&&RX.rows.length)return;RX.at=Date.now();const out=[];const {L2}=await rxCurLoad();
+  try{const S=await subApi("subs")||[];S.forEach(s=>{const Ls=subLesson(s.lesson)[1],w=L2[s.lesson]||{k:"bio",u:""};out.push({src:"sg",k:w.k,u:w.u,g:s.g||"—",c:s.g||"—",l:s.lesson,lt:Ls?.title||s.lesson,a:s.lesson+"|"+s.part,at2:subPartName(Ls,s.part),st:s.n,sid:(s.g||"")+"|"+s.i+"|"+s.n,v:s.pv||"",sc:s.max?Math.round(s.score/s.max*100):null,t:s.at?new Date(s.at).getTime():0,rev:s.status==="reviewed",fb:s.feedback||"",mk:s.mark!=null?`${s.mark}/${s.mark_max??""}`:"",id:s.id});});}catch(_){}
   try{if(typeof nmLim!=="function"||!nmLim("mawh")){const D=await mwaLoad(force);const sec=Object.fromEntries(D.sections.map(x=>[x.id,x])),stu=Object.fromEntries(D.students.map(x=>[x.id,x]));
-    D.answers.forEach(a=>{if(a.k.startsWith("q:"))return;const u=stu[a.u];if(!u)return;const x=sec[u.section]||{},[lk,...rest]=a.k.split(":"),part=rest.join(":"),lkey=lk==="nb"?"nb":lk;
+    D.answers.forEach(a=>{if(a.k.startsWith("q:"))return;const u=stu[a.u];if(!u)return;const x=sec[u.section]||{},[lk,...rest]=a.k.split(":"),part=rest.join(":"),lkey=lk;
+      const w=/^(games|nb)$/.test(lkey)?{k:"mw:"+(x.cid||"g5"),u:"mw:"+(x.cid||"g5")+"-x"}:(L2[lkey]||{k:"mw:"+(lkey.split("-")[0]),u:""});
       let sc=null;const m=a.v.match(/^(\d+)\/(\d+)/);if(/^fx\d$/.test(part)&&m)sc=Math.round(+m[1]/+m[2]*100);const lv=/lv$/.test(part)&&a.v.match(/(\d)\/4/);if(lv)sc=Math.round(+lv[1]/4*100);
-      out.push({src:"mw",g:"Mawhiba · Grade "+((x.cid||"").replace(/^g/,"")||"?"),c:x.name||"Mawhiba",l:lkey,lt:rxLessonT(lkey),a:lkey+"|"+part,at2:(typeof MWL!=="undefined"&&MWL[part])||(lk.startsWith("task-")?"Task answer":part),st:u.name,sid:u.id,v:lkey==="nb"?(()=>{try{return JSON.parse(a.v).map(n=>(n.t?n.t+": ":"")+n.b).join("\n");}catch(_){return a.v;}})():a.v,sc,t:a.at,rev:!!(a.mark||a.note),fb:a.note||"",mk:{a:"Excellent",b:"Good",c:"Needs work"}[a.mark]||"",u:a.u,k:a.k,tat:a.at});});}}catch(_){}
+      out.push({src:"mw",k:w.k,u:w.u,g:x.name||"Mawhiba",c:x.name||"Mawhiba",l:lkey,lt:rxLessonT(lkey),a:lkey+"|"+part,at2:(typeof MWL!=="undefined"&&MWL[part])||(lk.startsWith("task-")?"Task answer":part),st:u.name,sid:u.id,v:lkey==="nb"?(()=>{try{return JSON.parse(a.v).map(n=>(n.t?n.t+": ":"")+n.b).join("\n");}catch(_){return a.v;}})():a.v,sc,t:a.at,rev:!!(a.mark||a.note),fb:a.note||"",mk:{a:"Excellent",b:"Good",c:"Needs work"}[a.mark]||"",u2:a.u,kk:a.k,tat:a.at});});}}catch(_){}
+  // titles from the curriculum
+  const T={},A={};(RX.cur?.C||[]).forEach(c=>c.units.forEach(u=>u.lessons.forEach(l=>{T[l.id]=l.t;l.acts.forEach(x=>A[x.a]=x.t);})));out.forEach(r=>{if(T[r.l])r.lt=T[r.l];if(A[r.a]&&r.src==="mw")r.at2=A[r.a];});
   RX.rows=out.sort((a,b)=>b.t-a.t);}
-function rxOpts(key,rows,lab){const m=new Map();rows.forEach(r=>{const v=key==="a"?r.a:r[key],t=key==="l"?r.lt:key==="a"?r.at2:key==="s"?r.st:v;if(!m.has(v))m.set(v,{t,n:0});m.get(v).n++;});return [...m].sort((a,b)=>String(a[1].t).localeCompare(String(b[1].t),"ar",{numeric:true}));}
-function rxDraw(){const host=$("rxp");if(!host)return;const F=RX.f,keys=["g","c","l","a","s"],ICON={g:"🎓",c:"🏫",l:"📘",a:"🧩",s:"👤"},LAB={g:["Grade","الصف"],c:["Class","الشعبة"],l:["Lesson","الدرس"],a:["Activity","النشاط"],s:["Student","الطالب"]},ALL={g:"All grades",c:"Whole grade",l:"All lessons",a:"All activities",s:"All students"};
+function rxDraw(){const host=$("rxp");if(!host)return;const F=RX.f,keys=["k","u","g","l","a","s"],ICON={k:"📚",u:"🗂️",g:"🎓",l:"📘",a:"🧩",s:"👤"},LAB={k:["Course","المقرر"],u:["Unit","الوحدة"],g:["Grade / class","الصف / الشعبة"],l:["Lesson","الدرس"],a:["Activity","النشاط"],s:["Student","الطالب"]},ALL={k:"All courses",u:"All units",g:"All grades",l:"All lessons",a:"All activities",s:"All students"};
+  const CUR=RX.cur?.C||[],crs=CUR.find(c=>c.id===F.k),unit=crs?.units.find(u=>u.id===F.u);
   const pass=(r,upto)=>keys.slice(0,upto).every(k=>!F[k]||(k==="a"?r.a:k==="s"?r.sid:r[k])===F[k]);
-  const sel=keys.map((k,i)=>{const pool=RX.rows.filter(r=>pass(r,i)),O=rxOpts(k==="s"?"sid":k,pool);const dis=i>0&&!F[keys[i-1]]&&k!=="g";
-    const opts=k==="s"?(()=>{const m=new Map();pool.forEach(r=>{if(!m.has(r.sid))m.set(r.sid,{t:r.st,n:0});m.get(r.sid).n++;});return [...m].sort((a,b)=>a[1].t.localeCompare(b[1].t,"ar"));})():O;
-    return `<label class="rxf ${F[k]?"on":""}"><span class="rxi">${ICON[k]}</span><span class="rxl">${LAB[k][0]}<small>${LAB[k][1]}</small></span><select data-rx="${k}" ${dis?"disabled":""}><option value="">${ALL[k]}</option>${opts.map(([v,o])=>`<option value="${esc(v)}" ${F[k]===v?"selected":""}>${esc(o.t)} (${o.n})</option>`).join("")}</select></label>`;}).join('<span class="rxarr">›</span>');
-  const R=RX.rows.filter(r=>pass(r,5)),avg=L=>{L=L.filter(x=>x!=null);return L.length?Math.round(L.reduce((a,b)=>a+b,0)/L.length)+"%":"—";};
+  const cnt=(k,v,i)=>RX.rows.filter(r=>pass(r,i)&&(k==="s"?r.sid:r[k])===v).length;
+  const opts4=(k,i)=>{
+    if(k==="k")return CUR.map(c=>[c.id,c.t]);
+    if(k==="u")return crs?crs.units.map(u=>[u.id,u.t]):[];
+    if(k==="g"){if(crs?.src==="mw")return (MWA?.sections||[]).filter(x=>x.cid===crs.cid||!/^g\d$/.test(x.cid)&&!/^g\d$/.test(crs.cid)).map(x=>[x.name,x.name]);if(crs)return crs.grades.map(g=>[g,g]);return [...new Set(RX.rows.map(r=>r.g))].map(g=>[g,g]);}
+    if(k==="l"){const U=unit?[unit]:crs?crs.units:[];return U.flatMap(u=>u.lessons.map(l=>[l.id,l.t]));}
+    if(k==="a"){const l=(unit?[unit]:crs?crs.units:[]).flatMap(u=>u.lessons).find(x=>x.id===F.l);return l?l.acts.map(a=>[a.a,a.t]):[];}
+    // students: roster of the chosen grade/section, plus anyone with responses
+    const m=new Map();RX.rows.filter(r=>pass(r,i)).forEach(r=>m.set(r.sid,r.st));
+    if(F.g&&crs?.src==="mw"){const sx=(MWA?.sections||[]).find(x=>x.name===F.g);(MWA?.students||[]).filter(s=>s.section===sx?.id).forEach(s=>m.has(s.id)||m.set(s.id,s.name));}
+    else if(F.g&&typeof TEACH!=="undefined"&&TEACH?.r?.[F.g])(TEACH.r[F.g]).forEach(s=>{const id=F.g+"|"+s.i+"|"+s.n;if(!m.has(id))m.set(id,s.n);});
+    return [...m].sort((a,b)=>a[1].localeCompare(b[1],"ar"));};
+  const sel=keys.map((k,i)=>{const O=opts4(k,i),dis=(k==="u"&&!F.k)||(k==="a"&&!F.l);
+    return `<label class="rxf ${F[k]?"on":""}"><span class="rxi">${ICON[k]}</span><span class="rxl">${LAB[k][0]}<small>${LAB[k][1]}</small></span><select data-rx="${k}" ${dis?"disabled":""}><option value="">${ALL[k]}</option>${O.map(([v,t])=>{const n=cnt(k==="a"?"a":k,v,i);return `<option value="${esc(v)}" ${F[k]===v?"selected":""}>${esc(t)}${n?` (${n})`:""}</option>`;}).join("")}</select></label>`;}).join('<span class="rxarr">›</span>');
+  const R=RX.rows.filter(r=>pass(r,6)),avg=L=>{L=L.filter(x=>x!=null);return L.length?Math.round(L.reduce((a,b)=>a+b,0)/L.length)+"%":"—";};
   const card=r=>`<article class="rxc ${r.rev?"rev":""}"><header><b dir="auto">${esc(r.st)}</b><small>${esc(r.c)} · ${r.t?new Date(r.t).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):""}</small>${r.sc!=null?`<span class="rxs ${r.sc>=80?"g":r.sc>=50?"a":"r"}">${r.sc}%</span>`:""}</header>
     ${F.a?"":`<div class="rxt">${esc(r.at2)}<small>${esc(r.lt)}</small></div>`}<p dir="auto">${esc(r.v.length>600?r.v.slice(0,600)+"…":r.v)||'<i class="psub">(drawing or file — open to see)</i>'}</p>
     <footer>${r.rev?`<span class="rxok">✓ ${esc(r.mk||"Reviewed")}${r.fb?": "+esc(r.fb):""}</span>`:'<span class="rxw">● waiting for feedback</span>'}${r.src==="sg"?`<button class="sbtn" data-rxo="${r.id}">Open & give feedback</button>`:`<span class="rxfb"><select data-rxm><option value="">Mark</option><option value="a">Excellent</option><option value="b">Good</option><option value="c">Needs work</option></select><input data-rxn placeholder="Comment for the student" maxlength="1000"><button class="sbtn" data-rxs="${RX.rows.indexOf(r)}">Save</button></span>`}</footer></article>`;
@@ -6574,12 +6602,12 @@ function rxDraw(){const host=$("rxp");if(!host)return;const F=RX.f,keys=["g","c"
   host.innerHTML=`<div class="panel"><div class="rxh"><h3>🔎 Responses · الإجابات</h3><span class="psub">Choose step by step; each choice narrows the responses below.</span><button class="sbtn" id="rxref">↻ Refresh</button></div><div class="rxbar">${sel}</div>
    <div class="rxk"><div><b>${R.length}</b><small>responses</small></div><div><b>${new Set(R.map(r=>r.sid)).size}</b><small>students</small></div><div><b>${new Set(R.map(r=>r.a)).size}</b><small>activities</small></div><div><b>${avg(R.map(r=>r.sc))}</b><small>average score</small></div><div><b>${R.filter(r=>!r.rev).length}</b><small>waiting for feedback</small></div></div>
    ${list||'<p class="psub" style="padding:14px">No responses match yet.</p>'}</div>`;
-  host.querySelectorAll("[data-rx]").forEach(s=>s.onchange=()=>{const i=keys.indexOf(s.dataset.rx);F[s.dataset.rx]=s.value;keys.slice(i+1).forEach(k=>F[k]="");rxDraw();});
+  host.querySelectorAll("[data-rx]").forEach(s=>s.onchange=()=>{const i=keys.indexOf(s.dataset.rx);F[s.dataset.rx]=s.value;keys.slice(i+1).forEach(k=>{if(!(s.dataset.rx==="k"&&k==="g"&&false))F[k]="";});rxDraw();});
   $("rxref").onclick=async()=>{await rxLoad(true);rxDraw();};
-  host.querySelectorAll("[data-rxa]").forEach(b=>b.onclick=e=>{e.preventDefault();const r=RX.rows.find(x=>x.a===b.dataset.rxa);Object.assign(F,{g:r.g,c:r.c,l:r.l,a:r.a,s:""});rxDraw();});
+  host.querySelectorAll("[data-rxa]").forEach(b=>b.onclick=e=>{e.preventDefault();const r=RX.rows.find(x=>x.a===b.dataset.rxa);Object.assign(F,{k:r.k,u:r.u,g:r.g,l:r.l,a:r.a,s:""});rxDraw();});
   host.querySelectorAll("[data-rxo]").forEach(b=>b.onclick=()=>subOpen(+b.dataset.rxo,true));
   host.querySelectorAll("[data-rxs]").forEach(b=>b.onclick=async()=>{const r=RX.rows[+b.dataset.rxs],w=b.closest(".rxfb"),mark=w.querySelector("[data-rxm]").value,note=w.querySelector("[data-rxn]").value.trim();if(!mark&&!note)return;b.disabled=true;
-    try{const x=await fetch("/mawhiba/api/t/review",{method:"POST",credentials:"same-origin",headers:{"content-type":"application/json"},body:JSON.stringify({u:r.u,k:r.k,at:r.tat,mark,note})});if(!x.ok)throw 0;await rxLoad(true);rxDraw();}catch(_){b.disabled=false;b.textContent="Try again";}});}
+    try{const x=await fetch("/mawhiba/api/t/review",{method:"POST",credentials:"same-origin",headers:{"content-type":"application/json"},body:JSON.stringify({u:r.u2,k:r.kk,at:r.tat,mark,note})});if(!x.ok)throw 0;await rxLoad(true);rxDraw();}catch(_){b.disabled=false;b.textContent="Try again";}});}
 {const oa=openAnalytics;openAnalytics=async function(){const r=oa.apply(this,arguments);if(!CRS.user?.t)return r;let h=$("rxp");if(!h){h=document.createElement("div");h.id="rxp";const t=document.querySelector("#analytics .tbar");t.after(h);}
   if(!RX.rows.length)h.innerHTML=`<div class="panel"><p class="psub">Loading responses…</p></div>`;await rxLoad();rxDraw();return r;};}
 setInterval(async()=>{if(!$("rxp")||$("analytics").style.display!=="block"||document.hidden)return;const f=document.activeElement;if(f&&$("rxp").contains(f)&&f.matches("input,select"))return;const o=RX.rows.length+"|"+(RX.rows[0]?.t||0);await rxLoad(true);if(RX.rows.length+"|"+(RX.rows[0]?.t||0)!==o)rxDraw();},30000);
