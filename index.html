@@ -1731,17 +1731,18 @@ const MAWH_TABS=[["lessons","Lessons & curriculum","الدروس والمنهج"
  ["classes","Classes, groups & courses","الشعب والمجموعات والمقررات","/mawhiba/?sg=1&v=acc#instructor","Add sections and groups, move students, add new courses and lessons, and edit the curriculum."],
  ["student","Student front (preview)","واجهة الطالب","/mawhiba/#student","What a Mawhiba student sees when they choose their class and name."]];
 let MAWH_TAB="lessons",MAWH_OK=0,MAWH_V="";
-function mawhGo(v){MAWH_TAB="reports";MAWH_V=v;openCourses("mawh");}
+function mawhGo(v){MAWH_V=v;openCourses("mawh");}
 async function mawhSSO(){if(MAWH_OK&&Date.now()-MAWH_OK<20*60e3)return true;try{const r=await fetch("/mawhiba/api/sg",{method:"POST",headers:{"content-type":"application/json"},credentials:"same-origin",body:JSON.stringify({token:HS.token})});if(r.ok){MAWH_OK=Date.now();return true;}}catch(_){}return false;}
-function mawhCourse(){const C=COURSES.mawh,T=MAWH_TABS.find(t=>t[0]===MAWH_TAB);
-  return `<div class="panel crshero" style="--c:${C.c}"><span class="ti big">${ICO.mawh}</span><div style="flex:1;min-width:0"><h3>Mawhiba · موهبة</h3><p class="psub">Advanced Science (Grades 4–9), Olympiad Biology and Research · Teacher view</p></div><a class="pbtn" href="${T[3]}" target="_blank" rel="noopener" style="text-decoration:none">Open full screen ↗</a></div>
-  <div class="panel"><div class="seg mawhseg">${MAWH_TABS.map(t=>`<button class="sbtn${t[0]===MAWH_TAB?" on":""}" data-mt="${t[0]}">${t[1]} <span style="font-family:Tajawal;opacity:.75">· ${t[2]}</span></button>`).join("")}</div><p class="psub" style="margin-top:8px">${T[4]}</p>
+function mawhCourse(){const C=COURSES.mawh;
+  return `<div class="panel mwcrs"><div class="mwcbar"><span class="ti">${ICO.mawh}</span><span>Class: <b>Mawhiba · موهبة</b></span><small>Advanced Science (Grades 4–9) · Olympiad Biology · Research</small><button type="button" class="sbtn" id="mwlang">${mwLang()==="ar"?"English":"العربية"}</button></div>
   <div class="mawhfr" id="mawhfr"><p class="psub" style="padding:30px;text-align:center">Opening Mawhiba…</p></div></div>`;}
-async function mawhWire(body){body.querySelectorAll("[data-mt]").forEach(b=>b.onclick=()=>{MAWH_TAB=b.dataset.mt;openCourses("mawh");});
-  const T=MAWH_TABS.find(t=>t[0]===MAWH_TAB),box=$("mawhfr");
-  if(MAWH_TAB!=="student"&&!(await mawhSSO())){box.innerHTML=`<p class="psub" style="padding:30px;text-align:center">Could not sign you in to Mawhiba. Sign out and sign in again, then try once more.</p>`;return;}
-  const src=MAWH_TAB==="reports"&&MAWH_V?`/mawhiba/?sg=1&v=${MAWH_V}#instructor`:T[3];MAWH_V="";box.innerHTML=`<iframe src="${src}" title="Mawhiba · ${T[1]}" allow="fullscreen"></iframe>`;}
-document.head.insertAdjacentHTML("beforeend",`<style>.mawhfr{margin-top:12px;border-radius:16px;overflow:hidden;border:1px solid rgba(197,140,255,.35);background:#fafafa}.mawhfr iframe{display:block;width:100%;height:78vh;min-height:620px;border:0}.mawhseg{flex-wrap:wrap}</style>`);
+function mwLang(){try{return (JSON.parse(localStorage.getItem("mawhiba-courses-v1")||"{}").lang)||"ar";}catch(_){return "ar";}}
+async function mawhWire(body){const box=$("mawhfr");const lb=$("mwlang");if(lb)lb.onclick=()=>{let o={};try{o=JSON.parse(localStorage.getItem("mawhiba-courses-v1")||"{}");}catch(_){}o.lang=mwLang()==="ar"?"en":"ar";try{localStorage.setItem("mawhiba-courses-v1",JSON.stringify(o));}catch(_){}lb.textContent=o.lang==="ar"?"English":"العربية";const f=$("mawhif");if(f)f.contentWindow.location.reload();};
+  if(!(await mawhSSO())){box.innerHTML=`<p class="psub" style="padding:30px;text-align:center">Could not open Mawhiba. Sign out and sign in again, then try once more.</p>`;return;}
+  const src=MAWH_V?(["lessons"].includes(MAWH_V)?"/mawhiba/?sg=1#thinking":`/mawhiba/?sg=1&v=${MAWH_V}#instructor`):"/mawhiba/?sg=1#thinking";MAWH_V="";
+  box.innerHTML=`<iframe id="mawhif" src="${src}" title="Mawhiba" allow="fullscreen"></iframe>`;if(src.includes("#instructor"))setTimeout(()=>$("mawhif")?.scrollIntoView({block:"start",behavior:"smooth"}),300);}
+addEventListener("message",e=>{const d=e.data,f=$("mawhif");if(!f||e.source!==f.contentWindow||!d||typeof d.mwh!=="number")return;f.style.height=Math.max(600,Math.min(30000,d.mwh))+"px";if(d.top)f.scrollIntoView({block:"start"});});
+document.head.insertAdjacentHTML("beforeend",`<style>.mwcrs{padding:0!important;overflow:hidden}.mwcbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid #d5dde7;background:#fff;color:#1b1f24}.mwcbar .ti{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;background:#7c3aed;color:#fff}.mwcbar .ti svg{width:22px;height:22px}.mwcbar small{color:#5b6673;margin-left:auto}.mawhfr{background:#f4f6f9}.mawhfr iframe{display:block;width:100%;height:calc(100vh - 30px);min-height:560px;border:0}</style>`);
 function closeCourses(){
   const C=CRS.cur?COURSES[CRS.cur]:null;
   if((CRS.cur==="bio"||CRS.cur==="sci8")&&BIOX.node){openBio(BIOX.parent[BIOX.node]||null);return;}
