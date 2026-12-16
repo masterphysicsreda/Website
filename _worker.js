@@ -26,7 +26,9 @@ const schema = db => ready ??= db.batch([
   `CREATE TABLE IF NOT EXISTS answers(user_id TEXT NOT NULL,k TEXT NOT NULL,v TEXT NOT NULL,at INTEGER NOT NULL,mark TEXT NOT NULL DEFAULT '',note TEXT NOT NULL DEFAULT '',PRIMARY KEY(user_id,k))`,
   `CREATE TABLE IF NOT EXISTS done(user_id TEXT NOT NULL,k TEXT NOT NULL,at INTEGER NOT NULL,PRIMARY KEY(user_id,k))`,
   `CREATE TABLE IF NOT EXISTS content(id INTEGER PRIMARY KEY,rev INTEGER NOT NULL,json TEXT NOT NULL)`,
-  `CREATE TABLE IF NOT EXISTS tries(k TEXT PRIMARY KEY,n INTEGER NOT NULL,until INTEGER NOT NULL)`
+  `CREATE TABLE IF NOT EXISTS tries(k TEXT PRIMARY KEY,n INTEGER NOT NULL,until INTEGER NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS wall(id TEXT PRIMARY KEY,section TEXT NOT NULL,parent TEXT NOT NULL,user_id TEXT NOT NULL,name TEXT NOT NULL,role TEXT NOT NULL,body TEXT NOT NULL,color TEXT NOT NULL,at INTEGER NOT NULL,fb TEXT NOT NULL DEFAULT '',fbat INTEGER NOT NULL DEFAULT 0,likes TEXT NOT NULL DEFAULT '[]')`,
+  `CREATE INDEX IF NOT EXISTS w_section ON wall(section,at)`
 ].map(q => db.prepare(q))).catch(e => { ready = null; throw e; });
 // Count attempts per key inside a time window
 async function limit(db, k, max, ms) {
@@ -65,6 +67,11 @@ async function api(req, env, path) {
   const u = await who(db, req);
   if (req.method === 'GET') {
     if (path === 'me') return out(await state(db, u));
+    if (path === 'wall') {
+      if (!u) throw new Bad('signed_out', 401);
+      const r = (u.role === 'teacher' ? await db.prepare('SELECT * FROM wall ORDER BY at DESC LIMIT 1500').all() : await db.prepare(`SELECT * FROM wall WHERE section IN (?,'') ORDER BY at DESC LIMIT 500`).bind(u.section).all()).results;
+      return out({ posts: r.map(p => { const L = JSON.parse(p.likes || '[]'); return { id: p.id, section: p.section, parent: p.parent, name: p.name, role: p.role, body: p.body, color: p.color, at: p.at, fb: p.fb, fbat: p.fbat, likes: L.length, liked: L.includes(u.id), mine: p.user_id === u.id }; }) });
+    }
     if (path === 't/all') {
       if (u?.role !== 'teacher') throw new Bad('not_allowed', 403);
       const [s, a, d, se, g] = await db.batch([db.prepare(`SELECT * FROM users WHERE role='student' ORDER BY created,name`), db.prepare('SELECT user_id u,k,v,at,mark,note FROM answers'), db.prepare('SELECT user_id u,k FROM done'), db.prepare('SELECT * FROM sections ORDER BY created,name'), db.prepare('SELECT * FROM groups ORDER BY name')]);
@@ -131,6 +138,24 @@ async function api(req, env, path) {
   }
   if (!u) throw new Bad('signed_out', 401);
   if (path === 'logout') { const t = /mc=([0-9a-f]{64})/.exec(req.headers.get('cookie'))[1]; await db.prepare('DELETE FROM sessions WHERE token=?').bind(await sha(t)).run(); return out({ ok: true }, 200, { 'set-cookie': cookie('', 0) }); }
+  if (path.startsWith('wall/')) {
+    await limit(db, 'wl:' + u.id, 60, 60e3);
+    const T = u.role === 'teacher', P = id => db.prepare('SELECT * FROM wall WHERE id=?').bind(str(id, 40, 1)).first();
+    const seen = p => p && (T || p.section === '' || p.section === u.section);
+    if (path === 'wall/add') {
+      const body = str(b.body, 2000, 1), color = /^#[0-9a-f]{6}$/i.test(b.color || '') ? b.color : '#fde68a';
+      let parent = '', section = T ? (b.section ? (await db.prepare('SELECT id FROM sections WHERE id=?').bind(str(b.section, 40, 1)).first())?.id ?? '' : '') : u.section;
+      if (b.parent) { const p = await P(b.parent); if (!seen(p) || p.parent) throw new Bad('not_found', 404); parent = p.id; section = p.section === '' && !T ? u.section : p.section; }
+      if (!T && (await db.prepare('SELECT count(*) n FROM wall WHERE user_id=?').bind(u.id).first()).n > 400) throw new Bad('too_many', 429);
+      const id = rnd(10); await db.prepare(`INSERT INTO wall(id,section,parent,user_id,name,role,body,color,at) VALUES(?,?,?,?,?,?,?,?,?)`).bind(id, section, parent, u.id, u.name, u.role, body, color, now).run();
+      return out({ ok: true, id });
+    }
+    const p = await P(b.id); if (!seen(p)) throw new Bad('not_found', 404);
+    if (path === 'wall/del') { if (!T && p.user_id !== u.id) throw new Bad('not_allowed', 403); await db.prepare('DELETE FROM wall WHERE id=? OR parent=?').bind(p.id, p.id).run(); return out({ ok: true }); }
+    if (path === 'wall/like') { const L = new Set(JSON.parse(p.likes || '[]')); L.has(u.id) ? L.delete(u.id) : L.add(u.id); await db.prepare('UPDATE wall SET likes=? WHERE id=?').bind(JSON.stringify([...L]), p.id).run(); return out({ ok: true }); }
+    if (path === 'wall/fb' && T) { await db.prepare('UPDATE wall SET fb=?,fbat=? WHERE id=?').bind(str(b.fb || '', 1000), now, p.id).run(); return out({ ok: true }); }
+    throw new Bad('not_allowed', 403);
+  }
   if (path === 'password' && u.role === 'teacher') {
     if (!same(await pw(String(b.old || '').slice(0, 100), u.salt), u.hash)) throw new Bad('wrong_login', 401);
     if (typeof b.password !== 'string' || b.password.length < 10 || b.password.length > 100) throw new Bad('weak_password');
