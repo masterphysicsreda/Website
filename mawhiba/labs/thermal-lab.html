@@ -1,0 +1,1077 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>معمل العزل الحراري الافتراضي</title>
+<style>
+  :root{
+    --bg:#eef3f4; --panel:#ffffff; --panel2:#f4f8f8; --ink:#17313a; --muted:#5b737c;
+    --line:#d5e1e4; --teal:#0d6e6e; --teal-dark:#084f57; --heat:#e4572e; --amber:#e9a13b;
+    --good:#1d8a4e; --bad:#c0392b; --shadow:0 10px 28px rgba(13,60,70,.10);
+    --glass:#2d9cdb; --ceramic:#c96f4a; --paper:#b07d2b; --thermos:#15917b; --custom:#7c4dbd;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1b20; --panel:#15272e; --panel2:#1a3038; --ink:#e8f2f4; --muted:#a7bfc6;
+      --line:#2b454e; --teal:#2bb3a3; --teal-dark:#7fd8cc; --shadow:0 10px 28px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Traditional Arabic","Amiri","Scheherazade New","Noto Naskh Arabic","Simplified Arabic",serif;
+    font-size:19px; line-height:1.75; text-align:right;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  h1,h2,h3{text-align:center; line-height:1.4; margin:0}
+  h1{font-size:clamp(30px,5vw,46px); color:var(--teal-dark)}
+  h2{font-size:clamp(25px,3.6vw,34px); color:var(--teal-dark); margin-bottom:6px}
+  h3{font-size:22px}
+  p{margin:6px 0}
+  .wrap{max-width:1180px; margin:0 auto; padding:14px 16px 40px}
+  .num{direction:ltr; unicode-bidi:isolate; font-variant-numeric:tabular-nums; white-space:nowrap}
+  button,select,input,textarea{font:inherit; color:inherit}
+  button,select,input:not([type="range"]){min-height:44px}
+  button{
+    border:2px solid var(--teal); background:var(--teal); color:#fff; border-radius:12px;
+    padding:8px 20px; cursor:pointer; font-weight:bold; transition:transform .12s, background .12s;
+  }
+  button:hover{transform:translateY(-1px)}
+  button.secondary{background:var(--panel); color:var(--teal-dark)}
+  button.warn{background:var(--heat); border-color:var(--heat)}
+  button:disabled{opacity:.55; cursor:default; transform:none}
+  select,input[type="text"],textarea{
+    background:var(--panel); border:2px solid var(--line); border-radius:12px; padding:8px 12px; width:100%;
+  }
+  textarea{min-height:96px; resize:vertical; line-height:1.8}
+  label{font-weight:bold; display:block; margin-bottom:4px}
+  input[type="range"]{width:100%; accent-color:var(--heat); height:36px; cursor:pointer}
+
+  nav{
+    position:sticky; top:0; z-index:50; background:var(--teal-dark); color:#fff;
+    display:flex; flex-wrap:wrap; justify-content:center; gap:4px; padding:6px 10px;
+    box-shadow:0 4px 14px rgba(0,0,0,.18);
+  }
+  @media (prefers-color-scheme: dark){ nav{background:#0a2e35} }
+  nav a{
+    color:#fff; text-decoration:none; font-weight:bold; padding:8px 16px; border-radius:10px;
+    min-height:44px; display:inline-flex; align-items:center;
+  }
+  nav a:hover{background:rgba(255,255,255,.16)}
+
+  .hero{
+    margin-top:18px; background:linear-gradient(160deg,var(--panel) 55%,var(--panel2));
+    border:2px solid var(--line); border-radius:22px; box-shadow:var(--shadow); padding:26px 22px 20px;
+  }
+  .phenomenon{font-size:clamp(20px,3vw,26px); text-align:center; max-width:860px; margin:10px auto 4px}
+  .phenomenon strong{color:var(--heat)}
+  .chips{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:16px 0 6px}
+  .chip{
+    background:var(--panel2); border:2px solid var(--line); border-radius:999px; padding:6px 18px; font-weight:bold;
+  }
+  .chip b{color:var(--heat)}
+  .hero-grid{display:grid; grid-template-columns:1fr 1fr auto; gap:14px; align-items:end; margin-top:16px}
+  @media (max-width:760px){ .hero-grid{grid-template-columns:1fr} }
+
+  section{
+    margin-top:26px; background:var(--panel); border:2px solid var(--line); border-radius:22px;
+    box-shadow:var(--shadow); padding:24px 22px; scroll-margin-top:76px;
+  }
+  .section-intro{text-align:center; color:var(--muted); max-width:820px; margin:0 auto 16px}
+  .step-badge{
+    display:block; width:max-content; margin:0 auto 8px; background:var(--amber); color:#3a2703;
+    font-weight:bold; border-radius:999px; padding:2px 20px; font-size:17px;
+  }
+
+  .predict{display:grid; grid-template-columns:1fr 1.4fr auto; gap:14px; align-items:end;
+    background:var(--panel2); border:2px dashed var(--amber); border-radius:16px; padding:16px; margin-bottom:18px}
+  @media (max-width:820px){ .predict{grid-template-columns:1fr} }
+  .feedback{border-radius:12px; padding:10px 16px; margin-top:12px; display:none; font-weight:bold}
+  .feedback.show{display:block}
+  .feedback.ok{background:rgba(29,138,78,.14); border:2px solid var(--good)}
+  .feedback.no{background:rgba(192,57,43,.12); border:2px solid var(--bad)}
+  .feedback.info{background:rgba(233,161,59,.16); border:2px solid var(--amber)}
+
+  .controls{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:16px;
+    background:var(--panel2); border:2px solid var(--line); border-radius:16px; padding:18px}
+  .control .val{color:var(--heat); font-weight:bold; font-size:22px}
+  .control small{color:var(--muted); display:block; line-height:1.5}
+  .play-row{display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:center; margin:18px 0 4px}
+  .clock{
+    font-size:30px; font-weight:bold; background:var(--teal-dark); color:#fff; border-radius:14px;
+    padding:4px 26px; min-height:52px; display:inline-flex; align-items:center; gap:10px;
+  }
+  @media (prefers-color-scheme: dark){ .clock{background:#0a2e35} }
+  .ref-note{text-align:center; color:var(--muted); margin-top:8px}
+  .ref-note b{color:var(--good)}
+
+  .cups{display:grid; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); gap:16px; margin-top:18px}
+  .cup-card{
+    border:3px solid var(--line); border-radius:18px; padding:14px 14px 16px; text-align:center;
+    background:var(--panel); position:relative; transition:border-color .2s;
+  }
+  .cup-card.focused{border-color:var(--amber); box-shadow:0 0 0 3px rgba(233,161,59,.35)}
+  .cup-card h3{margin-bottom:2px}
+  .cup-card .prop{color:var(--muted); font-size:16px; line-height:1.55; min-height:50px}
+  .cup-svg{width:150px; height:142px; margin:2px auto}
+  .temp-big{font-size:38px; font-weight:bold; line-height:1.25}
+  .temp-big small{font-size:18px; color:var(--muted); font-weight:normal}
+  .ret-bar{height:18px; background:var(--panel2); border:2px solid var(--line); border-radius:999px; overflow:hidden; margin:8px 0 4px}
+  .ret-fill{height:100%; border-radius:999px; transition:width .25s linear}
+  .ret-line{font-weight:bold}
+  .loss-line{color:var(--muted); font-size:16px}
+  .sleeve-badge{
+    position:absolute; top:10px; inset-inline-start:10px; background:var(--amber); color:#3a2703;
+    border-radius:999px; padding:0 12px; font-size:15px; font-weight:bold;
+  }
+  .rank-badge{
+    position:absolute; top:10px; inset-inline-end:10px; background:var(--teal); color:#fff;
+    border-radius:999px; padding:0 12px; font-size:15px; font-weight:bold;
+  }
+
+  .formula{
+    background:var(--panel2); border:2px solid var(--teal); border-radius:16px; padding:16px 20px;
+    text-align:center; font-size:clamp(19px,2.6vw,24px); margin-bottom:18px;
+  }
+  .formula .frac{display:inline-block; vertical-align:middle; text-align:center; margin:0 6px}
+  .formula .frac span{display:block; padding:0 12px}
+  .formula .frac .top{border-bottom:3px solid var(--ink)}
+  .formula small{display:block; color:var(--muted); font-size:17px; margin-top:8px}
+
+  table{width:100%; border-collapse:collapse; margin:10px 0 6px; font-size:18px}
+  caption{font-weight:bold; font-size:21px; text-align:center; padding:6px; color:var(--teal-dark)}
+  th,td{border:2px solid var(--line); padding:8px 10px; text-align:right; vertical-align:middle}
+  thead th{background:var(--teal); color:#fff; text-align:center}
+  tbody tr:nth-child(even){background:var(--panel2)}
+  td.center,th.center{text-align:center}
+  .dot{display:inline-block; width:16px; height:16px; border-radius:50%; margin-inline-end:8px; vertical-align:-2px}
+  .stars{color:var(--amber); letter-spacing:2px; white-space:nowrap}
+  @media (max-width:640px){
+    table{font-size:15.5px} th,td{padding:6px 5px}
+    .hide-mobile{display:none}
+  }
+
+  .chart-box{direction:ltr; background:var(--panel2); border:2px solid var(--line); border-radius:16px; padding:10px}
+  .chart-box svg{width:100%; height:auto; display:block}
+  .legend{display:flex; flex-wrap:wrap; gap:8px 20px; justify-content:center; margin:10px 0 2px; font-weight:bold}
+  .legend .sw{display:inline-block; width:26px; height:6px; border-radius:3px; vertical-align:middle; margin-inline-end:8px}
+  .grid-line{stroke:var(--line); stroke-width:1}
+  .axis-line{stroke:var(--muted); stroke-width:2}
+  .axis-text{fill:var(--muted); font-size:15px; font-family:inherit}
+  .axis-title{fill:var(--ink); font-size:18px; font-weight:bold; font-family:inherit}
+  .room-line{stroke:var(--heat); stroke-width:2; stroke-dasharray:7 6}
+  .now-line{stroke:var(--amber); stroke-width:3; stroke-dasharray:4 5}
+
+  .btn-row{display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin:16px 0 4px}
+  .empty-note{text-align:center; color:var(--muted); padding:14px}
+  .del-btn{background:transparent; border:none; color:var(--bad); font-size:20px; padding:4px 12px; min-height:40px}
+
+  .q-card{border:2px solid var(--line); border-radius:16px; padding:18px; margin-bottom:16px; background:var(--panel)}
+  .q-head{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:6px}
+  .dok{background:var(--teal-dark); color:#fff; border-radius:999px; padding:1px 16px; font-weight:bold; font-size:16px}
+  @media (prefers-color-scheme: dark){ .dok{background:#0a2e35} }
+  .dok.d4{background:var(--custom)}
+  .q-card .q-text{font-size:21px; font-weight:bold}
+  .options{display:grid; gap:10px; margin-top:12px}
+  .options button{
+    background:var(--panel2); color:var(--ink); border:2px solid var(--line); text-align:right;
+    font-weight:normal; padding:10px 16px; border-radius:12px;
+  }
+  .options button.correct{background:rgba(29,138,78,.16); border-color:var(--good); font-weight:bold}
+  .options button.wrong{background:rgba(192,57,43,.13); border-color:var(--bad)}
+  .explain{display:none; margin-top:12px; border-radius:12px; padding:12px 16px;
+    background:rgba(13,110,110,.10); border:2px solid var(--teal)}
+  .explain.show{display:block}
+  .score-line{text-align:center; font-size:22px; font-weight:bold; color:var(--teal-dark)}
+
+  .design-grid{display:grid; grid-template-columns:1.25fr 1fr; gap:20px; align-items:start}
+  @media (max-width:860px){ .design-grid{grid-template-columns:1fr} }
+  .design-controls{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  @media (max-width:560px){ .design-controls{grid-template-columns:1fr} }
+  .swatches{display:flex; gap:10px; flex-wrap:wrap; margin-top:4px}
+  .swatch{width:46px; height:46px; min-height:46px; border-radius:50%; border:3px solid var(--line); padding:0}
+  .swatch.selected{border-color:var(--ink); box-shadow:0 0 0 3px var(--amber)}
+  .preview-box{background:var(--panel2); border:2px solid var(--line); border-radius:16px; padding:16px; text-align:center}
+  .preview-box .cup-svg{width:190px; height:180px}
+  .stat-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px}
+  .stat{background:var(--panel); border:2px solid var(--line); border-radius:12px; padding:8px 10px}
+  .stat .k{color:var(--muted); font-size:16px; line-height:1.4}
+  .stat .v{font-size:26px; font-weight:bold; line-height:1.35}
+  .challenge{list-style:none; margin:14px 0 0; padding:0; text-align:right}
+  .challenge li{padding:7px 12px; border-radius:10px; margin-bottom:8px; font-weight:bold;
+    background:var(--panel2); border:2px solid var(--line)}
+  .challenge li.pass{border-color:var(--good); background:rgba(29,138,78,.12)}
+  .challenge li.fail{border-color:var(--bad); background:rgba(192,57,43,.09)}
+  .vs-row{display:grid; grid-template-columns:110px 1fr 92px; gap:10px; align-items:center; margin:8px 0; font-weight:bold}
+  .vs-bar{height:24px; background:var(--panel2); border:2px solid var(--line); border-radius:999px; overflow:hidden}
+  .vs-fill{height:100%; transition:width .4s}
+
+  footer{text-align:center; color:var(--muted); margin-top:28px; padding:0 10px}
+  @media print{
+    nav,.btn-row,.play-row,button{display:none !important}
+    section,.hero{box-shadow:none; break-inside:avoid}
+    body{background:#fff}
+  }
+  .rank-badge,.sleeve-badge{position:static!important;display:table!important;margin:0 auto 6px!important}
+</style>
+</head>
+<body>
+<nav aria-label="أقسام المعمل">
+  <a href="#sim">المحاكاة</a>
+  <a href="#data">الجدول والرسم البياني</a>
+  <a href="#analysis">أسئلة التحليل</a>
+  <a href="#design">صمّم كوبك العازل</a>
+</nav>
+
+<div class="wrap">
+  <header class="hero">
+    <h1>أيُّ كوبٍ يحفظ حرارة مشروبك أطول؟</h1>
+    <p class="phenomenon">صببتَ المشروب الساخن نفسه في أربعة أكواب مختلفة، وبعد نصف ساعة كان أحدها <strong>ما يزال ساخنًا</strong> وآخر <strong>صار بدرجة حرارة الغرفة تقريبًا</strong>. ما الذي جعل الحرارة تهرب من كوب أسرع من غيره؟ اكتشف بنفسك في هذا المعمل.</p>
+    <div class="chips">
+      <span class="chip">الحرارة الابتدائية <b class="num">85°م</b></span>
+      <span class="chip">حرارة الغرفة <b class="num">25°م</b></span>
+      <span class="chip">زمن القياس المرجعي <b class="num">30</b> دقيقة</span>
+      <span class="chip">أربعة أكواب للمقارنة العادلة</span>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <label for="studentName">اسم الطالب</label>
+        <input type="text" id="studentName" placeholder="اكتب اسمك هنا" autocomplete="off">
+      </div>
+      <div>
+        <label for="groupName">المجموعة / الفصل</label>
+        <input type="text" id="groupName" placeholder="مثال: مجموعة العباقرة" autocomplete="off">
+      </div>
+      <button type="button" class="secondary" id="downloadLabTop">تنزيل المعمل للعمل دون نت</button>
+    </div>
+  </header>
+
+  <!-- ===== المحاكاة ===== -->
+  <section id="sim">
+    <span class="step-badge">المحطة الأولى: الاستكشاف</span>
+    <h2>محاكاة تبريد الأكواب الأربعة</h2>
+    <p class="section-intro">تنبّأ أولًا، ثم شغّل الزمن وراقب كيف تهرب الحرارة من كل كوب. جرّب تغيير الحرارة الابتدائية وحرارة الغرفة وإضافة غلاف عازل، ولاحظ أثر كل متغير وحده.</p>
+
+    <div class="predict">
+      <div>
+        <label for="predictBest">تنبؤي: أي كوب سيحتفظ بالحرارة أكثر بعد 30 دقيقة؟</label>
+        <select id="predictBest">
+          <option value="">اختر تنبؤك…</option>
+          <option value="glass">الكوب الزجاجي الرقيق</option>
+          <option value="ceramic">الفنجان الخزفي (السيراميك)</option>
+          <option value="paper">الكوب الورقي مع غلاف</option>
+          <option value="thermos">الكوب العازل (الترموس)</option>
+        </select>
+      </div>
+      <div>
+        <label for="hypothesis">فرضيتي: لماذا أظن ذلك؟</label>
+        <input type="text" id="hypothesis" placeholder="أظن أن… لأن…" autocomplete="off">
+      </div>
+      <button type="button" id="checkPredict">تحقق من تنبؤي</button>
+    </div>
+    <div class="feedback" id="predictFeedback" role="status"></div>
+
+    <div class="controls">
+      <div class="control">
+        <label for="t0Range">الحرارة الابتدائية للمشروب: <span class="val num" id="t0Val">85°م</span></label>
+        <input type="range" id="t0Range" min="40" max="95" step="1" value="85">
+        <small>حرارة المشروب لحظة صبّه في الأكواب الأربعة بالتساوي.</small>
+      </div>
+      <div class="control">
+        <label for="roomRange">حرارة الغرفة: <span class="val num" id="roomVal">25°م</span></label>
+        <input type="range" id="roomRange" min="10" max="40" step="1" value="25">
+        <small>الحرارة التي تتجه إليها جميع الأكواب مع مرور الزمن.</small>
+      </div>
+      <div class="control">
+        <label for="timeRange">الزمن المنقضي: <span class="val"><span class="num" id="timeVal">30</span> دقيقة</span></label>
+        <input type="range" id="timeRange" min="0" max="60" step="1" value="30">
+        <small>اسحب المؤشر أو اضغط «تشغيل» لترى التبريد لحظة بلحظة.</small>
+      </div>
+      <div class="control">
+        <label for="focusCup">الكوب المُركَّز عليه</label>
+        <select id="focusCup">
+          <option value="glass">الكوب الزجاجي الرقيق</option>
+          <option value="ceramic">الفنجان الخزفي (السيراميك)</option>
+          <option value="paper" selected>الكوب الورقي مع غلاف</option>
+          <option value="thermos">الكوب العازل (الترموس)</option>
+        </select>
+        <label for="extraSleeve" style="margin-top:10px">غلاف عازل إضافي لهذا الكوب</label>
+        <select id="extraSleeve">
+          <option value="none">بدون غلاف إضافي</option>
+          <option value="cardboard">غلاف كرتوني مموج</option>
+          <option value="felt">غلاف لبّاد (قماش سميك)</option>
+          <option value="foam">غلاف رغوي عازل</option>
+        </select>
+        <small>غيّر الغلاف وحده وراقب: هل يتغير ترتيب الأكواب؟</small>
+      </div>
+    </div>
+
+    <div class="play-row">
+      <button type="button" id="playBtn">▶ تشغيل الزمن</button>
+      <button type="button" class="secondary" id="resetBtn">إعادة إلى البداية</button>
+      <button type="button" class="secondary" id="refBtn">الوضع المرجعي (85°م / 25°م / 30 دقيقة)</button>
+      <span class="clock">الزمن الآن: <span class="num" id="clockVal">30.0</span> دقيقة</span>
+    </div>
+    <p class="ref-note" id="refNote"></p>
+
+    <div class="cups" id="cupsGrid"></div>
+  </section>
+
+  <!-- ===== البيانات ===== -->
+  <section id="data">
+    <span class="step-badge">المحطة الثانية: التسجيل والتحليل البياني</span>
+    <h2>جدول القياسات ونسبة الاحتفاظ بالحرارة</h2>
+    <p class="section-intro">سجّل قياساتك عند أزمنة مختلفة، ثم قارن بين الأكواب بنسبة الاحتفاظ: كلما اقتربت النسبة من 100% كان العزل أكفأ.</p>
+
+    <div class="formula">
+      نسبة الاحتفاظ بالحرارة (%) =
+      <span class="frac"><span class="top">درجة الحرارة بعد الزمن المحدد</span><span>درجة الحرارة الابتدائية</span></span>
+      <span class="num">× 100</span>
+      <small>مثال مرجعي (الترموس): <span class="num">(71.6 ÷ 85) × 100 = 84.2%</span> — كفاءة عزل ممتازة.</small>
+    </div>
+
+    <table id="compareTable">
+      <caption>مقارنة كفاءة العزل الحراري عند الزمن الحالي</caption>
+      <thead>
+        <tr>
+          <th>نوع الكوب</th>
+          <th class="hide-mobile">خاصية العزل</th>
+          <th class="center">درجة الحرارة الآن</th>
+          <th class="center">نسبة الاحتفاظ</th>
+          <th class="center hide-mobile">الحرارة المفقودة</th>
+          <th class="center">تقييم الكفاءة</th>
+        </tr>
+      </thead>
+      <tbody id="compareBody"></tbody>
+    </table>
+
+    <h3 style="margin-top:22px">منحنى التبريد عبر الزمن</h3>
+    <div class="legend" id="chartLegend"></div>
+    <div class="chart-box"><svg id="chart" viewBox="0 0 720 400" role="img" aria-label="رسم بياني لانخفاض حرارة الأكواب الأربعة عبر الزمن"></svg></div>
+    <p class="section-intro" style="margin-top:10px">لاحظ شكل المنحنيات: تنخفض بسرعة في البداية ثم يتباطأ الانخفاض كلما اقتربت حرارة المشروب من حرارة الغرفة. لماذا برأيك؟</p>
+
+    <h3 style="margin-top:20px">سجل قياساتي</h3>
+    <div class="btn-row">
+      <button type="button" id="recordBtn">سجّل القياس عند الزمن الحالي</button>
+      <button type="button" class="secondary" id="seriesBtn">سجّل سلسلة (0 – 60 دقيقة)</button>
+      <button type="button" class="secondary" id="clearLogBtn">مسح السجل</button>
+    </div>
+    <table id="logTable">
+      <caption>قياسات مسجلة: درجة الحرارة ونسبة الاحتفاظ لكل كوب</caption>
+      <thead>
+        <tr>
+          <th class="center">الزمن (دقيقة)</th>
+          <th class="center">زجاجي رقيق</th>
+          <th class="center">خزفي</th>
+          <th class="center">ورقي بغلاف</th>
+          <th class="center">ترموس عازل</th>
+          <th class="center">حذف</th>
+        </tr>
+      </thead>
+      <tbody id="logBody"></tbody>
+    </table>
+    <p class="empty-note" id="logEmpty">لا توجد قياسات مسجلة بعد. اضبط الزمن ثم اضغط «سجّل القياس».</p>
+    <div class="btn-row">
+      <button type="button" class="secondary" id="downloadCsvBtn">تنزيل جدول القياسات (CSV)</button>
+      <button type="button" class="secondary" id="downloadReportBtn">تنزيل تقريري كاملًا (نصي)</button>
+    </div>
+  </section>
+
+  <!-- ===== أسئلة التحليل ===== -->
+  <section id="analysis">
+    <span class="step-badge">المحطة الثالثة: التفكير الاستراتيجي والممتد</span>
+    <h2>أسئلة تحليل البيانات (DOK 3 / DOK 4)</h2>
+    <p class="section-intro">لا توجد هنا أسئلة تذكّر؛ كل سؤال يطلب منك أن تستدل من البيانات أو تصمم أو تنقد. استعن بسجل قياساتك ومنحنى التبريد قبل الإجابة.</p>
+    <p class="score-line" id="mcqScore">نتيجة أسئلة الاختيار: 0 من 3</p>
+
+    <div class="q-card">
+      <div class="q-head"><span class="dok">DOK 3</span><span class="q-text">1) بعد 60 دقيقة، أي وصف أدق لما سيحدث لحرارة الأكواب الأربعة؟</span></div>
+      <div class="options" data-q="q1">
+        <button type="button" data-correct="0">ستفقد جميعها مقدار الحرارة نفسه الذي فقدته في أول 30 دقيقة، فتصل إلى الصفر تقريبًا.</button>
+        <button type="button" data-correct="1">سيتباطأ فقد الحرارة في كل كوب كلما اقتربت حرارته من حرارة الغرفة، ويبقى الترموس الأعلى حرارة.</button>
+        <button type="button" data-correct="0">سيتجاوز الكوب الورقي الترموس لأن غلافه يولّد حرارة إضافية مع الوقت.</button>
+        <button type="button" data-correct="0">ستتساوى حرارة الأكواب الأربعة تمامًا عند 60 دقيقة مهما اختلف عزلها.</button>
+      </div>
+      <div class="explain">التعليل: معدل انتقال الحرارة يتناسب مع الفرق بين حرارة المشروب وحرارة الغرفة؛ فكلما صغُر الفرق تباطأ التبريد، ولهذا تنحني المنحنيات وتقترب من خط حرارة الغرفة دون أن تتجاوزه. جرّب: حرّك مؤشر الزمن إلى 60 وقارن فقد أول 10 دقائق بفقد آخر 10 دقائق في سجلّك.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="dok">DOK 3</span><span class="q-text">2) أراد طالب إثبات أن «الغلاف الكرتوني يحسّن العزل»، فملأ كوبًا ورقيًا بغلاف بمشروب حرارته 85°م، وكوبًا ورقيًا بلا غلاف بمشروب حرارته 70°م، وقاس بعد 30 دقيقة فوجد الأول أسخن. ما الخلل الجوهري في استنتاجه؟</span></div>
+      <div class="options" data-q="q2">
+        <button type="button" data-correct="0">لا خلل؛ فالنتيجة تؤكد أن الغلاف يحسّن العزل.</button>
+        <button type="button" data-correct="0">الخلل أنه قاس بعد 30 دقيقة فقط، وكان يجب الانتظار ساعة كاملة.</button>
+        <button type="button" data-correct="1">غيّر متغيرين معًا (الغلاف والحرارة الابتدائية)، فلا يمكن عزو الفرق إلى الغلاف وحده؛ التجربة العادلة تثبّت كل شيء إلا المتغير المدروس.</button>
+        <button type="button" data-correct="0">الخلل أنه استخدم كوبين ورقيين بدل كوب زجاجي وكوب ورقي.</button>
+      </div>
+      <div class="explain">التعليل: في التجربة العادلة (ضبط المتغيرات) نغيّر عاملًا واحدًا فقط: الكوب نفسه، الحجم نفسه، الحرارة الابتدائية نفسها، والزمن نفسه، ونضيف الغلاف لأحدهما فقط. في المعمل: ركّز على الكوب الورقي، وسجّل قياسه بلا غلاف إضافي ثم بغلاف رغوي عند الشروط نفسها وقارن.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="dok">DOK 3</span><span class="q-text">3) ادّعى زميلك: «الكوب الزجاجي فقد 58.1 درجة في 30 دقيقة، إذن سيفقد 58.1 درجة أخرى في الثلاثين التالية». أي رد علمي يفنّد ادعاءه بأقوى دليل من بياناتك؟</span></div>
+      <div class="options" data-q="q3">
+        <button type="button" data-correct="1">حرارته بعد 30 دقيقة 26.9°م، أي أعلى من الغرفة بـ1.9 درجة فقط؛ فلا يمكن أن يفقد أكثر من هذا الفرق، لأن التبريد يتوقف عند حرارة الغرفة ويتباطأ كلما اقترب منها.</button>
+        <button type="button" data-correct="0">الزجاج مادة عازلة ممتازة، لذا لن يفقد أي حرارة إضافية إطلاقًا.</button>
+        <button type="button" data-correct="0">سيفقد الحرارة نفسها فعلًا، لكن مقياس الحرارة لن يستطيع قياس ما دون الصفر.</button>
+        <button type="button" data-correct="0">الادعاء صحيح بشرط أن تكون حرارة الغرفة 25°م.</button>
+      </div>
+      <div class="explain">التعليل: أقصى فقد ممكن هو الفرق مع حرارة الغرفة (85 − 25 = 60 درجة). فقد الكوب الزجاجي 58.1 منها في أول 30 دقيقة، ولم يتبقَّ سوى 1.9 درجة فوق حرارة الغرفة، لذا يكاد منحنى تبريده يستقيم أفقيًا بعد ذلك. الفقد ليس خطيًا بل متناقص المعدل.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="dok">DOK 3</span><span class="q-text">4) ابنِ حجة علمية (ادعاء – دليل – تعليل): أي خاصية في تركيب الترموس مسؤولة أكثر عن تفوقه: الجدار المزدوج المفرَّغ من الهواء أم الغطاء المحكم؟ وكيف تختبر ذلك تجريبيًا؟</span></div>
+      <textarea id="ans4" placeholder="ادعائي: … الدليل من البيانات: … التعليل العلمي: … ولاختبار ذلك سأقارن بين … مع تثبيت …"></textarea>
+      <div class="btn-row"><button type="button" class="secondary reveal-btn">أظهر معايير الإجابة القوية</button></div>
+      <div class="explain">معايير الإجابة القوية: ادعاء واضح واحد؛ دليل رقمي من الجدول (مثلًا احتفاظ الترموس 84.2% مقابل 57.9% للورقي بغلاف وغطاء)؛ تعليل يربط الفراغ بمنع انتقال الحرارة بالتوصيل والحمل عبر الهواء؛ وتصميم اختبار عادل يقارن ترموسًا بغطاء وآخر بلا غطاء (لعزل أثر الغطاء)، أو كوبًا بجدار مزدوج فيه هواء مقابل مفرَّغ (لعزل أثر الفراغ)، مع تثبيت الحجم والحرارة الابتدائية والزمن وتكرار القياس.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="dok d4">DOK 4</span><span class="q-text">5) نقد النموذج: نسبة الاحتفاظ تُحسب بقسمة الحرارة النهائية على الابتدائية بالدرجة المئوية. لو بدأ المشروب عند 40°م في غرفة 25°م وانتهى عند 32°م، فالنسبة 80% رغم أنه فقد أكثر من نصف «حرارته الزائدة» عن الغرفة. هل النسبة مقياس عادل لمقارنة العزل عند حرارات ابتدائية مختلفة؟ اقترح مقياسًا أعدل وبرّره.</span></div>
+      <textarea id="ans5" placeholder="أرى أن النسبة … لأن صفر الدرجة المئوية … والمقياس الأعدل الذي أقترحه هو … ومثاله العددي …"></textarea>
+      <div class="btn-row"><button type="button" class="secondary reveal-btn">أظهر معايير الإجابة القوية</button></div>
+      <div class="explain">معايير الإجابة القوية: ملاحظة أن صفر المئوية نقطة اختيارية (تجمد الماء) لا تعني انعدام الحرارة، لذا تتأثر النسبة بالحرارة الابتدائية؛ والمقياس الأعدل يقارن «الفائض فوق حرارة الغرفة»: (الحرارة النهائية − حرارة الغرفة) ÷ (الابتدائية − حرارة الغرفة) × 100. في المثال: (32−25)÷(40−25)=46.7% فقط، وهو وصف أصدق لكفاءة العزل. وبهذا المقياس تكون قيم الأكواب الأربعة عند 30 دقيقة: زجاجي 3.2%، خزفي 22.2%، ورقي 40.3%، ترموس 77.7% — الترتيب نفسه لكن الفروق أوضح.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="dok d4">DOK 4</span><span class="q-text">6) تحدّي هندسي واقعي: مقهى في الأحساء يوصّل مشروبات ساخنة في صيف تتجاوز حرارته 45°م، ويريد كوبًا رخيصًا قابلًا للتحلل يحتفظ بالمشروب ساخنًا 30 دقيقة على الأقل. وازِن بين كفاءة العزل والتكلفة والأثر البيئي والسلامة، واقترح تصميمًا مبررًا ببيانات المعمل، ثم اختبره في محطة التصميم التالية.</span></div>
+      <textarea id="ans6" placeholder="تصميمي المقترح: … مبرراته من البيانات: … المفاضلات التي قبلتها: … وكيف سأتحقق من نجاحه: …"></textarea>
+      <div class="btn-row"><button type="button" class="secondary reveal-btn">أظهر معايير الإجابة القوية</button></div>
+      <div class="explain">معايير الإجابة القوية: تصميم محدد الطبقات (مثلًا ورق مقوى + غلاف كرتوني مموج مزدوج + غطاء محكم)؛ ربط كل اختيار برقم من المعمل (الغلاف رفع الورقي إلى 57.9%، والغطاء يقلل الفقد بالتبخر والحمل)؛ مفاضلة صريحة: الفراغ الهوائي أكفأ لكنه أغلى وغير قابل للتحلل، والرغوة عازلة لكنها بلاستيكية؛ مراعاة أن حرارة الجو العالية تقلل فرق الحرارة فتبطئ التبريد أصلًا؛ وخطة تحقق بقياس عند 30 دقيقة ومقارنته بالهدف. جرّب تصميمك الآن في المحطة الرابعة وحقّق شروط التحدي.</div>
+    </div>
+  </section>
+
+  <!-- ===== تصميم الكوب ===== -->
+  <section id="design">
+    <span class="step-badge">المحطة الرابعة: الهندسة والابتكار</span>
+    <h2>صمّم كوبك العازل واختبره</h2>
+    <p class="section-intro">اختر مواد كوبك وطبقاته، ثم اختبره عند الشروط المرجعية نفسها (ابتدائية 85°م، غرفة 25°م، 30 دقيقة) لعدالة المقارنة مع الترموس. التحدي: احتفاظ لا يقل عن 75%، بتكلفة لا تتجاوز 30 نقطة، وكتلة لا تتجاوز 350 غرامًا، وصداقة للبيئة لا تقل عن 55 من 100.</p>
+
+    <div class="design-grid">
+      <div>
+        <div class="design-controls">
+          <div>
+            <label for="cupName">اسم تصميمي</label>
+            <input type="text" id="cupName" value="كوبي العازل" autocomplete="off">
+          </div>
+          <div>
+            <label for="matSel">مادة الجدار الداخلي</label>
+            <select id="matSel">
+              <option value="glass">زجاج رقيق</option>
+              <option value="ceramic">سيراميك (خزف)</option>
+              <option value="paper" selected>ورق مقوّى</option>
+              <option value="steel">ستانلس ستيل</option>
+            </select>
+          </div>
+          <div>
+            <label for="insSel">طبقة العزل</label>
+            <select id="insSel">
+              <option value="none">بدون طبقة عزل</option>
+              <option value="air">هواء محبوس بين جدارين</option>
+              <option value="corrugated" selected>كرتون مموج</option>
+              <option value="cork">فلين طبيعي</option>
+              <option value="foam">رغوة عازلة</option>
+              <option value="vacuum">فراغ هوائي (كالترموس)</option>
+            </select>
+          </div>
+          <div>
+            <label for="thickRange">سمك طبقة العزل: <span class="num" id="thickVal">5</span> مم</label>
+            <input type="range" id="thickRange" min="0" max="12" step="1" value="5">
+          </div>
+          <div>
+            <label for="lidSel">الغطاء</label>
+            <select id="lidSel">
+              <option value="none">بدون غطاء</option>
+              <option value="plastic" selected>غطاء بلاستيكي عادي</option>
+              <option value="sealed">غطاء محكم معزول</option>
+            </select>
+          </div>
+          <div>
+            <label for="sleeveSel">الغلاف الخارجي</label>
+            <select id="sleeveSel">
+              <option value="none">بدون غلاف</option>
+              <option value="cardboard" selected>كرتون مموج</option>
+              <option value="felt">لبّاد (قماش سميك)</option>
+              <option value="silicone">سيليكون</option>
+            </select>
+          </div>
+          <div>
+            <label>لون الكوب الخارجي</label>
+            <div class="swatches" id="swatches"></div>
+          </div>
+        </div>
+        <div class="btn-row" style="justify-content:flex-start">
+          <button type="button" id="testCupBtn">اختبر كوبي في المحاكاة</button>
+          <button type="button" class="secondary" id="removeCupBtn" disabled>إزالة كوبي من المقارنة</button>
+        </div>
+        <div class="feedback" id="designFeedback" role="status"></div>
+      </div>
+
+      <div class="preview-box">
+        <h3 id="previewName">كوبي العازل</h3>
+        <div id="customPreview"></div>
+        <div class="stat-grid">
+          <div class="stat"><div class="k">حرارته بعد 30 دقيقة</div><div class="v num" id="statTemp">—</div></div>
+          <div class="stat"><div class="k">نسبة الاحتفاظ بالحرارة</div><div class="v num" id="statRet">—</div></div>
+          <div class="stat"><div class="k">التكلفة (نقطة)</div><div class="v num" id="statCost">—</div></div>
+          <div class="stat"><div class="k">الكتلة (غرام)</div><div class="v num" id="statMass">—</div></div>
+          <div class="stat"><div class="k">صداقة البيئة (من 100)</div><div class="v num" id="statEco">—</div></div>
+          <div class="stat"><div class="k">المتانة (من 100)</div><div class="v num" id="statDur">—</div></div>
+        </div>
+        <h3 style="margin-top:16px">شروط التحدي</h3>
+        <ul class="challenge" id="challengeList"></ul>
+        <h3 style="margin-top:16px">كوبي مقابل الترموس (الاحتفاظ بعد 30 دقيقة)</h3>
+        <div class="vs-row"><span id="vsMineLabel">كوبي</span><div class="vs-bar"><div class="vs-fill" id="vsMine" style="background:var(--custom);width:0%"></div></div><span class="num" id="vsMineVal">—</span></div>
+        <div class="vs-row"><span>الترموس</span><div class="vs-bar"><div class="vs-fill" id="vsThermos" style="background:var(--thermos);width:84.2%"></div></div><span class="num">84.2%</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>نموذج المحاكاة: قانون نيوتن للتبريد، عُيِّر بحيث يطابق البيانات المرجعية عند 30 دقيقة (زجاجي 26.9°م، خزفي 38.3°م، ورقي بغلاف 49.2°م، ترموس 71.6°م) انطلاقًا من 85°م في غرفة 25°م.</p>
+    <div class="btn-row">
+      <button type="button" class="secondary" id="downloadLabBottom">تنزيل المعمل كملف واحد يعمل دون نت</button>
+    </div>
+  </footer>
+</div>
+
+<script>
+// ---- Link with the Mawhiba Courses lesson page: shows one part and records answers ----
+(function(){if(parent===window)return;var P=(window.name||'').replace('part:',''),last={},$$=function(q){return Array.prototype.slice.call(document.querySelectorAll(q))};
+function post(m){parent.postMessage(Object.assign({lab:1},m),'*')}
+window.LAB={part:P,rec:function(k,v){v=String(v).trim();if(!v||last[k]===v)return;last[k]=v;post({k:k,v:v.slice(0,3900)});document.body.classList.add('recorded')}};
+var st=document.createElement('style');st.textContent='html,body{min-height:0!important;background:transparent!important;padding:0!important;overflow:hidden!important}.labhide{display:none!important}body:not(.recorded) .toggle-ans-btn{display:none!important}';document.head.appendChild(st);
+LAB.only=function(all,keep){$$(all).forEach(function(e){if(keep.indexOf(e)<0)e.classList.add('labhide')})};
+function size(){post({h:Math.ceil(document.body.getBoundingClientRect().height)+4})}
+new ResizeObserver(size).observe(document.body);addEventListener('load',size);
+addEventListener('message',function(e){if(e.source!==parent||!e.data||!e.data.labInit)return;LAB.init&&LAB.init(e.data);size()});
+LAB.toast=function(t){post({toast:t})};setTimeout(function(){post({ready:1})},0)})();
+</script>
+<script>
+"use strict";
+/* ===== نموذج التبريد: قانون نيوتن، معايَر على البيانات المرجعية =====
+   T(t) = Troom + (T0 - Troom) * exp(-k t)
+   اختير k لكل كوب بحيث يعطي عند T0=85 وTroom=25 وt=30 الحرارة المرجعية تمامًا. */
+function kFromRef(tRef){ return -Math.log((tRef - 25) / (85 - 25)) / 30; }
+
+var CUPS = [
+  {id:"glass",   name:"الكوب الزجاجي الرقيق", short:"زجاجي رقيق", color:"#2d9cdb", tRef:26.9,
+   prop:"جدار زجاجي رقيق سريع التوصيل يفقد الحرارة بسرعة إلى المحيط"},
+  {id:"ceramic", name:"الفنجان الخزفي (السيراميك)", short:"خزفي", color:"#c96f4a", tRef:38.3,
+   prop:"عزل متوسط وسعة حرارية عالية: يمتص الحرارة ثم يسرّبها تدريجيًا"},
+  {id:"paper",   name:"الكوب الورقي مع غلاف", short:"ورقي بغلاف", color:"#b07d2b", tRef:49.2,
+   prop:"عزل محدود عبر ألياف الورق والجيوب الهوائية في الغلاف الكرتوني"},
+  {id:"thermos", name:"الكوب العازل (الترموس)", short:"ترموس عازل", color:"#15917b", tRef:71.6,
+   prop:"جدار مزدوج مفرَّغ من الهواء يمنع انتقال الحرارة، وغطاء محكم"}
+];
+CUPS.forEach(function(c){ c.k = kFromRef(c.tRef); });
+
+var SLEEVES = { none:{label:"", mult:1}, cardboard:{label:"غلاف كرتوني إضافي", mult:0.84},
+                felt:{label:"غلاف لبّاد إضافي", mult:0.76}, foam:{label:"غلاف رغوي إضافي", mult:0.64} };
+
+var state = {
+  t0:85, room:25, time:30, playing:false,
+  focus:"paper",
+  sleeves:{glass:"none", ceramic:"none", paper:"none", thermos:"none"},
+  custom:null,           /* {name,k,color} عند اختبار كوب الطالب */
+  log:[]
+};
+
+function $(id){ return document.getElementById(id); }
+function fmt(v,d){ return v.toFixed(d===undefined?1:d); }
+function tempAt(k,t){ return state.room + (state.t0 - state.room) * Math.exp(-k * t); }
+function retention(temp){ return temp / state.t0 * 100; }
+function cupK(cup){ return cup.k * SLEEVES[state.sleeves[cup.id]].mult; }
+function allCups(){
+  var list = CUPS.map(function(c){ return {id:c.id,name:c.name,short:c.short,color:c.color,prop:c.prop,k:cupK(c)}; });
+  if(state.custom) list.push({id:"custom",name:state.custom.name,short:state.custom.name,color:state.custom.color,
+                               prop:"تصميم الطالب: " + state.custom.desc, k:state.custom.k});
+  return list;
+}
+function rating(ret){
+  if(ret>=80) return {stars:"★★★★★", label:"ممتازة جدًا"};
+  if(ret>=65) return {stars:"★★★★",  label:"جيدة جدًا"};
+  if(ret>=50) return {stars:"★★★",   label:"مقبولة"};
+  if(ret>=38) return {stars:"★★",    label:"متوسطة"};
+  return {stars:"★", label:"ضعيفة جدًا"};
+}
+function liquidColor(temp){
+  /* تدرج: أزرق بارد ← كهرماني دافئ ← برتقالي محمر ساخن */
+  var frac = Math.max(0, Math.min(1, (temp - 20) / 70));
+  var stops = [[58,154,217],[242,165,65],[228,87,46]];
+  var a, b, t;
+  if(frac < 0.55){ a = stops[0]; b = stops[1]; t = frac / 0.55; }
+  else { a = stops[1]; b = stops[2]; t = (frac - 0.55) / 0.45; }
+  var rgb = a.map(function(v,i){ return Math.round(v + (b[i]-v)*t); });
+  return "rgb(" + rgb.join(",") + ")";
+}
+function steamOpacity(temp){ return Math.max(0, Math.min(0.85, (temp - 32) / 55)); }
+
+/* ===== رسوم الأكواب (SVG) ===== */
+function steam(x, op){
+  return '<g fill="none" stroke="#9db8c0" stroke-width="4" stroke-linecap="round" opacity="' + op + '">' +
+    '<path d="M' + (x-16) + ' 34 q-6 -10 0 -18 q6 -8 0 -14"/>' +
+    '<path d="M' + x + ' 36 q-6 -10 0 -18 q6 -8 0 -14"/>' +
+    '<path d="M' + (x+16) + ' 34 q-6 -10 0 -18 q6 -8 0 -14"/></g>';
+}
+function cupSVG(id, temp, customColor, thick){
+  var liq = liquidColor(temp), op = steamOpacity(temp), s = "";
+  if(id === "glass"){
+    s = steam(72,op) +
+      '<path d="M38 44 L48 132 Q49 140 58 140 L88 140 Q97 140 98 132 L108 44 Z" fill="rgba(160,210,235,.28)" stroke="#6fb6d9" stroke-width="4"/>' +
+      '<path d="M42 62 L50 128 Q51 134 58 134 L88 134 Q95 134 96 128 L104 62 Q73 54 42 62 Z" fill="' + liq + '" opacity=".88"/>' +
+      '<path d="M106 66 Q132 70 128 92 Q124 112 102 112" fill="none" stroke="#6fb6d9" stroke-width="6"/>' +
+      '<path d="M52 52 L58 124" stroke="rgba(255,255,255,.75)" stroke-width="6" stroke-linecap="round"/>';
+  } else if(id === "ceramic"){
+    s = steam(70,op) +
+      '<path d="M34 52 L40 118 Q42 134 60 134 L84 134 Q102 134 104 118 L110 52 Z" fill="#f3e2d3" stroke="#c96f4a" stroke-width="4"/>' +
+      '<ellipse cx="72" cy="52" rx="38" ry="8" fill="' + liq + '"/>' +
+      '<path d="M108 66 Q136 68 132 90 Q128 110 104 108" fill="none" stroke="#c96f4a" stroke-width="7"/>' +
+      '<ellipse cx="72" cy="141" rx="48" ry="6" fill="#e8cdb6" stroke="#c96f4a" stroke-width="3"/>' +
+      '<path d="M34 84 Q72 96 110 84 L108 104 Q72 116 36 104 Z" fill="#c96f4a" opacity=".55"/>';
+  } else if(id === "paper"){
+    s = steam(72,op) +
+      '<path d="M44 40 L54 136 Q55 142 62 142 L84 142 Q91 142 92 136 L102 40 Z" fill="#f7ead2" stroke="#b07d2b" stroke-width="4"/>' +
+      '<path d="M49 78 L98 78 L94 118 L53 118 Z" fill="#b07d2b"/>' +
+      '<path d="M58 80 L60 116 M70 80 L71 116 M82 80 L82 116 M93 80 L90 116" stroke="#8a5f1d" stroke-width="4"/>' +
+      '<rect x="40" y="30" width="66" height="14" rx="6" fill="#8a5f1d"/>' +
+      '<path d="M47 58 L100 58" stroke="' + liq + '" stroke-width="7"/>';
+  } else if(id === "thermos"){
+    s = steam(70,op) +
+      '<rect x="44" y="34" width="56" height="108" rx="12" fill="#b9cdd2" stroke="#15917b" stroke-width="4"/>' +
+      '<rect x="44" y="34" width="56" height="108" rx="12" fill="url(#steelGrad)"/>' +
+      '<rect x="40" y="18" width="64" height="22" rx="8" fill="#0d6e6e"/>' +
+      '<path d="M100 58 Q128 62 124 90 Q120 116 100 118" fill="none" stroke="#0d6e6e" stroke-width="7"/>' +
+      '<rect x="52" y="86" width="40" height="34" rx="6" fill="' + liq + '" opacity=".9"/>' +
+      '<path d="M56 44 L56 132" stroke="rgba(255,255,255,.8)" stroke-width="6" stroke-linecap="round"/>' +
+      '<defs><linearGradient id="steelGrad" x1="0" x2="1"><stop offset="0" stop-color="rgba(255,255,255,.55)"/><stop offset=".5" stop-color="rgba(255,255,255,0)"/><stop offset="1" stop-color="rgba(0,0,0,.18)"/></linearGradient></defs>';
+  } else { /* كوب الطالب */
+    var col = customColor || "#7c4dbd", t = Math.max(2, Math.min(16, 3 + (thick||5)));
+    s = steam(72,op) +
+      '<path d="M' + (46-t) + ' 42 L' + (54-t) + ' 136 Q' + (55-t) + ' 143 63 143 L83 143 Q91 143 ' + (92+t) + ' 136 L' + (100+t) + ' 42 Z" fill="' + col + '" opacity=".35"/>' +
+      '<path d="M46 42 L54 136 Q55 143 63 143 L83 143 Q91 143 92 136 L100 42 Z" fill="' + col + '"/>' +
+      '<ellipse cx="73" cy="44" rx="27" ry="7" fill="' + liq + '"/>' +
+      '<path d="M52 74 L95 74 L92 112 L55 112 Z" fill="rgba(255,255,255,.35)"/>' +
+      '<path d="M58 52 L62 130" stroke="rgba(255,255,255,.65)" stroke-width="6" stroke-linecap="round"/>';
+  }
+  return '<svg class="cup-svg" viewBox="0 0 146 150" role="img" aria-label="رسم كوب">' + s + '</svg>';
+}
+
+/* ===== عرض الأكواب ===== */
+function renderCups(){
+  var cups = allCups();
+  var temps = cups.map(function(c){ return tempAt(c.k, state.time); });
+  var order = temps.map(function(t,i){ return i; }).sort(function(a,b){ return temps[b]-temps[a]; });
+  var rank = {}; order.forEach(function(idx,r){ rank[idx] = r+1; });
+  var rankLabel = ["الأول في الاحتفاظ","الثاني","الثالث","الرابع","الخامس"];
+  $("cupsGrid").innerHTML = cups.map(function(c,i){
+    var temp = temps[i], ret = retention(temp), loss = state.t0 - temp;
+    var sleeve = (c.id !== "custom" && state.sleeves[c.id] !== "none")
+      ? '<span class="sleeve-badge">' + SLEEVES[state.sleeves[c.id]].label + '</span>' : '';
+    return '<article class="cup-card' + (state.focus===c.id ? ' focused' : '') + '" data-cup="' + c.id + '">' +
+      sleeve + '<span class="rank-badge">' + rankLabel[rank[i]-1] + '</span>' +
+      '<h3>' + c.name + '</h3><p class="prop">' + c.prop + '</p>' +
+      cupSVG(c.id, temp, state.custom ? state.custom.color : null, state.custom ? state.custom.thick : 5) +
+      '<div class="temp-big"><span class="num">' + fmt(temp) + '°م</span> <small>درجة الحرارة الآن</small></div>' +
+      '<div class="ret-bar"><div class="ret-fill" style="width:' + Math.max(0,Math.min(100,ret)) + '%;background:' + c.color + '"></div></div>' +
+      '<div class="ret-line">نسبة الاحتفاظ: <span class="num">' + fmt(ret) + '%</span></div>' +
+      '<div class="loss-line">فقد <span class="num">' + fmt(loss) + '°م</span> من حرارته الابتدائية</div>' +
+      '</article>';
+  }).join("");
+}
+
+/* ===== جدول المقارنة ===== */
+function renderTable(){
+  $("compareBody").innerHTML = allCups().map(function(c){
+    var temp = tempAt(c.k, state.time), ret = retention(temp), r = rating(ret);
+    return '<tr><td><span class="dot" style="background:' + c.color + '"></span><strong>' + c.name + '</strong></td>' +
+      '<td class="hide-mobile">' + c.prop + '</td>' +
+      '<td class="center num">' + fmt(temp) + '°م</td>' +
+      '<td class="center num"><strong>' + fmt(ret) + '%</strong></td>' +
+      '<td class="center num hide-mobile">' + fmt(state.t0-temp) + '°م</td>' +
+      '<td class="center"><span class="stars">' + r.stars + '</span><br>' + r.label + '</td></tr>';
+  }).join("");
+}
+
+/* ===== الرسم البياني ===== */
+function renderChart(){
+  var cups = allCups();
+  $("chartLegend").innerHTML = cups.map(function(c){
+    return '<span><span class="sw" style="background:' + c.color + '"></span>' + c.short + '</span>';
+  }).join("");
+  var W=720,H=400,L=72,R=24,T=26,B=58, pw=W-L-R, ph=H-T-B;
+  var yMin = Math.max(0, Math.floor((state.room-6)/10)*10);
+  var yMax = Math.ceil((state.t0+4)/10)*10;
+  function X(t){ return L + pw * t/60; }
+  function Y(v){ return T + ph * (1 - (v-yMin)/(yMax-yMin)); }
+  var s = "";
+  for(var v=yMin; v<=yMax; v+=10){
+    s += '<line class="grid-line" x1="'+L+'" y1="'+Y(v)+'" x2="'+(W-R)+'" y2="'+Y(v)+'"/>' +
+         '<text class="axis-text" x="'+(L-10)+'" y="'+(Y(v)+5)+'" text-anchor="end">'+v+'</text>';
+  }
+  for(var t=0; t<=60; t+=10){
+    s += '<line class="grid-line" x1="'+X(t)+'" y1="'+T+'" x2="'+X(t)+'" y2="'+(H-B)+'"/>' +
+         '<text class="axis-text" x="'+X(t)+'" y="'+(H-B+24)+'" text-anchor="middle">'+t+'</text>';
+  }
+  s += '<line class="room-line" x1="'+L+'" y1="'+Y(state.room)+'" x2="'+(W-R)+'" y2="'+Y(state.room)+'"/>' +
+       '<text class="axis-text" x="'+(L+8)+'" y="'+(Y(state.room)-8)+'" text-anchor="start">حرارة الغرفة '+state.room+'°م</text>';
+  s += '<line class="now-line" x1="'+X(state.time)+'" y1="'+T+'" x2="'+X(state.time)+'" y2="'+(H-B)+'"/>';
+  cups.forEach(function(c){
+    var pts = [];
+    for(var tt=0; tt<=60; tt+=1.5) pts.push(X(tt).toFixed(1)+","+Y(tempAt(c.k,tt)).toFixed(1));
+    var dash = c.id==="custom" ? ' stroke-dasharray="9 6"' : '';
+    s += '<polyline points="'+pts.join(" ")+'" fill="none" stroke="'+c.color+'" stroke-width="4" stroke-linejoin="round"'+dash+'/>' +
+         '<circle cx="'+X(state.time)+'" cy="'+Y(tempAt(c.k,state.time))+'" r="7" fill="'+c.color+'" stroke="#fff" stroke-width="2.5"/>';
+  });
+  s += '<line class="axis-line" x1="'+L+'" y1="'+T+'" x2="'+L+'" y2="'+(H-B)+'"/>' +
+       '<line class="axis-line" x1="'+L+'" y1="'+(H-B)+'" x2="'+(W-R)+'" y2="'+(H-B)+'"/>' +
+       '<text class="axis-title" x="'+(L+pw/2)+'" y="'+(H-8)+'" text-anchor="middle">الزمن (دقيقة)</text>' +
+       '<text class="axis-title" transform="rotate(-90 22 '+(T+ph/2)+')" x="22" y="'+(T+ph/2)+'" text-anchor="middle">درجة الحرارة (°م)</text>';
+  $("chart").innerHTML = s;
+}
+
+function renderAll(){
+  $("t0Val").textContent = state.t0 + "°م";
+  $("roomVal").textContent = state.room + "°م";
+  $("timeVal").textContent = Math.round(state.time);
+  $("clockVal").textContent = fmt(state.time);
+  var isRef = state.t0===85 && state.room===25 && Math.round(state.time)===30 &&
+              CUPS.every(function(c){ return state.sleeves[c.id]==="none"; });
+  $("refNote").innerHTML = isRef
+    ? "<b>الوضع المرجعي:</b> القيم المعروضة الآن هي البيانات المرجعية للتجربة عند 30 دقيقة."
+    : "غيّرتَ شرطًا من شروط التجربة المرجعية؛ قارن النتائج بالوضع المرجعي (85°م، غرفة 25°م، 30 دقيقة).";
+  renderCups(); renderTable(); renderChart();
+}
+
+/* ===== أدوات التحكم ===== */
+var rafId = null, lastTs = null;
+function setPlaying(on){
+  state.playing = on;
+  $("playBtn").textContent = on ? "⏸ إيقاف مؤقت" : "▶ تشغيل الزمن";
+  if(on){
+    if(state.time >= 60) state.time = 0;
+    lastTs = null;
+    rafId = requestAnimationFrame(tick);
+  } else if(rafId){ cancelAnimationFrame(rafId); rafId = null; }
+}
+function tick(ts){
+  if(!state.playing) return;
+  if(lastTs === null) lastTs = ts;
+  var dt = (ts - lastTs) / 1000; lastTs = ts;
+  state.time = Math.min(60, state.time + dt * 4); /* 4 دقائق محاكاة كل ثانية */
+  $("timeRange").value = Math.round(state.time);
+  renderAll();
+  if(state.time >= 60){ setPlaying(false); return; }
+  rafId = requestAnimationFrame(tick);
+}
+$("playBtn").addEventListener("click", function(){ setPlaying(!state.playing); });
+$("resetBtn").addEventListener("click", function(){
+  setPlaying(false); state.time = 0; $("timeRange").value = 0; renderAll();
+});
+$("refBtn").addEventListener("click", function(){
+  setPlaying(false);
+  state.t0 = 85; state.room = 25; state.time = 30;
+  CUPS.forEach(function(c){ state.sleeves[c.id] = "none"; });
+  $("t0Range").value = 85; $("roomRange").value = 25; $("timeRange").value = 30;
+  $("extraSleeve").value = "none";
+  renderAll();
+});
+$("t0Range").addEventListener("input", function(){
+  state.t0 = +this.value;
+  if(state.room > state.t0 - 5){ state.room = state.t0 - 5; $("roomRange").value = state.room; }
+  renderAll();
+});
+$("roomRange").addEventListener("input", function(){
+  state.room = Math.min(+this.value, state.t0 - 5);
+  this.value = state.room;
+  renderAll();
+});
+$("timeRange").addEventListener("input", function(){
+  setPlaying(false); state.time = +this.value; renderAll();
+});
+$("focusCup").addEventListener("change", function(){
+  state.focus = this.value;
+  $("extraSleeve").value = state.sleeves[state.focus];
+  renderAll();
+});
+$("extraSleeve").addEventListener("change", function(){
+  state.sleeves[state.focus] = this.value;
+  renderAll();
+});
+$("checkPredict").addEventListener("click", function(){
+  var fb = $("predictFeedback"), choice = $("predictBest").value;
+  fb.className = "feedback show " + (!choice ? "info" : choice === "thermos" ? "ok" : "no");
+  if(!choice){ fb.textContent = "اختر تنبؤك أولًا، واكتب فرضيتك، ثم تحقق."; return; }
+  if(choice === "thermos"){
+    fb.innerHTML = "تنبؤ صحيح! الترموس يحتفظ بـ<span class='num'>84.2%</span> من حرارته بعد 30 دقيقة (71.6°م)، متفوقًا بفارق كبير. هل تطابقت فرضيتك مع السبب العلمي: الجدار المزدوج المفرَّغ من الهواء والغطاء المحكم؟";
+  } else {
+    var chosen = CUPS.filter(function(c){ return c.id === choice; })[0];
+    fb.innerHTML = "تنبؤك لم يتحقق هذه المرة — وهذا جزء طبيعي من العلم! " + chosen.name +
+      " احتفظ بـ<span class='num'>" + fmt(chosen.tRef / 85 * 100) +
+      "%</span> فقط، بينما الترموس احتفظ بـ<span class='num'>84.2%</span>. راجع فرضيتك: ما الخاصية التي فاتتك؟";
+  }
+});
+
+/* ===== سجل القياسات ===== */
+function recordAt(time){
+  var entry = {time:time, t0:state.t0, room:state.room, cells:{}};
+  CUPS.forEach(function(c){
+    var temp = state.room + (state.t0 - state.room) * Math.exp(-cupK(c) * time);
+    entry.cells[c.id] = {temp:temp, ret:temp / state.t0 * 100};
+  });
+  state.log.push(entry);
+  state.log.sort(function(a,b){ return a.time - b.time; });
+}
+function renderLog(){
+  $("logEmpty").style.display = state.log.length ? "none" : "block";
+  $("logBody").innerHTML = state.log.map(function(e,i){
+    function cell(id){
+      var c = e.cells[id];
+      return '<td class="center"><span class="num">' + fmt(c.temp) + '°م</span><br><small class="num">' + fmt(c.ret) + '%</small></td>';
+    }
+    return '<tr><td class="center num"><strong>' + fmt(e.time,0) + '</strong></td>' +
+      cell("glass") + cell("ceramic") + cell("paper") + cell("thermos") +
+      '<td class="center"><button type="button" class="del-btn" data-del="' + i + '" aria-label="حذف هذا القياس">✕</button></td></tr>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-del]"), function(btn){
+    btn.addEventListener("click", function(){
+      state.log.splice(+btn.getAttribute("data-del"), 1); renderLog();
+    });
+  });
+}
+$("recordBtn").addEventListener("click", function(){ recordAt(Math.round(state.time)); renderLog(); });
+$("seriesBtn").addEventListener("click", function(){
+  [0,10,20,30,40,50,60].forEach(function(t){ recordAt(t); });
+  renderLog();
+});
+$("clearLogBtn").addEventListener("click", function(){ state.log = []; renderLog(); });
+
+function download(filename, content, type){
+  var blob = new Blob([content], {type:type});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+}
+$("downloadCsvBtn").addEventListener("click", function(){
+  var lines = ["الزمن (دقيقة),الحرارة الابتدائية,حرارة الغرفة,زجاجي (درجة),زجاجي (احتفاظ %),خزفي (درجة),خزفي (احتفاظ %),ورقي بغلاف (درجة),ورقي بغلاف (احتفاظ %),ترموس (درجة),ترموس (احتفاظ %)"];
+  state.log.forEach(function(e){
+    var row = [e.time, e.t0, e.room];
+    ["glass","ceramic","paper","thermos"].forEach(function(id){
+      row.push(fmt(e.cells[id].temp), fmt(e.cells[id].ret));
+    });
+    lines.push(row.join(","));
+  });
+  download("قياسات-العزل-الحراري.csv", "\uFEFF" + lines.join("\n"), "text/csv;charset=utf-8");
+});
+function designSummaryText(){
+  if(!state.custom) return "لم يُختبر كوب مصمم بعد.";
+  var d = computeDesign();
+  return state.custom.name + ": " + state.custom.desc +
+    " | الحرارة بعد 30 دقيقة: " + fmt(d.temp30) + " درجة مئوية" +
+    " | الاحتفاظ: " + fmt(d.ret30) + "%" +
+    " | التكلفة: " + fmt(d.cost,0) + " نقطة | الكتلة: " + fmt(d.mass,0) + " غرام" +
+    " | صداقة البيئة: " + fmt(d.eco,0) + "/100 | المتانة: " + fmt(d.dur,0) + "/100";
+}
+$("downloadReportBtn").addEventListener("click", function(){
+  var name = $("studentName").value.trim() || "طالب";
+  var group = $("groupName").value.trim() || "—";
+  var lines = ["تقرير معمل العزل الحراري الافتراضي",
+    "الاسم: " + name, "المجموعة / الفصل: " + group, "",
+    "الفرضية: " + ($("hypothesis").value.trim() || "—"), "",
+    "سجل القياسات (الزمن بالدقيقة: الحرارة / نسبة الاحتفاظ):"];
+  if(!state.log.length) lines.push("لا قياسات مسجلة.");
+  state.log.forEach(function(e){
+    lines.push("عند " + e.time + " دقيقة (ابتدائية " + e.t0 + "، غرفة " + e.room + "): " +
+      CUPS.map(function(c){ return c.short + " " + fmt(e.cells[c.id].temp) + " درجة (" + fmt(e.cells[c.id].ret) + "%)"; }).join(" | "));
+  });
+  lines.push("", "إجابات التحليل:",
+    "س4 (حجة الجدار المفرغ مقابل الغطاء): " + ($("ans4").value.trim() || "—"),
+    "س5 (نقد نسبة الاحتفاظ): " + ($("ans5").value.trim() || "—"),
+    "س6 (التحدي الهندسي): " + ($("ans6").value.trim() || "—"),
+    "", "الكوب المصمم:", designSummaryText());
+  download("تقرير-العزل-الحراري-" + name + ".txt", "\uFEFF" + lines.join("\n"), "text/plain;charset=utf-8");
+});
+function downloadLab(){
+  var clone = document.documentElement.cloneNode(true);
+  ["cupsGrid","compareBody","logBody","chart","chartLegend","customPreview","challengeList"].forEach(function(id){
+    var el = clone.querySelector("#" + id); if(el) el.innerHTML = "";
+  });
+  Array.prototype.forEach.call(clone.querySelectorAll("textarea"), function(t){ t.textContent = ""; });
+  Array.prototype.forEach.call(clone.querySelectorAll(".correct,.wrong"), function(el){ el.classList.remove("correct","wrong"); });
+  Array.prototype.forEach.call(clone.querySelectorAll(".explain.show,.feedback.show"), function(el){ el.classList.remove("show"); });
+  download("معمل-العزل-الحراري-الافتراضي.html", "<!doctype html>\n" + clone.outerHTML, "text/html;charset=utf-8");
+}
+$("downloadLabTop").addEventListener("click", downloadLab);
+$("downloadLabBottom").addEventListener("click", downloadLab);
+
+/* ===== أسئلة الاختيار من متعدد ===== */
+var answered = {};
+document.querySelectorAll(".options").forEach(function(group){
+  var qid = group.getAttribute("data-q");
+  group.querySelectorAll("button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var correct = btn.getAttribute("data-correct") === "1";
+      group.querySelectorAll("button").forEach(function(b){
+        b.classList.remove("correct","wrong");
+        if(b.getAttribute("data-correct") === "1") b.classList.add("correct");
+      });
+      if(!correct) btn.classList.add("wrong");
+      answered[qid] = correct;
+      var card = group.closest(".q-card");
+      var ex = card.querySelector(".explain"); if(ex) ex.classList.add("show");
+      var score = Object.keys(answered).filter(function(k){ return answered[k]; }).length;
+      $("mcqScore").textContent = "نتيجة أسئلة الاختيار: " + score + " من 3" +
+        (score === 3 ? " — أحسنت، تفكير استراتيجي ممتاز!" : "");
+    });
+  });
+});
+document.querySelectorAll(".reveal-btn").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var ex = btn.closest(".q-card").querySelector(".explain");
+    ex.classList.toggle("show");
+    btn.textContent = ex.classList.contains("show") ? "إخفاء معايير الإجابة" : "أظهر معايير الإجابة القوية";
+  });
+});
+
+/* ===== مصمم الكوب العازل =====
+   نموذج مبسط: معامل فقد أساسي لمادة الجدار، تضربه عوامل العزل والغطاء والغلاف.
+   عُيِّر بحيث يقترب أفضل تصميم (ستانلس + فراغ + غطاء محكم) من أداء الترموس. */
+var MATERIALS = {
+  glass:   {label:"زجاج رقيق",   k:0.115, cost:4,  mass:180, eco:70, dur:35},
+  ceramic: {label:"سيراميك",     k:0.050, cost:6,  mass:320, eco:65, dur:60},
+  paper:   {label:"ورق مقوّى",   k:0.045, cost:3,  mass:25,  eco:90, dur:25},
+  steel:   {label:"ستانلس ستيل", k:0.070, cost:12, mass:220, eco:60, dur:95}
+};
+var INSULATION = {
+  none:       {label:"بدون عزل",            factor:1.00, cost:0,  mass:0,  eco:80, dur:50},
+  air:        {label:"هواء محبوس",          factor:0.72, cost:3,  mass:15, eco:85, dur:55},
+  corrugated: {label:"كرتون مموج",          factor:0.78, cost:4,  mass:20, eco:95, dur:40},
+  cork:       {label:"فلين طبيعي",          factor:0.62, cost:7,  mass:35, eco:92, dur:55},
+  foam:       {label:"رغوة عازلة",          factor:0.48, cost:8,  mass:30, eco:30, dur:60},
+  vacuum:     {label:"فراغ هوائي",          factor:0.18, cost:18, mass:60, eco:55, dur:85}
+};
+var LIDS = {
+  none:   {label:"بدون غطاء",      mult:1.00, cost:0, mass:0,  eco:90, dur:40},
+  plastic:{label:"غطاء بلاستيكي",  mult:0.88, cost:3, mass:12, eco:35, dur:55},
+  sealed: {label:"غطاء محكم معزول",mult:0.76, cost:7, mass:35, eco:55, dur:80}
+};
+var OUTER = {
+  none:     {label:"بدون غلاف",   mult:1.00, cost:0, mass:0,  eco:85, dur:45},
+  cardboard:{label:"غلاف كرتوني", mult:0.84, cost:2, mass:15, eco:95, dur:40},
+  felt:     {label:"غلاف لبّاد",  mult:0.78, cost:5, mass:30, eco:80, dur:70},
+  silicone: {label:"غلاف سيليكون",mult:0.90, cost:4, mass:40, eco:45, dur:90}
+};
+var COLORS = ["#7c4dbd","#0d6e6e","#e4572e","#2d9cdb","#c2185b","#3d7a1e","#455a64"];
+var chosenColor = COLORS[0];
+
+function computeDesign(){
+  var mat = MATERIALS[$("matSel").value], ins = INSULATION[$("insSel").value];
+  var lid = LIDS[$("lidSel").value], out = OUTER[$("sleeveSel").value];
+  var thick = +$("thickRange").value;
+  var insFactor = ins.factor;
+  if($("insSel").value !== "none" && $("insSel").value !== "vacuum"){
+    /* السمك الأكبر يقوّي العزل تدريجيًا حول قيمة السمك المرجعي 5 مم */
+    insFactor = 1 - (1 - ins.factor) * Math.min(1.45, 0.45 + 0.11 * thick);
+    insFactor = Math.max(0.15, insFactor);
+  }
+  var k = mat.k * insFactor * lid.mult * out.mult;
+  var temp30 = 25 + 60 * Math.exp(-k * 30);
+  var thickCost = ($("insSel").value === "none" || $("insSel").value === "vacuum") ? 0 : thick * 0.6;
+  var thickMass = ($("insSel").value === "none" || $("insSel").value === "vacuum") ? 0 : thick * 4;
+  return {
+    k:k, temp30:temp30, ret30:temp30 / 85 * 100, thick:thick,
+    cost: mat.cost + ins.cost + lid.cost + out.cost + thickCost,
+    mass: mat.mass + ins.mass + lid.mass + out.mass + thickMass,
+    eco: Math.round((mat.eco + ins.eco + lid.eco + out.eco) / 4),
+    dur: Math.round((mat.dur + ins.dur + lid.dur + out.dur) / 4),
+    desc: mat.label + " + " + ins.label + (thickCost ? " (" + thick + " مم)" : "") +
+          " + " + lid.label + " + " + out.label
+  };
+}
+function renderDesign(){
+  var d = computeDesign();
+  $("thickVal").textContent = d.thick;
+  $("previewName").textContent = $("cupName").value.trim() || "كوبي العازل";
+  $("customPreview").innerHTML = cupSVG("custom", d.temp30, chosenColor, d.thick);
+  $("statTemp").textContent = fmt(d.temp30) + "°م";
+  $("statRet").textContent = fmt(d.ret30) + "%";
+  $("statCost").textContent = fmt(d.cost, 0);
+  $("statMass").textContent = fmt(d.mass, 0);
+  $("statEco").textContent = d.eco;
+  $("statDur").textContent = d.dur;
+  $("vsMine").style.width = Math.min(100, d.ret30) + "%";
+  $("vsMine").style.background = chosenColor;
+  $("vsMineVal").textContent = fmt(d.ret30) + "%";
+  $("vsMineLabel").textContent = $("cupName").value.trim() || "كوبي";
+  var checks = [
+    {ok:d.ret30 >= 75, text:"الاحتفاظ بالحرارة 75% على الأقل (حاليًا " + fmt(d.ret30) + "%)"},
+    {ok:d.cost <= 30,  text:"التكلفة 30 نقطة على الأكثر (حاليًا " + fmt(d.cost,0) + ")"},
+    {ok:d.mass <= 350, text:"الكتلة 350 غرامًا على الأكثر (حاليًا " + fmt(d.mass,0) + " غرامًا)"},
+    {ok:d.eco >= 55,   text:"صداقة البيئة 55 على الأقل (حاليًا " + d.eco + ")"}
+  ];
+  $("challengeList").innerHTML = checks.map(function(c){
+    return '<li class="' + (c.ok ? "pass" : "fail") + '">' + (c.ok ? "✓ " : "✗ ") + c.text + '</li>';
+  }).join("");
+  return d;
+}
+COLORS.forEach(function(col, i){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "swatch" + (i === 0 ? " selected" : "");
+  b.style.background = col; b.setAttribute("aria-label", "اختيار لون الكوب");
+  b.addEventListener("click", function(){
+    chosenColor = col;
+    document.querySelectorAll(".swatch").forEach(function(s){ s.classList.remove("selected"); });
+    b.classList.add("selected");
+    renderDesign();
+    if(state.custom){ state.custom.color = col; renderAll(); }
+  });
+  $("swatches").appendChild(b);
+});
+["cupName","matSel","insSel","thickRange","lidSel","sleeveSel"].forEach(function(id){
+  $(id).addEventListener("input", renderDesign);
+  $(id).addEventListener("change", renderDesign);
+});
+$("testCupBtn").addEventListener("click", function(){
+  var d = renderDesign();
+  state.custom = {name:($("cupName").value.trim() || "كوبي العازل"), k:d.k,
+                  color:chosenColor, thick:d.thick, desc:d.desc};
+  $("removeCupBtn").disabled = false;
+  renderAll();
+  var passes = [d.ret30>=75, d.cost<=30, d.mass<=350, d.eco>=55].filter(Boolean).length;
+  var fb = $("designFeedback");
+  fb.className = "feedback show " + (passes === 4 ? "ok" : passes >= 2 ? "info" : "no");
+  fb.innerHTML = (passes === 4
+      ? "مذهل! حقق تصميمك شروط التحدي الأربعة كلها، وأُضيف إلى المحاكاة والرسم البياني (خط متقطع). قارن منحنى كوبك بمنحنى الترموس."
+      : "اختُبر كوبك وأُضيف إلى المحاكاة والرسم البياني (خط متقطع)، وحقق " + passes + " من 4 شروط. عدّل طبقة واحدة في كل مرة ولاحظ أثرها: أي تغيير يرفع الاحتفاظ بأقل تكلفة؟") +
+    " احتفاظ كوبك بعد 30 دقيقة: <span class='num'>" + fmt(d.ret30) + "%</span> مقابل <span class='num'>84.2%</span> للترموس.";
+  document.getElementById("sim").scrollIntoView({behavior:"smooth"});
+});
+$("removeCupBtn").addEventListener("click", function(){
+  state.custom = null;
+  this.disabled = true;
+  $("designFeedback").className = "feedback";
+  renderAll();
+});
+
+if(window.LAB){var D=function(i){return document.getElementById(i)},K={sim:['sim','data'],design:['design','sim'],dok:['analysis']}[LAB.part]||['sim','data'];
+  LAB.only('nav,.hero,section,footer,.step-badge,#downloadCsvBtn,#downloadReportBtn',K.map(D));document.querySelector('.wrap').style.padding='0';
+  if(LAB.part==='design'){document.querySelector('.predict').classList.add('labhide');D('design').parentNode.insertBefore(D('design'),D('sim'))}
+  var cup=function(v){var c=CUPS.filter(function(x){return x.id===v})[0];return c?c.name:''};
+  D('checkPredict').addEventListener('click',function(){if(D('predictBest').value)LAB.rec('labp','توقعي: '+cup(D('predictBest').value)+'\nفرضيتي: '+(D('hypothesis').value.trim()||'—'))});
+  var log=function(){if(state.log.length)LAB.rec('labd',state.log.map(function(e){return e.time+' د (بداية '+e.t0+'، غرفة '+e.room+'): '+CUPS.map(function(c){return c.short+' '+fmt(e.cells[c.id].temp)}).join('، ')}).join('\n'))};
+  ['recordBtn','seriesBtn'].forEach(function(i){D(i).addEventListener('click',log)});
+  var pick={};document.querySelectorAll('.options button').forEach(function(x){x.addEventListener('click',function(){pick[x.parentNode.getAttribute('data-q')]=(x.getAttribute('data-correct')==='1'?'✓ ':'✗ ')+x.textContent.trim();LAB.rec('dok',['q1','q2','q3'].filter(function(q){return pick[q]}).map(function(q,i){return q.slice(1)+') '+pick[q]}).join('\n'))})});
+  [4,5,6].forEach(function(n){D('ans'+n).addEventListener('change',function(){LAB.rec('dok'+n,this.value)})});
+  D('testCupBtn').addEventListener('click',function(){LAB.rec('cup',designSummaryText())});
+  LAB.init=function(d){var s=d.saved||{};[4,5,6].forEach(function(n){if(s['dok'+n]&&!D('ans'+n).value)D('ans'+n).value=s['dok'+n]})}}
+/* ===== بدء التشغيل ===== */
+renderAll();
+renderLog();
+renderDesign();
+</script>
+</body>
+</html>

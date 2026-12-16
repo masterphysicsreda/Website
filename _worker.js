@@ -1,0 +1,197 @@
+// Mawhiba Courses server: pages + accounts + answers. Needs one D1 binding named DB.
+const SETUP_HASH = '6bcf41c9d8ec8f0c4c6b3a356ad08f17147e253f7df53e510af35821e0536a87'; // one-time code for creating the teacher account
+const DAY = 864e5, ENC = new TextEncoder();
+const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+const sha = async s => hex(await crypto.subtle.digest('SHA-256', ENC.encode(s)));
+const rnd = n => hex(crypto.getRandomValues(new Uint8Array(n)));
+async function pw(p, salt) {
+  const k = await crypto.subtle.importKey('raw', ENC.encode(p), 'PBKDF2', false, ['deriveBits']);
+  return hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: ENC.encode(salt), iterations: 50000 }, k, 256));
+}
+const same = (a, b) => { if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; };
+class Bad extends Error { constructor(code, status = 400) { super(code); this.status = status; } }
+const str = (v, max, min = 0) => { if (typeof v !== 'string') throw new Bad('bad_input'); v = v.trim(); if (v.length < min || v.length > max) throw new Bad('bad_input'); return v; };
+const key = v => { if (typeof v !== 'string' || !/^[a-z0-9:_-]{1,80}$/i.test(v)) throw new Bad('bad_input'); return v; };
+const cid = v => { if (typeof v !== 'string' || !/^[a-z0-9]{2,20}$/.test(v)) throw new Bad('bad_input'); return v; }; // course or grade id
+const newCode = () => { const a = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; return [...crypto.getRandomValues(new Uint8Array(7))].map(n => a[n % a.length]).join(''); };
+const out = (o, status = 200, h = {}) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', ...h } });
+const cookie = (t, age) => `mc=${t}; Path=/mawhiba; HttpOnly; Secure; SameSite=Strict; Max-Age=${age}`;
+let ready;
+const schema = db => ready ??= db.batch([
+  `CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY,role TEXT NOT NULL,username TEXT NOT NULL UNIQUE,name TEXT NOT NULL,section TEXT NOT NULL DEFAULT '',grp TEXT NOT NULL DEFAULT '',salt TEXT NOT NULL,hash TEXT NOT NULL,created INTEGER NOT NULL)`,
+  `CREATE INDEX IF NOT EXISTS u_section ON users(section)`,
+  `CREATE TABLE IF NOT EXISTS sections(id TEXT PRIMARY KEY,name TEXT NOT NULL,cid TEXT NOT NULL,code TEXT NOT NULL UNIQUE,pin INTEGER NOT NULL DEFAULT 1,created INTEGER NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS groups(id TEXT PRIMARY KEY,section TEXT NOT NULL,name TEXT NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY,user_id TEXT NOT NULL,expires INTEGER NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS answers(user_id TEXT NOT NULL,k TEXT NOT NULL,v TEXT NOT NULL,at INTEGER NOT NULL,mark TEXT NOT NULL DEFAULT '',note TEXT NOT NULL DEFAULT '',PRIMARY KEY(user_id,k))`,
+  `CREATE TABLE IF NOT EXISTS done(user_id TEXT NOT NULL,k TEXT NOT NULL,at INTEGER NOT NULL,PRIMARY KEY(user_id,k))`,
+  `CREATE TABLE IF NOT EXISTS content(id INTEGER PRIMARY KEY,rev INTEGER NOT NULL,json TEXT NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS tries(k TEXT PRIMARY KEY,n INTEGER NOT NULL,until INTEGER NOT NULL)`
+].map(q => db.prepare(q))).catch(e => { ready = null; throw e; });
+// Count attempts per key inside a time window
+async function limit(db, k, max, ms) {
+  const now = Date.now(), r = await db.prepare(`INSERT INTO tries VALUES(?1,1,?2) ON CONFLICT(k) DO UPDATE SET n=CASE WHEN until<?3 THEN 1 ELSE n+1 END,until=CASE WHEN until<?3 THEN ?2 ELSE until END RETURNING n`).bind(k, now + ms, now).first();
+  if (r.n > max) throw new Bad('too_many', 429);
+}
+async function session(db, uid) {
+  const t = rnd(32), now = Date.now();
+  await db.batch([db.prepare('DELETE FROM sessions WHERE expires<?').bind(now), db.prepare('INSERT INTO sessions VALUES(?,?,?)').bind(await sha(t), uid, now + 30 * DAY)]);
+  return cookie(t, 30 * 86400);
+}
+async function who(db, req) {
+  const t = /(?:^|;\s*)mc=([0-9a-f]{64})/.exec(req.headers.get('cookie') || '')?.[1];
+  return t ? db.prepare(`SELECT u.* FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token=? AND s.expires>?`).bind(await sha(t), Date.now()).first() : null;
+}
+const pub = u => ({ id: u.id, role: u.role, name: u.name, section: u.section, group: u.grp, pin: !!u.hash });
+const uname = v => { v = str(v, 30, 3).toLowerCase(); if (!/^[a-z0-9._-]+$/.test(v)) throw new Bad('bad_username'); return v; };
+async function addTeacher(db, b) {
+  const username = uname(b.username), p = b.password;
+  if (typeof p !== 'string' || p.length < 10 || p.length > 100) throw new Bad('weak_password');
+  const salt = rnd(16), id = rnd(12);
+  try { await db.prepare(`INSERT INTO users VALUES(?,'teacher',?,?,'','',?,?,?)`).bind(id, username, str(b.name, 60, 2), salt, await pw(p, salt), Date.now()).run(); }
+  catch (e) { if (/UNIQUE/i.test(e.message)) throw new Bad('username_taken', 409); throw e; }
+  return id;
+}
+async function state(db, u) {
+  const c = await db.prepare('SELECT rev,json FROM content WHERE id=1').first(), content = c ? { ...JSON.parse(c.json), rev: c.rev } : null;
+  if (!u) return { user: null, content: content && { ...content, news: [] }, setup: !(await db.prepare(`SELECT 1 x FROM users WHERE role='teacher'`).first()) };
+  const [a, d] = await db.batch([db.prepare('SELECT k,v,at,mark,note FROM answers WHERE user_id=?').bind(u.id), db.prepare('SELECT k FROM done WHERE user_id=?').bind(u.id)]);
+  const sec = u.section ? await db.prepare('SELECT s.name,s.cid,g.name gname FROM sections s LEFT JOIN groups g ON g.id=? WHERE s.id=?').bind(u.grp, u.section).first() : null;
+  return { user: { ...pub(u), cid: sec?.cid || '', sname: sec?.name || '', gname: sec?.gname || '' }, content, answers: a.results, done: d.results.map(x => x.k) };
+}
+async function api(req, env, path) {
+  const db = env.DB; if (!db) throw new Bad('no_database', 503);
+  await schema(db);
+  const u = await who(db, req);
+  if (req.method === 'GET') {
+    if (path === 'me') return out(await state(db, u));
+    if (path === 't/all') {
+      if (u?.role !== 'teacher') throw new Bad('not_allowed', 403);
+      const [s, a, d, se, g] = await db.batch([db.prepare(`SELECT * FROM users WHERE role='student' ORDER BY created,name`), db.prepare('SELECT user_id u,k,v,at,mark,note FROM answers'), db.prepare('SELECT user_id u,k FROM done'), db.prepare('SELECT * FROM sections ORDER BY created,name'), db.prepare('SELECT * FROM groups ORDER BY name')]);
+      return out({ students: s.results.map(pub), answers: a.results, done: d.results, sections: se.results, groups: g.results });
+    }
+    throw new Bad('not_found', 404);
+  }
+  if (req.method !== 'POST') throw new Bad('not_found', 404);
+  const origin = req.headers.get('origin');
+  if (!(req.headers.get('content-type') || '').startsWith('application/json') || (origin && origin !== new URL(req.url).origin)) throw new Bad('not_allowed', 403);
+  const raw = await req.text(); if (raw.length > 600000) throw new Bad('too_large', 413);
+  let b; try { b = JSON.parse(raw); } catch { throw new Bad('bad_input'); } if (!b || typeof b !== 'object') throw new Bad('bad_input');
+  const ip = req.headers.get('cf-connecting-ip') || 'local', now = Date.now();
+
+  if (path === 'login') {
+    const n = uname(b.username); await limit(db, 'l:' + n, 10, 15 * 60e3); await limit(db, 'lip:' + ip, 300, 15 * 60e3);
+    const x = await db.prepare(`SELECT * FROM users WHERE username=? AND role='teacher'`).bind(n).first(), h = await pw(String(b.password || '').slice(0, 100), x?.salt || 'none');
+    if (!x || !same(h, x.hash)) throw new Bad('wrong_login', 401);
+    await db.prepare('DELETE FROM tries WHERE k=?').bind('l:' + n).run();
+    return out(await state(db, x), 200, { 'set-cookie': await session(db, x.id) });
+  }
+  // Students: class code -> choose name -> PIN
+  if (path === 'section' || path === 'enter') {
+    const code = String(b.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12), sec = await db.prepare('SELECT * FROM sections WHERE code=?').bind(code).first();
+    if (!sec) { await limit(db, 'c:' + ip, 60, 15 * 60e3); throw new Bad('wrong_class', 404); }
+    if (path === 'section') {
+      const r = (await db.prepare(`SELECT id,name,hash FROM users WHERE section=? AND role='student' ORDER BY name`).bind(sec.id).all()).results;
+      return out({ name: sec.name, pin: !!sec.pin, students: r.map(x => ({ id: x.id, name: x.name, pin: !!x.hash })) });
+    }
+    const x = await db.prepare(`SELECT * FROM users WHERE id=? AND section=? AND role='student'`).bind(str(b.id, 40, 1), sec.id).first(); if (!x) throw new Bad('wrong_class', 404);
+    if (sec.pin) {
+      await limit(db, 'p:' + x.id, 10, 15 * 60e3);
+      if (!/^[0-9]{4}$/.test(b.pin || '')) throw new Bad('bad_pin');
+      if (!x.hash) { const salt = rnd(16), r = await db.prepare(`UPDATE users SET salt=?,hash=? WHERE id=? AND hash=''`).bind(salt, await pw(b.pin, salt), x.id).run(); if (!r.meta.changes) throw new Bad('wrong_pin', 401); }
+      else if (!same(await pw(b.pin, x.salt), x.hash)) throw new Bad('wrong_pin', 401);
+      await db.prepare('DELETE FROM tries WHERE k=?').bind('p:' + x.id).run();
+    }
+    return out(await state(db, x), 200, { 'set-cookie': await session(db, x.id) });
+  }
+  if (path === 'setup') {
+    await limit(db, 's:' + ip, 10, 3600e3);
+    if (await db.prepare(`SELECT 1 x FROM users WHERE role='teacher'`).first()) throw new Bad('not_allowed', 403);
+    if (!same(await sha(String(b.code || '').trim().toUpperCase()), SETUP_HASH)) throw new Bad('wrong_code', 403);
+    const id = await addTeacher(db, b), x = await db.prepare('SELECT * FROM users WHERE id=?').bind(id).first();
+    return out(await state(db, x), 200, { 'set-cookie': await session(db, id) });
+  }
+  if (!u) throw new Bad('signed_out', 401);
+  if (path === 'logout') { const t = /mc=([0-9a-f]{64})/.exec(req.headers.get('cookie'))[1]; await db.prepare('DELETE FROM sessions WHERE token=?').bind(await sha(t)).run(); return out({ ok: true }, 200, { 'set-cookie': cookie('', 0) }); }
+  if (path === 'password' && u.role === 'teacher') {
+    if (!same(await pw(String(b.old || '').slice(0, 100), u.salt), u.hash)) throw new Bad('wrong_login', 401);
+    if (typeof b.password !== 'string' || b.password.length < 10 || b.password.length > 100) throw new Bad('weak_password');
+    const salt = rnd(16); await db.batch([db.prepare('UPDATE users SET salt=?,hash=? WHERE id=?').bind(salt, await pw(b.password, salt), u.id), db.prepare('DELETE FROM sessions WHERE user_id=?').bind(u.id)]);
+    return out({ ok: true }, 200, { 'set-cookie': await session(db, u.id) });
+  }
+  if (u.role === 'student') {
+    await limit(db, 'w:' + u.id, 240, 60e3);
+    if (path === 'done') { const k = key(b.k); await (b.on ? db.prepare('INSERT OR IGNORE INTO done VALUES(?,?,?)').bind(u.id, k, now) : db.prepare('DELETE FROM done WHERE user_id=? AND k=?').bind(u.id, k)).run(); return out({ ok: true }); }
+    if (path === 'answer') {
+      const k = key(b.k), v = str(b.v, 20000, 1);
+      if ((await db.prepare('SELECT count(*) n FROM answers WHERE user_id=?').bind(u.id).first()).n > 3000) throw new Bad('too_many', 429);
+      // the first quiz choice counts; a written answer can be improved, which clears the old review
+      await db.prepare(k.startsWith('q:') ? 'INSERT OR IGNORE INTO answers(user_id,k,v,at) VALUES(?,?,?,?)' : `INSERT INTO answers(user_id,k,v,at) VALUES(?,?,?,?) ON CONFLICT(user_id,k) DO UPDATE SET mark=CASE WHEN v=excluded.v THEN mark ELSE '' END,v=excluded.v,at=excluded.at`).bind(u.id, k, v, now).run();
+      return out({ ok: true, at: now });
+    }
+  }
+  if (u.role === 'teacher') {
+    if (path === 't/review') {
+      if (!['', 'a', 'b', 'c'].includes(b.mark)) throw new Bad('bad_input');
+      const r = await db.prepare('UPDATE answers SET mark=?,note=? WHERE user_id=? AND k=? AND at=?').bind(b.mark, str(b.note || '', 1000), str(b.u, 40, 1), key(b.k), +b.at || 0).run();
+      if (!r.meta.changes) throw new Bad('changed', 409); return out({ ok: true });
+    }
+    const one = async (t, id) => { const x = await db.prepare(`SELECT * FROM ${t} WHERE id=?`).bind(str(id, 40, 1)).first(); if (!x || (t === 'users' && x.role !== 'student')) throw new Bad('not_found', 404); return x; };
+    const wipe = w => ['answers', 'done', 'sessions'].map(t => `DELETE FROM ${t} WHERE user_id IN (SELECT id FROM users WHERE role='student' AND ${w})`).concat(`DELETE FROM users WHERE role='student' AND ${w}`);
+    if (path === 't/section') {
+      if (b.act === 'add') { const id = rnd(8); await db.prepare('INSERT INTO sections VALUES(?,?,?,?,1,?)').bind(id, str(b.name, 40, 1), cid(b.cid), newCode(), now).run(); return out({ ok: true, id }); }
+      const x = await one('sections', b.id);
+      if (b.act === 'edit') await db.prepare('UPDATE sections SET name=?,cid=? WHERE id=?').bind(str(b.name, 40, 1), cid(b.cid), x.id).run();
+      else if (b.act === 'pin') await db.prepare('UPDATE sections SET pin=? WHERE id=?').bind(b.on ? 1 : 0, x.id).run();
+      else if (b.act === 'code') await db.prepare('UPDATE sections SET code=? WHERE id=?').bind(newCode(), x.id).run();
+      else if (b.act === 'remove') await db.batch([...wipe('section=?').map(q => db.prepare(q).bind(x.id)), db.prepare('DELETE FROM groups WHERE section=?').bind(x.id), db.prepare('DELETE FROM sections WHERE id=?').bind(x.id)]);
+      else throw new Bad('bad_input'); return out({ ok: true });
+    }
+    if (path === 't/group') {
+      if (b.act === 'add') { const x = await one('sections', b.section); await db.prepare('INSERT INTO groups VALUES(?,?,?)').bind(rnd(8), x.id, str(b.name, 40, 1)).run(); return out({ ok: true }); }
+      const g = await one('groups', b.id);
+      if (b.act === 'edit') await db.prepare('UPDATE groups SET name=? WHERE id=?').bind(str(b.name, 40, 1), g.id).run();
+      else if (b.act === 'remove') await db.batch([db.prepare(`UPDATE users SET grp='' WHERE grp=?`).bind(g.id), db.prepare('DELETE FROM groups WHERE id=?').bind(g.id)]);
+      else throw new Bad('bad_input'); return out({ ok: true });
+    }
+    if (path === 't/student') {
+      if (b.act === 'add') {
+        const x = await one('sections', b.section); if (!Array.isArray(b.names) || b.names.length > 80) throw new Bad('bad_input');
+        const has = new Set((await db.prepare('SELECT name FROM users WHERE section=?').bind(x.id).all()).results.map(r => r.name)), N = [...new Set(b.names.map(n => str(n, 80, 2).replace(/\s+/g, ' ')))].filter(n => !has.has(n));
+        if (has.size + N.length > 200) throw new Bad('bad_input');
+        if (N.length) await db.batch(N.map(n => { const id = rnd(12); return db.prepare(`INSERT INTO users VALUES(?,'student',?,?,?,'','','',?)`).bind(id, 's:' + id, n, x.id, now); }));
+        return out({ ok: true, added: N.length });
+      }
+      const s = await one('users', b.id);
+      if (b.act === 'edit') await db.prepare('UPDATE users SET name=? WHERE id=?').bind(str(b.name, 80, 2), s.id).run();
+      else if (b.act === 'group') { if (b.group && (await one('groups', b.group)).section !== s.section) throw new Bad('bad_input'); await db.prepare('UPDATE users SET grp=? WHERE id=?').bind(b.group || '', s.id).run(); }
+      else if (b.act === 'move') await db.prepare(`UPDATE users SET section=?,grp='' WHERE id=?`).bind((await one('sections', b.section)).id, s.id).run();
+      else if (b.act === 'reset') await db.batch([db.prepare(`UPDATE users SET salt='',hash='' WHERE id=?`).bind(s.id), db.prepare('DELETE FROM sessions WHERE user_id=?').bind(s.id), db.prepare('DELETE FROM tries WHERE k=?').bind('p:' + s.id)]);
+      else if (b.act === 'remove') await db.batch(wipe('id=?').map(q => db.prepare(q).bind(s.id)));
+      else throw new Bad('bad_input'); return out({ ok: true });
+    }
+    if (path === 't/content') {
+      const j = b.content; if (!j || !Array.isArray(j.hide) || !Array.isArray(j.news) || typeof j.lessons !== 'object' || typeof j.units !== 'object' || (j.courses && !Array.isArray(j.courses))) throw new Bad('bad_input');
+      const json = JSON.stringify({ hide: j.hide, news: j.news, lessons: j.lessons, units: j.units, courses: j.courses || [] });
+      const r = await db.prepare(`INSERT INTO content VALUES(1,?1,?2) ON CONFLICT(id) DO UPDATE SET rev=?1,json=?2 WHERE rev=?3`).bind(now, json, +b.base || 0).run();
+      if (!r.meta.changes) throw new Bad('changed', 409); return out({ ok: true, rev: now });
+    }
+  }
+  throw new Bad('not_allowed', 403);
+}
+export default {
+  async fetch(req, env) {
+    const { pathname } = new URL(req.url);
+    // Science Gate pages are served untouched; only /mawhiba/ is the Mawhiba Courses app.
+    if (!pathname.startsWith('/mawhiba')) return env.ASSETS.fetch(req);
+    if (pathname.startsWith('/mawhiba/api/')) {
+      if (!env.DB) return out({ error: 'server' }, 503);
+      try { return await api(req, env, pathname.slice(13)); }
+      catch (e) { if (e instanceof Bad) return out({ error: e.message }, e.status); console.error(e); return out({ error: 'server' }, 500); }
+    }
+    const a = await env.ASSETS.fetch(req), r = new Response(a.body, a);
+    r.headers.set('x-frame-options', 'SAMEORIGIN'); r.headers.set('x-content-type-options', 'nosniff'); r.headers.set('referrer-policy', 'strict-origin-when-cross-origin');
+    r.headers.set('content-security-policy', "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'self'");
+    return r;
+  }
+};

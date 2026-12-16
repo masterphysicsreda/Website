@@ -1,0 +1,1893 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نشاط العزل الحراري وحفظ المشروبات الساخنة والباردة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&amp;family=Tajawal:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    /* ضبط الخطوط والخلفية التعليمية المستوحاة من السبورة الصفية ومختبر العلوم */
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: #f8f5ef;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+
+    .chalkboard-panel {
+      background: linear-gradient(145deg, #1f4d3a 0%, #163a2b 100%);
+      border: 6px solid #a16236;
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.35), 0 10px 24px rgba(15, 23, 42, 0.14);
+    }
+
+    .chalk-text {
+      color: #f1f5f9;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    }
+
+    .wood-table {
+      background: linear-gradient(180deg, #deb887 0%, #c89d66 100%);
+      border-top: 4px solid #b5874f;
+      box-shadow: inset 0 3px 8px rgba(255, 255, 255, 0.35);
+    }
+
+    @keyframes floatSteam {
+      0% {
+        transform: translateY(0) scaleX(1);
+        opacity: 0.7;
+      }
+      50% {
+        transform: translateY(-9px) scaleX(1.12);
+        opacity: 0.4;
+      }
+      100% {
+        transform: translateY(-18px) scaleX(0.95);
+        opacity: 0;
+      }
+    }
+
+    .steam-line {
+      animation: floatSteam 2.4s infinite ease-in-out;
+    }
+
+    .steam-line:nth-child(2) {
+      animation-delay: 0.8s;
+    }
+
+    .steam-line:nth-child(3) {
+      animation-delay: 1.6s;
+    }
+
+    @keyframes pulseHeat {
+      0%, 100% {
+        opacity: 0.55;
+        transform: scale(0.98);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.03);
+      }
+    }
+
+    .heat-pulse {
+      animation: pulseHeat 2s infinite ease-in-out;
+    }
+
+    /* احتفالية النجوم والقصاصات الملونة عند تحقيق العلامة الكاملة */
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(380px) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -10px;
+      width: 10px;
+      height: 16px;
+      border-radius: 3px;
+      animation: confettiFall 2.8s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes medalFloat {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+      }
+      50% {
+        transform: translateY(-6px) scale(1.04);
+      }
+    }
+
+    .medal-badge {
+      animation: medalFloat 2.6s ease-in-out infinite;
+    }
+
+    /* تنسيق الطباعة لإبراز الشهادة الذهبية */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #certificatePrintArea,
+      #certificatePrintArea * {
+        visibility: visible;
+      }
+      #certificatePrintArea {
+        position: fixed;
+        inset: 0;
+        margin: 0 auto;
+        width: 100%;
+        box-shadow: none !important;
+      }
+    }
+
+    /* تخصيص شريط التمرير */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+  </style>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.bottom-5{bottom:1.25rem}.left-5{left:1.25rem}.right-5{right:1.25rem}.top-0{top:0}.z-10{z-index:10}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-6{margin-bottom:1.5rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-11{height:2.75rem}.h-2{height:.5rem}.h-20{height:5rem}.h-28{height:7rem}.h-3{height:.75rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-auto{height:auto}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-11{width:2.75rem}.w-20{width:5rem}.w-28{width:7rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-7xl{max-width:80rem}.max-w-\[270px\]{max-width:270px}.flex-1{flex:1 1 0%}.border-collapse{border-collapse:collapse}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.space-y-8>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-slate-200>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(226 232 240/var(--tw-divide-opacity,1))}.self-start{align-self:flex-start}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.whitespace-pre-line{white-space:pre-line}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-100{--tw-border-opacity:1;border-color:rgb(254 243 199/var(--tw-border-opacity,1))}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-amber-200\/80{border-color:hsla(48,97%,77%,.8)}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36/var(--tw-border-opacity,1))}.border-amber-600{--tw-border-opacity:1;border-color:rgb(217 119 6/var(--tw-border-opacity,1))}.border-amber-900\/20{border-color:rgba(120,53,15,.2)}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208/var(--tw-border-opacity,1))}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183/var(--tw-border-opacity,1))}.border-emerald-500{--tw-border-opacity:1;border-color:rgb(16 185 129/var(--tw-border-opacity,1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211/var(--tw-border-opacity,1))}.border-rose-300{--tw-border-opacity:1;border-color:rgb(253 164 175/var(--tw-border-opacity,1))}.border-rose-500{--tw-border-opacity:1;border-color:rgb(244 63 94/var(--tw-border-opacity,1))}.border-sky-100{--tw-border-opacity:1;border-color:rgb(224 242 254/var(--tw-border-opacity,1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.border-white\/15{border-color:hsla(0,0%,100%,.15)}.border-white\/25{border-color:hsla(0,0%,100%,.25)}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-amber-300{--tw-bg-opacity:1;background-color:rgb(252 211 77/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-amber-50\/40{background-color:rgba(255,251,235,.4)}.bg-amber-50\/70{background-color:rgba(255,251,235,.7)}.bg-amber-50\/80{background-color:rgba(255,251,235,.8)}.bg-amber-50\/90{background-color:rgba(255,251,235,.9)}.bg-amber-700{--tw-bg-opacity:1;background-color:rgb(180 83 9/var(--tw-bg-opacity,1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.bg-emerald-100\/80{background-color:rgba(209,250,229,.8)}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-emerald-50\/80{background-color:rgba(236,253,245,.8)}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-emerald-700{--tw-bg-opacity:1;background-color:rgb(4 120 87/var(--tw-bg-opacity,1))}.bg-orange-100{--tw-bg-opacity:1;background-color:rgb(255 237 213/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.bg-rose-100\/80{background-color:rgba(255,228,230,.8)}.bg-rose-200{--tw-bg-opacity:1;background-color:rgb(254 205 211/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.bg-rose-50\/40{background-color:rgba(255,241,242,.4)}.bg-rose-50\/70{background-color:rgba(255,241,242,.7)}.bg-rose-700{--tw-bg-opacity:1;background-color:rgb(190 18 60/var(--tw-bg-opacity,1))}.bg-sky-50\/40{background-color:rgba(240,249,255,.4)}.bg-sky-700{--tw-bg-opacity:1;background-color:rgb(3 105 161/var(--tw-bg-opacity,1))}.bg-sky-900{--tw-bg-opacity:1;background-color:rgb(12 74 110/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-50\/50{background-color:rgba(248,250,252,.5)}.bg-slate-50\/60{background-color:rgba(248,250,252,.6)}.bg-slate-50\/70{background-color:rgba(248,250,252,.7)}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85/var(--tw-bg-opacity,1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-stone-50{--tw-bg-opacity:1;background-color:rgb(250 250 249/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/10{background-color:hsla(0,0%,100%,.1)}.bg-white\/15{background-color:hsla(0,0%,100%,.15)}.bg-white\/80{background-color:hsla(0,0%,100%,.8)}.bg-white\/95{background-color:hsla(0,0%,100%,.95)}.bg-gradient-to-b{background-image:linear-gradient(to bottom,var(--tw-gradient-stops))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.bg-gradient-to-l{background-image:linear-gradient(to left,var(--tw-gradient-stops))}.from-amber-300{--tw-gradient-from:#fcd34d var(--tw-gradient-from-position);--tw-gradient-to:rgba(252,211,77,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-amber-50{--tw-gradient-from:#fffbeb var(--tw-gradient-from-position);--tw-gradient-to:rgba(255,251,235,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-amber-500{--tw-gradient-from:#f59e0b var(--tw-gradient-from-position);--tw-gradient-to:rgba(245,158,11,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-amber-600{--tw-gradient-from:#d97706 var(--tw-gradient-from-position);--tw-gradient-to:rgba(217,119,6,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-amber-700{--tw-gradient-from:#b45309 var(--tw-gradient-from-position);--tw-gradient-to:rgba(180,83,9,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-amber-900{--tw-gradient-from:#78350f var(--tw-gradient-from-position);--tw-gradient-to:rgba(120,53,15,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-sky-50{--tw-gradient-from:#f0f9ff var(--tw-gradient-from-position);--tw-gradient-to:rgba(240,249,255,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-amber-800{--tw-gradient-to:rgba(146,64,14,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#92400e var(--tw-gradient-via-position),var(--tw-gradient-to)}.via-white{--tw-gradient-to:hsla(0,0%,100%,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#fff var(--tw-gradient-via-position),var(--tw-gradient-to)}.via-yellow-500{--tw-gradient-to:rgba(234,179,8,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#eab308 var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-amber-100\/70{--tw-gradient-to:hsla(48,96%,89%,.7) var(--tw-gradient-to-position)}.to-amber-50{--tw-gradient-to:#fffbeb var(--tw-gradient-to-position)}.to-amber-700{--tw-gradient-to:#b45309 var(--tw-gradient-to-position)}.to-rose-600{--tw-gradient-to:#e11d48 var(--tw-gradient-to-position)}.to-rose-700{--tw-gradient-to:#be123c var(--tw-gradient-to-position)}.to-rose-900{--tw-gradient-to:#881337 var(--tw-gradient-to-position)}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-3{padding-bottom:.75rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.leading-relaxed{line-height:1.625}.text-amber-100{--tw-text-opacity:1;color:rgb(254 243 199/var(--tw-text-opacity,1))}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138/var(--tw-text-opacity,1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15/var(--tw-text-opacity,1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3/var(--tw-text-opacity,1))}.text-blue-800{--tw-text-opacity:1;color:rgb(30 64 175/var(--tw-text-opacity,1))}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208/var(--tw-text-opacity,1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70/var(--tw-text-opacity,1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59/var(--tw-text-opacity,1))}.text-emerald-950{--tw-text-opacity:1;color:rgb(2 44 34/var(--tw-text-opacity,1))}.text-orange-900{--tw-text-opacity:1;color:rgb(124 45 18/var(--tw-text-opacity,1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60/var(--tw-text-opacity,1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57/var(--tw-text-opacity,1))}.text-rose-900{--tw-text-opacity:1;color:rgb(136 19 55/var(--tw-text-opacity,1))}.text-rose-950{--tw-text-opacity:1;color:rgb(76 5 25/var(--tw-text-opacity,1))}.text-sky-200{--tw-text-opacity:1;color:rgb(186 230 253/var(--tw-text-opacity,1))}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252/var(--tw-text-opacity,1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161/var(--tw-text-opacity,1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133/var(--tw-text-opacity,1))}.text-sky-900{--tw-text-opacity:1;color:rgb(12 74 110/var(--tw-text-opacity,1))}.text-sky-950{--tw-text-opacity:1;color:rgb(8 47 73/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.accent-amber-700{accent-color:#b45309}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-md,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.ring-1{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.ring-1,.ring-2{box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.ring-emerald-400{--tw-ring-opacity:1;--tw-ring-color:rgb(52 211 153/var(--tw-ring-opacity,1))}.ring-rose-400{--tw-ring-opacity:1;--tw-ring-color:rgb(251 113 133/var(--tw-ring-opacity,1))}.ring-rose-600{--tw-ring-opacity:1;--tw-ring-color:rgb(225 29 72/var(--tw-ring-opacity,1))}.drop-shadow-sm{--tw-drop-shadow:drop-shadow(0 1px 1px rgba(0,0,0,.05))}.drop-shadow-sm,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.hover\:border-amber-400:hover{--tw-border-opacity:1;border-color:rgb(251 191 36/var(--tw-border-opacity,1))}.hover\:border-rose-300:hover{--tw-border-opacity:1;border-color:rgb(253 164 175/var(--tw-border-opacity,1))}.hover\:bg-amber-100:hover{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.hover\:bg-amber-50\/70:hover{background-color:rgba(255,251,235,.7)}.hover\:bg-amber-800:hover{--tw-bg-opacity:1;background-color:rgb(146 64 14/var(--tw-bg-opacity,1))}.hover\:bg-emerald-100:hover{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.hover\:bg-emerald-50:hover{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87/var(--tw-bg-opacity,1))}.hover\:bg-emerald-800:hover{--tw-bg-opacity:1;background-color:rgb(6 95 70/var(--tw-bg-opacity,1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.hover\:bg-rose-50:hover{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.hover\:bg-rose-800:hover{--tw-bg-opacity:1;background-color:rgb(159 18 57/var(--tw-bg-opacity,1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.hover\:from-amber-700:hover{--tw-gradient-from:#b45309 var(--tw-gradient-from-position);--tw-gradient-to:rgba(180,83,9,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.hover\:to-rose-800:hover{--tw-gradient-to:#9f1239 var(--tw-gradient-to-position)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:shadow-md:hover{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-amber-600:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(217 119 6/var(--tw-ring-opacity,1))}.focus\:ring-rose-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(244 63 94/var(--tw-ring-opacity,1))}.focus\:ring-sky-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(14 165 233/var(--tw-ring-opacity,1))}@media (min-width:640px){.sm\:left-auto{left:auto}.sm\:right-6{right:1.5rem}.sm\:w-44{width:11rem}.sm\:w-96{width:24rem}.sm\:w-auto{width:auto}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}.md\:text-right{text-align:right}}@media (min-width:1024px){.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:w-96{width:24rem}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:justify-between{justify-content:space-between}}@media (min-width:1280px){.xl\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}</style></head>
+<body class="min-h-screen flex flex-col">
+  <!-- شريط علوي تفاعلي -->
+  <header class="bg-white/95 backdrop-blur border-b border-amber-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-700 to-rose-700 text-white flex items-center justify-center text-xl shadow-md">
+          ☕
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold text-slate-900">
+            مختبر العزل الحراري وحفظ المشروبات
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-600">
+            استقصاء انتقال الحرارة: المقارنة، التفسير، خصائص العازل، تصميم الفنجان المثالي، والتطوير الإضافي
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="toggleAllAnswersBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition cursor-pointer">
+          إظهار / إخفاء جميع الإجابات
+        </button>
+        <button id="downloadHtmlBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-700 text-white hover:bg-amber-800 shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+          <span>⬇️</span>
+          <span>تحميل ملف النشاط (.html)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- صندوق الرسائل والتنبيهات البديل عن alert -->
+  <div id="toastBanner" class="hidden fixed bottom-5 left-5 right-5 sm:left-auto sm:right-6 sm:w-96 z-50 bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 flex items-center justify-between gap-3 text-sm">
+    <span id="toastMessage">تم التحديث</span>
+    <button id="closeToastBtn" type="button" class="text-slate-300 hover:text-white font-bold px-2">✕</button>
+  </div>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-8">
+
+    <!-- القسم 1: السبورة الصفية ومحاكاة الفناجين الأربعة -->
+    <section class="bg-white rounded-3xl border border-amber-200/80 shadow-md overflow-hidden">
+      <div class="p-4 sm:p-6 border-b border-amber-100 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 mb-2">
+            المرحلة ١: تجربة مقارنة الفناجين وحساب الزمن
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+            أيُّ الفناجين يبردُ فيه الماءُ بسرعةٍ؟ وأيُّها يبردُ فيه ببطءٍ؟
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            اختر توقعك أولًا، ثم شغّل المؤقت الزمني أو حرّك شريط الوقت لمراقبة تغير درجات الحرارة في كل فنجان.
+          </p>
+        </div>
+
+        <!-- أدوات التحكم بالوقت والحرارة -->
+        <div class="bg-amber-50/90 border border-amber-200 rounded-2xl p-3.5 flex flex-wrap items-center gap-3">
+          <button id="playSimBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition cursor-pointer">
+            ▶️ تشغيل المؤقت
+          </button>
+          <button id="resetSimBtn" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold text-sm transition cursor-pointer">
+            🔄 إعادة ضبط
+          </button>
+          <div class="flex items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-amber-200">
+            <span class="text-xs font-bold text-slate-600">الزمن:</span>
+            <span id="timeDisplay" class="font-mono font-extrabold text-rose-700 text-sm">00:00</span>
+          </div>
+          <div class="w-full sm:w-44">
+            <label for="timeSlider" class="sr-only">شريط الزمن بالدقائق</label>
+            <input id="timeSlider" type="range" min="0" max="30" value="0" step="1" class="w-full accent-amber-700 cursor-pointer">
+            <div class="flex justify-between text-[11px] text-slate-500 font-semibold">
+              <span>٠ د</span>
+              <span>١٥ د</span>
+              <span>٣٠ د</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- السبورة الصفية مع ملخص المفاهيم -->
+      <div class="p-4 sm:p-6 bg-stone-50">
+        <div class="chalkboard-panel rounded-2xl p-4 sm:p-6 mb-6 chalk-text">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center text-center md:text-right">
+            <div class="bg-white/10 rounded-xl p-3.5 border border-white/15">
+              <div class="text-xs text-amber-200 font-bold mb-1">فقدان الحرارة السريع</div>
+              <p class="text-sm leading-relaxed">
+                يحدث عندما تكون المادة رقيقة أو جيدة التوصيل للحرارة، فتنتقل الطاقة الحرارية سريعًا إلى الهواء المحيط.
+              </p>
+            </div>
+            <div class="bg-white/10 rounded-xl p-3.5 border border-white/15">
+              <div class="text-xs text-emerald-200 font-bold mb-1">مفهوم العزل الحراري</div>
+              <p class="text-sm leading-relaxed">
+                إبطاء انتقال الحرارة بين المشروب والوسط المحيط للحفاظ على درجة الحرارة لأطول فترة ممكنة.
+              </p>
+            </div>
+            <div class="bg-white/10 rounded-xl p-3.5 border border-white/15">
+              <div class="text-xs text-sky-200 font-bold mb-1">الاحتفاظ بالحرارة ببطء</div>
+              <p class="text-sm leading-relaxed">
+                يتميز به العازل الجيد مثل الفارغ العازل أو المادة السميكة غير الموصلة للحرارة.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- عرض الفناجين الأربعة على الطاولة الخشبية -->
+        <div id="cupsGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+            <div class="rounded-2xl border border-slate-200 bg-white p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <h3 class="font-extrabold text-sm text-slate-900">كوب زجاجي (رقيق)</h3>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">تبريد سريع جدًا</span>
+                </div>
+                
+          <svg viewBox="0 0 140 130" class="w-28 h-28 mx-auto">
+            <g stroke="#94a3b8" stroke-width="2.2" fill="none" stroke-linecap="round">
+             <path class="steam-line" d="M52 24 Q46 14 54 5"></path>
+             <path class="steam-line" d="M70 22 Q77 12 69 4"></path>
+             <path class="steam-line" d="M88 24 Q82 14 90 5"></path>
+           </g>
+            <path d="M36 34 H102 L94 112 Q93 116 88 116 H50 Q45 116 44 112 Z" fill="#e0f2fe" fill-opacity="0.55" stroke="#0284c7" stroke-width="2"></path>
+            <path d="M40 52 H98 L93 110 Q92 113 88 113 H50 Q46 113 45 110 Z" fill="#38bdf8" fill-opacity="0.45"></path>
+            <path d="M102 48 C122 48, 122 92, 98 96" fill="none" stroke="#0284c7" stroke-width="5" stroke-linecap="round"></path>
+          </svg>
+        
+                <div class="mt-2 text-center">
+                  <div class="text-2xl font-extrabold font-mono text-slate-900">85.0°م</div>
+                  <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-1.5">
+                    <div class="h-full bg-gradient-to-l from-amber-500 to-rose-600 transition-all duration-300" style="width: 100%"></div>
+                  </div>
+                </div>
+              </div>
+              <p class="text-xs text-slate-600 mt-3 leading-relaxed border-t border-slate-100 pt-2">
+                زجاج رقيق موصل للحرارة نسبيًا، يفقد حرارته بسرعة.
+              </p>
+            </div>
+          
+            <div class="rounded-2xl border border-slate-200 bg-white p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <h3 class="font-extrabold text-sm text-slate-900">فنجان خزفي (سيراميك)</h3>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">تبريد متوسط</span>
+                </div>
+                
+        <svg viewBox="0 0 140 130" class="w-28 h-28 mx-auto">
+          <g stroke="#94a3b8" stroke-width="2.2" fill="none" stroke-linecap="round">
+             <path class="steam-line" d="M52 24 Q46 14 54 5"></path>
+             <path class="steam-line" d="M70 22 Q77 12 69 4"></path>
+             <path class="steam-line" d="M88 24 Q82 14 90 5"></path>
+           </g>
+          <path d="M34 36 H102 V88 Q102 114 76 114 H60 Q34 114 34 88 Z" fill="#fffbeb" stroke="#78350f" stroke-width="2.5"></path>
+          <ellipse cx="68" cy="40" rx="31" ry="6" fill="#6f4e37"></ellipse>
+          <path d="M102 48 C124 48, 124 92, 102 96" fill="none" stroke="#78350f" stroke-width="6" stroke-linecap="round"></path>
+        </svg>
+      
+                <div class="mt-2 text-center">
+                  <div class="text-2xl font-extrabold font-mono text-slate-900">85.0°م</div>
+                  <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-1.5">
+                    <div class="h-full bg-gradient-to-l from-amber-500 to-rose-600 transition-all duration-300" style="width: 100%"></div>
+                  </div>
+                </div>
+              </div>
+              <p class="text-xs text-slate-600 mt-3 leading-relaxed border-t border-slate-100 pt-2">
+                خزف تقليدي؛ يحتفظ بالحرارة أفضل من الزجاج الرقيق.
+              </p>
+            </div>
+          
+            <div class="rounded-2xl border border-slate-200 bg-white p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <h3 class="font-extrabold text-sm text-slate-900">كوب ورقي مع غلاف</h3>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-orange-100 text-orange-900">عزل جيد</span>
+                </div>
+                
+          <svg viewBox="0 0 140 130" class="w-28 h-28 mx-auto">
+            <g stroke="#94a3b8" stroke-width="2.2" fill="none" stroke-linecap="round">
+             <path class="steam-line" d="M52 24 Q46 14 54 5"></path>
+             <path class="steam-line" d="M70 22 Q77 12 69 4"></path>
+             <path class="steam-line" d="M88 24 Q82 14 90 5"></path>
+           </g>
+            <polygon points="36,32 104,32 92,114 48,114" fill="#ffffff" stroke="#64748b" stroke-width="2"></polygon>
+            <polygon points="40,56 100,56 95,92 45,92" fill="#c89d66" stroke="#855828" stroke-width="1.5"></polygon>
+            <ellipse cx="70" cy="34" rx="32" ry="6" fill="#6f4e37"></ellipse>
+          </svg>
+        
+                <div class="mt-2 text-center">
+                  <div class="text-2xl font-extrabold font-mono text-slate-900">85.0°م</div>
+                  <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-1.5">
+                    <div class="h-full bg-gradient-to-l from-amber-500 to-rose-600 transition-all duration-300" style="width: 100%"></div>
+                  </div>
+                </div>
+              </div>
+              <p class="text-xs text-slate-600 mt-3 leading-relaxed border-t border-slate-100 pt-2">
+                الغلاف يضيف طبقة عازلة تقلل فقدان الحرارة.
+              </p>
+            </div>
+          
+            <div class="rounded-2xl border border-slate-200 bg-white p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <h3 class="font-extrabold text-sm text-slate-900">كوب عازل (ترموس)</h3>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900">الأفضل حفظًا للحرارة</span>
+                </div>
+                
+          <svg viewBox="0 0 140 130" class="w-28 h-28 mx-auto">
+            <g stroke="#94a3b8" stroke-width="2.2" fill="none" stroke-linecap="round">
+             <path class="steam-line" d="M52 24 Q46 14 54 5"></path>
+             <path class="steam-line" d="M70 22 Q77 12 69 4"></path>
+             <path class="steam-line" d="M88 24 Q82 14 90 5"></path>
+           </g>
+            <rect x="36" y="26" width="68" height="12" rx="5" fill="#1e293b"></rect>
+            <rect x="40" y="38" width="60" height="76" rx="12" fill="#cbd5e1" stroke="#475569" stroke-width="2.5"></rect>
+            <rect x="47" y="45" width="46" height="62" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2"></rect>
+            <rect x="51" y="57" width="38" height="46" rx="5" fill="#6f4e37"></rect>
+            <path d="M100 54 H114 Q120 54 120 60 V86 Q120 92 114 92 H100" fill="none" stroke="#334155" stroke-width="6" stroke-linecap="round"></path>
+          </svg>
+        
+                <div class="mt-2 text-center">
+                  <div class="text-2xl font-extrabold font-mono text-slate-900">85.0°م</div>
+                  <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-1.5">
+                    <div class="h-full bg-gradient-to-l from-amber-500 to-rose-600 transition-all duration-300" style="width: 100%"></div>
+                  </div>
+                </div>
+              </div>
+              <p class="text-xs text-slate-600 mt-3 leading-relaxed border-t border-slate-100 pt-2">
+                عزل حراري عالٍ يبطئ انتقال الحرارة بشكل كبير.
+              </p>
+            </div>
+          </div>
+
+        <div class="wood-table rounded-2xl p-4 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3 text-slate-900">
+            <span class="text-2xl">⏱️</span>
+            <div>
+              <div class="font-extrabold text-sm sm:text-base">ملاحظة حية من الطاولة التجريبية:</div>
+              <p id="liveRankingText" class="text-xs sm:text-sm font-semibold text-slate-800">في البداية (٠ دقيقة)، جميع الفناجين عند درجة حرارة متساوية (٨٥°م). حرّك المؤقت لترى الفروق!</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-bold bg-white/80 px-3 py-2 rounded-xl border border-amber-900/20">
+            <span>درجة حرارة الغرفة:</span>
+            <span class="text-blue-800">٢٢°م</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- سؤال التوقع والتحقق -->
+      <div class="p-4 sm:p-6 bg-white border-t border-amber-100">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-2 max-w-2xl">
+            <h3 class="text-base sm:text-lg font-extrabold text-rose-800">
+              توقُّعك قبل التجربة: أيُّ فنجان سيبرد أولًا؟ وهل كان توقُّعك صحيحًا؟
+            </h3>
+            <p class="text-sm text-slate-600">
+              اختر الفنجان الأسرع تبريدًا بناءً على ملاحظتك، ثم قارن توقعك بالنتيجة العلمية.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-1" id="predictionButtons">
+              <button type="button" data-cup="glass" class="pred-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 bg-slate-50 hover:bg-rose-50 hover:border-rose-300 transition cursor-pointer">
+                كوب زجاجي (رقيق)
+              </button>
+              <button type="button" data-cup="ceramic" class="pred-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 bg-slate-50 hover:bg-rose-50 hover:border-rose-300 transition cursor-pointer">
+                فنجان خزفي (سيراميك)
+              </button>
+              <button type="button" data-cup="paper" class="pred-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 bg-slate-50 hover:bg-rose-50 hover:border-rose-300 transition cursor-pointer">
+                كوب ورقي مع غلاف
+              </button>
+              <button type="button" data-cup="thermos" class="pred-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 bg-slate-50 hover:bg-rose-50 hover:border-rose-300 transition cursor-pointer">
+                كوب عازل (ترموس)
+              </button>
+            </div>
+            <div id="predictionFeedback" class="text-sm font-bold pt-1 text-slate-700"></div>
+          </div>
+
+          <div class="lg:w-96 bg-emerald-50/80 border border-emerald-200 rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold text-emerald-900">الإجابة النموذجية للتوقّع</span>
+              <button type="button" data-toggle-target="ans-stage1" class="toggle-ans-btn text-xs font-bold text-emerald-700 underline cursor-pointer">
+                إظهار الإجابة
+              </button>
+            </div>
+            <div id="ans-stage1" class="answer-box hidden text-xs sm:text-sm text-slate-800 leading-relaxed space-y-1.5">
+              <p><strong>الأسرع تبريدًا:</strong> الكوب الزجاجي الرقيق (لأنه رقيق وينقل الحرارة بسرعة إلى الخارج).</p>
+              <p><strong>الأبطأ تبريدًا:</strong> الكوب العازل (الترموس) ثم الكوب الورقي ذو الغلاف العازل.</p>
+              <p><strong>التحقق من التوقّع:</strong> إذا توقّعت أن الكوب الرقيق يبرد أسرع والترموس يحفظ الحرارة أطول، فتوقّعك صحيح علميًا.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- القسم 2: هل حافظت الفناجين جميعها على درجة الحرارة نفسها؟ (الإيجاب أو النفي والتفسير) -->
+    <section class="bg-white rounded-3xl border border-amber-200/80 shadow-md p-4 sm:p-6 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-900 mb-2">
+            المرحلة ٢: تحليل درجات الحرارة والتفسير العلمي
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+            هل حافظَتْ فناجينُ القهوةِ جميعُها على درجةِ الحرارةِ نفسِها؟ وهل يمكنُكَ تفسيرُ ذلكَ في كلتا الحالتينِ (الإيجابُ، أوِ النفيُ)؟
+          </h2>
+        </div>
+        <button type="button" data-toggle-target="ans-stage2" class="toggle-ans-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100 transition cursor-pointer">
+          إظهار / إخفاء التفسير
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- بطاقة النفي (الواقع العلمي في التجربة) -->
+        <div class="rounded-2xl border-2 border-rose-200 bg-rose-50/40 p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-rose-700 text-white">
+              حالة النفي: لا، لم تحافظ جميعها على الدرجة نفسها
+            </span>
+            <span class="text-xl">📉</span>
+          </div>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            اكتب تفسيرك عندما تختلف درجات الحرارة بين الفناجين بعد مرور عدة دقائق:
+          </p>
+          <textarea id="negExplanationInput" rows="3" placeholder="مثال: لم تحافظ جميعها على الدرجة نفسها لأن المواد تختلف في قدرتها على توصيل أو عزل الحرارة، فتنتقل الحرارة من الماء الساخن إلى الجو البارد بسرعات متفاوتة..." class="w-full rounded-xl border border-rose-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500"></textarea>
+        </div>
+
+        <!-- بطاقة الإيجاب (حالة افتراضية أو مثالية) -->
+        <div class="rounded-2xl border-2 border-sky-200 bg-sky-50/40 p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-sky-700 text-white">
+              حالة الإيجاب: نعم، متى يحدث ذلك؟
+            </span>
+            <span class="text-xl">⚖️</span>
+          </div>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            اكتب تفسيرك لو بقيت الفناجين جميعها عند الدرجة نفسها (مثلاً في لحظة البداية أو في بيئة معزولة تمامًا دون فقد حراري):
+          </p>
+          <textarea id="posExplanationInput" rows="3" placeholder="مثال: تحافظ جميعها على الدرجة نفسها فقط في بداية التجربة قبل حدوث التبادل الحراري، أو افتراضيًا إذا كانت جميعها معزولة عزلًا تامًا يمنع انتقال الحرارة تمامًا..." class="w-full rounded-xl border border-sky-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
+        </div>
+      </div>
+
+      <div id="ans-stage2" class="answer-box hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-sm text-slate-800 space-y-2">
+        <div class="font-extrabold text-emerald-900">النموذج التفسيري لكلتا الحالتين:</div>
+        <p><strong>١. في حالة النفي (لا):</strong> لم تحتفظ جميع الفناجين بالحرارة نفسها؛ لأن الحرارة تنتقل دائمًا من الجسم الأكثر سخونة إلى الوسط الأقل سخونة، وتعتمد سرعة هذا الانتقال على نوع المادة وسمكها ووجود طبقة عازلة، لذا فقد الكوب الزجاجي الرقيق حرارته بسرعة بينما احتفظ الترموس بها لفترة أطول.</p>
+        <p><strong>٢. في حالة الإيجاب (نعم):</strong> لا يحدث ذلك عمليًا على المدى الطويل مع مواد مختلفة، بل يقتصر على لحظة بدء التجربة عندما تتساوى درجات الحرارة مبدئيًا، أو في حالة افتراضية يكون فيها انتقال الحرارة معدومًا تمامًا في جميع الأوعية.</p>
+      </div>
+    </section>
+
+    <!-- القسم 3: خصائص أفضل مادة عازلة -->
+    <section class="bg-white rounded-3xl border border-amber-200/80 shadow-md p-4 sm:p-6 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 mb-2">
+            المرحلة ٣: استكشاف خصائص العازل الحراري
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+            ما خصائصُ أفضلِ مادةٍ عازلةٍ؟
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            اختر الخصائص التي تجعل المادة عازلًا حراريًا ممتازًا، واختبر أثر كل خاصية على كفاءة العزل:
+          </p>
+        </div>
+        <button type="button" data-toggle-target="ans-stage3" class="toggle-ans-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition cursor-pointer">
+          إظهار / إخفاء الإجابة
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="propertiesGrid">
+        <label class="prop-card cursor-pointer rounded-2xl border-2 border-slate-200 hover:border-amber-400 p-4 transition flex flex-col justify-between bg-slate-50/60">
+          <div class="flex items-start gap-3">
+            <input type="checkbox" value="thick" class="prop-checkbox mt-1 w-5 h-5 accent-amber-700 cursor-pointer">
+            <div>
+              <div class="font-extrabold text-slate-900">سميكة (سُمك مناسب)</div>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                تزيد المسافة التي يجب أن تقطعها الحرارة للوصول إلى السطح الخارجي، فتُبطئ فقدان الطاقة.
+              </p>
+            </div>
+          </div>
+          <span class="mt-3 inline-block self-start text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">خاصية أساسية</span>
+        </label>
+
+        <label class="prop-card cursor-pointer rounded-2xl border-2 border-slate-200 hover:border-amber-400 p-4 transition flex flex-col justify-between bg-slate-50/60">
+          <div class="flex items-start gap-3">
+            <input type="checkbox" value="vacuum" class="prop-checkbox mt-1 w-5 h-5 accent-amber-700 cursor-pointer">
+            <div>
+              <div class="font-extrabold text-slate-900">فراغ عازل أو جيوب هوائية</div>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                يقلل انتقال الحرارة بالتوصيل والحمل الحراري (كما في الجدار المزدوج للترموس).
+              </p>
+            </div>
+          </div>
+          <span class="mt-3 inline-block self-start text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">خاصية أساسية</span>
+        </label>
+
+        <label class="prop-card cursor-pointer rounded-2xl border-2 border-slate-200 hover:border-amber-400 p-4 transition flex flex-col justify-between bg-slate-50/60">
+          <div class="flex items-start gap-3">
+            <input type="checkbox" value="nonconductive" class="prop-checkbox mt-1 w-5 h-5 accent-amber-700 cursor-pointer">
+            <div>
+              <div class="font-extrabold text-slate-900">غير موصلة جيدًا للحرارة</div>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                مواد ذات موصلية حرارية منخفضة لا تسمح بمرور الحرارة بسهولة عبر جزيئاتها.
+              </p>
+            </div>
+          </div>
+          <span class="mt-3 inline-block self-start text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">خاصية أساسية</span>
+        </label>
+      </div>
+
+      <!-- مؤشر كفاءة العزل التفاعلي -->
+      <div class="bg-slate-900 text-white rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex-1">
+          <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-1.5">
+            <span>مؤشر كفاءة العزل الحراري للتصميم المختار:</span>
+            <span id="insulationScoreText" class="text-rose-400">٠٪ (ضعيف)</span>
+          </div>
+          <div class="w-full h-3 bg-slate-700 rounded-full overflow-hidden">
+            <div id="insulationScoreBar" class="h-full bg-emerald-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+        <div id="insulationBadge" class="text-xs font-bold px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-300">اختر الخصائص لقياس العزل</div>
+      </div>
+
+      <div id="ans-stage3" class="answer-box hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-sm text-slate-800">
+        <strong class="text-emerald-900">الإجابة النموذجية:</strong> تتميز أفضل مادة عازلة بأنها <strong>سميكة</strong>، وتحتوي على <strong>فراغ عازل أو طبقات هوائية محبوسة</strong>، وتكون من <strong>مواد رديئة التوصيل للحرارة (غير موصلة للحرارة)</strong>، مع إضافة غطاء محكم لتقليل فقد الحرارة بالتبخر والحمل.
+      </div>
+    </section>
+
+    <!-- القسم 4: تصميم الفنجان المثالي وتغذية راجعة لمالك المقهى -->
+    <section class="bg-white rounded-3xl border border-amber-200/80 shadow-md p-4 sm:p-6 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 mb-2">
+            المرحلة ٤: لعب الأدوار والتصميم الهندسي
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+            ارسمْ شكلًا لفنجانِ القهوةِ المثاليِّ الذي توصَّلْتَ إليهِ ليكونَ جزءًا منْ تغذيةٍ راجعةٍ تقدِّمُها لمالكِ المقهى كجزءٍ من مشهدٍ قصيرٍ للعبِ الأدوار
+          </h2>
+        </div>
+        <button type="button" data-toggle-target="ans-stage4" class="toggle-ans-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition cursor-pointer">
+          إظهار / إخفاء نموذج مشهد لعب الأدوار
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- لوحة رسم الفنجان المثالي (SVG تفاعلي يتحدث تلقائيًا) -->
+        <div class="lg:col-span-5 bg-amber-50/70 border border-amber-200 rounded-2xl p-4 flex flex-col items-center">
+          <div class="w-full flex items-center justify-between mb-2">
+            <span class="text-xs font-extrabold text-amber-950">مخطط الفنجان المثالي المقترح</span>
+            <span id="idealCupRating" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">تصميم مثالي عالي العزل</span>
+          </div>
+
+          <!-- رسم SVG تفصيلي للفنجان المثالي -->
+          <svg id="idealCupSvg" viewBox="0 0 280 260" class="w-full max-w-[270px] h-auto drop-shadow-sm">
+            <!-- بخار ساخن -->
+            <g id="idealSteamGroup" stroke="#94a3b8" stroke-width="2.5" fill="none" stroke-linecap="round" style="opacity: 0.25;">
+              <path class="steam-line" d="M110 45 Q102 32 112 20"></path>
+              <path class="steam-line" d="M135 42 Q145 28 134 15"></path>
+              <path class="steam-line" d="M160 45 Q152 32 162 20"></path>
+            </g>
+
+            <!-- غطاء محكم -->
+            <rect x="72" y="52" width="136" height="18" rx="8" fill="#334155"></rect>
+            <rect x="115" y="46" width="50" height="8" rx="4" fill="#475569"></rect>
+
+            <!-- الجدار الخارجي العازل -->
+            <path id="idealOuterWall" d="M78 70 L92 212 Q95 224 110 224 L166 224 Q181 224 184 212 L198 70 Z" fill="#475569" stroke="#1e293b" stroke-width="3"></path>
+
+            <!-- طبقة الفراغ / العزل الداخلي -->
+            <g id="idealVacuumLayer" style="opacity: 1;">
+              <path d="M88 76 L100 206 Q102 214 113 214 L163 214 Q174 214 176 206 L188 76 Z" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4 3"></path>
+            </g>
+
+            <!-- المشروب الداخلي -->
+            <path id="idealDrinkFill" d="M97 96 L107 200 Q109 207 117 207 L159 207 Q167 207 169 200 L179 96 Z" fill="#6f4e37"></path>
+
+            <!-- مقبض مريح عازل -->
+            <path id="idealHandle" d="M196 92 C232 92, 234 162, 188 168" fill="none" stroke="#92400e" stroke-width="11" stroke-linecap="round" style="opacity: 1;"></path>
+
+            <!-- قاعدة مانعة للانزلاق والعزل السفلي -->
+            <rect x="96" y="224" width="84" height="10" rx="5" fill="#1e293b"></rect>
+
+            <!-- تسميات توضيحية -->
+            <text x="138" y="252" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">
+              جدار مزدوج + غطاء محكم + مقبض عازل
+            </text>
+          </svg>
+
+          <!-- خيارات تخصيص الفنجان المثالي -->
+          <div class="w-full space-y-3 mt-2 text-xs">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">مادة الغلاف الخارجي:</label>
+              <select id="idealMaterialSelect" class="w-full rounded-xl border border-amber-300 bg-white p-2 font-semibold">
+                <option value="double-wall">فولاذ مقاوم للصدأ بجدار مزدوج وفراغ عازل</option>
+                <option value="thick-ceramic">سيراميك سميك مع غلاف سيليكون / كرتون مضلع</option>
+                <option value="insulated-polymer">بلاستيك حراري سميك مزدوج الطبقات</option>
+              </select>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <label class="flex items-center gap-1.5 font-bold text-slate-700 cursor-pointer">
+                <input id="idealLidCheck" type="checkbox" checked="" class="accent-amber-700 w-4 h-4">
+                <span>غطاء محكم الغلق</span>
+              </label>
+              <label class="flex items-center gap-1.5 font-bold text-slate-700 cursor-pointer">
+                <input id="idealHandleCheck" type="checkbox" checked="" class="accent-amber-700 w-4 h-4">
+                <span>مقبض عازل للحرارة</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- نص التغذية الراجعة لمالك المقهى ولعب الأدوار -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+            <h3 class="font-extrabold text-slate-900 text-base">
+              رسالة التغذية الراجعة لمالك المقهى (مشهد لعب الأدوار):
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">اسم الطالب / المستشار:</label>
+                <input id="roleStudentName" type="text" placeholder="مثال: سارة / مهندس التصميم" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">اسم المقهى:</label>
+                <input id="roleCafeName" type="text" placeholder="مثال: مقهى الواحة العلمية" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">ملاحظاتك وتوصيتك لمالك المقهى:</label>
+              <textarea id="cafeFeedbackInput" rows="4" placeholder="اكتب ما ستقوله لمالك المقهى حول اختيار الفنجان الأنسب للمشروبات الساخنة والباردة..." class="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm"></textarea>
+            </div>
+            <button id="generateRoleplayBtn" type="button" class="px-4 py-2 rounded-xl bg-amber-700 hover:bg-amber-800 text-white font-bold text-sm transition cursor-pointer">
+              توليد سيناريو لعب الأدوار مع التغذية الراجعة
+            </button>
+          </div>
+
+          <div id="roleplayScriptBox" class="hidden rounded-2xl bg-amber-50 border border-amber-300 p-4 text-sm space-y-2">
+            <div class="font-extrabold text-amber-950">🎬 مشهد قصير للعب الأدوار:</div>
+            <div id="roleplayScriptContent" class="text-slate-800 leading-relaxed whitespace-pre-line"></div>
+          </div>
+
+          <div id="ans-stage4" class="answer-box hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-sm text-slate-800 space-y-1.5">
+            <div class="font-extrabold text-emerald-900">نموذج مقترح للتغذية الراجعة:</div>
+            <p>
+              «أهلًا بصاحب المقهى؛ أظهرت تجربتنا أن الأكواب الرقيقة تفقد حرارتها بسرعة، بينما يحافظ التصميم ذو الجدار المزدوج أو العازل السميك مع غطاء محكم على حرارة القهوة مدة أطول ويحمي يد العميل من السخونة، كما يناسب المشروبات الباردة أيضًا».
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- القسم 5: تطوير إضافي - القهوة الساخنة مقابل القهوة المثلجة -->
+    <section class="bg-white rounded-3xl border border-sky-200 shadow-md overflow-hidden">
+      <div class="p-4 sm:p-6 bg-gradient-to-l from-sky-50 via-white to-amber-50 border-b border-sky-100">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-sky-900 text-white mb-2">
+          تطويرٌ إضافيٌّ
+        </span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+          هل أسهمَتِ المادةُ التي حافظَتْ على القهوةِ ساخنةً في الحفاظِ على القهوةِ المثلَّجةِ باردةً أيضًا؟
+        </h2>
+        <p class="text-sm text-slate-600 mt-1">
+          جرّب التجربتين معًا: التجربة ١ (المشروب الساخن) والتجربة ٢ (المشروب المثلج) لملاحظة اتجاه انتقال الحرارة في كل حالة.
+        </p>
+      </div>
+
+      <div class="p-4 sm:p-6 space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- التجربة 1: المشروب الساخن -->
+          <div class="rounded-2xl border border-amber-200 bg-amber-50/40 p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-extrabold text-amber-950 text-base">التجربة ١: الحفاظ على القهوة الساخنة</h3>
+              <span class="text-xl">🔥☕</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              حرارة القهوة (٨٥°م) أعلى من حرارة الغرفة (٢٢°م). العازل الحراري يبطئ خروج الحرارة من القهوة نحو الخارج.
+            </p>
+            <div class="bg-white rounded-xl p-3 border border-amber-200 flex items-center justify-between text-xs sm:text-sm">
+              <span class="font-bold text-slate-700">حرارة القهوة الساخنة بعد ١٥ دقيقة:</span>
+              <span id="hotAfter15" class="font-mono font-extrabold text-rose-700">٧٨°م (مع عازل)</span>
+            </div>
+          </div>
+
+          <!-- التجربة 2: المشروب المثلج -->
+          <div class="rounded-2xl border border-sky-200 bg-sky-50/40 p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-extrabold text-sky-950 text-base">التجربة ٢: الحفاظ على القهوة المثلجة</h3>
+              <span class="text-xl">🧊🧋</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              حرارة القهوة المثلجة (٢°م) أقل من حرارة الغرفة (٢٢°م). المادة العازلة تمنع أو تبطئ دخول حرارة الجو الخارجي إلى المشروب البارد.
+            </p>
+            <div class="bg-white rounded-xl p-3 border border-sky-200 flex items-center justify-between text-xs sm:text-sm">
+              <span class="font-bold text-slate-700">حرارة القهوة المثلجة بعد ١٥ دقيقة:</span>
+              <span id="icedAfter15" class="font-mono font-extrabold text-sky-700">٦°م (مع عازل)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- اختيار إجابة التطوير الإضافي وتعبئة جدول الملاحظة والاستنتاج -->
+        <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="font-extrabold text-slate-900">
+              اختر قرارك حول سؤال التطوير الإضافي:
+            </div>
+            <div class="flex gap-2">
+              <button id="icedYesBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-bold border border-emerald-300 bg-white hover:bg-emerald-50 text-emerald-900 transition cursor-pointer">
+                نعم، تُسهم في الحفاظ عليها باردة
+              </button>
+              <button id="icedNoBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-bold border border-rose-300 bg-white hover:bg-rose-50 text-rose-900 transition cursor-pointer">
+                لا، تقتصر على الساخن فقط
+              </button>
+            </div>
+          </div>
+
+          <div id="icedDecisionFeedback" class="text-sm font-bold text-slate-700"></div>
+
+          <!-- جدول الملاحظة والاستنتاج -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm border-collapse bg-white rounded-xl overflow-hidden border border-slate-200">
+              <thead>
+                <tr class="bg-slate-800 text-white text-right">
+                  <th class="p-3 font-bold">الحالة التجريبية</th>
+                  <th class="p-3 font-bold">الملاحظة</th>
+                  <th class="p-3 font-bold">الاستنتاج</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr>
+                  <td class="p-3 font-bold text-amber-900">القهوة الساخنة</td>
+                  <td class="p-3 text-slate-700">تبقى ساخنة لفترة أطول عند استخدام العازل مقارنة بالكوب الرقيق.</td>
+                  <td class="p-3 text-slate-700">العازل يبطئ خروج الحرارة إلى الخارج.</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold text-sky-900">القهوة المثلجة</td>
+                  <td class="p-3 text-slate-700">يذوب الثلج ببطء وتبقى القهوة باردة لفترة أطول في الكوب العازل.</td>
+                  <td class="p-3 text-slate-700">العازل يبطئ دخول الحرارة الخارجية إلى الداخل.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="flex justify-end">
+            <button type="button" data-toggle-target="ans-stage5" class="toggle-ans-btn text-xs sm:text-sm font-bold text-sky-800 underline cursor-pointer">
+              إظهار / إخفاء الإجابة النموذجية للتطوير الإضافي
+            </button>
+          </div>
+
+          <div id="ans-stage5" class="answer-box hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-sm text-slate-800">
+            <strong class="text-emerald-900">الإجابة النموذجية:</strong> نعم، أسهمت المادة العازلة في الحفاظ على القهوة المثلجة باردة أيضًا؛ لأن العازل الحراري يقلل انتقال الحرارة في الاتجاهين: فهو يبطئ خروج الحرارة من المشروب الساخن إلى البيئة المحيطة، كما يبطئ دخول حرارة البيئة المحيطة إلى المشروب البارد/المثلج.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- القسم 6: اختبار مراحل التنفيذ الختامي ونظام الجائزة والشهادة الذهبية -->
+    <section id="finalQuizSection" class="bg-white rounded-3xl border-2 border-amber-300 shadow-lg overflow-hidden">
+      <div class="p-4 sm:p-6 bg-gradient-to-l from-amber-900 via-amber-800 to-rose-900 text-white">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-amber-300 text-amber-950 mb-2">
+              المرحلة ٦: التقييم الختامي والجائزة الكبرى 🏆
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold">
+              اختبار مراحل التنفيذ الشامل (٨ أسئلة)
+            </h2>
+            <p class="text-xs sm:text-sm text-amber-100 mt-1">
+              أجب عن جميع الأسئلة الثمانية إجابةً صحيحة (٨ من ٨) للحصول على «وسام الباحث الفيزيائي المتميز» وشهادة التفوق الذهبية!
+            </p>
+          </div>
+          <div class="bg-white/15 backdrop-blur border border-white/25 rounded-2xl px-4 py-2.5 text-center">
+            <div class="text-[11px] text-amber-200 font-bold">النتيجة الحالية</div>
+            <div id="quizLiveScoreBadge" class="text-xl sm:text-2xl font-extrabold font-mono">0 / 8</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-6 space-y-6">
+        <!-- إدخال اسم الطالب قبل/أثناء الاختبار -->
+        <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex-1">
+            <label for="quizStudentNameInput" class="block text-sm font-extrabold text-amber-950 mb-1">
+              اسم الطالب / الطالبة (ليُدرج رسميًا في الجائزة وشهادة التفوق):
+            </label>
+            <input id="quizStudentNameInput" type="text" placeholder="اكتب اسمك الثلاثي هنا..." class="w-full rounded-xl border border-amber-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-600">
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="resetQuizBtn" type="button" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs sm:text-sm transition cursor-pointer">
+              🔄 إعادة الاختبار من البداية
+            </button>
+          </div>
+        </div>
+
+        <!-- حاوية الأسئلة الثمانية -->
+        <div id="quizQuestionsContainer" class="space-y-4">
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/50 p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">
+                ١. مرحلة التوقع والملاحظة
+              </span>
+              <span class="text-xs font-bold text-slate-500">سؤال 1 من 8</span>
+            </div>
+            <h3 class="font-extrabold text-sm sm:text-base text-slate-900 mb-3">عند وضع ماء ساخن بنفس الدرجة في الفناجين الأربعة، أيّ الفناجين يبرد فيه الماء بسرعة أكبر؟</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              
+              <button type="button" data-q-index="0" data-opt-index="0" class="quiz-opt-btn w-full text-right px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>الكوب العازل (الترموس)</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="0" data-opt-index="1" class="quiz-opt-btn w-full text-right px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>الكوب الزجاجي الرقيق</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="0" data-opt-index="2" class="quiz-opt-btn w-full text-right px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>الكوب الورقي المزوّد بغلاف عازل</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="0" data-opt-index="3" class="quiz-opt-btn w-full text-right px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>الفنجان الخزفي السميك</span>
+                <span></span>
+              </button>
+            
+            </div>
+            
+          </div>
+        
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/50 p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">
+                ٢. مرحلة القياس والتحليل
+              </span>
+              <span class="text-xs font-bold text-slate-500">سؤال 2 من 8</span>
+            </div>
+            <h3 class="font-extrabold text-sm sm:text-base text-slate-900 mb-3">ما السبب الفيزيائي لانخفاض درجة حرارة القهوة الساخنة عند تركها في كوب غير معزول داخل الغرفة؟</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              
+              <button type="button" data-q-index="1" data-opt-index="0" class="quiz-opt-btn w-full text-right px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>انتقال الحرارة من القهوة الساخنة إلى هواء الغرفة الأقل حرارة</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="1" data-opt-index="1" class="quiz-opt-btn w-full text-right px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>انتقال البرودة من الجو إلى داخل القهوة</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="1" data-opt-index="2" class="quiz-opt-btn w-full text-right px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>توقّف حركة جزيئات الماء داخل الكوب تمامًا</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="1" data-opt-index="3" class="quiz-opt-btn w-full text-right px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>زيادة كتلة الكوب مع مرور الزمن</span>
+                <span></span>
+              </button>
+            
+            </div>
+            
+          </div>
+        
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/50 p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">
+                ٣. مرحلة تفسير الإيجاب والنفي
+              </span>
+              <span class="text-xs font-bold text-slate-500">سؤال 3 من 8</span>
+            </div>
+            <h3 class="font-extrabold text-sm sm:text-base text-slate-900 mb-3">هل حافظت فناجين القهوة جميعها على درجة الحرارة نفسها بعد مرور ١٥ دقيقة؟ ولماذا؟</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              
+              <button type="button" data-q-index="2" data-opt-index="0" class="quiz-opt-btn w-full text-right px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>نعم، لأن كمية الماء في جميع الفناجين متساوية</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="2" data-opt-index="1" class="quiz-opt-btn w-full text-right px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>لا، لاختلاف قدرة مواد الفناجين على توصيل الحرارة أو عزلها</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="2" data-opt-index="2" class="quiz-opt-btn w-full text-right px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>نعم، لأن درجة حرارة الغرفة لم تتغير</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="2" data-opt-index="3" class="quiz-opt-btn w-full text-right px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>لا، لأن لون القهوة يختلف من فنجان لآخر</span>
+                <span></span>
+              </button>
+            
+            </div>
+            
+          </div>
+        
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/50 p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">
+                ٤. مرحلة استنتاج خصائص المادة العازلة
+              </span>
+              <span class="text-xs font-bold text-slate-500">سؤال 4 من 8</span>
+            </div>
+            <h3 class="font-extrabold text-sm sm:text-base text-slate-900 mb-3">أيّ مجموعة من الخصائص التالية تُمثّل مواصفات أفضل مادة عازلة للحرارة؟</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              
+              <button type="button" data-q-index="3" data-opt-index="0" class="quiz-opt-btn w-full text-right px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>رقيقة، لامعة من الخارج فقط، ومعدنية صلبة</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="3" data-opt-index="1" class="quiz-opt-btn w-full text-right px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>سميكة، تحتوي على فراغ عازل أو جيوب هوائية، وغير موصلة جيدًا للحرارة</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="3" data-opt-index="2" class="quiz-opt-btn w-full text-right px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>ذات موصلية حرارية عالية وبدون غطاء</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="3" data-opt-index="3" class="quiz-opt-btn w-full text-right px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>مصنوعة من طبقة زجاجية مفردة شديدة الرقة</span>
+                <span></span>
+              </button>
+            
+            </div>
+            
+          </div>
+        
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/50 p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">
+                ٥. مرحلة التصميم الهندسي للفنجان المثالي
+              </span>
+              <span class="text-xs font-bold text-slate-500">سؤال 5 من 8</span>
+            </div>
+            <h3 class="font-extrabold text-sm sm:text-base text-slate-900 mb-3">ما الفائدة الأساسية من إضافة غطاء محكم وجدار مزدوج عند تصميم فنجان القهوة المثالي؟</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              
+              <button type="button" data-q-index="4" data-opt-index="0" class="quiz-opt-btn w-full text-right px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>زيادة وزن الفنجان فقط</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="4" data-opt-index="1" class="quiz-opt-btn w-full text-right px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>تقليل فقدان الحرارة بالتبخر والحمل والتوصيل في آنٍ واحد</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="4" data-opt-index="2" class="quiz-opt-btn w-full text-right px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>تسريع تبريد القهوة قبل شربها</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="4" data-opt-index="3" class="quiz-opt-btn w-full text-right px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>تغيير طعم القهوة وجعلها أكثر كثافة</span>
+                <span></span>
+              </button>
+            
+            </div>
+            
+          </div>
+        
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/50 p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">
+                ٦. مرحلة تطبيق لعب الأدوار والتغذية الراجعة
+              </span>
+              <span class="text-xs font-bold text-slate-500">سؤال 6 من 8</span>
+            </div>
+            <h3 class="font-extrabold text-sm sm:text-base text-slate-900 mb-3">عند تقديم تغذية راجعة علمية لمالك المقهى لاختيار أكواب تقديم المشروبات، أيّ توصية تُعدّ الأدق؟</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              
+              <button type="button" data-q-index="5" data-opt-index="0" class="quiz-opt-btn w-full text-right px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>استخدام أكواب زجاجية رقيقة جدًا لتوفير التكلفة</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="5" data-opt-index="1" class="quiz-opt-btn w-full text-right px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>استخدام أكواب مزدوجة الجدار أو مزوّدة بغلاف عازل وغطاء محكم لحفظ الحرارة وحماية يد العميل</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="5" data-opt-index="2" class="quiz-opt-btn w-full text-right px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>تقديم القهوة بدون أي غطاء أو عازل في جميع الفصول</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="5" data-opt-index="3" class="quiz-opt-btn w-full text-right px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>استخدام أكواب معدنية رقيقة غير معزولة للمشروبات الساخنة</span>
+                <span></span>
+              </button>
+            
+            </div>
+            
+          </div>
+        
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/50 p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">
+                ٧. مرحلة التطوير الإضافي للقهوة المثلجة
+              </span>
+              <span class="text-xs font-bold text-slate-500">سؤال 7 من 8</span>
+            </div>
+            <h3 class="font-extrabold text-sm sm:text-base text-slate-900 mb-3">عند وضع قهوة مثلجة داخل الكوب العازل نفسه، كيف يُسهم العازل في الحفاظ عليها باردة؟</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              
+              <button type="button" data-q-index="6" data-opt-index="0" class="quiz-opt-btn w-full text-right px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>يُنتج برودة إضافية داخل الكوب تلقائيًا</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="6" data-opt-index="1" class="quiz-opt-btn w-full text-right px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>يبطئ انتقال الحرارة من الهواء الخارجي الدافئ إلى القهوة المثلجة</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="6" data-opt-index="2" class="quiz-opt-btn w-full text-right px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>يمنع الضوء فقط من الوصول إلى مكعبات الثلج</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="6" data-opt-index="3" class="quiz-opt-btn w-full text-right px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>لا يؤثر إطلاقًا في المشروبات الباردة</span>
+                <span></span>
+              </button>
+            
+            </div>
+            
+          </div>
+        
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/50 p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">
+                ٨. مرحلة الاستنتاج العلمي الشامل
+              </span>
+              <span class="text-xs font-bold text-slate-500">سؤال 8 من 8</span>
+            </div>
+            <h3 class="font-extrabold text-sm sm:text-base text-slate-900 mb-3">ما الاستنتاج العلمي الشامل حول عمل المواد العازلة للحرارة في حياتنا اليومية؟</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              
+              <button type="button" data-q-index="7" data-opt-index="0" class="quiz-opt-btn w-full text-right px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>تعمل في اتجاه واحد فقط لحفظ الأجسام الساخنة</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="7" data-opt-index="1" class="quiz-opt-btn w-full text-right px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>تعمل في الاتجاهين: تُبطئ انتقال الحرارة من الجسم الأسخن إلى الأبرد سواء لحفظ السخونة أو البرودة</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="7" data-opt-index="2" class="quiz-opt-btn w-full text-right px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>تزيد سرعة التبادل الحراري مع البيئة المحيطة</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="7" data-opt-index="3" class="quiz-opt-btn w-full text-right px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>تُحوّل الطاقة الحرارية إلى طاقة ضوئية داخل الكوب</span>
+                <span></span>
+              </button>
+            
+            </div>
+            
+          </div>
+        </div>
+
+        <!-- زر اعتماد النتيجة النهائية -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-slate-50 border border-slate-200 rounded-2xl p-4">
+          <div id="quizProgressHint" class="text-sm font-bold text-slate-700">
+            أجب عن جميع الأسئلة الثمانية ثم اضغط على «اعتماد النتيجة واستلام الجائزة».
+          </div>
+          <button id="submitFinalQuizBtn" type="button" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-l from-amber-600 to-rose-700 hover:from-amber-700 hover:to-rose-800 text-white font-extrabold text-sm sm:text-base shadow-md transition cursor-pointer">
+            🏅 اعتماد النتيجة واستلام الجائزة
+          </button>
+        </div>
+
+        <!-- لوحة النتيجة غير الكاملة (تظهر إذا كانت الدرجة أقل من 8/8) -->
+        <div id="quizRetryPanel" class="hidden rounded-2xl border-2 border-rose-200 bg-rose-50/70 p-5 space-y-3">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <h3 class="text-lg font-extrabold text-rose-900">
+              نتيجتك في الاختبار: <span id="retryScoreText" class="font-mono">0 / 8</span>
+            </h3>
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-rose-200 text-rose-900">
+              تحتاج إلى ٨ / ٨ للحصول على الوسام الذهبي
+            </span>
+          </div>
+          <p id="retrySummaryText" class="text-sm text-slate-700 leading-relaxed"></p>
+          <button id="retryQuizActionBtn" type="button" class="px-5 py-2.5 rounded-xl bg-rose-700 hover:bg-rose-800 text-white font-bold text-sm transition cursor-pointer">
+            إعادة المحاولة للحصول على العلامة الكاملة والجائزة
+          </button>
+        </div>
+
+        <!-- لوحة الجائزة والشهادة الذهبية (تظهر عند الحصول على 8/8 = 100%) -->
+        <div id="awardCelebrationWrapper" class="hidden relative overflow-hidden rounded-3xl border-4 border-amber-400 bg-gradient-to-b from-amber-50 via-white to-amber-100/70 p-4 sm:p-8 shadow-xl space-y-6">
+          <!-- طبقة القصاصات الاحتفالية -->
+          <div id="confettiContainer" class="pointer-events-none absolute inset-0 overflow-hidden"></div>
+
+          <!-- بطاقة الوسام الذهبي -->
+          <div class="relative z-10 text-center space-y-2">
+            <div class="medal-badge inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-amber-300 via-yellow-500 to-amber-700 text-white text-4xl shadow-lg border-4 border-white mx-auto">
+              🏆
+            </div>
+            <div class="inline-block px-4 py-1 rounded-full text-xs font-extrabold bg-emerald-600 text-white shadow-sm">
+              تهانينا! حققت العلامة الكاملة ٨ / ٨ (١٠٠٪)
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-amber-950">
+              وسام الباحث الفيزيائي المتميز — بطل العزل الحراري
+            </h3>
+          </div>
+
+          <!-- شهادة التفوق الذهبية القابلة للطباعة -->
+          <div id="certificatePrintArea" class="relative z-10 max-w-3xl mx-auto rounded-2xl border-4 double border-amber-600 bg-white p-6 sm:p-8 shadow-md text-center space-y-4">
+            <div class="flex items-center justify-between text-xs font-bold text-amber-800 border-b border-amber-200 pb-3">
+              <span>مختبر العلوم والفيزياء التفاعلي</span>
+              <span>شهادة تفوق وإنجاز علمي</span>
+              <span id="certCodeDisplay" class="font-mono">كود: #TH-100</span>
+            </div>
+
+            <div class="space-y-2 pt-2">
+              <p class="text-sm font-bold text-slate-600">تُمنح هذه الشهادة التقديرية إلى الطالب / الطالبة:</p>
+              <div id="certStudentNameDisplay" class="text-2xl sm:text-3xl font-extrabold text-rose-800 py-1 border-b-2 border-dashed border-amber-300 inline-block px-8">
+                الباحث المتميز
+              </div>
+            </div>
+
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed max-w-2xl mx-auto">
+              لإتمامه جميع مراحل استقصاء <strong>«حفظ المشروبات والعزل الحراري»</strong> بنجاح، واجتيازه الاختبار الختامي لمراحل التنفيذ بالعلامة الكاملة <strong>(٨ من ٨ — ١٠٠٪)</strong>، واستحقاقه لقب <strong>«بطل العزل الحراري»</strong>.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 text-xs">
+              <div class="bg-amber-50 rounded-xl p-3 border border-amber-200">
+                <div class="text-slate-500 font-bold">الدرجة المستحقة</div>
+                <div class="text-base font-extrabold text-emerald-700 font-mono mt-0.5">8 / 8 (100%)</div>
+              </div>
+              <div class="bg-amber-50 rounded-xl p-3 border border-amber-200">
+                <div class="text-slate-500 font-bold">تاريخ الإنجاز</div>
+                <div id="certDateDisplay" class="text-sm font-extrabold text-slate-900 mt-0.5">—</div>
+              </div>
+              <div class="bg-amber-50 rounded-xl p-3 border border-amber-200">
+                <div class="text-slate-500 font-bold">الوسام الممنوح</div>
+                <div class="text-sm font-extrabold text-amber-900 mt-0.5">وسام الباحث الفيزيائي</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- أزرار طباعة الشهادة ونسخ رسالة الفوز -->
+          <div class="relative z-10 flex flex-wrap items-center justify-center gap-3">
+            <button id="printCertificateBtn" type="button" class="px-5 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white font-bold text-sm shadow transition cursor-pointer">
+              🖨️ طباعة / حفظ الشهادة (PDF)
+            </button>
+            <button id="copyAwardMessageBtn" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow transition cursor-pointer">
+              📋 نسخ رسالة الفوز بالجائزة
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-amber-200 py-4 px-4 text-center text-xs text-slate-600">
+    نشاط تفاعلي تعليمي: حفظ المشروبات الساخنة والباردة والعزل الحراري — متوافق مع الأجهزة المكتبية واللوحية والهواتف.
+  </footer>
+
+  <script>
+// ---- Link with the Mawhiba Courses lesson page: shows one part and records answers ----
+(function(){if(parent===window)return;var P=(window.name||'').replace('part:',''),last={},$$=function(q){return Array.prototype.slice.call(document.querySelectorAll(q))};
+function post(m){parent.postMessage(Object.assign({lab:1},m),'*')}
+window.LAB={part:P,rec:function(k,v){v=String(v).trim();if(!v||last[k]===v)return;last[k]=v;post({k:k,v:v.slice(0,3900)});document.body.classList.add('recorded')}};
+var st=document.createElement('style');st.textContent='html,body{min-height:0!important;background:transparent!important;padding:0!important;overflow:hidden!important}.labhide{display:none!important}body:not(.recorded) .toggle-ans-btn{display:none!important}';document.head.appendChild(st);
+LAB.only=function(all,keep){$$(all).forEach(function(e){if(keep.indexOf(e)<0)e.classList.add('labhide')})};
+function size(){post({h:Math.ceil(document.body.getBoundingClientRect().height)+4})}
+new ResizeObserver(size).observe(document.body);addEventListener('load',size);
+addEventListener('message',function(e){if(e.source!==parent||!e.data||!e.data.labInit)return;LAB.init&&LAB.init(e.data);size()});
+LAB.toast=function(t){post({toast:t})};setTimeout(function(){post({ready:1})},0)})();
+  </script>
+  <script>
+    // بيانات الفناجين الأربعة ومعامل فقد الحرارة (k) لنموذج التبريد الأسّي نحو درجة حرارة الغرفة (22°م)
+    const CUPS_DATA = [
+      {
+        id: 'glass',
+        name: 'كوب زجاجي (رقيق)',
+        coolingRate: 0.085,
+        badge: 'تبريد سريع جدًا',
+        badgeColor: 'bg-rose-100 text-rose-800',
+        materialNote: 'زجاج رقيق موصل للحرارة نسبيًا، يفقد حرارته بسرعة.'
+      },
+      {
+        id: 'ceramic',
+        name: 'فنجان خزفي (سيراميك)',
+        coolingRate: 0.045,
+        badge: 'تبريد متوسط',
+        badgeColor: 'bg-amber-100 text-amber-900',
+        materialNote: 'خزف تقليدي؛ يحتفظ بالحرارة أفضل من الزجاج الرقيق.'
+      },
+      {
+        id: 'paper',
+        name: 'كوب ورقي مع غلاف',
+        coolingRate: 0.028,
+        badge: 'عزل جيد',
+        badgeColor: 'bg-orange-100 text-orange-900',
+        materialNote: 'الغلاف يضيف طبقة عازلة تقلل فقدان الحرارة.'
+      },
+      {
+        id: 'thermos',
+        name: 'كوب عازل (ترموس)',
+        coolingRate: 0.008,
+        badge: 'الأفضل حفظًا للحرارة',
+        badgeColor: 'bg-emerald-100 text-emerald-900',
+        materialNote: 'عزل حراري عالٍ يبطئ انتقال الحرارة بشكل كبير.'
+      }
+    ];
+
+    const INITIAL_HOT_TEMP = 85;
+    const AMBIENT_TEMP = 22;
+
+    let currentMinute = 0;
+    let timerInterval = null;
+
+    // عرض إشعار للمستخدم دون استخدام alert()
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      const messageEl = document.getElementById('toastMessage');
+      messageEl.textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(showToast._timeout);
+      showToast._timeout = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3200);
+    }
+
+    document.getElementById('closeToastBtn').addEventListener('click', () => {
+      document.getElementById('toastBanner').classList.add('hidden');
+    });
+
+    // حساب درجة الحرارة عند دقيقة معينة
+    function calculateTemp(coolingRate, minutes) {
+      const temp = AMBIENT_TEMP + (INITIAL_HOT_TEMP - AMBIENT_TEMP) * Math.exp(-coolingRate * minutes);
+      return Math.round(temp * 10) / 10;
+    }
+
+    // رسم شكل SVG لكل فنجان حسب نوعه
+    function renderCupSvg(cupId, temp) {
+      const heatRatio = Math.max(0, Math.min(1, (temp - AMBIENT_TEMP) / (INITIAL_HOT_TEMP - AMBIENT_TEMP)));
+      const liquidColor = temp > 65 ? '#6f4e37' : temp > 42 ? '#8b5e3c' : '#a17a5d';
+      const showSteam = temp > 38;
+
+      const steamMarkup = showSteam
+        ? `<g stroke="#94a3b8" stroke-width="2.2" fill="none" stroke-linecap="round">
+             <path class="steam-line" d="M52 24 Q46 14 54 5" />
+             <path class="steam-line" d="M70 22 Q77 12 69 4" />
+             <path class="steam-line" d="M88 24 Q82 14 90 5" />
+           </g>`
+        : '';
+
+      if (cupId === 'thermos') {
+        return `
+          <svg viewBox="0 0 140 130" class="w-28 h-28 mx-auto">
+            ${steamMarkup}
+            <rect x="36" y="26" width="68" height="12" rx="5" fill="#1e293b" />
+            <rect x="40" y="38" width="60" height="76" rx="12" fill="#cbd5e1" stroke="#475569" stroke-width="2.5" />
+            <rect x="47" y="45" width="46" height="62" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2" />
+            <rect x="51" y="${103 - heatRatio * 46}" width="38" height="${Math.max(8, heatRatio * 46)}" rx="5" fill="${liquidColor}" />
+            <path d="M100 54 H114 Q120 54 120 60 V86 Q120 92 114 92 H100" fill="none" stroke="#334155" stroke-width="6" stroke-linecap="round" />
+          </svg>
+        `;
+      }
+
+      if (cupId === 'paper') {
+        return `
+          <svg viewBox="0 0 140 130" class="w-28 h-28 mx-auto">
+            ${steamMarkup}
+            <polygon points="36,32 104,32 92,114 48,114" fill="#ffffff" stroke="#64748b" stroke-width="2" />
+            <polygon points="40,56 100,56 95,92 45,92" fill="#c89d66" stroke="#855828" stroke-width="1.5" />
+            <ellipse cx="70" cy="34" rx="32" ry="6" fill="${liquidColor}" />
+          </svg>
+        `;
+      }
+
+      if (cupId === 'glass') {
+        return `
+          <svg viewBox="0 0 140 130" class="w-28 h-28 mx-auto">
+            ${steamMarkup}
+            <path d="M36 34 H102 L94 112 Q93 116 88 116 H50 Q45 116 44 112 Z" fill="#e0f2fe" fill-opacity="0.55" stroke="#0284c7" stroke-width="2" />
+            <path d="M40 ${98 - heatRatio * 46} H98 L93 110 Q92 113 88 113 H50 Q46 113 45 110 Z" fill="#38bdf8" fill-opacity="0.45" />
+            <path d="M102 48 C122 48, 122 92, 98 96" fill="none" stroke="#0284c7" stroke-width="5" stroke-linecap="round" />
+          </svg>
+        `;
+      }
+
+      // فنجان خزفي (سيراميك)
+      return `
+        <svg viewBox="0 0 140 130" class="w-28 h-28 mx-auto">
+          ${steamMarkup}
+          <path d="M34 36 H102 V88 Q102 114 76 114 H60 Q34 114 34 88 Z" fill="#fffbeb" stroke="#78350f" stroke-width="2.5" />
+          <ellipse cx="68" cy="40" rx="31" ry="6" fill="${liquidColor}" />
+          <path d="M102 48 C124 48, 124 92, 102 96" fill="none" stroke="#78350f" stroke-width="6" stroke-linecap="round" />
+        </svg>
+      `;
+    }
+
+    // تحديث عرض جميع الفناجين والترتيب الحالي
+    function updateCupsDisplay() {
+      const grid = document.getElementById('cupsGrid');
+      const slider = document.getElementById('timeSlider');
+      const timeDisplay = document.getElementById('timeDisplay');
+
+      slider.value = currentMinute;
+      const minsStr = String(currentMinute).padStart(2, '0');
+      timeDisplay.textContent = `${minsStr}:00`;
+
+      const computed = CUPS_DATA.map((cup) => ({
+        ...cup,
+        temp: calculateTemp(cup.coolingRate, currentMinute)
+      }));
+
+      grid.innerHTML = computed
+        .map((cup) => {
+          const tempPercent = Math.max(0, Math.min(100, ((cup.temp - AMBIENT_TEMP) / (INITIAL_HOT_TEMP - AMBIENT_TEMP)) * 100));
+          return `
+            <div class="rounded-2xl border border-slate-200 bg-white p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <h3 class="font-extrabold text-sm text-slate-900">${cup.name}</h3>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${cup.badgeColor}">${cup.badge}</span>
+                </div>
+                ${renderCupSvg(cup.id, cup.temp)}
+                <div class="mt-2 text-center">
+                  <div class="text-2xl font-extrabold font-mono text-slate-900">${cup.temp.toFixed(1)}°م</div>
+                  <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-1.5">
+                    <div class="h-full bg-gradient-to-l from-amber-500 to-rose-600 transition-all duration-300" style="width: ${tempPercent}%"></div>
+                  </div>
+                </div>
+              </div>
+              <p class="text-xs text-slate-600 mt-3 leading-relaxed border-t border-slate-100 pt-2">
+                ${cup.materialNote}
+              </p>
+            </div>
+          `;
+        })
+        .join('');
+
+      const rankingText = document.getElementById('liveRankingText');
+      if (currentMinute === 0) {
+        rankingText.textContent = 'في البداية (٠ دقيقة)، جميع الفناجين عند درجة حرارة متساوية (٨٥°م). حرّك المؤقت لترى الفروق!';
+      } else {
+        const sortedByColdest = [...computed].sort((a, b) => a.temp - b.temp);
+        const fastestCooling = sortedByColdest[0];
+        const slowestCooling = sortedByColdest[sortedByColdest.length - 1];
+        rankingText.textContent = `عند الدقيقة ${currentMinute}: الأسرع تبريدًا هو (${fastestCooling.name}: ${fastestCooling.temp.toFixed(1)}°م)، والأبطأ تبريدًا هو (${slowestCooling.name}: ${slowestCooling.temp.toFixed(1)}°م).`;
+      }
+    }
+
+    // أزرار التحكم بالوقت
+    document.getElementById('timeSlider').addEventListener('input', (e) => {
+      currentMinute = Number(e.target.value);
+      updateCupsDisplay();
+    });
+
+    document.getElementById('playSimBtn').addEventListener('click', (e) => {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        e.target.textContent = '▶️ تشغيل المؤقت';
+        return;
+      }
+      if (currentMinute >= 30) {
+        currentMinute = 0;
+      }
+      e.target.textContent = '⏸️ إيقاف مؤقت';
+      timerInterval = setInterval(() => {
+        if (currentMinute < 30) {
+          currentMinute += 1;
+          updateCupsDisplay();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          e.target.textContent = '▶️ تشغيل المؤقت';
+        }
+      }, 450);
+    });
+
+    document.getElementById('resetSimBtn').addEventListener('click', () => {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        document.getElementById('playSimBtn').textContent = '▶️ تشغيل المؤقت';
+      }
+      currentMinute = 0;
+      updateCupsDisplay();
+      showToast('تمت إعادة ضبط المؤقت ودرجات الحرارة إلى البداية.');
+    });
+
+    // أزرار التوقع
+    document.querySelectorAll('.pred-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.pred-btn').forEach((b) => b.classList.remove('ring-2', 'ring-rose-600', 'bg-rose-100'));
+        btn.classList.add('ring-2', 'ring-rose-600', 'bg-rose-100');
+        const cupKey = btn.dataset.cup;
+        const feedback = document.getElementById('predictionFeedback');
+        if (cupKey === 'glass') {
+          feedback.className = 'text-sm font-bold pt-1 text-emerald-700';
+          feedback.textContent = 'أحسنت! توقعك يطابق النتيجة العلمية: الكوب الزجاجي الرقيق يبرد بسرعة أكبر لأنه رقيق وينقل الحرارة أسرع.';
+        } else {
+          feedback.className = 'text-sm font-bold pt-1 text-amber-800';
+          feedback.textContent = 'اخترت فنجانًا آخر للمقارنة؛ جرّب تحريك المؤقت ومقارنة سرعة هبوط الحرارة بين الزجاج الرقيق والترموس.';
+        }
+      });
+    });
+
+    // حساب مؤشر خصائص المادة العازلة
+    function updateInsulationScore() {
+      const checked = Array.from(document.querySelectorAll('.prop-checkbox:checked')).map((c) => c.value);
+      const count = checked.length;
+      const percent = Math.round((count / 3) * 100);
+      const bar = document.getElementById('insulationScoreBar');
+      const text = document.getElementById('insulationScoreText');
+      const badge = document.getElementById('insulationBadge');
+
+      bar.style.width = `${percent}%`;
+      if (count === 0) {
+        text.textContent = '٠٪ (ضعيف)';
+        text.className = 'text-rose-400';
+        badge.textContent = 'اختر الخصائص لقياس العزل';
+      } else if (count === 1) {
+        text.textContent = '٣٣٪ (مبدئي)';
+        text.className = 'text-amber-300';
+        badge.textContent = 'عزل جزئي — أضف بقية الخصائص';
+      } else if (count === 2) {
+        text.textContent = '٦٧٪ (جيد جدًا)';
+        text.className = 'text-sky-300';
+        badge.textContent = 'كفاءة عالية — قريب من العزل المثالي';
+      } else {
+        text.textContent = '١٠٠٪ (ممتاز / مثالي)';
+        text.className = 'text-emerald-400';
+        badge.textContent = 'أفضل مادة عازلة متكاملة الخصائص ✓';
+      }
+    }
+
+    document.querySelectorAll('.prop-checkbox').forEach((cb) => {
+      cb.addEventListener('change', updateInsulationScore);
+    });
+
+    // تحديث رسم الفنجان المثالي
+    function updateIdealCupDesign() {
+      const material = document.getElementById('idealMaterialSelect').value;
+      const hasLid = document.getElementById('idealLidCheck').checked;
+      const hasHandle = document.getElementById('idealHandleCheck').checked;
+      const ratingEl = document.getElementById('idealCupRating');
+
+      const outerWall = document.getElementById('idealOuterWall');
+      const vacuumLayer = document.getElementById('idealVacuumLayer');
+      const handleEl = document.getElementById('idealHandle');
+      const steamGroup = document.getElementById('idealSteamGroup');
+
+      if (material === 'double-wall') {
+        outerWall.setAttribute('fill', '#475569');
+        outerWall.setAttribute('stroke', '#1e293b');
+        vacuumLayer.style.opacity = '1';
+      } else if (material === 'thick-ceramic') {
+        outerWall.setAttribute('fill', '#b45309');
+        outerWall.setAttribute('stroke', '#78350f');
+        vacuumLayer.style.opacity = '0.65';
+      } else {
+        outerWall.setAttribute('fill', '#0284c7');
+        outerWall.setAttribute('stroke', '#0c4a6e');
+        vacuumLayer.style.opacity = '0.5';
+      }
+
+      handleEl.style.opacity = hasHandle ? '1' : '0.15';
+      steamGroup.style.opacity = hasLid ? '0.25' : '0.85';
+
+      const featuresCount = (material === 'double-wall' ? 2 : 1) + (hasLid ? 1 : 0) + (hasHandle ? 1 : 0);
+      if (featuresCount >= 4) {
+        ratingEl.textContent = 'تصميم مثالي عالي العزل';
+        ratingEl.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+      } else {
+        ratingEl.textContent = 'يمكن تحسينه بإضافة غطاء أو عزل';
+        ratingEl.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900';
+      }
+    }
+
+    document.getElementById('idealMaterialSelect').addEventListener('change', updateIdealCupDesign);
+    document.getElementById('idealLidCheck').addEventListener('change', updateIdealCupDesign);
+    document.getElementById('idealHandleCheck').addEventListener('change', updateIdealCupDesign);
+
+    // توليد مشهد لعب الأدوار لمالك المقهى
+    document.getElementById('generateRoleplayBtn').addEventListener('click', () => {
+      const student = document.getElementById('roleStudentName').value.trim() || 'الطالب الباحث';
+      const cafe = document.getElementById('roleCafeName').value.trim() || 'مقهى العلوم';
+      const customNote = document.getElementById('cafeFeedbackInput').value.trim();
+      const materialLabel = document.getElementById('idealMaterialSelect').selectedOptions[0].text;
+      const lidNote = document.getElementById('idealLidCheck').checked ? 'مع غطاء محكم الغلق' : 'بدون غطاء';
+      const handleNote = document.getElementById('idealHandleCheck').checked ? 'ومقبض عازل للحرارة' : 'دون مقبض عازل';
+
+      const script = [
+        `• مالك (${cafe}): «أهلاً بك، لاحظت أن بعض العملاء يشتكون من برودة القهوة سريعًا أو سخونة الكوب عند حمله. ما رأيك؟»`,
+        `• ${student}: «بناءً على تجربتنا في العزل الحراري، نقترح اعتماد فنجان بتصميم (${materialLabel}) ${lidNote} ${handleNote}؛ لأن العازل الجيد يبطئ انتقال الحرارة.»`,
+        customNote ? `• إضافة (${student}): «${customNote}»` : `• توصية إضافية: «هذا التصميم يخدم المشروبات الساخنة والباردة/المثلجة معًا عبر إبطاء تبادل الحرارة مع المحيط.»`,
+        `• مالك (${cafe}): «فكرة علمية ممتازة وسهلة التطبيق، سنجرب هذا التصميم مع عملائنا!»`
+      ].join('\n');
+
+      const box = document.getElementById('roleplayScriptBox');
+      document.getElementById('roleplayScriptContent').textContent = script;
+      box.classList.remove('hidden');
+      showToast('تم إنشاء سيناريو لعب الأدوار بنجاح.');
+    });
+
+    // أزرار التطوير الإضافي (القهوة المثلجة)
+    document.getElementById('icedYesBtn').addEventListener('click', () => {
+      const el = document.getElementById('icedDecisionFeedback');
+      el.className = 'text-sm font-bold text-emerald-700';
+      el.textContent = 'إجابة موفقة! المادة العازلة تعيق انتقال الحرارة في الاتجاهين: تمنع خروج الحرارة من الساخن وتمنع دخول حرارة الجو إلى المثلج.';
+    });
+
+    document.getElementById('icedNoBtn').addEventListener('click', () => {
+      const el = document.getElementById('icedDecisionFeedback');
+      el.className = 'text-sm font-bold text-rose-700';
+      el.textContent = 'أعد التفكير: الحرارة تنتقل من الأعلى حرارة إلى الأقل حرارة؛ ففي القهوة المثلجة تكون حرارة الغرفة أعلى من المشروب، والعازل يبطئ دخول هذه الحرارة.';
+    });
+
+    // =========================================================================
+    // المرحلة السادسة: اختبار مراحل التنفيذ (8 أسئلة) ونظام الجائزة والشهادة
+    // =========================================================================
+    const FINAL_QUIZ_QUESTIONS = [
+      {
+        stage: '١. مرحلة التوقع والملاحظة',
+        question: 'عند وضع ماء ساخن بنفس الدرجة في الفناجين الأربعة، أيّ الفناجين يبرد فيه الماء بسرعة أكبر؟',
+        options: [
+          'الكوب العازل (الترموس)',
+          'الكوب الزجاجي الرقيق',
+          'الكوب الورقي المزوّد بغلاف عازل',
+          'الفنجان الخزفي السميك'
+        ],
+        correctIndex: 1,
+        explanation: 'الكوب الزجاجي الرقيق يسمح بانتقال الحرارة عبر جداره الرقيق إلى الهواء المحيط بسرعة أكبر من بقية الأوعية.'
+      },
+      {
+        stage: '٢. مرحلة القياس والتحليل',
+        question: 'ما السبب الفيزيائي لانخفاض درجة حرارة القهوة الساخنة عند تركها في كوب غير معزول داخل الغرفة؟',
+        options: [
+          'انتقال الحرارة من القهوة الساخنة إلى هواء الغرفة الأقل حرارة',
+          'انتقال البرودة من الجو إلى داخل القهوة',
+          'توقّف حركة جزيئات الماء داخل الكوب تمامًا',
+          'زيادة كتلة الكوب مع مرور الزمن'
+        ],
+        correctIndex: 0,
+        explanation: 'تنتقل الطاقة الحرارية تلقائيًا من الجسم الأعلى درجة حرارة (القهوة) إلى الوسط الأقل درجة حرارة (الغرفة) حتى يحدث اتزان حراري.'
+      },
+      {
+        stage: '٣. مرحلة تفسير الإيجاب والنفي',
+        question: 'هل حافظت فناجين القهوة جميعها على درجة الحرارة نفسها بعد مرور ١٥ دقيقة؟ ولماذا؟',
+        options: [
+          'نعم، لأن كمية الماء في جميع الفناجين متساوية',
+          'لا، لاختلاف قدرة مواد الفناجين على توصيل الحرارة أو عزلها',
+          'نعم، لأن درجة حرارة الغرفة لم تتغير',
+          'لا، لأن لون القهوة يختلف من فنجان لآخر'
+        ],
+        correctIndex: 1,
+        explanation: 'الإجابة بالنفي (لا)؛ لأن مواد التصنيع تختلف في موصليتها الحرارية وسُمكها، مما يجعل معدل فقدان الحرارة متفاوتًا بينها.'
+      },
+      {
+        stage: '٤. مرحلة استنتاج خصائص المادة العازلة',
+        question: 'أيّ مجموعة من الخصائص التالية تُمثّل مواصفات أفضل مادة عازلة للحرارة؟',
+        options: [
+          'رقيقة، لامعة من الخارج فقط، ومعدنية صلبة',
+          'سميكة، تحتوي على فراغ عازل أو جيوب هوائية، وغير موصلة جيدًا للحرارة',
+          'ذات موصلية حرارية عالية وبدون غطاء',
+          'مصنوعة من طبقة زجاجية مفردة شديدة الرقة'
+        ],
+        correctIndex: 1,
+        explanation: 'أفضل عازل حراري يجمع بين السُمك المناسب، ووجود فراغ أو هواء محبوس يقلل التوصيل والحمل، ومادة رديئة التوصيل للحرارة.'
+      },
+      {
+        stage: '٥. مرحلة التصميم الهندسي للفنجان المثالي',
+        question: 'ما الفائدة الأساسية من إضافة غطاء محكم وجدار مزدوج عند تصميم فنجان القهوة المثالي؟',
+        options: [
+          'زيادة وزن الفنجان فقط',
+          'تقليل فقدان الحرارة بالتبخر والحمل والتوصيل في آنٍ واحد',
+          'تسريع تبريد القهوة قبل شربها',
+          'تغيير طعم القهوة وجعلها أكثر كثافة'
+        ],
+        correctIndex: 1,
+        explanation: 'الجدار المزدوج يقلل انتقال الحرارة بالتوصيل، بينما يمنع الغطاء المحكم تسرب البخار الساخن وتيارات الحمل إلى الخارج.'
+      },
+      {
+        stage: '٦. مرحلة تطبيق لعب الأدوار والتغذية الراجعة',
+        question: 'عند تقديم تغذية راجعة علمية لمالك المقهى لاختيار أكواب تقديم المشروبات، أيّ توصية تُعدّ الأدق؟',
+        options: [
+          'استخدام أكواب زجاجية رقيقة جدًا لتوفير التكلفة',
+          'استخدام أكواب مزدوجة الجدار أو مزوّدة بغلاف عازل وغطاء محكم لحفظ الحرارة وحماية يد العميل',
+          'تقديم القهوة بدون أي غطاء أو عازل في جميع الفصول',
+          'استخدام أكواب معدنية رقيقة غير معزولة للمشروبات الساخنة'
+        ],
+        correctIndex: 1,
+        explanation: 'الأكواب المعزولة ذات الغطاء المحكم تحافظ على جودة المشروب وحرارته لفترة أطول وتحمي يد العميل من السخونة.'
+      },
+      {
+        stage: '٧. مرحلة التطوير الإضافي للقهوة المثلجة',
+        question: 'عند وضع قهوة مثلجة داخل الكوب العازل نفسه، كيف يُسهم العازل في الحفاظ عليها باردة؟',
+        options: [
+          'يُنتج برودة إضافية داخل الكوب تلقائيًا',
+          'يبطئ انتقال الحرارة من الهواء الخارجي الدافئ إلى القهوة المثلجة',
+          'يمنع الضوء فقط من الوصول إلى مكعبات الثلج',
+          'لا يؤثر إطلاقًا في المشروبات الباردة'
+        ],
+        correctIndex: 1,
+        explanation: 'في حالة القهوة المثلجة تكون حرارة الجو الخارجي أعلى من القهوة، فيعمل العازل على إبطاء دخول حرارة الجو إلى المشروب البارد.'
+      },
+      {
+        stage: '٨. مرحلة الاستنتاج العلمي الشامل',
+        question: 'ما الاستنتاج العلمي الشامل حول عمل المواد العازلة للحرارة في حياتنا اليومية؟',
+        options: [
+          'تعمل في اتجاه واحد فقط لحفظ الأجسام الساخنة',
+          'تعمل في الاتجاهين: تُبطئ انتقال الحرارة من الجسم الأسخن إلى الأبرد سواء لحفظ السخونة أو البرودة',
+          'تزيد سرعة التبادل الحراري مع البيئة المحيطة',
+          'تُحوّل الطاقة الحرارية إلى طاقة ضوئية داخل الكوب'
+        ],
+        correctIndex: 1,
+        explanation: 'العزل الحراري يقاوم تدفق الحرارة من الوسط الأعلى حرارة إلى الوسط الأقل حرارة في كلا الاتجاهين، لذا يحفظ الساخن ساخنًا والبارد باردًا.'
+      }
+    ];
+
+    const userQuizAnswers = new Array(FINAL_QUIZ_QUESTIONS.length).fill(null);
+
+    function updateQuizScoreCounter() {
+      let correctCount = 0;
+      FINAL_QUIZ_QUESTIONS.forEach((q, idx) => {
+        if (userQuizAnswers[idx] === q.correctIndex) {
+          correctCount += 1;
+        }
+      });
+      document.getElementById('quizLiveScoreBadge').textContent = `${correctCount} / ${FINAL_QUIZ_QUESTIONS.length}`;
+      return correctCount;
+    }
+
+    function renderFinalQuiz() {
+      const container = document.getElementById('quizQuestionsContainer');
+      container.innerHTML = FINAL_QUIZ_QUESTIONS.map((item, qIdx) => {
+        const selected = userQuizAnswers[qIdx];
+        const isAnswered = selected !== null;
+        const isCorrect = selected === item.correctIndex;
+
+        const optionsHtml = item.options
+          .map((optText, optIdx) => {
+            let btnStyle = 'border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800';
+            let statusIcon = '';
+
+            if (isAnswered) {
+              if (optIdx === item.correctIndex) {
+                btnStyle = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-bold ring-1 ring-emerald-400';
+                statusIcon = '✅';
+              } else if (optIdx === selected && selected !== item.correctIndex) {
+                btnStyle = 'border-rose-500 bg-rose-50 text-rose-950 font-bold ring-1 ring-rose-400';
+                statusIcon = '❌';
+              } else {
+                btnStyle = 'border-slate-200 bg-slate-50/70 text-slate-500';
+              }
+            }
+
+            return `
+              <button
+                type="button"
+                data-q-index="${qIdx}"
+                data-opt-index="${optIdx}"
+                class="quiz-opt-btn w-full text-right px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer ${btnStyle}"
+              >
+                <span>${optText}</span>
+                <span>${statusIcon}</span>
+              </button>
+            `;
+          })
+          .join('');
+
+        const feedbackBox = isAnswered
+          ? `<div class="mt-3 rounded-xl p-3 text-xs sm:text-sm ${
+              isCorrect
+                ? 'bg-emerald-100/80 text-emerald-950 border border-emerald-300'
+                : 'bg-rose-100/80 text-rose-950 border border-rose-300'
+            }">
+              <strong>${isCorrect ? 'إجابة صحيحة! ' : 'إجابة غير دقيقة: '}</strong>${item.explanation}
+            </div>`
+          : '';
+
+        return `
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/50 p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">
+                ${item.stage}
+              </span>
+              <span class="text-xs font-bold text-slate-500">سؤال ${qIdx + 1} من ${FINAL_QUIZ_QUESTIONS.length}</span>
+            </div>
+            <h3 class="font-extrabold text-sm sm:text-base text-slate-900 mb-3">${item.question}</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              ${optionsHtml}
+            </div>
+            ${feedbackBox}
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.quiz-opt-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const qIndex = Number(btn.dataset.qIndex);
+          const optIndex = Number(btn.dataset.optIndex);
+          userQuizAnswers[qIndex] = optIndex;
+          updateQuizScoreCounter();
+          renderFinalQuiz();
+        });
+      });
+    }
+
+    function launchConfetti() {
+      const container = document.getElementById('confettiContainer');
+      container.innerHTML = '';
+      const colors = ['#f59e0b', '#10b981', '#e11d48', '#0284c7', '#eab308', '#8b5cf6'];
+      for (let i = 0; i < 42; i += 1) {
+        const piece = document.createElement('span');
+        piece.className = 'confetti-piece';
+        piece.style.left = `${Math.random() * 100}%`;
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.animationDelay = `${Math.random() * 0.9}s`;
+        piece.style.transform = `rotate(${Math.random() * 360}deg)`;
+        container.appendChild(piece);
+      }
+    }
+
+    function resetFinalQuiz() {
+      userQuizAnswers.fill(null);
+      updateQuizScoreCounter();
+      renderFinalQuiz();
+      document.getElementById('quizRetryPanel').classList.add('hidden');
+      document.getElementById('awardCelebrationWrapper').classList.add('hidden');
+      showToast('تمت إعادة ضبط الاختبار الختامي.');
+    }
+
+    document.getElementById('resetQuizBtn').addEventListener('click', resetFinalQuiz);
+    document.getElementById('retryQuizActionBtn').addEventListener('click', resetFinalQuiz);
+
+    document.getElementById('submitFinalQuizBtn').addEventListener('click', () => {
+      const unansweredCount = userQuizAnswers.filter((a) => a === null).length;
+      if (unansweredCount > 0) {
+        showToast(`يرجى الإجابة عن جميع الأسئلة أولاً (متبقي ${unansweredCount} أسئلة).`);
+        return;
+      }
+
+      const score = updateQuizScoreCounter();
+      const total = FINAL_QUIZ_QUESTIONS.length;
+      const studentName = document.getElementById('quizStudentNameInput').value.trim() || 'الباحث الفيزيائي المتميز';
+
+      if (score === total) {
+        document.getElementById('quizRetryPanel').classList.add('hidden');
+        const awardBox = document.getElementById('awardCelebrationWrapper');
+        awardBox.classList.remove('hidden');
+
+        document.getElementById('certStudentNameDisplay').textContent = studentName;
+        const todayStr = new Date().toLocaleDateString('ar-SA', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric'
+        });
+        document.getElementById('certDateDisplay').textContent = todayStr;
+        const randomCode = Math.floor(1000 + Math.random() * 9000);
+        document.getElementById('certCodeDisplay').textContent = `كود الجائزة: #TH-${randomCode}`;
+
+        launchConfetti();
+        awardBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showToast('مبارك! حصلت على العلامة الكاملة ٨/٨ ووسام بطل العزل الحراري 🏆');
+      } else {
+        document.getElementById('awardCelebrationWrapper').classList.add('hidden');
+        const retryPanel = document.getElementById('quizRetryPanel');
+        retryPanel.classList.remove('hidden');
+        document.getElementById('retryScoreText').textContent = `${score} / ${total}`;
+        document.getElementById('retrySummaryText').textContent = `أحسنت المحاولة يا ${studentName}! أجبت بشكل صحيح على ${score} من أصل ${total} أسئلة. راجع التوضيحات العلمية الملوّنة بالأحمر أعلاه ثم أعد المحاولة للحصول على العلامة الكاملة واستلام الوسام الذهبي.`;
+        retryPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showToast(`نتيجتك ${score} من ${total}. راجع الأخطاء وأعد المحاولة لنيل الجائزة!`);
+      }
+    });
+
+    document.getElementById('printCertificateBtn').addEventListener('click', () => {
+      window.print();
+    });
+
+    document.getElementById('copyAwardMessageBtn').addEventListener('click', () => {
+      const name = document.getElementById('certStudentNameDisplay').textContent;
+      const code = document.getElementById('certCodeDisplay').textContent;
+      const textToCopy = `🏆 شهادة تفوق وإنجاز علمي\nحصل الطالب/ة (${name}) على العلامة الكاملة 8/8 (100%) في اختبار مراحل تنفيذ نشاط «حفظ المشروبات والعزل الحراري»، واستحق «وسام الباحث الفيزيائي المتميز - بطل العزل الحراري» (${code}).`;
+
+      const tempArea = document.createElement('textarea');
+      tempArea.value = textToCopy;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        showToast('تم نسخ نص الجائزة والشهادة إلى الحافظة بنجاح!');
+      } catch (e) {
+        showToast('تعذر النسخ التلقائي، يمكنك تحديد النص يدويًا.');
+      }
+      document.body.removeChild(tempArea);
+    });
+
+    // إظهار وإخفاء الإجابات النموذجية
+    document.querySelectorAll('.toggle-ans-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.dataset.toggleTarget;
+        const box = document.getElementById(targetId);
+        if (!box) return;
+        const isHidden = box.classList.toggle('hidden');
+        if (!isHidden) {
+          showToast('تم إظهار الإجابة النموذجية.');
+        }
+      });
+    });
+
+    document.getElementById('toggleAllAnswersBtn').addEventListener('click', () => {
+      const boxes = Array.from(document.querySelectorAll('.answer-box'));
+      const anyHidden = boxes.some((b) => b.classList.contains('hidden'));
+      boxes.forEach((b) => {
+        if (anyHidden) {
+          b.classList.remove('hidden');
+        } else {
+          b.classList.add('hidden');
+        }
+      });
+      showToast(anyHidden ? 'تم إظهار جميع الإجابات النموذجية.' : 'تم إخفاء جميع الإجابات النموذجية.');
+    });
+
+    // تحميل نسخة مستقلة من ملف النشاط (.html)
+    document.getElementById('downloadHtmlBtn').addEventListener('click', () => {
+      try {
+        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'beverage-preservation-activity.html';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast('تم تحميل الملف beverage-preservation-activity.html بنجاح.');
+      } catch (err) {
+        showToast('تعذر تنزيل الملف مباشرة، يمكنك حفظ الصفحة من المتصفح.');
+      }
+    });
+
+    if(window.LAB){var S=document.querySelectorAll('main>section'),M={same:1,prop:2,role:3,iced:4,quiz:5};LAB.only('body>header,body>footer,main>section',[S[M[LAB.part]]]);
+      document.querySelector('main').style.padding='0';showToast=function(m){LAB.toast(m)};
+      var g=function(i){return document.getElementById(i)},val=function(i){return g(i).value.trim()};
+      var same=function(){if(val('negExplanationInput')||val('posExplanationInput'))LAB.rec('same','لا، لم تبق متساوية: '+(val('negExplanationInput')||'—')+'\nنعم، متى؟ '+(val('posExplanationInput')||'—'))};
+      ['negExplanationInput','posExplanationInput'].forEach(function(i){var t;g(i).addEventListener('change',same);g(i).addEventListener('input',function(){clearTimeout(t);t=setTimeout(same,1200)})});
+      document.querySelectorAll('.prop-checkbox').forEach(function(c){c.addEventListener('change',function(){LAB.rec('prop',Array.from(document.querySelectorAll('.prop-checkbox:checked')).map(function(x){return x.closest('label').querySelector('.font-extrabold').textContent.trim()}).join('، ')||'لم يختر شيئًا')})});
+      g('generateRoleplayBtn').addEventListener('click',function(){LAB.rec('role',g('roleplayScriptContent').textContent)});
+      g('icedYesBtn').addEventListener('click',function(){LAB.rec('iced','نعم، تُسهم في الحفاظ عليها باردة')});g('icedNoBtn').addEventListener('click',function(){LAB.rec('iced','لا، تقتصر على الساخن فقط')});
+      g('submitFinalQuizBtn').addEventListener('click',function(){if(userQuizAnswers.some(function(x){return x===null}))return;var ok=updateQuizScoreCounter(),bad=FINAL_QUIZ_QUESTIONS.map(function(q,i){return userQuizAnswers[i]===q.correctIndex?0:'س'+(i+1)+': '+q.options[userQuizAnswers[i]]}).filter(Boolean);LAB.rec('quiz',ok+'/'+FINAL_QUIZ_QUESTIONS.length+(bad.length?' — أخطأ في: '+bad.join(' | '):''))});
+      LAB.init=function(d){if(d.name){g('roleStudentName').value=d.name;g('quizStudentNameInput').value=d.name}}}
+    // تهيئة أولية عند تحميل الصفحة
+    updateCupsDisplay();
+    updateInsulationScore();
+    updateIdealCupDesign();
+    renderFinalQuiz();
+  </script>
+
+</body></html>
