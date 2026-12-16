@@ -87,8 +87,14 @@ async function api(req, env, path) {
     return out(await state(db, x), 200, { 'set-cookie': await session(db, x.id) });
   }
   // Students: class code -> choose name -> PIN
+  // Students: list of classes to choose from (no codes are sent)
+  if (path === 'classes') {
+    const r = (await db.prepare('SELECT id,name,cid FROM sections ORDER BY cid,name').all()).results;
+    return out({ classes: r });
+  }
   if (path === 'section' || path === 'enter') {
-    const code = String(b.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12), sec = await db.prepare('SELECT * FROM sections WHERE code=?').bind(code).first();
+    const code = String(b.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12), sid = typeof b.sid === 'string' && /^[0-9a-f]{8,40}$/.test(b.sid) ? b.sid : '';
+    const sec = sid ? await db.prepare('SELECT * FROM sections WHERE id=?').bind(sid).first() : await db.prepare('SELECT * FROM sections WHERE code=?').bind(code).first();
     if (!sec) { await limit(db, 'c:' + ip, 60, 15 * 60e3); throw new Bad('wrong_class', 404); }
     if (path === 'section') {
       const r = (await db.prepare(`SELECT id,name,hash FROM users WHERE section=? AND role='student' ORDER BY name`).bind(sec.id).all()).results;

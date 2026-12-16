@@ -7954,18 +7954,18 @@ document.querySelectorAll('script[type="text/x-app"]').forEach(s=>{const n=docum
 (function(){if(typeof renderTiles!=="function")return;
 META["Mawhiba"]={c:"#c58cff",ar:"موهبة",svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l2.3 4.7 5.2.8-3.8 3.6.9 5.1L12 14.6 7.4 17l.9-5.1-3.8-3.6 5.2-.8z"/><path d="M8 20.5h8M12 17v3.5"/></svg>'};
 if(typeof SK_KEY!=="undefined")SK_KEY["Mawhiba"]="admin";
-const MW_COURSES=[{t:"Mawhiba Courses",a:"دورات موهبة",d:"Advanced Science (Grades 4–9), Olympiad Biology and Research. Students log in with their Mawhiba class account.",da:"العلوم المتقدمة، أولمبياد الأحياء، البحث العلمي",u:"/mawhiba/"}];
+const MW_COURSES=[{t:"Mawhiba Courses",a:"دورات موهبة",d:"Advanced Science (Grades 4–9), Olympiad Biology and Research. Students log in with their Mawhiba class account.",da:"العلوم المتقدمة، أولمبياد الأحياء، البحث العلمي",u:"/mawhiba/#student"}];
 function mwView(){let v=document.getElementById("mwview");if(v)return v;v=document.createElement("section");v.id="mwview";v.style.display="none";(document.getElementById("compview")||document.getElementById("gbview")||document.getElementById("calview")).after(v);try{window.NAVMO&&NAVMO.observe(v,{attributes:true,attributeFilter:["style"]});}catch(_){}return v;}
 VIEWS.mwview="#mawhiba";
 {const hv=hideAllViews;hideAllViews=function(){const r=hv.apply(this,arguments);const v=document.getElementById("mwview");if(v){v.style.display="none";v.innerHTML="";}document.body.classList.remove("mwfull");return r;};}
 {const ng=navGo;navGo=function(u){if(u==="#mawhiba"){openMawhiba();return;}return ng.apply(this,arguments);};}
-window.openMawhiba=function(){hideAllViews();const v=mwView();v.style.display="block";scrollTo(0,0);
+window.openMawhiba=function(){hideAllViews();const v=mwView();if(CAL.user&&!CAL.user.t){v.style.display="block";mwOpen(MW_COURSES[0]);return;}v.style.display="block";scrollTo(0,0);
   v.innerHTML=`<div class="card tbar fade"><div><h2>Mawhiba <span class="ar" style="font-family:Tajawal;font-size:.7em;color:var(--muted)">· موهبة</span></h2><div class="cls">Courses of the Mawhiba programme</div></div><div class="arow"><button class="out" id="mwback" style="margin-top:0">← Dashboard</button></div></div>
   <div class="mwgrid">${MW_COURSES.map((c,i)=>`<button type="button" class="mwcard" data-mw="${i}"><span class="mwic">${META.Mawhiba.svg}</span><b>${c.t}</b><span class="mwar">${c.a}</span><small>${c.d}</small><small class="mwar">${c.da}</small><em>Open course →</em></button>`).join("")}</div>`;
   document.getElementById("mwback").onclick=goHome;v.querySelectorAll("[data-mw]").forEach(b=>b.onclick=()=>mwOpen(MW_COURSES[+b.dataset.mw]));};
 function mwOpen(c){const v=mwView();document.body.classList.add("mwfull");
-  v.innerHTML=`<div class="mwframe"><div class="mwbar"><button type="button" class="out" id="mwb2">← Mawhiba</button><b>${c.t} · <span style="font-family:Tajawal">${c.a}</span></b><a class="out" href="${c.u}" target="_blank" rel="noopener">Open in a new tab ↗</a></div><iframe src="${c.u}" title="${c.t}" allow="fullscreen"></iframe></div>`;
-  document.getElementById("mwb2").onclick=()=>{document.body.classList.remove("mwfull");openMawhiba();};}
+  v.innerHTML=`<div class="mwframe"><div class="mwbar"><button type="button" class="out" id="mwb2">${CAL.user&&!CAL.user.t?"← Dashboard":"← Mawhiba"}</button><b>${c.t} · <span style="font-family:Tajawal">${c.a}</span></b><a class="out" href="${c.u}" target="_blank" rel="noopener">Open in a new tab ↗</a></div><iframe src="${c.u}" title="${c.t}" allow="fullscreen"></iframe></div>`;
+  document.getElementById("mwb2").onclick=()=>{document.body.classList.remove("mwfull");if(CAL.user&&!CAL.user.t)goHome();else openMawhiba();};}
 {const rt=renderTiles;renderTiles=function(box,links){if(window.HOSTED&&(box.id==="tiles"||box.id==="stiles")&&Array.isArray(links)&&!links.some(x=>x[1]==="#mawhiba"))links=[...links,["Mawhiba","#mawhiba"]];
   const r=rt.call(this,box,links);box.querySelectorAll('a[href="#mawhiba"]').forEach(a=>{if(a._mw)return;a._mw=1;a.addEventListener("click",e=>{e.preventDefault();e.stopImmediatePropagation();openMawhiba();},true);const g=a.querySelector(".go");if(g)g.textContent="Mawhiba Courses →";});
   try{typeof skPaint==="function"&&skPaint();}catch(_){}return r;};}
