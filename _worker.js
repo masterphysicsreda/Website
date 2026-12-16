@@ -110,6 +110,18 @@ async function api(req, env, path) {
     }
     return out(await state(db, x), 200, { 'set-cookie': await session(db, x.id) });
   }
+  // Science Gate teachers: sign in with their Science Gate session (no second password)
+  if (path === 'sg') {
+    await limit(db, 'sg:' + ip, 60, 15 * 60e3);
+    const t = String(b.token || ''); if (!/^[0-9a-f-]{36}$/i.test(t)) throw new Bad('bad_input');
+    const r = await fetch('https://piziqkrlaopypolsmine.supabase.co/rest/v1/rpc/portal_me', { method: 'POST', headers: { 'content-type': 'application/json', apikey: 'sb_publishable_DJU5fmWheTX_xts6tn3c9g_uAXDljEs' }, body: JSON.stringify({ p_token: t }) });
+    const j = r.ok ? await r.json() : null, p = j?.user;
+    if (!j?.id || !p || !(p.t || p.role === 'admin' || p.role === 'teacher')) throw new Bad('not_allowed', 403);
+    const un = ('sg' + String(j.id).toLowerCase().replace(/[^a-z0-9]/g, '')).slice(0, 30);
+    let x = await db.prepare(`SELECT * FROM users WHERE username=? AND role='teacher'`).bind(un).first();
+    if (!x) { const id = rnd(12); await db.prepare(`INSERT INTO users VALUES(?,'teacher',?,?,'','','','',?)`).bind(id, un, String(p.n || 'Teacher').slice(0, 60), Date.now()).run(); x = await db.prepare('SELECT * FROM users WHERE id=?').bind(id).first(); }
+    return out(await state(db, x), 200, { 'set-cookie': await session(db, x.id) });
+  }
   if (path === 'setup') {
     await limit(db, 's:' + ip, 10, 3600e3);
     if (await db.prepare(`SELECT 1 x FROM users WHERE role='teacher'`).first()) throw new Bad('not_allowed', 403);
