@@ -7254,6 +7254,7 @@ const SK_KEY={"Home":"home","Dashboard":"dash","My Courses":"courses","Course":"
 const SK_ORDER=["home","dash","courses","grade","cal","assign","tools","reports","assess","progress","admin"];
 /* theme list: [key, English, Arabic, font for headings, font for text, Google font families, icon colours, preview background] */
 const SKINS=[
+ ["campus","Classroom","الفصل الدراسي","'Figtree'","'Figtree'","Figtree:wght@400;500;600;700&family=Cairo:wght@400;600;700",null,"linear-gradient(90deg,#13294b 0 22%,#dbe9f6 22% 100%)"],
  ["classic","Classic","كلاسيكي",null,null,null,null,"linear-gradient(160deg,#04170f,#0f4e5c)"],
  ["cartoon","Cartoon","كرتوني","'Baloo 2','Baloo Bhaijaan 2'","'Baloo 2','Baloo Bhaijaan 2'","Baloo+2:wght@500;700;800&family=Baloo+Bhaijaan+2:wght@500;700",["#ff6b6b","#ffd93d","#6bcB77","#4d96ff","#c77dff","#ff9f43"],"radial-gradient(circle at 30% 30%,#ffd93d 0 8%,transparent 9%),radial-gradient(circle at 75% 70%,#ff6b6b 0 7%,transparent 8%),#3a2a66"],
  ["space","Space","الفضاء","'Orbitron'","'Exo 2'","Orbitron:wght@600;800&family=Exo+2:wght@400;600;700",["#7df9ff","#c084fc","#f0abfc","#60a5fa","#fde047","#5eead4"],"radial-gradient(circle at 70% 30%,#7c3aed55,transparent 45%),radial-gradient(1px 1px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 60% 70%,#fff,transparent),#050816"],
@@ -7290,14 +7291,76 @@ function skScene(k,light){const e=s=>`url("data:image/svg+xml,${encodeURICompone
   }return null;}
 
 function skLoadFont(fam){if(!fam||document.getElementById("skf-"+fam.length+fam.slice(0,12)))return;const l=document.createElement("link");l.id="skf-"+fam.length+fam.slice(0,12);l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family="+fam+"&display=swap";document.head.appendChild(l);}
+const CAMPUS_CSS=`html[data-skin=campus]{--leaf:#13294b;--mint:#0b5cab;--deep:#13294b;--deep2:#1d3a66;--glass:#ffffff;--ink:#1b1f24;--muted:#5b6673;--amber:#b45309;--nav:#13294b;--line:#d5dde7;--sky:#dbe9f6;--sky2:#c7dcf1}
+html[data-skin=campus] body{background:#f4f6f9!important;color:#1b1f24;font-family:'Figtree',Tajawal,Inter,sans-serif}
+html[data-skin=campus] :is(body,button,input,select,textarea,p,span,b,label,td,th,li,a,small,em,strong,div,.tl,.go,.nvl,.sbtn,.pbtn,.out){font-family:'Figtree',Tajawal,Inter,sans-serif}
+html[data-skin=campus] :is(h1,h2,h3,h4,.mhh1){font-family:'Figtree',Tajawal,Inter,sans-serif!important;letter-spacing:0}
+html[data-skin=campus] :is(.ar,[lang=ar]){font-family:'Cairo',Tajawal,sans-serif}
+html[data-skin=campus] :is(#bg,#h1,#h2,#skinbg){display:none!important}
+/* brand */
+html[data-skin=campus] .brand .icon{width:118px;height:100px;border:0!important;border-radius:0!important;box-shadow:none!important;background:url(/img/sg-logo-sm.png) center/contain no-repeat!important}
+html[data-skin=campus] .brand .icon>*{display:none!important}
+html[data-skin=campus] .brand h1{color:#13294b!important;font-weight:700}
+html[data-skin=campus] .brand h1 :is(span,em,b){color:#0b5cab!important}
+html[data-skin=campus] .brand :is(p,div,small){color:#5b6673}
+/* side navigation: navy rail, white icons and labels */
+html[data-skin=campus] #sidenav{background:#13294b!important;backdrop-filter:none;border:0!important;padding:0;width:104px;gap:0;box-shadow:2px 0 8px rgba(19,41,75,.18)}
+html[data-skin=campus] #sidenav .nv{width:100%;border-radius:0;padding:14px 4px 12px;color:#fff;gap:6px}
+html[data-skin=campus] #sidenav .nvi{background:none!important;border:0!important;color:#fff!important;width:30px;height:30px}
+html[data-skin=campus] #sidenav .nvi svg{width:28px;height:28px;stroke-width:1.6}
+html[data-skin=campus] #sidenav .nvl{color:#fff;font-size:12.5px;font-weight:500;white-space:normal}
+html[data-skin=campus] #sidenav .nv:hover{background:#1f3c6b}
+html[data-skin=campus] #sidenav .nv:is([aria-current],.on,.active,[aria-pressed=true]){background:#fff!important}
+html[data-skin=campus] #sidenav .nv:is([aria-current],.on,.active,[aria-pressed=true]) :is(.nvi,.nvl){color:#13294b!important}
+html[data-skin=campus] #sidenav .nv:is([aria-current],.on,.active,[aria-pressed=true]) .nvl{text-decoration:underline}
+@media(min-width:761px){html[data-skin=campus] body.withnav .wrap{padding-left:118px}}
+@media(max-width:760px){html[data-skin=campus] #sidenav{width:auto;height:76px;flex-direction:row}html[data-skin=campus] #sidenav .nv{width:84px;padding:8px 2px}html[data-skin=campus] #sidenav .nvl{font-size:11px;white-space:nowrap}}
+/* cards, panels and tiles */
+html[data-skin=campus] :is(.card,.panel,.tbar){background:#fff!important;backdrop-filter:none;border:1px solid #d5dde7!important;border-radius:8px!important;box-shadow:0 1px 3px rgba(19,41,75,.08)!important;color:#1b1f24}
+html[data-skin=campus] .tbar h2{color:#1b1f24;font-weight:400;font-size:30px}
+html[data-skin=campus] .tile{background:#dbe9f6!important;border:1px solid #c7dcf1!important;border-radius:8px!important;box-shadow:none!important;color:#1b1f24}
+html[data-skin=campus] .tile::before,html[data-skin=campus] .tile::after{display:none!important}
+html[data-skin=campus] .tile:hover{background:#c7dcf1!important;transform:none;box-shadow:0 2px 8px rgba(19,41,75,.15)!important}
+html[data-skin=campus] .tile .ti{background:#fff!important;border:1px solid #c7dcf1!important;color:#13294b!important;border-radius:50%}
+html[data-skin=campus] .tile .tl{color:#13294b;font-weight:600}
+html[data-skin=campus] .tile .ta{color:#3d4b5c}
+html[data-skin=campus] .tile .go{color:#0b5cab!important;font-weight:600}
+/* buttons */
+html[data-skin=campus] :is(button.out,.out,.sbtn){background:#fff!important;color:#13294b!important;border:1px solid #13294b!important;border-radius:6px!important;font-weight:500}
+html[data-skin=campus] :is(button.out,.out,.sbtn):hover{background:#eef4fb!important}
+html[data-skin=campus] :is(.sbtn.on,.sbtn[aria-pressed=true]){background:#13294b!important;color:#fff!important}
+html[data-skin=campus] :is(button.main,.pbtn){background:#13294b!important;color:#fff!important;border-radius:6px!important;box-shadow:none!important}
+html[data-skin=campus] :is(button.main,.pbtn):hover{background:#1f3c6b!important}
+html[data-skin=campus] a{color:#0b5cab}
+html[data-skin=campus] :is(input,select,textarea){border-radius:6px}
+/* top-right theme switch and back/home buttons */
+html[data-skin=campus] #themesw{background:#fff!important;border:1px solid #d5dde7!important;box-shadow:0 1px 4px rgba(19,41,75,.12)!important}
+html[data-skin=campus] #skinbtn{color:#13294b!important}
+html[data-skin=campus] #navhist{background:#fff!important;border:1px solid #d5dde7!important;box-shadow:0 1px 4px rgba(19,41,75,.12)!important}
+html[data-skin=campus] #navhist button{color:#13294b}
+html[data-skin=campus] #navhist :is(.home,[data-h=home],button:nth-child(2)){background:#13294b!important;color:#fff!important}
+/* Mawhiba course frame */
+html[data-skin=campus] .mawhfr{border-color:#d5dde7!important;border-radius:8px!important}
+html[data-skin=campus] .crshero{border-left:6px solid #13294b!important}
+html[data-skin=campus] footer{color:#5b6673}
+html[data-skin=campus] #sidenav .nv{box-shadow:none!important}
+html[data-skin=campus] .actabs button[aria-selected=true]{background:#13294b!important;color:#fff!important}
+html[data-skin=campus] .actabs{background:#eef3f9!important;border-color:#d5dde7!important}
+html[data-skin=campus] .field{border-color:#c3ccd8!important;background:#fff!important}
+html[data-skin=campus] .field svg{color:#13294b!important;stroke:#13294b}
+html[data-skin=campus] :is(.hint,.acrule){color:#5b6673!important}
+html[data-skin=campus] :is(.aclink,.hint b){color:#0b5cab!important}
+html[data-skin=campus] label{color:#3d4b5c}
+
+`;
 function skStyle(){const k=SKIN,S=skGet(k),light=document.documentElement.getAttribute("data-theme")==="light";let st=$("skstyle");if(!st){st=document.createElement("style");st.id="skstyle";st.setAttribute("data-own","");document.head.appendChild(st);}
-  if(k==="classic"){st.textContent="";return;}const sc=skScene(k,light)||{},H=S[3]+",Tajawal,Inter,sans-serif",B=S[4]+",Tajawal,Inter,sans-serif";
+  if(k==="classic"){st.textContent="";return;}if(k==="campus"){st.textContent=CAMPUS_CSS;return;}const sc=skScene(k,light)||{},H=S[3]+",Tajawal,Inter,sans-serif",B=S[4]+",Tajawal,Inter,sans-serif";
   st.textContent=`html[data-skin=${k}] body{background:${sc.bg}!important;font-family:${B}}
   #skinbg{background-image:${[sc.scene,sc.tile].filter(x=>x&&x!=="none").join(",")||"none"};background-repeat:${[sc.scene?"no-repeat":"",sc.tile&&sc.tile!=="none"?"repeat":""].filter(Boolean).join(",")};background-size:${[sc.scene?"cover":"",sc.tile&&sc.tile!=="none"?"auto":""].filter(Boolean).join(",")};background-position:${[sc.scene?"center bottom":"",sc.tile&&sc.tile!=="none"?"0 0":""].filter(Boolean).join(",")}}
   html[data-skin=${k}] :is(body,button,input,select,textarea,p,span,b,label,td,th,li,a,small,em,strong,div,.tl,.go,.nvl,.sbtn){font-family:${B}}
   html[data-skin=${k}] :is(h1,h2,h3,h4,.tl,.brand h1,.mhh1){font-family:${H}!important;letter-spacing:${k==="space"||k==="robot"?".02em":"0"}}`;}
-function skApply(k,save){if(!SKINS.some(s=>s[0]===k))k="classic";SKIN=k;const S=skGet(k);document.documentElement.setAttribute("data-skin",k);if(S[5])skLoadFont(S[5]);
-  if(save)try{localStorage.setItem("sg_skin",k);}catch(_){}
+function skApply(k,save){if(!SKINS.some(s=>s[0]===k))k="campus";SKIN=k;if(k==="campus"&&document.documentElement.getAttribute("data-theme")!=="light"&&typeof applyTheme==="function")try{applyTheme("light");}catch(_){}const S=skGet(k);document.documentElement.setAttribute("data-skin",k);if(S[5])skLoadFont(S[5]);
+  if(save)try{localStorage.setItem("sg_skin_v2",k);}catch(_){}
   let bg=$("skinbg");if(!bg){bg=document.createElement("div");bg.id="skinbg";bg.setAttribute("data-own","");bg.setAttribute("aria-hidden","true");($("bg")||document.body.firstChild).after(bg);}
   skStyle();skPaint();document.querySelectorAll("#skinpop [data-sk]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.sk===k));
   document.querySelectorAll("#arep,#srep").forEach(h=>h._draw&&h.offsetParent&&h._draw());}
@@ -7412,7 +7475,7 @@ html[data-skin=robot] .ti{border-radius:4px;clip-path:polygon(8px 0,100% 0,100% 
 html[data-skin=robot] .tile .go{font-family:'Share Tech Mono',monospace!important}html[data-skin=robot] .brand .icon{background:linear-gradient(145deg,#00e5ff,#0b3b4a);border-radius:6px}
 html[data-skin=robot] .brand h1 span{color:#00e5ff}html[data-skin=robot][data-theme=light] .brand h1 span{color:#0284c7}
 </style>`);
-{let k=null;try{k=localStorage.getItem("sg_skin");}catch(_){}skApply(k||"classic");}
+{let k=null;try{k=localStorage.getItem("sg_skin_v2");}catch(_){}skApply(k||"campus");}
 
 /* ===== My Competitions (مسابقاتي): teachers build a game from lesson questions, pick a theme and settings, then host it
    live (teacher-paced) or let students play at their own pace. Students pick a character; after each question the
@@ -7954,7 +8017,7 @@ function applyTheme(m){const d=m==="auto"?(matchMedia("(prefers-color-scheme: li
   document.querySelectorAll("#arep,#srep").forEach(h=>h._draw&&h.offsetParent&&h._draw());}
 document.querySelectorAll("#themesw button[data-m]").forEach(b=>b.onclick=()=>applyTheme(b.dataset.m));
 matchMedia("(prefers-color-scheme: light)").addEventListener("change",()=>{if((document.documentElement.getAttribute("data-theme-mode")||"dark")==="auto")applyTheme("auto");});
-applyTheme(document.documentElement.getAttribute("data-theme-mode")||"dark");
+applyTheme(document.documentElement.getAttribute("data-theme-mode")||"dark");try{if(typeof SKIN!=="undefined"&&SKIN==="campus"&&document.documentElement.getAttribute("data-theme")!=="light")applyTheme("light");}catch(_){}
 
 
 
