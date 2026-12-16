@@ -1726,11 +1726,12 @@ function curriculumPage(key){
 }
 
 /* ===== Mawhiba as a course (teachers and admin), same place as Biology ===== */
-const MAWH_TABS=[["lessons","Lessons & curriculum","الدروس والمنهج","/mawhiba/#thinking","Browse every unit and lesson exactly as students see it: Explain parts, formative checks, CER with rubric feedback, labs, simulations and games."],
- ["reports","Live student reports","تقارير الطلاب المباشرة","/mawhiba/#instructor","Answers, check scores, CER levels and game results arrive every few seconds. Mark and comment; students see your feedback straight away."],
- ["classes","Classes, groups & courses","الشعب والمجموعات والمقررات","/mawhiba/#instructor","Add sections and groups, move students, add new courses and lessons, and edit the curriculum."],
+const MAWH_TABS=[["lessons","Lessons & curriculum","الدروس والمنهج","/mawhiba/?sg=1#thinking","Browse every unit and lesson exactly as students see it: Explain parts, formative checks, CER with rubric feedback, labs, simulations and games."],
+ ["reports","Live student reports","تقارير الطلاب المباشرة","/mawhiba/?sg=1#instructor","Answers, check scores, CER levels and game results arrive every few seconds. Mark and comment; students see your feedback straight away."],
+ ["classes","Classes, groups & courses","الشعب والمجموعات والمقررات","/mawhiba/?sg=1&v=acc#instructor","Add sections and groups, move students, add new courses and lessons, and edit the curriculum."],
  ["student","Student front (preview)","واجهة الطالب","/mawhiba/#student","What a Mawhiba student sees when they choose their class and name."]];
-let MAWH_TAB="lessons",MAWH_OK=0;
+let MAWH_TAB="lessons",MAWH_OK=0,MAWH_V="";
+function mawhGo(v){MAWH_TAB="reports";MAWH_V=v;openCourses("mawh");}
 async function mawhSSO(){if(MAWH_OK&&Date.now()-MAWH_OK<20*60e3)return true;try{const r=await fetch("/mawhiba/api/sg",{method:"POST",headers:{"content-type":"application/json"},credentials:"same-origin",body:JSON.stringify({token:HS.token})});if(r.ok){MAWH_OK=Date.now();return true;}}catch(_){}return false;}
 function mawhCourse(){const C=COURSES.mawh,T=MAWH_TABS.find(t=>t[0]===MAWH_TAB);
   return `<div class="panel crshero" style="--c:${C.c}"><span class="ti big">${ICO.mawh}</span><div style="flex:1;min-width:0"><h3>Mawhiba · موهبة</h3><p class="psub">Advanced Science (Grades 4–9), Olympiad Biology and Research · Teacher view</p></div><a class="pbtn" href="${T[3]}" target="_blank" rel="noopener" style="text-decoration:none">Open full screen ↗</a></div>
@@ -1739,7 +1740,7 @@ function mawhCourse(){const C=COURSES.mawh,T=MAWH_TABS.find(t=>t[0]===MAWH_TAB);
 async function mawhWire(body){body.querySelectorAll("[data-mt]").forEach(b=>b.onclick=()=>{MAWH_TAB=b.dataset.mt;openCourses("mawh");});
   const T=MAWH_TABS.find(t=>t[0]===MAWH_TAB),box=$("mawhfr");
   if(MAWH_TAB!=="student"&&!(await mawhSSO())){box.innerHTML=`<p class="psub" style="padding:30px;text-align:center">Could not sign you in to Mawhiba. Sign out and sign in again, then try once more.</p>`;return;}
-  box.innerHTML=`<iframe src="${T[3]}" title="Mawhiba · ${T[1]}" allow="fullscreen"></iframe>`;}
+  const src=MAWH_TAB==="reports"&&MAWH_V?`/mawhiba/?sg=1&v=${MAWH_V}#instructor`:T[3];MAWH_V="";box.innerHTML=`<iframe src="${src}" title="Mawhiba · ${T[1]}" allow="fullscreen"></iframe>`;}
 document.head.insertAdjacentHTML("beforeend",`<style>.mawhfr{margin-top:12px;border-radius:16px;overflow:hidden;border:1px solid rgba(197,140,255,.35);background:#fafafa}.mawhfr iframe{display:block;width:100%;height:78vh;min-height:620px;border:0}.mawhseg{flex-wrap:wrap}</style>`);
 function closeCourses(){
   const C=CRS.cur?COURSES[CRS.cur]:null;
@@ -6508,6 +6509,16 @@ const NAVMENUS={
   "#admin":()=>typeof ADM_TABS==="function"&&window.HOSTED?{h:[isAdmin()?"Admin Panel":"Manage Content",isAdmin()?"لوحة الإدارة":"إدارة المحتوى"],
     rows:ADM_TABS().map(([k,n,a])=>({t:n.replace(/^\S+\s/,""),a,ic:NM_ADM[k]||"•",c:"#ff8a65",on:$("adminview")?.style.display==="block"&&ADM.tab===k,go:()=>{ADM.tab=k;openAdmin();}}))}:null
 };
+/* Mawhiba inside the main side icons (teachers and admin) */
+{const MW=(t,a,v)=>({t:"Mawhiba · "+t,a:"موهبة · "+a,ic:ICO.mawh,c:"#c58cff",go:()=>mawhGo(v)});
+ const add=(k,row,base)=>{const o=NAVMENUS[k];NAVMENUS[k]=()=>{let D=null;try{D=o?o():null;}catch(_){}if(!CRS.user||!CRS.user.t||(typeof nmLim==="function"&&nmLim("mawh")))return D;D=D||base();return {...D,rows:[...D.rows,row]};};};
+ add("#gbhub",MW("Gradebook","سجل الدرجات","one"),()=>({h:["Gradebook","سجل الدرجات"],rows:[]}));
+ add("#calendar",MW("Calendar & weekly plan","التقويم والخطة","cal"),()=>({h:["Calendar","التقويم"],rows:[{t:"Calendar",a:"التقويم",ic:"📅",c:"#7fc8ff",go:()=>navGo("#calendar")}]}));
+ add("#ashub",MW("Tasks & assignments","المهام والواجبات","news"),()=>({h:["Assignments","الواجبات"],rows:[]}));
+ add("#roster",MW("Classes & students","الشعب والطلاب","acc"),()=>({h:["My Tools","أدواتي"],rows:[]}));
+ add("#analytics",MW("Live student reports","تقارير الطلاب","all"),()=>({h:["Reports","التقارير"],rows:[]}));
+ add("#tests",MW("Assessments","الاختبارات","quiz"),()=>({h:["Assessments","التقييمات"],rows:[]}));
+ add("#ashub",MW("Class wall & notes","الجدار والملاحظات","wall"),()=>({h:["Assignments","الواجبات"],rows:[]}));}
 function navMenuOpen(btn,key){const P=NAVMENUS[key];let D=null;try{D=P&&P();}catch(_){}if(!D||!D.rows.length||(D.rows.length<2&&!D.all)){navMenuHide(0);return;}
   let m=$("navcrs");if(!m){m=document.createElement("div");m.id="navcrs";m.setAttribute("role","menu");document.body.appendChild(m);
     m.addEventListener("mouseenter",()=>clearTimeout(navMenuOpen._t));m.addEventListener("mouseleave",()=>navMenuHide());m.addEventListener("keydown",e=>{if(e.key==="Escape"){navMenuHide(0);m._btn?.focus();}});}
