@@ -6993,7 +6993,7 @@ const acField=(id,label,ar,icon,type,ph,extra="")=>`<label for="${id}"><span>${l
 function acDraw(){const f=$("f");if(!f)return;const M=AC.mode;
   const tabs=`<div class="actabs" role="tablist"><button type="button" role="tab" data-am="login" aria-selected="${M==="login"}">Log in · دخول</button><button type="button" role="tab" data-am="reg" aria-selected="${M==="reg"}">Create account · حساب جديد</button></div>`;
   let body="";
-  if(M==="login")body=acField("acem","Email","البريد الإلكتروني",ACI.mail,"email","name@example.com",'autocomplete="username" maxlength="120"')+`<div style="height:12px"></div>`+acField("acpw","Password","كلمة المرور",ACI.lock,"password","Your password",'autocomplete="current-password" maxlength="64"')
+  if(M==="login")body=acField("acem","Email or username","البريد أو اسم المستخدم",ACI.mail,"text","name@example.com",'autocomplete="username" maxlength="120" autocapitalize="off"')+`<div style="height:12px"></div>`+acField("acpw","Password","كلمة المرور",ACI.lock,"password","Your password",'autocomplete="current-password" maxlength="64"')
     +`<button class="main" id="btn" type="submit"><span class="spin" id="spin"></span><span id="bt">Log in · دخول</span></button><div class="err" id="err" role="alert"></div>
       <div class="hint">New student? Choose <b>Create account</b>. Forgot your password? Ask your teacher for a new one.</div><button type="button" class="aclink" data-am="staff">Teacher first-time sign-in with ID &amp; PIN</button>`;
   else if(M==="reg")body=`<div class="acrow2"><div>${acField("acfn","First name","الاسم الأول",ACI.user,"text","e.g. Ahmed",'autocomplete="given-name" maxlength="40"')}</div><div>${acField("acln","Last name","اسم العائلة",ACI.user,"text","e.g. Alsaleh",'autocomplete="family-name" maxlength="40"')}</div></div>
@@ -7014,7 +7014,7 @@ function acDraw(){const f=$("f");if(!f)return;const M=AC.mode;
   const first=f.querySelector("input");if(first&&document.activeElement?.tagName!=="INPUT")setTimeout(()=>first.focus({preventScroll:true}),50);}
 
 async function acSubmit(e){e.preventDefault();e.stopImmediatePropagation();const err=$("err"),btn=$("btn"),M=AC.mode,busy=on=>{btn.disabled=on;$("spin").style.display=on?"block":"none";};err.className="err";
-  if(M==="login"){const em=$("acem").value.trim(),pw=$("acpw").value;if(!AC_RX.email.test(em)){err.textContent="Enter your email address · أدخل بريدك الإلكتروني";return;}if(!pw){err.textContent="Enter your password · أدخل كلمة المرور";return;}
+  if(M==="login"){const em=$("acem").value.trim(),pw=$("acpw").value;if(!AC_RX.email.test(em)&&!/^\d{10}$/.test(em)){err.textContent="Enter your email or username · أدخل البريد أو اسم المستخدم";return;}if(!pw){err.textContent="Enter your password · أدخل كلمة المرور";return;}
     busy(true);let r;try{r=await hrpc("portal_login_email",{p_email:em,p_password:pw});}catch(_){busy(false);err.textContent="Can't reach the server. Check your internet and try again · تعذر الاتصال";return;}
     if(r.error){busy(false);err.textContent={bad_login:"Wrong email or password · البريد أو كلمة المرور غير صحيحة",pending:"Your account is waiting for your teacher's approval · حسابك بانتظار موافقة المعلم",locked:"Too many wrong tries. Try again in 10 minutes · حاول بعد 10 دقائق",no_password:"This account has no password yet. Teachers: use the ID & PIN sign-in below · لا توجد كلمة مرور بعد"}[r.error]||"Could not log in.";return;}
     await acEnter(r);busy(false);return;}
