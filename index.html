@@ -1645,6 +1645,7 @@ const ICO={
  chem:SV('<path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/><circle cx="10.5" cy="17.7" r=".7"/><circle cx="13.5" cy="17" r=".7"/>'),
  phys:SV('<circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/>'),
  sci:SV('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8" stroke-dasharray="2 3"/>'),
+ mawh:SV('<path d="M12 2.8l2.3 4.7 5.2.8-3.8 3.6.9 5.1L12 14.6 7.4 17l.9-5.1-3.8-3.6 5.2-.8z"/><path d="M8 20.5h8M12 17v3.5"/>'),
  saat:SV('<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/>')
 };
 const COURSES={
@@ -1652,14 +1653,15 @@ const COURSES={
  sci8:{t:"Science · Grade 8",ta:"العلوم · الصف الثامن",c:"#f2994a",ico:"sci",grades:["Grade 8"]},
  chem:{t:"Chemistry",ta:"الكيمياء",c:"#c6a6ff",ico:"chem"},
  phys:{t:"Physics",ta:"الفيزياء",c:"#7fb2ff",ico:"phys"},
+ mawh:{t:"Mawhiba",ta:"موهبة",c:"#c58cff",ico:"mawh",staff:1},
  saat:{t:"SAAT",ta:"التحصيلي",c:"#ffcf6b",ico:"saat",hub:["saat-bio","saat-phys","saat-chem"],sub:"Achievement Test preparation"},
  "saat-bio":{t:"SAAT Biology",ta:"تحصيلي أحياء",c:"#46c48a",ico:"bio",parent:"saat"},
  "saat-phys":{t:"SAAT Physics",ta:"تحصيلي فيزياء",c:"#7fb2ff",ico:"phys",parent:"saat"},
  "saat-chem":{t:"SAAT Chemistry",ta:"تحصيلي كيمياء",c:"#c6a6ff",ico:"chem",parent:"saat"}
 };
-const TOP=["sci8","bio","chem","phys","saat"];
+const TOP=["sci8","bio","chem","phys","mawh","saat"];
 let CRS={user:null,mhcourse:null,cur:null,grade:null};
-function crsVisible(k){const u=CRS.user;if(!u||u.t)return true;const g8=u.g==="Grade 8";if(k==="sci8")return g8;if(g8)return false;return true;}
+function crsVisible(k){const u=CRS.user;if(!u||u.t)return true;if(COURSES[k]?.staff)return false;const g8=u.g==="Grade 8";if(k==="sci8")return g8;if(g8)return false;return true;}
 const canSAAT=()=>!!CRS.user&&(CRS.user.t||(CRS.user.g==="Grade 12"&&(typeof SITE==="undefined"||SITE.saat!==false)));
 
 function courseTile(k){const C=COURSES[k];
@@ -1684,6 +1686,8 @@ function openCourses(key){
     body.innerHTML=`<div class="tiles ctiles">${TOP.filter(k=>(k!=="saat"||canSAAT())&&crsVisible(k)).map(courseTile).join("")}</div>`;
   }else if(C.hub){
     body.innerHTML=`<div class="panel crshero" style="--c:${C.c}"><span class="ti big">${ICO[C.ico]}</span><div><h3>${C.t} · ${C.ta}</h3><p class="psub">${C.sub} · choose a subject</p></div></div><div class="tiles ctiles">${C.hub.map(courseTile).join("")}</div>`;
+  }else if(key==="mawh"){
+    body.innerHTML=mawhCourse();mawhWire(body);
   }else if(key==="bio"||key==="sci8"){
     if(BIOX.prog!==key){BIOX.prog=key;BIOX.node=null;BIOX.brTab=null;}openBio(null);return;
   }else{
@@ -1720,6 +1724,23 @@ function curriculumPage(key){
   }
   return `<div class="panel crshero" style="--c:${C.c}"><span class="ti big">${ICO[C.ico]}</span><div style="flex:1;min-width:0"><h3>${C.t} · ${C.ta}</h3><p class="psub">${C.parent?"SAAT · Achievement Test preparation":(u.t?"Teacher view":esc(u.g))}</p></div>${extra}</div>${mods}`;
 }
+
+/* ===== Mawhiba as a course (teachers and admin), same place as Biology ===== */
+const MAWH_TABS=[["lessons","Lessons & curriculum","الدروس والمنهج","/mawhiba/#thinking","Browse every unit and lesson exactly as students see it: Explain parts, formative checks, CER with rubric feedback, labs, simulations and games."],
+ ["reports","Live student reports","تقارير الطلاب المباشرة","/mawhiba/#instructor","Answers, check scores, CER levels and game results arrive every few seconds. Mark and comment; students see your feedback straight away."],
+ ["classes","Classes, groups & courses","الشعب والمجموعات والمقررات","/mawhiba/#instructor","Add sections and groups, move students, add new courses and lessons, and edit the curriculum."],
+ ["student","Student front (preview)","واجهة الطالب","/mawhiba/#student","What a Mawhiba student sees when they choose their class and name."]];
+let MAWH_TAB="lessons",MAWH_OK=0;
+async function mawhSSO(){if(MAWH_OK&&Date.now()-MAWH_OK<20*60e3)return true;try{const r=await fetch("/mawhiba/api/sg",{method:"POST",headers:{"content-type":"application/json"},credentials:"same-origin",body:JSON.stringify({token:HS.token})});if(r.ok){MAWH_OK=Date.now();return true;}}catch(_){}return false;}
+function mawhCourse(){const C=COURSES.mawh,T=MAWH_TABS.find(t=>t[0]===MAWH_TAB);
+  return `<div class="panel crshero" style="--c:${C.c}"><span class="ti big">${ICO.mawh}</span><div style="flex:1;min-width:0"><h3>Mawhiba · موهبة</h3><p class="psub">Advanced Science (Grades 4–9), Olympiad Biology and Research · Teacher view</p></div><a class="pbtn" href="${T[3]}" target="_blank" rel="noopener" style="text-decoration:none">Open full screen ↗</a></div>
+  <div class="panel"><div class="seg mawhseg">${MAWH_TABS.map(t=>`<button class="sbtn${t[0]===MAWH_TAB?" on":""}" data-mt="${t[0]}">${t[1]} <span style="font-family:Tajawal;opacity:.75">· ${t[2]}</span></button>`).join("")}</div><p class="psub" style="margin-top:8px">${T[4]}</p>
+  <div class="mawhfr" id="mawhfr"><p class="psub" style="padding:30px;text-align:center">Opening Mawhiba…</p></div></div>`;}
+async function mawhWire(body){body.querySelectorAll("[data-mt]").forEach(b=>b.onclick=()=>{MAWH_TAB=b.dataset.mt;openCourses("mawh");});
+  const T=MAWH_TABS.find(t=>t[0]===MAWH_TAB),box=$("mawhfr");
+  if(MAWH_TAB!=="student"&&!(await mawhSSO())){box.innerHTML=`<p class="psub" style="padding:30px;text-align:center">Could not sign you in to Mawhiba. Sign out and sign in again, then try once more.</p>`;return;}
+  box.innerHTML=`<iframe src="${T[3]}" title="Mawhiba · ${T[1]}" allow="fullscreen"></iframe>`;}
+document.head.insertAdjacentHTML("beforeend",`<style>.mawhfr{margin-top:12px;border-radius:16px;overflow:hidden;border:1px solid rgba(197,140,255,.35);background:#fafafa}.mawhfr iframe{display:block;width:100%;height:78vh;min-height:620px;border:0}.mawhseg{flex-wrap:wrap}</style>`);
 function closeCourses(){
   const C=CRS.cur?COURSES[CRS.cur]:null;
   if((CRS.cur==="bio"||CRS.cur==="sci8")&&BIOX.node){openBio(BIOX.parent[BIOX.node]||null);return;}
@@ -1759,7 +1780,7 @@ function openProgress(key){
   if(key==="bio"){hub.innerHTML="";hub.style.display="none";renderStudentProgress(PROG_ST);}
   else{
     $("progwrap").style.display="none";hub.style.display="block";
-    if(!C)hub.innerHTML=`<div class="tiles ctiles">${TOP.filter(k=>k!=="saat"||canSAAT()).map(progTile).join("")}</div>`;
+    if(!C)hub.innerHTML=`<div class="tiles ctiles">${TOP.filter(k=>(k!=="saat"||canSAAT())&&!COURSES[k].staff).map(progTile).join("")}</div>`;
     else if(C.hub)hub.innerHTML=`<div class="panel crshero" style="--c:${C.c}"><span class="ti big">${ICO[C.ico]}</span><div><h3>${C.t} · ${C.ta}</h3><p class="psub">${C.sub} · choose a subject</p></div></div><div class="tiles ctiles">${C.hub.map(progTile).join("")}</div>`;
     else hub.innerHTML=`<div class="panel empty"><div class="ei" style="--c:${C.c}">${ICO[C.ico]}</div><h3 style="justify-content:center">No marks yet</h3><p class="ar" style="font-family:Tajawal;font-size:17px;color:var(--muted);margin-top:4px">لا توجد درجات بعد</p><p class="psub" style="margin-top:10px">Your progress in ${C.t} will appear here once your teacher adds the curriculum and marks.</p><div class="eva" style="justify-content:center;margin-top:16px"><button class="sbtn" data-crs="${key}">Open ${C.t} curriculum →</button></div></div>`;
   }
@@ -6658,7 +6679,7 @@ function admBadge(F){const t=$("admtile");if(!t)return;let b=t.querySelector(".a
   if(!b){b=document.createElement("span");b.className="admbadge";t.appendChild(b);}b.textContent=`⚠ ${n} to check`;b.title="Self-check found issues · open the Admin Panel → Overview";}
 /* roster */
 async function admRoster(){const B=$("admbody");B.innerHTML='<p class="psub">Loading…</p>';try{ADM.users=await admApi("admin_users");}catch(e){B.innerHTML=`<p class="psub">Could not load: ${esc(e.message)}</p>`;return;}admRosterDraw();}
-function admCourseKeys(){return [...new Set(["sci8","bio","chem","phys","saat",...admCourses().map(c=>c.data?.key).filter(Boolean)])];}
+function admCourseKeys(){return [...new Set(["sci8","bio","chem","phys","mawh","saat",...admCourses().map(c=>c.data?.key).filter(Boolean)])];}
 function admRosterDraw(){const B=$("admbody"),U=ADM.users||[],q=ADM.q.toLowerCase();
   const grades=[...new Set([...admGrades(),...U.filter(u=>u.role==="student").map(u=>u.g)])].filter(Boolean);
   const L=U.filter(u=>(!ADM.fr||u.role===ADM.fr)&&(!ADM.fg||u.g===ADM.fg||(u.cls||[]).includes(ADM.fg))&&(!q||u.n.toLowerCase().includes(q)||u.id.includes(q)));
@@ -7959,7 +7980,7 @@ function mwView(){let v=document.getElementById("mwview");if(v)return v;v=docume
 VIEWS.mwview="#mawhiba";
 {const hv=hideAllViews;hideAllViews=function(){const r=hv.apply(this,arguments);const v=document.getElementById("mwview");if(v){v.style.display="none";v.innerHTML="";}document.body.classList.remove("mwfull");return r;};}
 {const ng=navGo;navGo=function(u){if(u==="#mawhiba"){openMawhiba();return;}return ng.apply(this,arguments);};}
-window.openMawhiba=function(){hideAllViews();const v=mwView();if(CAL.user&&!CAL.user.t){v.style.display="block";mwOpen(MW_COURSES[0]);return;}v.style.display="block";scrollTo(0,0);
+window.openMawhiba=function(){if(CAL.user&&CAL.user.t&&typeof openCourses==="function"){hideAllViews();openCourses("mawh");return;}hideAllViews();const v=mwView();if(CAL.user&&!CAL.user.t){v.style.display="block";mwOpen(MW_COURSES[0]);return;}v.style.display="block";scrollTo(0,0);
   v.innerHTML=`<div class="card tbar fade"><div><h2>Mawhiba <span class="ar" style="font-family:Tajawal;font-size:.7em;color:var(--muted)">· موهبة</span></h2><div class="cls">Courses of the Mawhiba programme</div></div><div class="arow"><button class="out" id="mwback" style="margin-top:0">← Dashboard</button></div></div>
   <div class="mwgrid">${MW_COURSES.filter(c=>!c.sso||(CAL.user&&CAL.user.t)).map((c,i)=>`<button type="button" class="mwcard" data-mw="${MW_COURSES.indexOf(c)}"><span class="mwic">${META.Mawhiba.svg}</span><b>${c.t}</b><span class="mwar">${c.a}</span><small>${c.d}</small><small class="mwar">${c.da}</small><em>Open course →</em></button>`).join("")}</div>`;
   document.getElementById("mwback").onclick=goHome;v.querySelectorAll("[data-mw]").forEach(b=>b.onclick=()=>mwOpen(MW_COURSES[+b.dataset.mw]));};
@@ -7967,7 +7988,7 @@ async function mwOpen(c){if(c.sso){try{const r=await fetch("/mawhiba/api/sg",{me
   const v=mwView();document.body.classList.add("mwfull");
   v.innerHTML=`<div class="mwframe"><div class="mwbar"><button type="button" class="out" id="mwb2">${CAL.user&&!CAL.user.t?"← Dashboard":"← Mawhiba"}</button><b>${c.t} · <span style="font-family:Tajawal">${c.a}</span></b><a class="out" href="${c.u}" target="_blank" rel="noopener">Open in a new tab ↗</a></div><iframe src="${c.u}" title="${c.t}" allow="fullscreen"></iframe></div>`;
   document.getElementById("mwb2").onclick=()=>{document.body.classList.remove("mwfull");if(CAL.user&&!CAL.user.t)goHome();else openMawhiba();};}
-{const rt=renderTiles;renderTiles=function(box,links){if(window.HOSTED&&(box.id==="tiles"||box.id==="stiles")&&Array.isArray(links)&&!links.some(x=>x[1]==="#mawhiba"))links=[...links,["Mawhiba","#mawhiba"]];
+{const rt=renderTiles;renderTiles=function(box,links){if(window.HOSTED&&box.id==="stiles"&&Array.isArray(links)&&!links.some(x=>x[1]==="#mawhiba"))links=[...links,["Mawhiba","#mawhiba"]];
   const r=rt.call(this,box,links);box.querySelectorAll('a[href="#mawhiba"]').forEach(a=>{if(a._mw)return;a._mw=1;a.addEventListener("click",e=>{e.preventDefault();e.stopImmediatePropagation();openMawhiba();},true);const g=a.querySelector(".go");if(g)g.textContent="Mawhiba Courses →";});
   try{typeof skPaint==="function"&&skPaint();}catch(_){}return r;};}
 try{if(window.HOSTED&&CAL.user){const box=document.getElementById(CAL.user.t?"tiles":"stiles");if(box&&!box.querySelector('a[href="#mawhiba"]')&&typeof buildNav==="function"){}}}catch(_){}
