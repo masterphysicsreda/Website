@@ -197,7 +197,7 @@ export default {
     }
     const a = await env.ASSETS.fetch(req), r = new Response(a.body, a);
     r.headers.set('x-frame-options', 'SAMEORIGIN'); r.headers.set('x-content-type-options', 'nosniff'); r.headers.set('referrer-policy', 'strict-origin-when-cross-origin');
-    r.headers.set('content-security-policy', "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'self'");
+    r.headers.set('content-security-policy', "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src 'self' https://phet.colorado.edu; frame-ancestors 'self'; base-uri 'none'; form-action 'self'");
     return r;
   }
 };

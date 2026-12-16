@@ -1,0 +1,1893 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thermal insulation activity: keeping hot and cold drinks</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&amp;family=Tajawal:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    /* Fonts and a learning background inspired by the classroom board and the science lab */
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: #f8f5ef;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+
+    .chalkboard-panel {
+      background: linear-gradient(145deg, #1f4d3a 0%, #163a2b 100%);
+      border: 6px solid #a16236;
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.35), 0 10px 24px rgba(15, 23, 42, 0.14);
+    }
+
+    .chalk-text {
+      color: #f1f5f9;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    }
+
+    .wood-table {
+      background: linear-gradient(180deg, #deb887 0%, #c89d66 100%);
+      border-top: 4px solid #b5874f;
+      box-shadow: inset 0 3px 8px rgba(255, 255, 255, 0.35);
+    }
+
+    @keyframes floatSteam {
+      0% {
+        transform: translateY(0) scaleX(1);
+        opacity: 0.7;
+      }
+      50% {
+        transform: translateY(-9px) scaleX(1.12);
+        opacity: 0.4;
+      }
+      100% {
+        transform: translateY(-18px) scaleX(0.95);
+        opacity: 0;
+      }
+    }
+
+    .steam-line {
+      animation: floatSteam 2.4s infinite ease-in-out;
+    }
+
+    .steam-line:nth-child(2) {
+      animation-delay: 0.8s;
+    }
+
+    .steam-line:nth-child(3) {
+      animation-delay: 1.6s;
+    }
+
+    @keyframes pulseHeat {
+      0%, 100% {
+        opacity: 0.55;
+        transform: scale(0.98);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.03);
+      }
+    }
+
+    .heat-pulse {
+      animation: pulseHeat 2s infinite ease-in-out;
+    }
+
+    /* Star and confetti celebration for a full score */
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(380px) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -10px;
+      width: 10px;
+      height: 16px;
+      border-radius: 3px;
+      animation: confettiFall 2.8s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes medalFloat {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+      }
+      50% {
+        transform: translateY(-6px) scale(1.04);
+      }
+    }
+
+    .medal-badge {
+      animation: medalFloat 2.6s ease-in-out infinite;
+    }
+
+    /* Print layout to show the gold certificate */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #certificatePrintArea,
+      #certificatePrintArea * {
+        visibility: visible;
+      }
+      #certificatePrintArea {
+        position: fixed;
+        inset: 0;
+        margin: 0 auto;
+        width: 100%;
+        box-shadow: none !important;
+      }
+    }
+
+    /* Custom scroll bar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+  </style>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.bottom-5{bottom:1.25rem}.left-5{left:1.25rem}.right-5{right:1.25rem}.top-0{top:0}.z-10{z-index:10}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-6{margin-bottom:1.5rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-11{height:2.75rem}.h-2{height:.5rem}.h-20{height:5rem}.h-28{height:7rem}.h-3{height:.75rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-auto{height:auto}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-11{width:2.75rem}.w-20{width:5rem}.w-28{width:7rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-7xl{max-width:80rem}.max-w-\[270px\]{max-width:270px}.flex-1{flex:1 1 0%}.border-collapse{border-collapse:collapse}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.space-y-8>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-slate-200>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(226 232 240/var(--tw-divide-opacity,1))}.self-start{align-self:flex-start}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.whitespace-pre-line{white-space:pre-line}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-100{--tw-border-opacity:1;border-color:rgb(254 243 199/var(--tw-border-opacity,1))}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-amber-200\/80{border-color:hsla(48,97%,77%,.8)}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36/var(--tw-border-opacity,1))}.border-amber-600{--tw-border-opacity:1;border-color:rgb(217 119 6/var(--tw-border-opacity,1))}.border-amber-900\/20{border-color:rgba(120,53,15,.2)}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208/var(--tw-border-opacity,1))}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183/var(--tw-border-opacity,1))}.border-emerald-500{--tw-border-opacity:1;border-color:rgb(16 185 129/var(--tw-border-opacity,1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211/var(--tw-border-opacity,1))}.border-rose-300{--tw-border-opacity:1;border-color:rgb(253 164 175/var(--tw-border-opacity,1))}.border-rose-500{--tw-border-opacity:1;border-color:rgb(244 63 94/var(--tw-border-opacity,1))}.border-sky-100{--tw-border-opacity:1;border-color:rgb(224 242 254/var(--tw-border-opacity,1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.border-white\/15{border-color:hsla(0,0%,100%,.15)}.border-white\/25{border-color:hsla(0,0%,100%,.25)}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-amber-300{--tw-bg-opacity:1;background-color:rgb(252 211 77/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-amber-50\/40{background-color:rgba(255,251,235,.4)}.bg-amber-50\/70{background-color:rgba(255,251,235,.7)}.bg-amber-50\/80{background-color:rgba(255,251,235,.8)}.bg-amber-50\/90{background-color:rgba(255,251,235,.9)}.bg-amber-700{--tw-bg-opacity:1;background-color:rgb(180 83 9/var(--tw-bg-opacity,1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.bg-emerald-100\/80{background-color:rgba(209,250,229,.8)}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-emerald-50\/80{background-color:rgba(236,253,245,.8)}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-emerald-700{--tw-bg-opacity:1;background-color:rgb(4 120 87/var(--tw-bg-opacity,1))}.bg-orange-100{--tw-bg-opacity:1;background-color:rgb(255 237 213/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.bg-rose-100\/80{background-color:rgba(255,228,230,.8)}.bg-rose-200{--tw-bg-opacity:1;background-color:rgb(254 205 211/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.bg-rose-50\/40{background-color:rgba(255,241,242,.4)}.bg-rose-50\/70{background-color:rgba(255,241,242,.7)}.bg-rose-700{--tw-bg-opacity:1;background-color:rgb(190 18 60/var(--tw-bg-opacity,1))}.bg-sky-50\/40{background-color:rgba(240,249,255,.4)}.bg-sky-700{--tw-bg-opacity:1;background-color:rgb(3 105 161/var(--tw-bg-opacity,1))}.bg-sky-900{--tw-bg-opacity:1;background-color:rgb(12 74 110/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-50\/50{background-color:rgba(248,250,252,.5)}.bg-slate-50\/60{background-color:rgba(248,250,252,.6)}.bg-slate-50\/70{background-color:rgba(248,250,252,.7)}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85/var(--tw-bg-opacity,1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-stone-50{--tw-bg-opacity:1;background-color:rgb(250 250 249/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/10{background-color:hsla(0,0%,100%,.1)}.bg-white\/15{background-color:hsla(0,0%,100%,.15)}.bg-white\/80{background-color:hsla(0,0%,100%,.8)}.bg-white\/95{background-color:hsla(0,0%,100%,.95)}.bg-gradient-to-b{background-image:linear-gradient(to bottom,var(--tw-gradient-stops))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.bg-gradient-to-l{background-image:linear-gradient(to left,var(--tw-gradient-stops))}.from-amber-300{--tw-gradient-from:#fcd34d var(--tw-gradient-from-position);--tw-gradient-to:rgba(252,211,77,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-amber-50{--tw-gradient-from:#fffbeb var(--tw-gradient-from-position);--tw-gradient-to:rgba(255,251,235,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-amber-500{--tw-gradient-from:#f59e0b var(--tw-gradient-from-position);--tw-gradient-to:rgba(245,158,11,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-amber-600{--tw-gradient-from:#d97706 var(--tw-gradient-from-position);--tw-gradient-to:rgba(217,119,6,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-amber-700{--tw-gradient-from:#b45309 var(--tw-gradient-from-position);--tw-gradient-to:rgba(180,83,9,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-amber-900{--tw-gradient-from:#78350f var(--tw-gradient-from-position);--tw-gradient-to:rgba(120,53,15,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-sky-50{--tw-gradient-from:#f0f9ff var(--tw-gradient-from-position);--tw-gradient-to:rgba(240,249,255,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-amber-800{--tw-gradient-to:rgba(146,64,14,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#92400e var(--tw-gradient-via-position),var(--tw-gradient-to)}.via-white{--tw-gradient-to:hsla(0,0%,100%,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#fff var(--tw-gradient-via-position),var(--tw-gradient-to)}.via-yellow-500{--tw-gradient-to:rgba(234,179,8,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#eab308 var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-amber-100\/70{--tw-gradient-to:hsla(48,96%,89%,.7) var(--tw-gradient-to-position)}.to-amber-50{--tw-gradient-to:#fffbeb var(--tw-gradient-to-position)}.to-amber-700{--tw-gradient-to:#b45309 var(--tw-gradient-to-position)}.to-rose-600{--tw-gradient-to:#e11d48 var(--tw-gradient-to-position)}.to-rose-700{--tw-gradient-to:#be123c var(--tw-gradient-to-position)}.to-rose-900{--tw-gradient-to:#881337 var(--tw-gradient-to-position)}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-3{padding-bottom:.75rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.text-center{text-align:center}.text-left{text-align:left}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.leading-relaxed{line-height:1.625}.text-amber-100{--tw-text-opacity:1;color:rgb(254 243 199/var(--tw-text-opacity,1))}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138/var(--tw-text-opacity,1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15/var(--tw-text-opacity,1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3/var(--tw-text-opacity,1))}.text-blue-800{--tw-text-opacity:1;color:rgb(30 64 175/var(--tw-text-opacity,1))}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208/var(--tw-text-opacity,1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70/var(--tw-text-opacity,1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59/var(--tw-text-opacity,1))}.text-emerald-950{--tw-text-opacity:1;color:rgb(2 44 34/var(--tw-text-opacity,1))}.text-orange-900{--tw-text-opacity:1;color:rgb(124 45 18/var(--tw-text-opacity,1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60/var(--tw-text-opacity,1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57/var(--tw-text-opacity,1))}.text-rose-900{--tw-text-opacity:1;color:rgb(136 19 55/var(--tw-text-opacity,1))}.text-rose-950{--tw-text-opacity:1;color:rgb(76 5 25/var(--tw-text-opacity,1))}.text-sky-200{--tw-text-opacity:1;color:rgb(186 230 253/var(--tw-text-opacity,1))}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252/var(--tw-text-opacity,1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161/var(--tw-text-opacity,1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133/var(--tw-text-opacity,1))}.text-sky-900{--tw-text-opacity:1;color:rgb(12 74 110/var(--tw-text-opacity,1))}.text-sky-950{--tw-text-opacity:1;color:rgb(8 47 73/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.accent-amber-700{accent-color:#b45309}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-md,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.ring-1{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.ring-1,.ring-2{box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.ring-emerald-400{--tw-ring-opacity:1;--tw-ring-color:rgb(52 211 153/var(--tw-ring-opacity,1))}.ring-rose-400{--tw-ring-opacity:1;--tw-ring-color:rgb(251 113 133/var(--tw-ring-opacity,1))}.ring-rose-600{--tw-ring-opacity:1;--tw-ring-color:rgb(225 29 72/var(--tw-ring-opacity,1))}.drop-shadow-sm{--tw-drop-shadow:drop-shadow(0 1px 1px rgba(0,0,0,.05))}.drop-shadow-sm,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.hover\:border-amber-400:hover{--tw-border-opacity:1;border-color:rgb(251 191 36/var(--tw-border-opacity,1))}.hover\:border-rose-300:hover{--tw-border-opacity:1;border-color:rgb(253 164 175/var(--tw-border-opacity,1))}.hover\:bg-amber-100:hover{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.hover\:bg-amber-50\/70:hover{background-color:rgba(255,251,235,.7)}.hover\:bg-amber-800:hover{--tw-bg-opacity:1;background-color:rgb(146 64 14/var(--tw-bg-opacity,1))}.hover\:bg-emerald-100:hover{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.hover\:bg-emerald-50:hover{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87/var(--tw-bg-opacity,1))}.hover\:bg-emerald-800:hover{--tw-bg-opacity:1;background-color:rgb(6 95 70/var(--tw-bg-opacity,1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.hover\:bg-rose-50:hover{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.hover\:bg-rose-800:hover{--tw-bg-opacity:1;background-color:rgb(159 18 57/var(--tw-bg-opacity,1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.hover\:from-amber-700:hover{--tw-gradient-from:#b45309 var(--tw-gradient-from-position);--tw-gradient-to:rgba(180,83,9,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.hover\:to-rose-800:hover{--tw-gradient-to:#9f1239 var(--tw-gradient-to-position)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:shadow-md:hover{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-amber-600:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(217 119 6/var(--tw-ring-opacity,1))}.focus\:ring-rose-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(244 63 94/var(--tw-ring-opacity,1))}.focus\:ring-sky-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(14 165 233/var(--tw-ring-opacity,1))}@media (min-width:640px){.sm\:left-auto{left:auto}.sm\:right-6{right:1.5rem}.sm\:w-44{width:11rem}.sm\:w-96{width:24rem}.sm\:w-auto{width:auto}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}.md\:text-left{text-align:left}}@media (min-width:1024px){.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:w-96{width:24rem}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:justify-between{justify-content:space-between}}@media (min-width:1280px){.xl\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}</style></head>
+<body class="min-h-screen flex flex-col">
+  <!-- Interactive top bar -->
+  <header class="bg-white/95 backdrop-blur border-b border-amber-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-700 to-rose-700 text-white flex items-center justify-center text-xl shadow-md">
+          ☕
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold text-slate-900">
+            Thermal Insulation and Drinks Lab
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-600">
+            Investigating heat transfer: compare, explain, properties of an insulator, design the ideal cup, and extension
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="toggleAllAnswersBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition cursor-pointer">
+          Show / hide all answers
+        </button>
+        <button id="downloadHtmlBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-700 text-white hover:bg-amber-800 shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+          <span>⬇️</span>
+          <span>Download the activity file (.html)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Message and alert box instead of alert -->
+  <div id="toastBanner" class="hidden fixed bottom-5 left-5 right-5 sm:left-auto sm:right-6 sm:w-96 z-50 bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 flex items-center justify-between gap-3 text-sm">
+    <span id="toastMessage">Updated</span>
+    <button id="closeToastBtn" type="button" class="text-slate-300 hover:text-white font-bold px-2">✕</button>
+  </div>
+
+  <!-- Main content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-8">
+
+    <!-- Section 1: The classroom board and the four-cup simulation -->
+    <section class="bg-white rounded-3xl border border-amber-200/80 shadow-md overflow-hidden">
+      <div class="p-4 sm:p-6 border-b border-amber-100 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 mb-2">
+            Stage 1: Comparing the cups and timing them
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+            In which cup does the water cool quickly? In which does it cool slowly?
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Choose your prediction first, then start the timer or move the time slider to watch the temperature change in each cup.
+          </p>
+        </div>
+
+        <!-- Time and temperature controls -->
+        <div class="bg-amber-50/90 border border-amber-200 rounded-2xl p-3.5 flex flex-wrap items-center gap-3">
+          <button id="playSimBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition cursor-pointer">
+            ▶️ Start the timer
+          </button>
+          <button id="resetSimBtn" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold text-sm transition cursor-pointer">
+            🔄 Reset
+          </button>
+          <div class="flex items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-amber-200">
+            <span class="text-xs font-bold text-slate-600">Time:</span>
+            <span id="timeDisplay" class="font-mono font-extrabold text-rose-700 text-sm">00:00</span>
+          </div>
+          <div class="w-full sm:w-44">
+            <label for="timeSlider" class="sr-only">Time slider in minutes</label>
+            <input id="timeSlider" type="range" min="0" max="30" value="0" step="1" class="w-full accent-amber-700 cursor-pointer">
+            <div class="flex justify-between text-[11px] text-slate-500 font-semibold">
+              <span>0 min</span>
+              <span>15 min</span>
+              <span>30 min</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Classroom board with a summary of the ideas -->
+      <div class="p-4 sm:p-6 bg-stone-50">
+        <div class="chalkboard-panel rounded-2xl p-4 sm:p-6 mb-6 chalk-text">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center text-center md:text-left">
+            <div class="bg-white/10 rounded-xl p-3.5 border border-white/15">
+              <div class="text-xs text-amber-200 font-bold mb-1">Fast heat loss</div>
+              <p class="text-sm leading-relaxed">
+                Happens when the material is thin or conducts heat well, so heat energy moves quickly into the surrounding air.
+              </p>
+            </div>
+            <div class="bg-white/10 rounded-xl p-3.5 border border-white/15">
+              <div class="text-xs text-emerald-200 font-bold mb-1">The idea of insulation</div>
+              <p class="text-sm leading-relaxed">
+                Slowing heat transfer between the drink and its surroundings to keep its temperature as long as possible.
+              </p>
+            </div>
+            <div class="bg-white/10 rounded-xl p-3.5 border border-white/15">
+              <div class="text-xs text-sky-200 font-bold mb-1">Keeping heat slowly</div>
+              <p class="text-sm leading-relaxed">
+                A good insulator does this, such as a vacuum layer or a thick material that does not conduct heat.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- The four cups on the wooden table -->
+        <div id="cupsGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+            <div class="rounded-2xl border border-slate-200 bg-white p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <h3 class="font-extrabold text-sm text-slate-900">Glass cup (thin)</h3>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">Cools very fast</span>
+                </div>
+                
+          <svg viewBox="0 0 140 130" class="w-28 h-28 mx-auto">
+            <g stroke="#94a3b8" stroke-width="2.2" fill="none" stroke-linecap="round">
+             <path class="steam-line" d="M52 24 Q46 14 54 5"></path>
+             <path class="steam-line" d="M70 22 Q77 12 69 4"></path>
+             <path class="steam-line" d="M88 24 Q82 14 90 5"></path>
+           </g>
+            <path d="M36 34 H102 L94 112 Q93 116 88 116 H50 Q45 116 44 112 Z" fill="#e0f2fe" fill-opacity="0.55" stroke="#0284c7" stroke-width="2"></path>
+            <path d="M40 52 H98 L93 110 Q92 113 88 113 H50 Q46 113 45 110 Z" fill="#38bdf8" fill-opacity="0.45"></path>
+            <path d="M102 48 C122 48, 122 92, 98 96" fill="none" stroke="#0284c7" stroke-width="5" stroke-linecap="round"></path>
+          </svg>
+        
+                <div class="mt-2 text-center">
+                  <div class="text-2xl font-extrabold font-mono text-slate-900">85.0°C</div>
+                  <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-1.5">
+                    <div class="h-full bg-gradient-to-l from-amber-500 to-rose-600 transition-all duration-300" style="width: 100%"></div>
+                  </div>
+                </div>
+              </div>
+              <p class="text-xs text-slate-600 mt-3 leading-relaxed border-t border-slate-100 pt-2">
+                Thin glass conducts heat fairly well and loses its heat quickly.
+              </p>
+            </div>
+          
+            <div class="rounded-2xl border border-slate-200 bg-white p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <h3 class="font-extrabold text-sm text-slate-900">Ceramic mug</h3>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">Cools at a medium rate</span>
+                </div>
+                
+        <svg viewBox="0 0 140 130" class="w-28 h-28 mx-auto">
+          <g stroke="#94a3b8" stroke-width="2.2" fill="none" stroke-linecap="round">
+             <path class="steam-line" d="M52 24 Q46 14 54 5"></path>
+             <path class="steam-line" d="M70 22 Q77 12 69 4"></path>
+             <path class="steam-line" d="M88 24 Q82 14 90 5"></path>
+           </g>
+          <path d="M34 36 H102 V88 Q102 114 76 114 H60 Q34 114 34 88 Z" fill="#fffbeb" stroke="#78350f" stroke-width="2.5"></path>
+          <ellipse cx="68" cy="40" rx="31" ry="6" fill="#6f4e37"></ellipse>
+          <path d="M102 48 C124 48, 124 92, 102 96" fill="none" stroke="#78350f" stroke-width="6" stroke-linecap="round"></path>
+        </svg>
+      
+                <div class="mt-2 text-center">
+                  <div class="text-2xl font-extrabold font-mono text-slate-900">85.0°C</div>
+                  <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-1.5">
+                    <div class="h-full bg-gradient-to-l from-amber-500 to-rose-600 transition-all duration-300" style="width: 100%"></div>
+                  </div>
+                </div>
+              </div>
+              <p class="text-xs text-slate-600 mt-3 leading-relaxed border-t border-slate-100 pt-2">
+                Traditional ceramic; keeps heat better than thin glass.
+              </p>
+            </div>
+          
+            <div class="rounded-2xl border border-slate-200 bg-white p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <h3 class="font-extrabold text-sm text-slate-900">Paper cup with a sleeve</h3>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-orange-100 text-orange-900">Good insulation</span>
+                </div>
+                
+          <svg viewBox="0 0 140 130" class="w-28 h-28 mx-auto">
+            <g stroke="#94a3b8" stroke-width="2.2" fill="none" stroke-linecap="round">
+             <path class="steam-line" d="M52 24 Q46 14 54 5"></path>
+             <path class="steam-line" d="M70 22 Q77 12 69 4"></path>
+             <path class="steam-line" d="M88 24 Q82 14 90 5"></path>
+           </g>
+            <polygon points="36,32 104,32 92,114 48,114" fill="#ffffff" stroke="#64748b" stroke-width="2"></polygon>
+            <polygon points="40,56 100,56 95,92 45,92" fill="#c89d66" stroke="#855828" stroke-width="1.5"></polygon>
+            <ellipse cx="70" cy="34" rx="32" ry="6" fill="#6f4e37"></ellipse>
+          </svg>
+        
+                <div class="mt-2 text-center">
+                  <div class="text-2xl font-extrabold font-mono text-slate-900">85.0°C</div>
+                  <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-1.5">
+                    <div class="h-full bg-gradient-to-l from-amber-500 to-rose-600 transition-all duration-300" style="width: 100%"></div>
+                  </div>
+                </div>
+              </div>
+              <p class="text-xs text-slate-600 mt-3 leading-relaxed border-t border-slate-100 pt-2">
+                The sleeve adds an insulating layer that reduces heat loss.
+              </p>
+            </div>
+          
+            <div class="rounded-2xl border border-slate-200 bg-white p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <h3 class="font-extrabold text-sm text-slate-900">Insulated cup (thermos)</h3>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900">Best at keeping heat</span>
+                </div>
+                
+          <svg viewBox="0 0 140 130" class="w-28 h-28 mx-auto">
+            <g stroke="#94a3b8" stroke-width="2.2" fill="none" stroke-linecap="round">
+             <path class="steam-line" d="M52 24 Q46 14 54 5"></path>
+             <path class="steam-line" d="M70 22 Q77 12 69 4"></path>
+             <path class="steam-line" d="M88 24 Q82 14 90 5"></path>
+           </g>
+            <rect x="36" y="26" width="68" height="12" rx="5" fill="#1e293b"></rect>
+            <rect x="40" y="38" width="60" height="76" rx="12" fill="#cbd5e1" stroke="#475569" stroke-width="2.5"></rect>
+            <rect x="47" y="45" width="46" height="62" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2"></rect>
+            <rect x="51" y="57" width="38" height="46" rx="5" fill="#6f4e37"></rect>
+            <path d="M100 54 H114 Q120 54 120 60 V86 Q120 92 114 92 H100" fill="none" stroke="#334155" stroke-width="6" stroke-linecap="round"></path>
+          </svg>
+        
+                <div class="mt-2 text-center">
+                  <div class="text-2xl font-extrabold font-mono text-slate-900">85.0°C</div>
+                  <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-1.5">
+                    <div class="h-full bg-gradient-to-l from-amber-500 to-rose-600 transition-all duration-300" style="width: 100%"></div>
+                  </div>
+                </div>
+              </div>
+              <p class="text-xs text-slate-600 mt-3 leading-relaxed border-t border-slate-100 pt-2">
+                Strong insulation that slows heat transfer a lot.
+              </p>
+            </div>
+          </div>
+
+        <div class="wood-table rounded-2xl p-4 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3 text-slate-900">
+            <span class="text-2xl">⏱️</span>
+            <div>
+              <div class="font-extrabold text-sm sm:text-base">Live note from the test table:</div>
+              <p id="liveRankingText" class="text-xs sm:text-sm font-semibold text-slate-800">At the start (0 minutes) all the cups are at the same temperature (85°C). Move the timer to see the differences!</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-bold bg-white/80 px-3 py-2 rounded-xl border border-amber-900/20">
+            <span>Room temperature:</span>
+            <span class="text-blue-800">22°C</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prediction and check -->
+      <div class="p-4 sm:p-6 bg-white border-t border-amber-100">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-2 max-w-2xl">
+            <h3 class="text-base sm:text-lg font-extrabold text-rose-800">
+              Your prediction before the experiment: which cup will cool first? Was your prediction right?
+            </h3>
+            <p class="text-sm text-slate-600">
+              Choose the cup that cools fastest from your observation, then compare your prediction with the scientific result.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-1" id="predictionButtons">
+              <button type="button" data-cup="glass" class="pred-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 bg-slate-50 hover:bg-rose-50 hover:border-rose-300 transition cursor-pointer">
+                Glass cup (thin)
+              </button>
+              <button type="button" data-cup="ceramic" class="pred-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 bg-slate-50 hover:bg-rose-50 hover:border-rose-300 transition cursor-pointer">
+                Ceramic mug
+              </button>
+              <button type="button" data-cup="paper" class="pred-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 bg-slate-50 hover:bg-rose-50 hover:border-rose-300 transition cursor-pointer">
+                Paper cup with a sleeve
+              </button>
+              <button type="button" data-cup="thermos" class="pred-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 bg-slate-50 hover:bg-rose-50 hover:border-rose-300 transition cursor-pointer">
+                Insulated cup (thermos)
+              </button>
+            </div>
+            <div id="predictionFeedback" class="text-sm font-bold pt-1 text-slate-700"></div>
+          </div>
+
+          <div class="lg:w-96 bg-emerald-50/80 border border-emerald-200 rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold text-emerald-900">Model answer for the prediction</span>
+              <button type="button" data-toggle-target="ans-stage1" class="toggle-ans-btn text-xs font-bold text-emerald-700 underline cursor-pointer">
+                Show the answer
+              </button>
+            </div>
+            <div id="ans-stage1" class="answer-box hidden text-xs sm:text-sm text-slate-800 leading-relaxed space-y-1.5">
+              <p><strong>Cools fastest:</strong> The thin glass cup (because it is thin and passes heat quickly to the outside).</p>
+              <p><strong>Cools slowest:</strong> The insulated cup (thermos), then the paper cup with an insulating sleeve.</p>
+              <p><strong>Checking the prediction:</strong> If you predicted that the thin cup cools fastest and the thermos keeps heat longest, your prediction is scientifically correct.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Did all the cups stay at the same temperature? (yes or no, and why) -->
+    <section class="bg-white rounded-3xl border border-amber-200/80 shadow-md p-4 sm:p-6 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-900 mb-2">
+            Stage 2: Analysing temperatures and the scientific explanation
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+            Did all the coffee cups stay at the same temperature? Can you explain both cases (yes and no)?
+          </h2>
+        </div>
+        <button type="button" data-toggle-target="ans-stage2" class="toggle-ans-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100 transition cursor-pointer">
+          Show / hide the explanation
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- The “no” card (what really happened in the experiment) -->
+        <div class="rounded-2xl border-2 border-rose-200 bg-rose-50/40 p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-rose-700 text-white">
+              The “no” case: no, they did not all stay at the same temperature
+            </span>
+            <span class="text-xl">📉</span>
+          </div>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            Write your explanation for when the temperatures of the cups are different after a few minutes:
+          </p>
+          <textarea id="negExplanationInput" rows="3" placeholder="Example: They did not all stay at the same temperature because the materials differ in how well they conduct or insulate heat, so heat moves from the hot water to the cooler air at different speeds..." class="w-full rounded-xl border border-rose-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500"></textarea>
+        </div>
+
+        <!-- The “yes” card (an imagined or ideal case) -->
+        <div class="rounded-2xl border-2 border-sky-200 bg-sky-50/40 p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-sky-700 text-white">
+              The “yes” case: yes, when does that happen?
+            </span>
+            <span class="text-xl">⚖️</span>
+          </div>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            Write your explanation for if all the cups stayed at the same temperature (for example at the very start, or in a perfectly insulated place with no heat loss):
+          </p>
+          <textarea id="posExplanationInput" rows="3" placeholder="Example: They all stay at the same temperature only at the start, before any heat is exchanged, or in an imagined case where they are all perfectly insulated so that no heat moves at all..." class="w-full rounded-xl border border-sky-200 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
+        </div>
+      </div>
+
+      <div id="ans-stage2" class="answer-box hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-sm text-slate-800 space-y-2">
+        <div class="font-extrabold text-emerald-900">Model explanation for both cases:</div>
+        <p><strong>1. In the “no” case:</strong> Not all the cups kept the same heat, because heat always moves from the hotter object to the cooler surroundings, and how fast depends on the material, its thickness and whether there is an insulating layer, so the thin glass cup lost its heat quickly while the thermos kept it longer.</p>
+        <p><strong>2. In the “yes” case:</strong> In practice this does not happen for long with different materials. It only happens at the moment the experiment starts, when the temperatures are equal, or in an imagined case where no heat moves at all in any of the containers.</p>
+      </div>
+    </section>
+
+    <!-- Section 3: Properties of the best insulator -->
+    <section class="bg-white rounded-3xl border border-amber-200/80 shadow-md p-4 sm:p-6 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 mb-2">
+            Stage 3: Exploring the properties of an insulator
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+            What are the properties of the best insulating material?
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Choose the properties that make a material an excellent insulator, and test the effect of each property on how well it insulates:
+          </p>
+        </div>
+        <button type="button" data-toggle-target="ans-stage3" class="toggle-ans-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition cursor-pointer">
+          Show / hide the answer
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="propertiesGrid">
+        <label class="prop-card cursor-pointer rounded-2xl border-2 border-slate-200 hover:border-amber-400 p-4 transition flex flex-col justify-between bg-slate-50/60">
+          <div class="flex items-start gap-3">
+            <input type="checkbox" value="thick" class="prop-checkbox mt-1 w-5 h-5 accent-amber-700 cursor-pointer">
+            <div>
+              <div class="font-extrabold text-slate-900">Thick (a suitable thickness)</div>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                It makes heat travel further to reach the outer surface, so energy is lost more slowly.
+              </p>
+            </div>
+          </div>
+          <span class="mt-3 inline-block self-start text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Key property</span>
+        </label>
+
+        <label class="prop-card cursor-pointer rounded-2xl border-2 border-slate-200 hover:border-amber-400 p-4 transition flex flex-col justify-between bg-slate-50/60">
+          <div class="flex items-start gap-3">
+            <input type="checkbox" value="vacuum" class="prop-checkbox mt-1 w-5 h-5 accent-amber-700 cursor-pointer">
+            <div>
+              <div class="font-extrabold text-slate-900">A vacuum or air pockets</div>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                Reduces heat transfer by conduction and convection (as in the double wall of a thermos).
+              </p>
+            </div>
+          </div>
+          <span class="mt-3 inline-block self-start text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Key property</span>
+        </label>
+
+        <label class="prop-card cursor-pointer rounded-2xl border-2 border-slate-200 hover:border-amber-400 p-4 transition flex flex-col justify-between bg-slate-50/60">
+          <div class="flex items-start gap-3">
+            <input type="checkbox" value="nonconductive" class="prop-checkbox mt-1 w-5 h-5 accent-amber-700 cursor-pointer">
+            <div>
+              <div class="font-extrabold text-slate-900">A poor conductor of heat</div>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                Materials with low thermal conductivity do not let heat pass easily through their particles.
+              </p>
+            </div>
+          </div>
+          <span class="mt-3 inline-block self-start text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Key property</span>
+        </label>
+      </div>
+
+      <!-- Interactive insulation meter -->
+      <div class="bg-slate-900 text-white rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex-1">
+          <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-1.5">
+            <span>Insulation meter for the chosen design:</span>
+            <span id="insulationScoreText" class="text-rose-400">0% (weak)</span>
+          </div>
+          <div class="w-full h-3 bg-slate-700 rounded-full overflow-hidden">
+            <div id="insulationScoreBar" class="h-full bg-emerald-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+        <div id="insulationBadge" class="text-xs font-bold px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-300">Choose properties to measure the insulation</div>
+      </div>
+
+      <div id="ans-stage3" class="answer-box hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-sm text-slate-800">
+        <strong class="text-emerald-900">Model answer:</strong> The best insulating material is <strong>thick</strong>, contains <strong>a vacuum or layers of trapped air</strong>, and is made of <strong>materials that are poor conductors of heat</strong>, with a tight lid added to reduce heat loss by evaporation and convection.
+      </div>
+    </section>
+
+    <!-- Section 4: Designing the ideal cup and feedback for the café owner -->
+    <section class="bg-white rounded-3xl border border-amber-200/80 shadow-md p-4 sm:p-6 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 mb-2">
+            Stage 4: Role play and engineering design
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+            Draw the ideal coffee cup you have come up with, as part of the feedback you give the café owner in a short role-play scene
+          </h2>
+        </div>
+        <button type="button" data-toggle-target="ans-stage4" class="toggle-ans-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition cursor-pointer">
+          Show / hide the sample role-play scene
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Drawing board for the ideal cup (SVG interactive, updates automatically) -->
+        <div class="lg:col-span-5 bg-amber-50/70 border border-amber-200 rounded-2xl p-4 flex flex-col items-center">
+          <div class="w-full flex items-center justify-between mb-2">
+            <span class="text-xs font-extrabold text-amber-950">Diagram of the proposed ideal cup</span>
+            <span id="idealCupRating" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Ideal, well-insulated design</span>
+          </div>
+
+          <!-- Drawing SVG with the details of the ideal cup -->
+          <svg id="idealCupSvg" viewBox="0 0 280 260" class="w-full max-w-[270px] h-auto drop-shadow-sm">
+            <!-- Hot steam -->
+            <g id="idealSteamGroup" stroke="#94a3b8" stroke-width="2.5" fill="none" stroke-linecap="round" style="opacity: 0.25;">
+              <path class="steam-line" d="M110 45 Q102 32 112 20"></path>
+              <path class="steam-line" d="M135 42 Q145 28 134 15"></path>
+              <path class="steam-line" d="M160 45 Q152 32 162 20"></path>
+            </g>
+
+            <!-- Tight lid -->
+            <rect x="72" y="52" width="136" height="18" rx="8" fill="#334155"></rect>
+            <rect x="115" y="46" width="50" height="8" rx="4" fill="#475569"></rect>
+
+            <!-- Insulating outer wall -->
+            <path id="idealOuterWall" d="M78 70 L92 212 Q95 224 110 224 L166 224 Q181 224 184 212 L198 70 Z" fill="#475569" stroke="#1e293b" stroke-width="3"></path>
+
+            <!-- Vacuum / inner insulating layer -->
+            <g id="idealVacuumLayer" style="opacity: 1;">
+              <path d="M88 76 L100 206 Q102 214 113 214 L163 214 Q174 214 176 206 L188 76 Z" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4 3"></path>
+            </g>
+
+            <!-- The drink inside -->
+            <path id="idealDrinkFill" d="M97 96 L107 200 Q109 207 117 207 L159 207 Q167 207 169 200 L179 96 Z" fill="#6f4e37"></path>
+
+            <!-- Comfortable insulated handle -->
+            <path id="idealHandle" d="M196 92 C232 92, 234 162, 188 168" fill="none" stroke="#92400e" stroke-width="11" stroke-linecap="round" style="opacity: 1;"></path>
+
+            <!-- Non-slip, insulated base -->
+            <rect x="96" y="224" width="84" height="10" rx="5" fill="#1e293b"></rect>
+
+            <!-- Labels -->
+            <text x="138" y="252" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">
+              Double wall + tight lid + insulated handle
+            </text>
+          </svg>
+
+          <!-- Options for the ideal cup -->
+          <div class="w-full space-y-3 mt-2 text-xs">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Outer wall material:</label>
+              <select id="idealMaterialSelect" class="w-full rounded-xl border border-amber-300 bg-white p-2 font-semibold">
+                <option value="double-wall">Double-walled stainless steel with a vacuum</option>
+                <option value="thick-ceramic">Thick ceramic with a silicone / corrugated cardboard sleeve</option>
+                <option value="insulated-polymer">Thick double-layer heat-resistant plastic</option>
+              </select>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <label class="flex items-center gap-1.5 font-bold text-slate-700 cursor-pointer">
+                <input id="idealLidCheck" type="checkbox" checked="" class="accent-amber-700 w-4 h-4">
+                <span>Tight-fitting lid</span>
+              </label>
+              <label class="flex items-center gap-1.5 font-bold text-slate-700 cursor-pointer">
+                <input id="idealHandleCheck" type="checkbox" checked="" class="accent-amber-700 w-4 h-4">
+                <span>Heat-insulated handle</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feedback text for the café owner and role play -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+            <h3 class="font-extrabold text-slate-900 text-base">
+              Feedback message for the café owner (role-play scene):
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Student / adviser name:</label>
+                <input id="roleStudentName" type="text" placeholder="e.g. Sara / design engineer" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Café name:</label>
+                <input id="roleCafeName" type="text" placeholder="e.g. The Science Oasis Café" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Your notes and recommendation for the café owner:</label>
+              <textarea id="cafeFeedbackInput" rows="4" placeholder="Write what you will tell the café owner about choosing the best cup for hot and cold drinks..." class="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm"></textarea>
+            </div>
+            <button id="generateRoleplayBtn" type="button" class="px-4 py-2 rounded-xl bg-amber-700 hover:bg-amber-800 text-white font-bold text-sm transition cursor-pointer">
+              Create the role-play scene with feedback
+            </button>
+          </div>
+
+          <div id="roleplayScriptBox" class="hidden rounded-2xl bg-amber-50 border border-amber-300 p-4 text-sm space-y-2">
+            <div class="font-extrabold text-amber-950">🎬 Short role-play scene:</div>
+            <div id="roleplayScriptContent" class="text-slate-800 leading-relaxed whitespace-pre-line"></div>
+          </div>
+
+          <div id="ans-stage4" class="answer-box hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-sm text-slate-800 space-y-1.5">
+            <div class="font-extrabold text-emerald-900">Sample feedback:</div>
+            <p>
+              “Hello, café owner. Our experiment showed that thin cups lose their heat quickly, while a design with a double wall or thick insulation and a tight lid keeps the coffee hot longer and protects the customer’s hand from the heat. It suits cold drinks too.”
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Extension – hot coffee and iced coffee -->
+    <section class="bg-white rounded-3xl border border-sky-200 shadow-md overflow-hidden">
+      <div class="p-4 sm:p-6 bg-gradient-to-l from-sky-50 via-white to-amber-50 border-b border-sky-100">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-sky-900 text-white mb-2">
+          Extension
+        </span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+          Did the material that kept the coffee hot also help keep the iced coffee cold?
+        </h2>
+        <p class="text-sm text-slate-600 mt-1">
+          Try both experiments: Experiment 1 (the hot drink) and Experiment 2 (the iced drink) to see which way heat moves in each case.
+        </p>
+      </div>
+
+      <div class="p-4 sm:p-6 space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Experiment 1: The hot drink -->
+          <div class="rounded-2xl border border-amber-200 bg-amber-50/40 p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-extrabold text-amber-950 text-base">Experiment 1: Keeping coffee hot</h3>
+              <span class="text-xl">🔥☕</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              The coffee (85°C) is hotter than the room (22°C). The insulator slows heat leaving the coffee to the outside.
+            </p>
+            <div class="bg-white rounded-xl p-3 border border-amber-200 flex items-center justify-between text-xs sm:text-sm">
+              <span class="font-bold text-slate-700">Hot coffee temperature after 15 minutes:</span>
+              <span id="hotAfter15" class="font-mono font-extrabold text-rose-700">78°C (with insulation)</span>
+            </div>
+          </div>
+
+          <!-- Experiment 2: The iced drink -->
+          <div class="rounded-2xl border border-sky-200 bg-sky-50/40 p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-extrabold text-sky-950 text-base">Experiment 2: Keeping iced coffee cold</h3>
+              <span class="text-xl">🧊🧋</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              The iced coffee (2°C) is colder than the room (22°C). The insulating material stops or slows heat from the outside air getting into the cold drink.
+            </p>
+            <div class="bg-white rounded-xl p-3 border border-sky-200 flex items-center justify-between text-xs sm:text-sm">
+              <span class="font-bold text-slate-700">Iced coffee temperature after 15 minutes:</span>
+              <span id="icedAfter15" class="font-mono font-extrabold text-sky-700">6°C (with insulation)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Choosing the extension answer and filling in the observation and conclusion table -->
+        <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="font-extrabold text-slate-900">
+              Choose your answer to the extension question:
+            </div>
+            <div class="flex gap-2">
+              <button id="icedYesBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-bold border border-emerald-300 bg-white hover:bg-emerald-50 text-emerald-900 transition cursor-pointer">
+                Yes, it helps keep it cold
+              </button>
+              <button id="icedNoBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-bold border border-rose-300 bg-white hover:bg-rose-50 text-rose-900 transition cursor-pointer">
+                No, it only works for hot drinks
+              </button>
+            </div>
+          </div>
+
+          <div id="icedDecisionFeedback" class="text-sm font-bold text-slate-700"></div>
+
+          <!-- Observation and conclusion table -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm border-collapse bg-white rounded-xl overflow-hidden border border-slate-200">
+              <thead>
+                <tr class="bg-slate-800 text-white text-left">
+                  <th class="p-3 font-bold">Experiment</th>
+                  <th class="p-3 font-bold">Observation</th>
+                  <th class="p-3 font-bold">Conclusion</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr>
+                  <td class="p-3 font-bold text-amber-900">Hot coffee</td>
+                  <td class="p-3 text-slate-700">Stays hot longer in the insulated cup than in the thin cup.</td>
+                  <td class="p-3 text-slate-700">The insulator slows heat leaving to the outside.</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold text-sky-900">Iced coffee</td>
+                  <td class="p-3 text-slate-700">The ice melts slowly and the coffee stays cold longer in the insulated cup.</td>
+                  <td class="p-3 text-slate-700">The insulator slows heat from outside getting in.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="flex justify-end">
+            <button type="button" data-toggle-target="ans-stage5" class="toggle-ans-btn text-xs sm:text-sm font-bold text-sky-800 underline cursor-pointer">
+              Show / hide the model answer for the extension
+            </button>
+          </div>
+
+          <div id="ans-stage5" class="answer-box hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-sm text-slate-800">
+            <strong class="text-emerald-900">Model answer:</strong> Yes, the insulating material helped keep the iced coffee cold too, because an insulator reduces heat transfer in both directions: it slows heat leaving a hot drink to the surroundings, and it slows heat from the surroundings getting into a cold or iced drink.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Final quiz, award and gold certificate -->
+    <section id="finalQuizSection" class="bg-white rounded-3xl border-2 border-amber-300 shadow-lg overflow-hidden">
+      <div class="p-4 sm:p-6 bg-gradient-to-l from-amber-900 via-amber-800 to-rose-900 text-white">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-amber-300 text-amber-950 mb-2">
+              Stage 6: Final assessment and the grand prize 🏆
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold">
+              Full quiz on the lesson stages (8 questions)
+            </h2>
+            <p class="text-xs sm:text-sm text-amber-100 mt-1">
+              Answer all eight questions correctly (8 out of 8) to win the “Outstanding Physics Researcher” medal and the gold certificate of excellence!
+            </p>
+          </div>
+          <div class="bg-white/15 backdrop-blur border border-white/25 rounded-2xl px-4 py-2.5 text-center">
+            <div class="text-[11px] text-amber-200 font-bold">Current score</div>
+            <div id="quizLiveScoreBadge" class="text-xl sm:text-2xl font-extrabold font-mono">0 / 8</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-6 space-y-6">
+        <!-- Student name before / during the quiz -->
+        <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex-1">
+            <label for="quizStudentNameInput" class="block text-sm font-extrabold text-amber-950 mb-1">
+              Student name (to appear on the award and the certificate):
+            </label>
+            <input id="quizStudentNameInput" type="text" placeholder="Write your full name here..." class="w-full rounded-xl border border-amber-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-600">
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="resetQuizBtn" type="button" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs sm:text-sm transition cursor-pointer">
+              🔄 Restart the quiz
+            </button>
+          </div>
+        </div>
+
+        <!-- The eight questions -->
+        <div id="quizQuestionsContainer" class="space-y-4">
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/50 p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">
+                1. Prediction and observation
+              </span>
+              <span class="text-xs font-bold text-slate-500">Question 1 of 8</span>
+            </div>
+            <h3 class="font-extrabold text-sm sm:text-base text-slate-900 mb-3">When hot water at the same temperature is poured into the four cups, in which cup does the water cool fastest?</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              
+              <button type="button" data-q-index="0" data-opt-index="0" class="quiz-opt-btn w-full text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>The insulated cup (thermos)</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="0" data-opt-index="1" class="quiz-opt-btn w-full text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>The thin glass cup</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="0" data-opt-index="2" class="quiz-opt-btn w-full text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>The paper cup with an insulating sleeve</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="0" data-opt-index="3" class="quiz-opt-btn w-full text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>The thick ceramic mug</span>
+                <span></span>
+              </button>
+            
+            </div>
+            
+          </div>
+        
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/50 p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">
+                2. Measuring and analysing
+              </span>
+              <span class="text-xs font-bold text-slate-500">Question 2 of 8</span>
+            </div>
+            <h3 class="font-extrabold text-sm sm:text-base text-slate-900 mb-3">What is the physical reason the temperature of hot coffee falls when it is left in an uninsulated cup in a room?</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              
+              <button type="button" data-q-index="1" data-opt-index="0" class="quiz-opt-btn w-full text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>Heat moves from the hot coffee to the cooler air in the room</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="1" data-opt-index="1" class="quiz-opt-btn w-full text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>Cold moves from the air into the coffee</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="1" data-opt-index="2" class="quiz-opt-btn w-full text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>The water particles in the cup stop moving completely</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="1" data-opt-index="3" class="quiz-opt-btn w-full text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>The cup gets heavier over time</span>
+                <span></span>
+              </button>
+            
+            </div>
+            
+          </div>
+        
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/50 p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">
+                3. Explaining yes and no
+              </span>
+              <span class="text-xs font-bold text-slate-500">Question 3 of 8</span>
+            </div>
+            <h3 class="font-extrabold text-sm sm:text-base text-slate-900 mb-3">Did all the coffee cups stay at the same temperature after 15 minutes? Why?</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              
+              <button type="button" data-q-index="2" data-opt-index="0" class="quiz-opt-btn w-full text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>Yes, because there was the same amount of water in every cup</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="2" data-opt-index="1" class="quiz-opt-btn w-full text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>No, because the cup materials differ in how well they conduct or insulate heat</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="2" data-opt-index="2" class="quiz-opt-btn w-full text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>Yes, because the room temperature did not change</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="2" data-opt-index="3" class="quiz-opt-btn w-full text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>No, because the colour of the coffee differs from cup to cup</span>
+                <span></span>
+              </button>
+            
+            </div>
+            
+          </div>
+        
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/50 p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">
+                4. Working out the properties of an insulator
+              </span>
+              <span class="text-xs font-bold text-slate-500">Question 4 of 8</span>
+            </div>
+            <h3 class="font-extrabold text-sm sm:text-base text-slate-900 mb-3">Which set of properties describes the best heat insulator?</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              
+              <button type="button" data-q-index="3" data-opt-index="0" class="quiz-opt-btn w-full text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>Thin, shiny on the outside only, and solid metal</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="3" data-opt-index="1" class="quiz-opt-btn w-full text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>Thick, contains a vacuum or air pockets, and a poor conductor of heat</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="3" data-opt-index="2" class="quiz-opt-btn w-full text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>High thermal conductivity and no lid</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="3" data-opt-index="3" class="quiz-opt-btn w-full text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>Made of a single, very thin layer of glass</span>
+                <span></span>
+              </button>
+            
+            </div>
+            
+          </div>
+        
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/50 p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">
+                5. Engineering design of the ideal cup
+              </span>
+              <span class="text-xs font-bold text-slate-500">Question 5 of 8</span>
+            </div>
+            <h3 class="font-extrabold text-sm sm:text-base text-slate-900 mb-3">What is the main benefit of adding a tight lid and a double wall when designing the ideal coffee cup?</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              
+              <button type="button" data-q-index="4" data-opt-index="0" class="quiz-opt-btn w-full text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>It only makes the cup heavier</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="4" data-opt-index="1" class="quiz-opt-btn w-full text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>It reduces heat loss by evaporation, convection and conduction at the same time</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="4" data-opt-index="2" class="quiz-opt-btn w-full text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>It cools the coffee faster before you drink it</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="4" data-opt-index="3" class="quiz-opt-btn w-full text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>It changes the taste of the coffee and makes it thicker</span>
+                <span></span>
+              </button>
+            
+            </div>
+            
+          </div>
+        
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/50 p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">
+                6. Role play and feedback
+              </span>
+              <span class="text-xs font-bold text-slate-500">Question 6 of 8</span>
+            </div>
+            <h3 class="font-extrabold text-sm sm:text-base text-slate-900 mb-3">When giving the café owner scientific feedback on choosing cups for serving drinks, which recommendation is the most accurate?</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              
+              <button type="button" data-q-index="5" data-opt-index="0" class="quiz-opt-btn w-full text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>Use very thin glass cups to save money</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="5" data-opt-index="1" class="quiz-opt-btn w-full text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>Use double-walled cups, or cups with an insulating sleeve and a tight lid, to keep the heat in and protect the customer’s hand</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="5" data-opt-index="2" class="quiz-opt-btn w-full text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>Serve coffee with no lid or insulation in every season</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="5" data-opt-index="3" class="quiz-opt-btn w-full text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>Use thin, uninsulated metal cups for hot drinks</span>
+                <span></span>
+              </button>
+            
+            </div>
+            
+          </div>
+        
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/50 p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">
+                7. Extension: iced coffee
+              </span>
+              <span class="text-xs font-bold text-slate-500">Question 7 of 8</span>
+            </div>
+            <h3 class="font-extrabold text-sm sm:text-base text-slate-900 mb-3">When iced coffee is put in the same insulated cup, how does the insulator help keep it cold?</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              
+              <button type="button" data-q-index="6" data-opt-index="0" class="quiz-opt-btn w-full text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>It makes extra cold inside the cup by itself</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="6" data-opt-index="1" class="quiz-opt-btn w-full text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>It slows heat moving from the warm outside air into the iced coffee</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="6" data-opt-index="2" class="quiz-opt-btn w-full text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>It only stops light reaching the ice cubes</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="6" data-opt-index="3" class="quiz-opt-btn w-full text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>It has no effect at all on cold drinks</span>
+                <span></span>
+              </button>
+            
+            </div>
+            
+          </div>
+        
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/50 p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">
+                8. The overall scientific conclusion
+              </span>
+              <span class="text-xs font-bold text-slate-500">Question 8 of 8</span>
+            </div>
+            <h3 class="font-extrabold text-sm sm:text-base text-slate-900 mb-3">What is the overall scientific conclusion about how insulating materials work in daily life?</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              
+              <button type="button" data-q-index="7" data-opt-index="0" class="quiz-opt-btn w-full text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>They only work one way, to keep hot things hot</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="7" data-opt-index="1" class="quiz-opt-btn w-full text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>They work both ways: they slow heat moving from the hotter object to the colder one, whether keeping something hot or cold</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="7" data-opt-index="2" class="quiz-opt-btn w-full text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>They speed up heat exchange with the surroundings</span>
+                <span></span>
+              </button>
+            
+              <button type="button" data-q-index="7" data-opt-index="3" class="quiz-opt-btn w-full text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800">
+                <span>They turn heat energy into light energy inside the cup</span>
+                <span></span>
+              </button>
+            
+            </div>
+            
+          </div>
+        </div>
+
+        <!-- Button to confirm the final score -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-slate-50 border border-slate-200 rounded-2xl p-4">
+          <div id="quizProgressHint" class="text-sm font-bold text-slate-700">
+            Answer all eight questions, then press “Confirm my score and collect the award”.
+          </div>
+          <button id="submitFinalQuizBtn" type="button" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-l from-amber-600 to-rose-700 hover:from-amber-700 hover:to-rose-800 text-white font-extrabold text-sm sm:text-base shadow-md transition cursor-pointer">
+            🏅 Confirm my score and collect the award
+          </button>
+        </div>
+
+        <!-- Score panel for an incomplete score (shown if the score is below 8/8) -->
+        <div id="quizRetryPanel" class="hidden rounded-2xl border-2 border-rose-200 bg-rose-50/70 p-5 space-y-3">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <h3 class="text-lg font-extrabold text-rose-900">
+              Your quiz score: <span id="retryScoreText" class="font-mono">0 / 8</span>
+            </h3>
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-rose-200 text-rose-900">
+              You need 8 / 8 to win the gold medal
+            </span>
+          </div>
+          <p id="retrySummaryText" class="text-sm text-slate-700 leading-relaxed"></p>
+          <button id="retryQuizActionBtn" type="button" class="px-5 py-2.5 rounded-xl bg-rose-700 hover:bg-rose-800 text-white font-bold text-sm transition cursor-pointer">
+            Try again for a full score and the award
+          </button>
+        </div>
+
+        <!-- Award and gold certificate panel (shown on reaching 8/8 = 100%) -->
+        <div id="awardCelebrationWrapper" class="hidden relative overflow-hidden rounded-3xl border-4 border-amber-400 bg-gradient-to-b from-amber-50 via-white to-amber-100/70 p-4 sm:p-8 shadow-xl space-y-6">
+          <!-- Confetti layer -->
+          <div id="confettiContainer" class="pointer-events-none absolute inset-0 overflow-hidden"></div>
+
+          <!-- Gold medal card -->
+          <div class="relative z-10 text-center space-y-2">
+            <div class="medal-badge inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-amber-300 via-yellow-500 to-amber-700 text-white text-4xl shadow-lg border-4 border-white mx-auto">
+              🏆
+            </div>
+            <div class="inline-block px-4 py-1 rounded-full text-xs font-extrabold bg-emerald-600 text-white shadow-sm">
+              Congratulations! You scored full marks: 8 / 8 (100%)
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-amber-950">
+              Outstanding Physics Researcher medal — Insulation Champion
+            </h3>
+          </div>
+
+          <!-- Printable gold certificate of excellence -->
+          <div id="certificatePrintArea" class="relative z-10 max-w-3xl mx-auto rounded-2xl border-4 double border-amber-600 bg-white p-6 sm:p-8 shadow-md text-center space-y-4">
+            <div class="flex items-center justify-between text-xs font-bold text-amber-800 border-b border-amber-200 pb-3">
+              <span>Interactive Science and Physics Lab</span>
+              <span>Certificate of excellence and scientific achievement</span>
+              <span id="certCodeDisplay" class="font-mono">Code: #TH-100</span>
+            </div>
+
+            <div class="space-y-2 pt-2">
+              <p class="text-sm font-bold text-slate-600">This certificate is awarded to:</p>
+              <div id="certStudentNameDisplay" class="text-2xl sm:text-3xl font-extrabold text-rose-800 py-1 border-b-2 border-dashed border-amber-300 inline-block px-8">
+                Outstanding researcher
+              </div>
+            </div>
+
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed max-w-2xl mx-auto">
+              for completing every stage of the investigation <strong>“keeping drinks and thermal insulation”</strong> successfully, and passing the final quiz with full marks <strong>(8 out of 8 — 100%)</strong>, earning the title <strong>“Insulation Champion”</strong>.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 text-xs">
+              <div class="bg-amber-50 rounded-xl p-3 border border-amber-200">
+                <div class="text-slate-500 font-bold">Score</div>
+                <div class="text-base font-extrabold text-emerald-700 font-mono mt-0.5">8 / 8 (100%)</div>
+              </div>
+              <div class="bg-amber-50 rounded-xl p-3 border border-amber-200">
+                <div class="text-slate-500 font-bold">Date</div>
+                <div id="certDateDisplay" class="text-sm font-extrabold text-slate-900 mt-0.5">—</div>
+              </div>
+              <div class="bg-amber-50 rounded-xl p-3 border border-amber-200">
+                <div class="text-slate-500 font-bold">Medal awarded</div>
+                <div class="text-sm font-extrabold text-amber-900 mt-0.5">Physics Researcher medal</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Buttons to print the certificate and copy the winning message -->
+          <div class="relative z-10 flex flex-wrap items-center justify-center gap-3">
+            <button id="printCertificateBtn" type="button" class="px-5 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white font-bold text-sm shadow transition cursor-pointer">
+              🖨️ Print / save the certificate (PDF)
+            </button>
+            <button id="copyAwardMessageBtn" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow transition cursor-pointer">
+              📋 Copy the award message
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-amber-200 py-4 px-4 text-center text-xs text-slate-600">
+    Interactive learning activity: keeping hot and cold drinks and thermal insulation — works on computers, tablets and phones.
+  </footer>
+
+  <script>
+// ---- Link with the Mawhiba Courses lesson page: shows one part and records answers ----
+(function(){if(parent===window)return;var P=(window.name||'').replace('part:',''),last={},$$=function(q){return Array.prototype.slice.call(document.querySelectorAll(q))};
+function post(m){parent.postMessage(Object.assign({lab:1},m),'*')}
+window.LAB={part:P,rec:function(k,v){v=String(v).trim();if(!v||last[k]===v)return;last[k]=v;post({k:k,v:v.slice(0,3900)});document.body.classList.add('recorded')}};
+var st=document.createElement('style');st.textContent='html,body{min-height:0!important;background:transparent!important;padding:0!important;overflow:hidden!important}.labhide{display:none!important}body:not(.recorded) .toggle-ans-btn{display:none!important}';document.head.appendChild(st);
+LAB.only=function(all,keep){$$(all).forEach(function(e){if(keep.indexOf(e)<0)e.classList.add('labhide')})};
+function size(){post({h:Math.ceil(document.body.getBoundingClientRect().height)+4})}
+new ResizeObserver(size).observe(document.body);addEventListener('load',size);
+addEventListener('message',function(e){if(e.source!==parent||!e.data||!e.data.labInit)return;LAB.init&&LAB.init(e.data);size()});
+LAB.toast=function(t){post({toast:t})};setTimeout(function(){post({ready:1})},0)})();
+  </script>
+  <script>
+    // Data for the four cups and their heat-loss factors (k) for the exponential cooling model towards room temperature (22°C)
+    const CUPS_DATA = [
+      {
+        id: 'glass',
+        name: 'Glass cup (thin)',
+        coolingRate: 0.085,
+        badge: 'Cools very fast',
+        badgeColor: 'bg-rose-100 text-rose-800',
+        materialNote: 'Thin glass conducts heat fairly well and loses its heat quickly.'
+      },
+      {
+        id: 'ceramic',
+        name: 'Ceramic mug',
+        coolingRate: 0.045,
+        badge: 'Cools at a medium rate',
+        badgeColor: 'bg-amber-100 text-amber-900',
+        materialNote: 'Traditional ceramic; keeps heat better than thin glass.'
+      },
+      {
+        id: 'paper',
+        name: 'Paper cup with a sleeve',
+        coolingRate: 0.028,
+        badge: 'Good insulation',
+        badgeColor: 'bg-orange-100 text-orange-900',
+        materialNote: 'The sleeve adds an insulating layer that reduces heat loss.'
+      },
+      {
+        id: 'thermos',
+        name: 'Insulated cup (thermos)',
+        coolingRate: 0.008,
+        badge: 'Best at keeping heat',
+        badgeColor: 'bg-emerald-100 text-emerald-900',
+        materialNote: 'Strong insulation that slows heat transfer a lot.'
+      }
+    ];
+
+    const INITIAL_HOT_TEMP = 85;
+    const AMBIENT_TEMP = 22;
+
+    let currentMinute = 0;
+    let timerInterval = null;
+
+    // Show a notice to the user without using alert()
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      const messageEl = document.getElementById('toastMessage');
+      messageEl.textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(showToast._timeout);
+      showToast._timeout = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3200);
+    }
+
+    document.getElementById('closeToastBtn').addEventListener('click', () => {
+      document.getElementById('toastBanner').classList.add('hidden');
+    });
+
+    // Work out the temperature at a given minute
+    function calculateTemp(coolingRate, minutes) {
+      const temp = AMBIENT_TEMP + (INITIAL_HOT_TEMP - AMBIENT_TEMP) * Math.exp(-coolingRate * minutes);
+      return Math.round(temp * 10) / 10;
+    }
+
+    // Drawing SVG for each cup by its type
+    function renderCupSvg(cupId, temp) {
+      const heatRatio = Math.max(0, Math.min(1, (temp - AMBIENT_TEMP) / (INITIAL_HOT_TEMP - AMBIENT_TEMP)));
+      const liquidColor = temp > 65 ? '#6f4e37' : temp > 42 ? '#8b5e3c' : '#a17a5d';
+      const showSteam = temp > 38;
+
+      const steamMarkup = showSteam
+        ? `<g stroke="#94a3b8" stroke-width="2.2" fill="none" stroke-linecap="round">
+             <path class="steam-line" d="M52 24 Q46 14 54 5" />
+             <path class="steam-line" d="M70 22 Q77 12 69 4" />
+             <path class="steam-line" d="M88 24 Q82 14 90 5" />
+           </g>`
+        : '';
+
+      if (cupId === 'thermos') {
+        return `
+          <svg viewBox="0 0 140 130" class="w-28 h-28 mx-auto">
+            ${steamMarkup}
+            <rect x="36" y="26" width="68" height="12" rx="5" fill="#1e293b" />
+            <rect x="40" y="38" width="60" height="76" rx="12" fill="#cbd5e1" stroke="#475569" stroke-width="2.5" />
+            <rect x="47" y="45" width="46" height="62" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2" />
+            <rect x="51" y="${103 - heatRatio * 46}" width="38" height="${Math.max(8, heatRatio * 46)}" rx="5" fill="${liquidColor}" />
+            <path d="M100 54 H114 Q120 54 120 60 V86 Q120 92 114 92 H100" fill="none" stroke="#334155" stroke-width="6" stroke-linecap="round" />
+          </svg>
+        `;
+      }
+
+      if (cupId === 'paper') {
+        return `
+          <svg viewBox="0 0 140 130" class="w-28 h-28 mx-auto">
+            ${steamMarkup}
+            <polygon points="36,32 104,32 92,114 48,114" fill="#ffffff" stroke="#64748b" stroke-width="2" />
+            <polygon points="40,56 100,56 95,92 45,92" fill="#c89d66" stroke="#855828" stroke-width="1.5" />
+            <ellipse cx="70" cy="34" rx="32" ry="6" fill="${liquidColor}" />
+          </svg>
+        `;
+      }
+
+      if (cupId === 'glass') {
+        return `
+          <svg viewBox="0 0 140 130" class="w-28 h-28 mx-auto">
+            ${steamMarkup}
+            <path d="M36 34 H102 L94 112 Q93 116 88 116 H50 Q45 116 44 112 Z" fill="#e0f2fe" fill-opacity="0.55" stroke="#0284c7" stroke-width="2" />
+            <path d="M40 ${98 - heatRatio * 46} H98 L93 110 Q92 113 88 113 H50 Q46 113 45 110 Z" fill="#38bdf8" fill-opacity="0.45" />
+            <path d="M102 48 C122 48, 122 92, 98 96" fill="none" stroke="#0284c7" stroke-width="5" stroke-linecap="round" />
+          </svg>
+        `;
+      }
+
+      // Ceramic mug
+      return `
+        <svg viewBox="0 0 140 130" class="w-28 h-28 mx-auto">
+          ${steamMarkup}
+          <path d="M34 36 H102 V88 Q102 114 76 114 H60 Q34 114 34 88 Z" fill="#fffbeb" stroke="#78350f" stroke-width="2.5" />
+          <ellipse cx="68" cy="40" rx="31" ry="6" fill="${liquidColor}" />
+          <path d="M102 48 C124 48, 124 92, 102 96" fill="none" stroke="#78350f" stroke-width="6" stroke-linecap="round" />
+        </svg>
+      `;
+    }
+
+    // Update all the cups and the current order
+    function updateCupsDisplay() {
+      const grid = document.getElementById('cupsGrid');
+      const slider = document.getElementById('timeSlider');
+      const timeDisplay = document.getElementById('timeDisplay');
+
+      slider.value = currentMinute;
+      const minsStr = String(currentMinute).padStart(2, '0');
+      timeDisplay.textContent = `${minsStr}:00`;
+
+      const computed = CUPS_DATA.map((cup) => ({
+        ...cup,
+        temp: calculateTemp(cup.coolingRate, currentMinute)
+      }));
+
+      grid.innerHTML = computed
+        .map((cup) => {
+          const tempPercent = Math.max(0, Math.min(100, ((cup.temp - AMBIENT_TEMP) / (INITIAL_HOT_TEMP - AMBIENT_TEMP)) * 100));
+          return `
+            <div class="rounded-2xl border border-slate-200 bg-white p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <h3 class="font-extrabold text-sm text-slate-900">${cup.name}</h3>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${cup.badgeColor}">${cup.badge}</span>
+                </div>
+                ${renderCupSvg(cup.id, cup.temp)}
+                <div class="mt-2 text-center">
+                  <div class="text-2xl font-extrabold font-mono text-slate-900">${cup.temp.toFixed(1)}°C</div>
+                  <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-1.5">
+                    <div class="h-full bg-gradient-to-l from-amber-500 to-rose-600 transition-all duration-300" style="width: ${tempPercent}%"></div>
+                  </div>
+                </div>
+              </div>
+              <p class="text-xs text-slate-600 mt-3 leading-relaxed border-t border-slate-100 pt-2">
+                ${cup.materialNote}
+              </p>
+            </div>
+          `;
+        })
+        .join('');
+
+      const rankingText = document.getElementById('liveRankingText');
+      if (currentMinute === 0) {
+        rankingText.textContent = 'At the start (0 minutes) all the cups are at the same temperature (85°C). Move the timer to see the differences!';
+      } else {
+        const sortedByColdest = [...computed].sort((a, b) => a.temp - b.temp);
+        const fastestCooling = sortedByColdest[0];
+        const slowestCooling = sortedByColdest[sortedByColdest.length - 1];
+        rankingText.textContent = `At minute ${currentMinute}: the fastest to cool is (${fastestCooling.name}: ${fastestCooling.temp.toFixed(1)}°C), and the slowest to cool is (${slowestCooling.name}: ${slowestCooling.temp.toFixed(1)}°C).`;
+      }
+    }
+
+    // Time control buttons
+    document.getElementById('timeSlider').addEventListener('input', (e) => {
+      currentMinute = Number(e.target.value);
+      updateCupsDisplay();
+    });
+
+    document.getElementById('playSimBtn').addEventListener('click', (e) => {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        e.target.textContent = '▶️ Start the timer';
+        return;
+      }
+      if (currentMinute >= 30) {
+        currentMinute = 0;
+      }
+      e.target.textContent = '⏸️ Pause';
+      timerInterval = setInterval(() => {
+        if (currentMinute < 30) {
+          currentMinute += 1;
+          updateCupsDisplay();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          e.target.textContent = '▶️ Start the timer';
+        }
+      }, 450);
+    });
+
+    document.getElementById('resetSimBtn').addEventListener('click', () => {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        document.getElementById('playSimBtn').textContent = '▶️ Start the timer';
+      }
+      currentMinute = 0;
+      updateCupsDisplay();
+      showToast('The timer and temperatures have been reset to the start.');
+    });
+
+    // Prediction buttons
+    document.querySelectorAll('.pred-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.pred-btn').forEach((b) => b.classList.remove('ring-2', 'ring-rose-600', 'bg-rose-100'));
+        btn.classList.add('ring-2', 'ring-rose-600', 'bg-rose-100');
+        const cupKey = btn.dataset.cup;
+        const feedback = document.getElementById('predictionFeedback');
+        if (cupKey === 'glass') {
+          feedback.className = 'text-sm font-bold pt-1 text-emerald-700';
+          feedback.textContent = 'Well done! Your prediction matches the scientific result: the thin glass cup cools fastest because it is thin and passes heat more quickly.';
+        } else {
+          feedback.className = 'text-sm font-bold pt-1 text-amber-800';
+          feedback.textContent = 'You chose a different cup to compare; try moving the timer and comparing how fast the temperature falls in the thin glass and the thermos.';
+        }
+      });
+    });
+
+    // Working out the insulator property meter
+    function updateInsulationScore() {
+      const checked = Array.from(document.querySelectorAll('.prop-checkbox:checked')).map((c) => c.value);
+      const count = checked.length;
+      const percent = Math.round((count / 3) * 100);
+      const bar = document.getElementById('insulationScoreBar');
+      const text = document.getElementById('insulationScoreText');
+      const badge = document.getElementById('insulationBadge');
+
+      bar.style.width = `${percent}%`;
+      if (count === 0) {
+        text.textContent = '0% (weak)';
+        text.className = 'text-rose-400';
+        badge.textContent = 'Choose properties to measure the insulation';
+      } else if (count === 1) {
+        text.textContent = '33% (a start)';
+        text.className = 'text-amber-300';
+        badge.textContent = 'Partial insulation — add the other properties';
+      } else if (count === 2) {
+        text.textContent = '67% (very good)';
+        text.className = 'text-sky-300';
+        badge.textContent = 'Very effective — close to ideal insulation';
+      } else {
+        text.textContent = '100% (excellent / ideal)';
+        text.className = 'text-emerald-400';
+        badge.textContent = 'The best insulating material, with every property ✓';
+      }
+    }
+
+    document.querySelectorAll('.prop-checkbox').forEach((cb) => {
+      cb.addEventListener('change', updateInsulationScore);
+    });
+
+    // Update the ideal cup drawing
+    function updateIdealCupDesign() {
+      const material = document.getElementById('idealMaterialSelect').value;
+      const hasLid = document.getElementById('idealLidCheck').checked;
+      const hasHandle = document.getElementById('idealHandleCheck').checked;
+      const ratingEl = document.getElementById('idealCupRating');
+
+      const outerWall = document.getElementById('idealOuterWall');
+      const vacuumLayer = document.getElementById('idealVacuumLayer');
+      const handleEl = document.getElementById('idealHandle');
+      const steamGroup = document.getElementById('idealSteamGroup');
+
+      if (material === 'double-wall') {
+        outerWall.setAttribute('fill', '#475569');
+        outerWall.setAttribute('stroke', '#1e293b');
+        vacuumLayer.style.opacity = '1';
+      } else if (material === 'thick-ceramic') {
+        outerWall.setAttribute('fill', '#b45309');
+        outerWall.setAttribute('stroke', '#78350f');
+        vacuumLayer.style.opacity = '0.65';
+      } else {
+        outerWall.setAttribute('fill', '#0284c7');
+        outerWall.setAttribute('stroke', '#0c4a6e');
+        vacuumLayer.style.opacity = '0.5';
+      }
+
+      handleEl.style.opacity = hasHandle ? '1' : '0.15';
+      steamGroup.style.opacity = hasLid ? '0.25' : '0.85';
+
+      const featuresCount = (material === 'double-wall' ? 2 : 1) + (hasLid ? 1 : 0) + (hasHandle ? 1 : 0);
+      if (featuresCount >= 4) {
+        ratingEl.textContent = 'Ideal, well-insulated design';
+        ratingEl.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+      } else {
+        ratingEl.textContent = 'Could be improved by adding a lid or insulation';
+        ratingEl.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900';
+      }
+    }
+
+    document.getElementById('idealMaterialSelect').addEventListener('change', updateIdealCupDesign);
+    document.getElementById('idealLidCheck').addEventListener('change', updateIdealCupDesign);
+    document.getElementById('idealHandleCheck').addEventListener('change', updateIdealCupDesign);
+
+    // Create the role-play scene for the café owner
+    document.getElementById('generateRoleplayBtn').addEventListener('click', () => {
+      const student = document.getElementById('roleStudentName').value.trim() || 'Student researcher';
+      const cafe = document.getElementById('roleCafeName').value.trim() || 'Science Café';
+      const customNote = document.getElementById('cafeFeedbackInput').value.trim();
+      const materialLabel = document.getElementById('idealMaterialSelect').selectedOptions[0].text;
+      const lidNote = document.getElementById('idealLidCheck').checked ? 'with a tight-fitting lid' : 'with no lid';
+      const handleNote = document.getElementById('idealHandleCheck').checked ? 'and a heat-insulated handle' : 'without an insulated handle';
+
+      const script = [
+        `• Owner (${cafe}): “Welcome. I have noticed some customers complain that their coffee gets cold quickly, or that the cup is too hot to hold. What do you think?”`,
+        `• ${student}: “Based on our insulation experiment, we suggest a cup designed as (${materialLabel}) ${lidNote} ${handleNote}; because a good insulator slows heat transfer.”`,
+        customNote ? `• Adding (${student}): “${customNote}”` : `• An extra recommendation: “This design works for both hot and cold/iced drinks by slowing heat exchange with the surroundings.”`,
+        `• Owner (${cafe}): “An excellent scientific idea and easy to apply. We will try this design with our customers!”`
+      ].join('\n');
+
+      const box = document.getElementById('roleplayScriptBox');
+      document.getElementById('roleplayScriptContent').textContent = script;
+      box.classList.remove('hidden');
+      showToast('The role-play scene has been created.');
+    });
+
+    // Extension buttons (iced coffee)
+    document.getElementById('icedYesBtn').addEventListener('click', () => {
+      const el = document.getElementById('icedDecisionFeedback');
+      el.className = 'text-sm font-bold text-emerald-700';
+      el.textContent = 'A good answer! An insulating material slows heat moving in both directions: it stops heat leaving the hot drink and stops heat from the air getting into the iced drink.';
+    });
+
+    document.getElementById('icedNoBtn').addEventListener('click', () => {
+      const el = document.getElementById('icedDecisionFeedback');
+      el.className = 'text-sm font-bold text-rose-700';
+      el.textContent = 'Think again: heat moves from hotter to cooler; with iced coffee the room is warmer than the drink, and the insulator slows that heat getting in.';
+    });
+
+    // =========================================================================
+    // Stage 6: Quiz on the lesson stages (8 questions), award and certificate
+    // =========================================================================
+    const FINAL_QUIZ_QUESTIONS = [
+      {
+        stage: '1. Prediction and observation',
+        question: 'When hot water at the same temperature is poured into the four cups, in which cup does the water cool fastest?',
+        options: [
+          'The insulated cup (thermos)',
+          'The thin glass cup',
+          'The paper cup with an insulating sleeve',
+          'The thick ceramic mug'
+        ],
+        correctIndex: 1,
+        explanation: 'The thin glass cup lets heat pass through its thin wall to the surrounding air faster than the other containers.'
+      },
+      {
+        stage: '2. Measuring and analysing',
+        question: 'What is the physical reason the temperature of hot coffee falls when it is left in an uninsulated cup in a room?',
+        options: [
+          'Heat moves from the hot coffee to the cooler air in the room',
+          'Cold moves from the air into the coffee',
+          'The water particles in the cup stop moving completely',
+          'The cup gets heavier over time'
+        ],
+        correctIndex: 0,
+        explanation: 'Heat energy moves by itself from the hotter object (the coffee) to the cooler surroundings (the room) until they reach the same temperature.'
+      },
+      {
+        stage: '3. Explaining yes and no',
+        question: 'Did all the coffee cups stay at the same temperature after 15 minutes? Why?',
+        options: [
+          'Yes, because there was the same amount of water in every cup',
+          'No, because the cup materials differ in how well they conduct or insulate heat',
+          'Yes, because the room temperature did not change',
+          'No, because the colour of the coffee differs from cup to cup'
+        ],
+        correctIndex: 1,
+        explanation: 'The answer is no, because the materials differ in how well they conduct heat and in thickness, so they lose heat at different rates.'
+      },
+      {
+        stage: '4. Working out the properties of an insulator',
+        question: 'Which set of properties describes the best heat insulator?',
+        options: [
+          'Thin, shiny on the outside only, and solid metal',
+          'Thick, contains a vacuum or air pockets, and a poor conductor of heat',
+          'High thermal conductivity and no lid',
+          'Made of a single, very thin layer of glass'
+        ],
+        correctIndex: 1,
+        explanation: 'The best insulator combines a suitable thickness, a vacuum or trapped air that reduces conduction and convection, and a material that conducts heat poorly.'
+      },
+      {
+        stage: '5. Engineering design of the ideal cup',
+        question: 'What is the main benefit of adding a tight lid and a double wall when designing the ideal coffee cup?',
+        options: [
+          'It only makes the cup heavier',
+          'It reduces heat loss by evaporation, convection and conduction at the same time',
+          'It cools the coffee faster before you drink it',
+          'It changes the taste of the coffee and makes it thicker'
+        ],
+        correctIndex: 1,
+        explanation: 'The double wall reduces heat transfer by conduction, while the tight lid stops hot steam and convection currents escaping.'
+      },
+      {
+        stage: '6. Role play and feedback',
+        question: 'When giving the café owner scientific feedback on choosing cups for serving drinks, which recommendation is the most accurate?',
+        options: [
+          'Use very thin glass cups to save money',
+          'Use double-walled cups, or cups with an insulating sleeve and a tight lid, to keep the heat in and protect the customer’s hand',
+          'Serve coffee with no lid or insulation in every season',
+          'Use thin, uninsulated metal cups for hot drinks'
+        ],
+        correctIndex: 1,
+        explanation: 'Insulated cups with a tight lid keep the drink’s quality and temperature for longer and protect the customer’s hand from the heat.'
+      },
+      {
+        stage: '7. Extension: iced coffee',
+        question: 'When iced coffee is put in the same insulated cup, how does the insulator help keep it cold?',
+        options: [
+          'It makes extra cold inside the cup by itself',
+          'It slows heat moving from the warm outside air into the iced coffee',
+          'It only stops light reaching the ice cubes',
+          'It has no effect at all on cold drinks'
+        ],
+        correctIndex: 1,
+        explanation: 'With iced coffee the outside air is warmer than the coffee, so the insulator slows the air’s heat getting into the cold drink.'
+      },
+      {
+        stage: '8. The overall scientific conclusion',
+        question: 'What is the overall scientific conclusion about how insulating materials work in daily life?',
+        options: [
+          'They only work one way, to keep hot things hot',
+          'They work both ways: they slow heat moving from the hotter object to the colder one, whether keeping something hot or cold',
+          'They speed up heat exchange with the surroundings',
+          'They turn heat energy into light energy inside the cup'
+        ],
+        correctIndex: 1,
+        explanation: 'Insulation resists heat flowing from the warmer place to the cooler place in both directions, so it keeps hot things hot and cold things cold.'
+      }
+    ];
+
+    const userQuizAnswers = new Array(FINAL_QUIZ_QUESTIONS.length).fill(null);
+
+    function updateQuizScoreCounter() {
+      let correctCount = 0;
+      FINAL_QUIZ_QUESTIONS.forEach((q, idx) => {
+        if (userQuizAnswers[idx] === q.correctIndex) {
+          correctCount += 1;
+        }
+      });
+      document.getElementById('quizLiveScoreBadge').textContent = `${correctCount} / ${FINAL_QUIZ_QUESTIONS.length}`;
+      return correctCount;
+    }
+
+    function renderFinalQuiz() {
+      const container = document.getElementById('quizQuestionsContainer');
+      container.innerHTML = FINAL_QUIZ_QUESTIONS.map((item, qIdx) => {
+        const selected = userQuizAnswers[qIdx];
+        const isAnswered = selected !== null;
+        const isCorrect = selected === item.correctIndex;
+
+        const optionsHtml = item.options
+          .map((optText, optIdx) => {
+            let btnStyle = 'border-slate-200 bg-white hover:bg-amber-50/70 text-slate-800';
+            let statusIcon = '';
+
+            if (isAnswered) {
+              if (optIdx === item.correctIndex) {
+                btnStyle = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-bold ring-1 ring-emerald-400';
+                statusIcon = '✅';
+              } else if (optIdx === selected && selected !== item.correctIndex) {
+                btnStyle = 'border-rose-500 bg-rose-50 text-rose-950 font-bold ring-1 ring-rose-400';
+                statusIcon = '❌';
+              } else {
+                btnStyle = 'border-slate-200 bg-slate-50/70 text-slate-500';
+              }
+            }
+
+            return `
+              <button
+                type="button"
+                data-q-index="${qIdx}"
+                data-opt-index="${optIdx}"
+                class="quiz-opt-btn w-full text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 cursor-pointer ${btnStyle}"
+              >
+                <span>${optText}</span>
+                <span>${statusIcon}</span>
+              </button>
+            `;
+          })
+          .join('');
+
+        const feedbackBox = isAnswered
+          ? `<div class="mt-3 rounded-xl p-3 text-xs sm:text-sm ${
+              isCorrect
+                ? 'bg-emerald-100/80 text-emerald-950 border border-emerald-300'
+                : 'bg-rose-100/80 text-rose-950 border border-rose-300'
+            }">
+              <strong>${isCorrect ? 'Correct answer! ' : 'Not quite right: '}</strong>${item.explanation}
+            </div>`
+          : '';
+
+        return `
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/50 p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">
+                ${item.stage}
+              </span>
+              <span class="text-xs font-bold text-slate-500">Question ${qIdx + 1} of ${FINAL_QUIZ_QUESTIONS.length}</span>
+            </div>
+            <h3 class="font-extrabold text-sm sm:text-base text-slate-900 mb-3">${item.question}</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              ${optionsHtml}
+            </div>
+            ${feedbackBox}
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.quiz-opt-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const qIndex = Number(btn.dataset.qIndex);
+          const optIndex = Number(btn.dataset.optIndex);
+          userQuizAnswers[qIndex] = optIndex;
+          updateQuizScoreCounter();
+          renderFinalQuiz();
+        });
+      });
+    }
+
+    function launchConfetti() {
+      const container = document.getElementById('confettiContainer');
+      container.innerHTML = '';
+      const colors = ['#f59e0b', '#10b981', '#e11d48', '#0284c7', '#eab308', '#8b5cf6'];
+      for (let i = 0; i < 42; i += 1) {
+        const piece = document.createElement('span');
+        piece.className = 'confetti-piece';
+        piece.style.left = `${Math.random() * 100}%`;
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.animationDelay = `${Math.random() * 0.9}s`;
+        piece.style.transform = `rotate(${Math.random() * 360}deg)`;
+        container.appendChild(piece);
+      }
+    }
+
+    function resetFinalQuiz() {
+      userQuizAnswers.fill(null);
+      updateQuizScoreCounter();
+      renderFinalQuiz();
+      document.getElementById('quizRetryPanel').classList.add('hidden');
+      document.getElementById('awardCelebrationWrapper').classList.add('hidden');
+      showToast('The final quiz has been reset.');
+    }
+
+    document.getElementById('resetQuizBtn').addEventListener('click', resetFinalQuiz);
+    document.getElementById('retryQuizActionBtn').addEventListener('click', resetFinalQuiz);
+
+    document.getElementById('submitFinalQuizBtn').addEventListener('click', () => {
+      const unansweredCount = userQuizAnswers.filter((a) => a === null).length;
+      if (unansweredCount > 0) {
+        showToast(`Please answer all the questions first ( ${unansweredCount} left).`);
+        return;
+      }
+
+      const score = updateQuizScoreCounter();
+      const total = FINAL_QUIZ_QUESTIONS.length;
+      const studentName = document.getElementById('quizStudentNameInput').value.trim() || 'Outstanding Physics Researcher';
+
+      if (score === total) {
+        document.getElementById('quizRetryPanel').classList.add('hidden');
+        const awardBox = document.getElementById('awardCelebrationWrapper');
+        awardBox.classList.remove('hidden');
+
+        document.getElementById('certStudentNameDisplay').textContent = studentName;
+        const todayStr = new Date().toLocaleDateString('en-GB', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric'
+        });
+        document.getElementById('certDateDisplay').textContent = todayStr;
+        const randomCode = Math.floor(1000 + Math.random() * 9000);
+        document.getElementById('certCodeDisplay').textContent = `Award code: #TH-${randomCode}`;
+
+        launchConfetti();
+        awardBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showToast('Congratulations! You scored full marks, 8/8, and won the Insulation Champion medal 🏆');
+      } else {
+        document.getElementById('awardCelebrationWrapper').classList.add('hidden');
+        const retryPanel = document.getElementById('quizRetryPanel');
+        retryPanel.classList.remove('hidden');
+        document.getElementById('retryScoreText').textContent = `${score} / ${total}`;
+        document.getElementById('retrySummaryText').textContent = `Good try, ${studentName}! You answered correctly ${score} out of ${total} questions. Read the scientific explanations shown in red above, then try again to get full marks and the gold medal.`;
+        retryPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showToast(`Your score ${score} of ${total}. Check your mistakes and try again to win the award!`);
+      }
+    });
+
+    document.getElementById('printCertificateBtn').addEventListener('click', () => {
+      window.print();
+    });
+
+    document.getElementById('copyAwardMessageBtn').addEventListener('click', () => {
+      const name = document.getElementById('certStudentNameDisplay').textContent;
+      const code = document.getElementById('certCodeDisplay').textContent;
+      const textToCopy = `🏆 Certificate of excellence and scientific achievement\nThe student (${name}) scored full marks, 8/8 (100%), on the quiz for the “Keeping drinks and thermal insulation” activity and earned the “Outstanding Physics Researcher – Insulation Champion” medal (${code}).`;
+
+      const tempArea = document.createElement('textarea');
+      tempArea.value = textToCopy;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        showToast('The award and certificate text has been copied.!');
+      } catch (e) {
+        showToast('Could not copy automatically; you can select the text yourself.');
+      }
+      document.body.removeChild(tempArea);
+    });
+
+    // Show and hide the model answers
+    document.querySelectorAll('.toggle-ans-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.dataset.toggleTarget;
+        const box = document.getElementById(targetId);
+        if (!box) return;
+        const isHidden = box.classList.toggle('hidden');
+        if (!isHidden) {
+          showToast('The model answer is shown.');
+        }
+      });
+    });
+
+    document.getElementById('toggleAllAnswersBtn').addEventListener('click', () => {
+      const boxes = Array.from(document.querySelectorAll('.answer-box'));
+      const anyHidden = boxes.some((b) => b.classList.contains('hidden'));
+      boxes.forEach((b) => {
+        if (anyHidden) {
+          b.classList.remove('hidden');
+        } else {
+          b.classList.add('hidden');
+        }
+      });
+      showToast(anyHidden ? 'All the model answers are shown.' : 'All the model answers are hidden.');
+    });
+
+    // Download a standalone copy of the activity (.html)
+    document.getElementById('downloadHtmlBtn').addEventListener('click', () => {
+      try {
+        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'beverage-preservation-activity.html';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast('Downloaded beverage-preservation-activity.html successfully.');
+      } catch (err) {
+        showToast('Could not download the file directly; you can save the page from your browser.');
+      }
+    });
+
+    if(window.LAB){var S=document.querySelectorAll('main>section'),M={same:1,prop:2,role:3,iced:4,quiz:5};LAB.only('body>header,body>footer,main>section',[S[M[LAB.part]]]);
+      document.querySelector('main').style.padding='0';showToast=function(m){LAB.toast(m)};
+      var g=function(i){return document.getElementById(i)},val=function(i){return g(i).value.trim()};
+      var same=function(){if(val('negExplanationInput')||val('posExplanationInput'))LAB.rec('same','No, they did not stay the same: '+(val('negExplanationInput')||'—')+'\nYes, when? '+(val('posExplanationInput')||'—'))};
+      ['negExplanationInput','posExplanationInput'].forEach(function(i){var t;g(i).addEventListener('change',same);g(i).addEventListener('input',function(){clearTimeout(t);t=setTimeout(same,1200)})});
+      document.querySelectorAll('.prop-checkbox').forEach(function(c){c.addEventListener('change',function(){LAB.rec('prop',Array.from(document.querySelectorAll('.prop-checkbox:checked')).map(function(x){return x.closest('label').querySelector('.font-extrabold').textContent.trim()}).join(', ')||'chose nothing')})});
+      g('generateRoleplayBtn').addEventListener('click',function(){LAB.rec('role',g('roleplayScriptContent').textContent)});
+      g('icedYesBtn').addEventListener('click',function(){LAB.rec('iced','Yes, it helps keep it cold')});g('icedNoBtn').addEventListener('click',function(){LAB.rec('iced','No, it only works for hot drinks')});
+      g('submitFinalQuizBtn').addEventListener('click',function(){if(userQuizAnswers.some(function(x){return x===null}))return;var ok=updateQuizScoreCounter(),bad=FINAL_QUIZ_QUESTIONS.map(function(q,i){return userQuizAnswers[i]===q.correctIndex?0:'Q'+(i+1)+': '+q.options[userQuizAnswers[i]]}).filter(Boolean);LAB.rec('quiz',ok+'/'+FINAL_QUIZ_QUESTIONS.length+(bad.length?' — got wrong: '+bad.join(' | '):''))});
+      LAB.init=function(d){if(d.name){g('roleStudentName').value=d.name;g('quizStudentNameInput').value=d.name}}}
+    // Set-up when the page loads
+    updateCupsDisplay();
+    updateInsulationScore();
+    updateIdealCupDesign();
+    renderFinalQuiz();
+  </script>
+
+</body></html>
