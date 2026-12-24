@@ -124,6 +124,10 @@ iframe.saatlx{overflow:hidden}
 .aiprov{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin:12px 0}.aip{display:flex;flex-direction:column;gap:2px;border:1.5px solid #d5dde7;border-radius:12px;padding:10px;cursor:pointer}.aip input{position:absolute;opacity:0}.aip .ic{font-size:20px}.aip small{color:#53687a;font-size:12px}.aip.on{border-color:#1f6fb2;background:#eef5fc;box-shadow:0 0 0 3px #cfe3f7}
 .aif{display:grid;gap:4px;margin:8px 0;font-weight:600;font-size:13.5px}.aif a{font-weight:500;font-size:12.5px;margin-inline-start:6px}.aif input,.aidlg textarea{padding:9px 10px;border:1px solid #9fb0c0;border-radius:8px;font:inherit;background:#fff;color:#10232f;width:100%;box-sizing:border-box}
 .aibtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.aibtns .sbtn{color:#10232f;text-decoration:none}
+.prepdlg{margin:auto;max-height:92vh;overflow:auto}.prepdlg input[type=radio],.prepdlg input[type=checkbox]{width:auto!important;height:auto!important;min-height:0!important;margin:0 6px 0 0!important;flex:none;padding:0!important;box-shadow:none!important;transform:none}.prepdlg label{text-align:start!important;justify-content:flex-start!important}.prepchoice label{display:block!important}.prepchoice label b{margin-inline-end:4px}.pau{display:flex!important;flex-direction:row!important}.pau span{flex:1;text-align:start}
+.prepasg{max-width:720px}.pasg{border:1px solid #d5dde7;border-radius:12px;padding:10px 12px;margin:10px 0}.pasg legend{font-weight:700;padding:0 6px}.pagr{display:flex;flex-wrap:wrap;gap:6px}.pchip{display:inline-flex;gap:6px;align-items:center;border:1px solid #c9d5e0;border-radius:999px;padding:5px 12px;cursor:pointer;font-size:13.5px}.pchip:has(input:checked){background:#e4f0fb;border-color:#1f6fb2}.pchip input,.pau input{width:auto!important;margin:0}
+.pafind{width:100%;box-sizing:border-box;padding:7px 10px;border:1px solid #9fb0c0;border-radius:8px;font:inherit;margin-bottom:6px}.patree{list-style:none;margin:0;padding:0;max-height:280px;overflow:auto}.patree ul{list-style:none;padding-inline-start:20px;margin:2px 0}.pau{display:flex;gap:8px;align-items:flex-start;padding:3px 0;cursor:pointer;font-size:13.5px}.patree summary{font-size:12px;color:#53687a;cursor:pointer;padding-inline-start:22px}
+.ptags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.ptag{font-size:11.5px;background:#eef3f8;border:1px solid #d5dde7;border-radius:999px;padding:2px 8px;color:#33495a}.ptag.here{background:#fff7e3;border-color:#f0c36b;color:#6b4a0d;font-weight:700}.ptag.dim{opacity:.7}
 .prepbarx{margin:0 0 14px}.prepgo{width:100%;display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:14px;border:1px solid #f0c36b;background:linear-gradient(135deg,#fff7e3,#fdebc8);color:#3d2a05;font:inherit;cursor:pointer;text-align:start}
 .prepgo:hover{filter:brightness(1.03);transform:translateY(-1px)}.prepgo .prepic{font-size:28px}.prepgo b{display:block;font-size:16px}.prepgo small{color:#7a5b1d;font-family:Tajawal,Inter}.prepgo i{margin-inline-start:auto;font-style:normal;font-size:20px}
 #prepapp{position:fixed;inset:0;z-index:95;background:rgba(10,20,30,.55);display:none;align-items:stretch;justify-content:center;padding:18px}
@@ -7501,6 +7505,16 @@ setInterval(nfTick,700);
  setInterval(()=>{const t=target();if(!b){b=document.createElement("button");b.id="pgfs";b.type="button";b.className="pgfs";b.textContent="⛶ Full screen";b.onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else{const t=target();if(t&&t.requestFullscreen)t.requestFullscreen().catch(()=>{});}};document.body.appendChild(b);}
   b.hidden=!t&&!document.fullscreenElement;},800);})();
 addEventListener("resize",()=>document.querySelectorAll("iframe.saatlx").forEach(f=>{try{f.contentWindow.postMessage({saatvh:innerHeight},location.origin);}catch(_){}}));
+
+/* curriculum outline for assigning study guides (Prepare for Exam) to units, modules, chapters or sections */
+function prepCurric(k){const P=PROGS[k];
+  if(P){const m=L=>L.filter(n=>n.k!=="program").map(n=>({id:n.id,t:n.t,c:n.k==="lesson"?[]:m(n._c0||n.c||[])}));return m(P._toc0||P.toc);}
+  if(isSaat(k)){const sub=k.split("-").pop(),ar=/^saat-ar/.test(k);return (SAATTOP[sub]||[]).map((t,i)=>({id:t[2]||saatSid(i),t:(ar?t[1]:t[0]),c:[]}));}
+  const C=COURSES[k];const mods=C?.custom?.data?.modules||C?.custom?.modules||[];
+  return mods.map(md=>({id:md.id,t:md.name,c:(md.lessons||[]).map(l=>({id:l.id,t:l.name,c:[]}))}));}
+function prepGrades(){try{return admGrades();}catch(_){return ["Grade 8","Grade 9","Grade 10","Grade 11","Grade 12"];}}
+function prepHere(){if(typeof BIOX!=="undefined"&&BIOX.node){const ids=[];let x=BIOX.node;while(x){ids.push(x);x=BIOX.parent[x];}return ids;}
+  if(typeof SAATCUR!=="undefined"&&SAATCUR&&SAATCUR.ctx){const c=SAATCUR.ctx();if(c)return [c.id.split("|").pop()];}return [];}
 /* settings tab */
 function admSettings(){const B=$("admbody"),S={title:"Science Gate",announcement:"",ai:true,saat:true,pinchange:true,theme:"user",...SITE};
   B.innerHTML=`<div class="panel"><h3>Website settings <span class="ar">إعدادات الموقع</span></h3><div class="admform">
@@ -8926,7 +8940,7 @@ body.mwfull #mwview{max-width:none}body.mwfull #sidenav,body.mwfull #navhist,bod
 })();
 </script>
 <script src="/ai.js?v=1"></script>
-<script src="/prep.js?v=2"></script>
+<script src="/prep.js?v=3"></script>
 <script src="/resources.js?v=1"></script>
 </body>
 </html>

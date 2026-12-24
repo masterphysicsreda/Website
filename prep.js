@@ -20,7 +20,7 @@ async function apiList(k){if(isT()){const r=await mwApi("t/scope/get",{k:"prep:"
 async function apiGet(k,id){if(isT()){const r=await mwApi("t/scope/get",{k:"prepd:"+k+":"+id});return r&&r.data;}const r=await saatApi("prepget",{k,id});return r.data;}
 async function apiSave(k,g){const s=JSON.stringify(g);if(s.length>490000)throw new Error("too_large");
   await mwApi("t/scope/save",{k:"prepd:"+k+":"+g.id,data:g});
-  const L=await apiList(k),i=L.findIndex(x=>x.id===g.id),row={id:g.id,t:g.title,at:Date.now(),by:(CRS.user&&CRS.user.n)||"",n:(g.parts||[]).length,hide:i>=0?L[i].hide:0,src:g.src||""};
+  const L=await apiList(k),i=L.findIndex(x=>x.id===g.id),row={id:g.id,t:g.title,at:Date.now(),by:(CRS.user&&CRS.user.n)||"",n:(g.parts||[]).length,hide:i>=0?L[i].hide:0,src:g.src||"",grades:g.grades||[],units:g.units||[]};
   if(i>=0)L[i]=row;else L.unshift(row);await mwApi("t/scope/save",{k:"prep:"+k,data:L});P.list=L;}
 async function apiIndex(k,L){await mwApi("t/scope/save",{k:"prep:"+k,data:L});P.list=L;}
 
@@ -125,19 +125,35 @@ async function make(course,file,opts={}){const k=ckey(course);const dlg=modal(`<
   <label class="prepf">Title<input id="pmt" dir="auto" value="${esc(opts.title||file.name.replace(/\.[a-z0-9]+$/i,""))}"></label>
   <div class="prepchoice"><label><input type="radio" name="pmm" value="ai" checked> <b>With AI</b> <small>Claude reads the file and builds parts, tables, charts, flip cards and self-check questions.</small></label>
   <label><input type="radio" name="pmm" value="quick"> <b>Quick (no AI)</b> <small>Turns headings into parts, keeps tables, pictures, lists and any questions with options.</small></label></div>
+  <div id="pmasg">${assignHtml(k,{grades:opts.grades||[],units:opts.units||(typeof prepHere==="function"?prepHere():[])})}</div>
   <p class="psub" id="pmmsg" aria-live="polite"></p><div class="prepbtns"><button class="pbtn" id="pmgo">Make interactive</button><button class="sbtn" data-close>Cancel</button></div>`);
-  return new Promise(done=>{dlg.querySelector("#pmgo").onclick=async()=>{const msg=t=>{dlg.querySelector("#pmmsg").textContent=t;},title=dlg.querySelector("#pmt").value.trim()||file.name,mode=dlg.querySelector("[name=pmm]:checked").value;
+  assignWire(dlg);dlg.classList.add("prepasg");
+  return new Promise(done=>{dlg.querySelector("#pmgo").onclick=async()=>{const asg=assignRead(dlg.querySelector("#pmasg"));const msg=t=>{dlg.querySelector("#pmmsg").textContent=t;},title=dlg.querySelector("#pmt").value.trim()||file.name,mode=dlg.querySelector("[name=pmm]:checked").value;
     dlg.querySelector("#pmgo").disabled=true;try{const ex=await extract(file,msg);let g;
       if(mode==="ai"){try{g=await ai(ex,title,msg);}catch(e){const why=/no_key/.test(e.message)?"The AI is not switched on for this site yet (the admin adds the ANTHROPIC_API_KEY secret in Cloudflare).":/rate/.test(e.message)?"The AI limit for today is reached.":"The AI could not read this file.";msg(why+" Making the quick version instead…");g=quick(ex,title);g.note=why;}}
       else g=quick(ex,title);
       if(!g.parts.length)throw new Error("Nothing readable was found in this file.");
-      g.id=opts.id||newId();g.src=file.name;g.at=Date.now();fitSize(g);msg("Saving…");await apiSave(k,g);dlg.close();toast("Interactive guide ready: "+g.title);done(g);
+      g.id=opts.id||newId();g.src=file.name;g.at=Date.now();g.grades=asg.grades;g.units=asg.units;fitSize(g);msg("Saving…");await apiSave(k,g);dlg.close();toast("Interactive guide ready: "+g.title);done(g);
       if($("prepapp")&&$("prepapp").style.display==="flex")openGuide(k,g.id);else openPrep(k,g.id);}
     catch(e){msg(e.message==="too_large"?"This file is too big to keep. Split it into two files.":"Could not convert: "+e.message);dlg.querySelector("#pmgo").disabled=false;}};
     dlg.addEventListener("close",()=>done(null));});}
 
 function modal(html){const d=document.createElement("dialog");d.className="prepdlg";d.innerHTML=html;document.body.appendChild(d);d.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>d.close());d.addEventListener("close",()=>setTimeout(()=>d.remove(),50));d.showModal();return d;}
 
+
+/* ---------- assigning a guide to grades and to units / modules / chapters ---------- */
+const curric=k=>{try{return typeof prepCurric==="function"?prepCurric(k):[];}catch(_){return [];}};
+const gradesAll=()=>{try{return typeof prepGrades==="function"?prepGrades():[];}catch(_){return [];}};
+function flatC(L,out=[]){L.forEach(n=>{out.push(n);flatC(n.c||[],out);});return out;}
+function unitNames(k,ids){const F=flatC(curric(k));return (ids||[]).map(id=>(F.find(n=>n.id===id)||{}).t).filter(Boolean);}
+function assignHtml(k,g){const G=gradesAll(),T=curric(k),gs=g.grades||[],us=new Set(g.units||[]);
+  const node=(n,d)=>`<li><label class="pau"><input type="checkbox" value="${esc(n.id)}" ${us.has(n.id)?"checked":""}> <span dir="auto">${esc(n.t)}</span></label>${(n.c||[]).length?`<details${(n.c||[]).some(x=>us.has(x.id)||flatC(x.c||[]).some(y=>us.has(y.id)))?" open":""}><summary>${n.c.length} inside</summary><ul>${n.c.map(x=>node(x,d+1)).join("")}</ul></details>`:""}</li>`;
+  return `<fieldset class="pasg"><legend>🎓 Which grades see it? <span class="psub">(none ticked = all grades)</span></legend><div class="pagr">${G.map(x=>`<label class="pchip"><input type="checkbox" name="pag" value="${esc(x)}" ${gs.includes(x)?"checked":""}> ${esc(x)}</label>`).join("")}</div></fieldset>
+  ${T.length?`<fieldset class="pasg"><legend>📚 Which units, modules, chapters or sections is it for? <span class="psub">(optional)</span></legend><input class="pafind" placeholder="Search the curriculum…" dir="auto"><ul class="patree">${T.map(n=>node(n,0)).join("")}</ul></fieldset>`:""}`;}
+function assignWire(box){const f=box.querySelector(".pafind");if(f)f.oninput=()=>{const q=f.value.trim().toLowerCase();box.querySelectorAll(".patree li").forEach(li=>{const own=li.querySelector(":scope>label").textContent.toLowerCase();const hit=!q||own.includes(q)||li.textContent.toLowerCase().includes(q);li.style.display=hit?"":"none";if(q&&hit)li.querySelectorAll(":scope>details").forEach(d=>d.open=true);});};}
+function assignRead(box){return {grades:[...box.querySelectorAll("[name=pag]:checked")].map(x=>x.value),units:[...box.querySelectorAll(".patree input:checked")].map(x=>x.value)};}
+async function assignDlg(k,id){const r=P.list.find(x=>x.id===id);if(!r)return;const d=modal(`<h3>🎯 Assign “${esc(r.t)}”</h3><div id="pasbox">${assignHtml(k,r)}</div><p class="psub" id="pasmsg"></p><div class="prepbtns"><button class="pbtn" id="pasok">Save</button><button class="sbtn" data-close>Cancel</button></div>`);d.classList.add("prepasg");
+  assignWire(d);d.querySelector("#pasok").onclick=async()=>{const a=assignRead(d);d.querySelector("#pasmsg").textContent="Saving…";try{const g=await apiGet(k,id);if(g){Object.assign(g,a);await apiSave(k,g);}else{await apiIndex(k,P.list.map(x=>x.id===id?{...x,...a}:x));}d.close();listView(k);toast("Assignment saved");}catch(e){d.querySelector("#pasmsg").textContent="Could not save: "+e.message;}};}
 /* ---------- viewer ---------- */
 const pk=(k,id)=>"prep:"+uid()+":"+k+":"+id;
 const getP=(k,id)=>{try{return JSON.parse(localStorage.getItem(pk(k,id))||"{}");}catch(_){return {};}};
@@ -148,16 +164,18 @@ function shell(){let a=$("prepapp");if(a)return a;a=document.createElement("div"
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&a.style.display==="flex"&&!document.querySelector("dialog[open]"))$("prepx").click();});return a;}
 async function openPrep(course,gid){const k=ckey(course);P.course=k;const a=shell();a.style.display="flex";document.body.classList.add("prepopen");
   $("prepbody").innerHTML=`<p class="psub">Loading…</p>`;try{P.list=await apiList(k);}catch(_){P.list=[];}if(gid)return openGuide(k,gid);listView(k);}
-function listView(k){$("prepback").hidden=true;const T=isT(),L=P.list.filter(x=>T||!x.hide),nm=(typeof COURSES!=="undefined"&&COURSES[k]&&COURSES[k].t)||k;
+function listView(k){$("prepback").hidden=true;const T=isT(),myg=(typeof CRS!=="undefined"&&CRS.user&&CRS.user.g)||"",here=new Set(typeof prepHere==="function"?prepHere():[]);
+  const L=P.list.filter(x=>T||!x.hide).filter(x=>T||!(x.grades||[]).length||(x.grades||[]).includes(myg)).map(x=>({...x,_here:(x.units||[]).some(u=>here.has(u))})).sort((a,b)=>(b._here-a._here)),nm=(typeof COURSES!=="undefined"&&COURSES[k]&&COURSES[k].t)||k;
   $("prepttl").textContent="🎯 Prepare for Exam · "+nm;
   $("prepbody").innerHTML=`<div class="preplist">
    <p class="psub">${T?"Upload a study guide or revision sheet (PDF, Word, PowerPoint, web page, text or picture). It becomes an interactive guide for your students: parts, tables, charts, flip cards, pictures and self-check questions. Use 👁/🚫 to show or hide a guide.":"Interactive study guides and revision sheets from your teacher. Work through each part, test yourself, and tick it when you understand it."}</p>
    ${T?`<div class="prepup"><label class="pbtn">📤 Upload a study guide or revision sheet<input type="file" id="prepfile" hidden accept=".pdf,.docx,.pptx,.html,.htm,.txt,.md,.png,.jpg,.jpeg,.webp"></label></div>`:""}
-   <div class="prepgrid">${L.length?L.map(x=>{const p=getP(k,x.id),dn=Object.keys(p.done||{}).length,pc=x.n?Math.round(dn/x.n*100):0;return `<div class="prepcard${x.hide?" hid":""}"><button class="prepopen" data-g="${esc(x.id)}"><span class="prepic">📘</span><b dir="auto">${esc(x.t)}</b><small>${x.n} parts${T?"":` · ${pc}% done`}${x.hide?" · 🚫 hidden from students":""}</small>${T?"":`<span class="prepbar"><i style="width:${pc}%"></i></span>`}</button>
-     ${T?`<span class="prepact"><button class="ssb" data-ph="${esc(x.id)}" title="${x.hide?"Show to students":"Hide from students"}">${x.hide?"🚫":"👁"}</button><button class="ssb" data-pr="${esc(x.id)}" title="Rename">✏️</button><button class="ssb del" data-pd="${esc(x.id)}" title="Delete">✕</button></span>`:""}</div>`;}).join(""):`<p class="psub">${T?"No guides yet.":"Your teacher has not added a study guide yet."}</p>`}</div></div>`;
+   <div class="prepgrid">${L.length?L.map(x=>{const p=getP(k,x.id),dn=Object.keys(p.done||{}).length,pc=x.n?Math.round(dn/x.n*100):0;return `<div class="prepcard${x.hide?" hid":""}"><button class="prepopen" data-g="${esc(x.id)}"><span class="prepic">📘</span><b dir="auto">${esc(x.t)}</b><small>${x.n} parts${T?"":` · ${pc}% done`}${x.hide?" · 🚫 hidden from students":""}</small>${x._here?`<span class="ptag here">📍 For this lesson / unit</span>`:""}${(x.grades||[]).length||(x.units||[]).length?`<span class="ptags">${(x.grades||[]).map(gr=>`<span class="ptag">🎓 ${esc(gr)}</span>`).join("")}${unitNames(k,x.units).slice(0,3).map(u=>`<span class="ptag" dir="auto">📚 ${esc(u.length>40?u.slice(0,38)+"…":u)}</span>`).join("")}${(x.units||[]).length>3?`<span class="ptag">+${x.units.length-3}</span>`:""}</span>`:(T?`<span class="ptag dim">All grades · whole course</span>`:"")}${T?"":`<span class="prepbar"><i style="width:${pc}%"></i></span>`}</button>
+     ${T?`<span class="prepact"><button class="ssb" data-ph="${esc(x.id)}" title="${x.hide?"Show to students":"Hide from students"}">${x.hide?"🚫":"👁"}</button><button class="ssb" data-pa="${esc(x.id)}" title="Assign to grades and units">🎯</button><button class="ssb" data-pr="${esc(x.id)}" title="Rename">✏️</button><button class="ssb del" data-pd="${esc(x.id)}" title="Delete">✕</button></span>`:""}</div>`;}).join(""):`<p class="psub">${T?"No guides yet.":"Your teacher has not added a study guide yet."}</p>`}</div></div>`;
   const b=$("prepbody");b.querySelectorAll("[data-g]").forEach(x=>x.onclick=()=>openGuide(k,x.dataset.g));
   const f=$("prepfile");if(f)f.onchange=()=>{const fl=f.files[0];if(fl)make(k,fl);f.value="";};
   b.querySelectorAll("[data-ph]").forEach(x=>x.onclick=async()=>{const L=P.list.map(y=>y.id===x.dataset.ph?{...y,hide:y.hide?0:1}:y);await apiIndex(k,L);listView(k);});
+  b.querySelectorAll("[data-pa]").forEach(x=>x.onclick=()=>assignDlg(k,x.dataset.pa));
   b.querySelectorAll("[data-pr]").forEach(x=>x.onclick=async()=>{const r=P.list.find(y=>y.id===x.dataset.pr);const t=prompt("New title:",r.t);if(!t)return;const g=await apiGet(k,r.id);if(g){g.title=t;await apiSave(k,g);}listView(k);});
   b.querySelectorAll("[data-pd]").forEach(x=>x.onclick=async()=>{const r=P.list.find(y=>y.id===x.dataset.pd);if(!confirm(`Delete “${r.t}”?`))return;await mwApi("t/scope/save",{k:"prepd:"+k+":"+r.id,data:null});await apiIndex(k,P.list.filter(y=>y.id!==r.id));listView(k);});}
 function srcOf(g,s){const m=String(s||"").match(/^img:(\d+)$/);return m?g.imgs[+m[1]]:null;}
@@ -186,7 +204,7 @@ async function openGuide(k,id){$("prepbody").innerHTML=`<p class="psub">Loading�
   const nq=g.parts.reduce((a,p)=>a+(p.blocks||[]).filter(b=>b.type==="mcq"&&Number.isInteger(b.a)&&b.a>=0).length,0);
   const prog=()=>{const d=Object.keys(st.done).length,ok=Object.values(st.q).filter(v=>v===1).length;return `<div class="prepprog"><span>${d} of ${g.parts.length} parts understood</span><span class="prepbar"><i style="width:${Math.round(d/g.parts.length*100)}%"></i></span>${nq?`<span>✍️ ${ok}/${nq} correct</span>`:""}</div>`;};
   $("prepbody").innerHTML=`<div class="prepg"><nav class="prepnav" aria-label="Parts">${g.parts.map((p,i)=>`<a href="#pp${i}" data-pp="${i}" class="${st.done[i]?"ok":""}">${st.done[i]?"✓":i+1}. ${esc(p.h)}</a>`).join("")}</nav>
-   <div class="prepmain"><div id="prepprog">${prog()}</div>${g.note&&isT()?`<p class="psub prepnote">ℹ️ ${esc(g.note)}</p>`:""}
+   <div class="prepmain">${(g.grades||[]).length||(g.units||[]).length?`<p class="ptags">${(g.grades||[]).map(gr=>`<span class="ptag">🎓 ${esc(gr)}</span>`).join("")}${unitNames(k,g.units).map(u=>`<span class="ptag" dir="auto">📚 ${esc(u)}</span>`).join("")}</p>`:""}<div id="prepprog">${prog()}</div>${g.note&&isT()?`<p class="psub prepnote">ℹ️ ${esc(g.note)}</p>`:""}
    ${g.parts.map((p,i)=>`<section class="preppart" id="pp${i}" data-pi="${i}"><header><span class="ppn">${i+1}</span><div><h3 dir="auto">${esc(p.h)}</h3>${p.sum?`<p class="psub" dir="auto">${esc(p.sum)}</p>`:""}</div><button class="sbtn" data-say="${i}" title="Read this part aloud">🔊</button><button class="sbtn" data-ask="${i}" title="Ask the AI to explain this part simply">🤖 Explain</button></header><div class="pbai" id="pbai${i}" hidden dir="auto"></div>
      ${(p.obj||[]).length?`<div class="pbobj"><b>🎯 By the end of this part you can:</b><ul>${p.obj.map(o=>`<li dir="auto">${esc(o)}</li>`).join("")}</ul></div>`:""}
      ${(p.blocks||[]).map((b,bi)=>block(g,b,i,bi)).join("")}
@@ -212,7 +230,7 @@ async function openGuide(k,id){$("prepbody").innerHTML=`<p class="psub">Loading�
     catch(e){box.innerHTML=e.code==="no_ai"||/no_ai/.test(e.message)?'No AI account yet. <button class="sbtn" type="button">🤖 Connect my AI account</button>':"The AI could not answer: "+esc(e.message);const x=box.querySelector("button");if(x)x.onclick=()=>SGAI.setup();}});
   B.querySelectorAll("[data-zoom]").forEach(im=>im.onclick=()=>{const d=modal(`<img src="${im.src}" alt="" style="max-width:100%;max-height:80vh;display:block;margin:auto"><div class="prepbtns"><button class="sbtn" data-close>Close</button></div>`);d.classList.add("zoom");});
   $("prepprint").onclick=()=>{B.querySelectorAll(".pbflip").forEach(f=>f.classList.add("on"));B.querySelectorAll("li[hidden],.pbwhy").forEach(x=>x.hidden=false);window.print();};
-  const r=$("prepredo");if(r)r.onclick=()=>{const f=document.createElement("input");f.type="file";f.accept=".pdf,.docx,.pptx,.html,.htm,.txt,.md,.png,.jpg,.jpeg,.webp";f.onchange=()=>{if(f.files[0])make(k,f.files[0],{id,title:g.title});};f.click();};}
+  const r=$("prepredo");if(r)r.onclick=()=>{const f=document.createElement("input");f.type="file";f.accept=".pdf,.docx,.pptx,.html,.htm,.txt,.md,.png,.jpg,.jpeg,.webp";f.onchange=()=>{if(f.files[0])make(k,f.files[0],{id,title:g.title,grades:g.grades,units:g.units});};f.click();};}
 
 /* ---------- the "Prepare for Exam" bar in every course ---------- */
 function barTick(){const cv=$("coursesview");if(!cv||cv.style.display!=="block"||typeof CRS==="undefined"||!CRS.cur||!CRS.user)return;const k=CRS.cur;if(typeof COURSES!=="undefined"&&COURSES[k]&&COURSES[k].hub)return;
