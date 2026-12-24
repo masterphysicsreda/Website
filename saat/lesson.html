@@ -182,7 +182,7 @@ PARTS.forEach(p=>{const terms=p.cards.flatMap(c=>c.terms||[]);
   if(L.auto&&terms.length>=3&&!p.cards.some(c=>c.act)){const T4=shuf(terms).slice(0,Math.min(4,terms.length));p.cards.push({h:"Activity: match the terms",act:{type:"sort",q:"Match each description with its term.",cats:T4.map(t=>t[0]),items:T4.map((t,i)=>[short(t[1]),i])}})}});
 const HOME=()=>MODE=="test"?tHome():exHome();let QC=null;
 const QS=L.qs.map((q,i)=>{q.id=i;q.pi=PARTS.findIndex(p=>p.id===q.p);
-  if(!q.fix){const o=shuf(q.o.map((_,k)=>k));q.o=o.map(k=>q.o[k]);q.a=o.indexOf(q.a)}return q});
+  if(!q.fix&&!L.auto){const o=shuf(q.o.map((_,k)=>k));q.o=o.map(k=>q.o[k]);q.a=o.indexOf(q.a)}return q});
 const MODS=PARTS.map(p=>({p,qs:QS.filter(q=>q.p===p.id)}));
 const LS=(v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(KEY))||{};localStorage.setItem(KEY,JSON.stringify(v))}catch(e){return {}}};
 let st=LS(); let halt=()=>{};
@@ -384,6 +384,7 @@ function tHome(){
   MODS.forEach((m,i)=>{const done=m.qs.filter(q=>stat(q)!="new").length,ok=m.qs.filter(q=>stat(q)=="correct").length;
     const b=document.createElement("button");b.className="tile";b.style.animation=`rise .4s ease ${i*50}ms backwards`;
     b.innerHTML=`<span class="eyebrow">Module ${i+1} · Part ${i+1}</span><h3>${esc(m.p.n)}</h3><div class="bar"><i style="width:${done/m.qs.length*100}%"></i></div><span class="pts">${ok}<small> / ${m.qs.length} points</small></span><span class="meta">${done==m.qs.length?"Finished"+(badge(m)?" · "+badge(m):"")+" · tap to reset":done?"Continue · "+(m.qs.length-done)+" left":"Start"}</span>`;
+    if(!m.qs.length){b.disabled=true;b.querySelector(".meta").textContent="Explanation only · no questions in this part";b.querySelector(".pts").remove()}
     b.onclick=()=>setup(m);g.append(b)});
   const ub=document.createElement("button");ub.className="tile unit";const op=unitOpen();ub.disabled=(!!u&&!TEACH)||!op;
   ub.innerHTML=`<span class="eyebrow">Section test</span><h3>📝 Section 01 test</h3><span class="meta">${UNITN} questions from all parts · one attempt · no hints</span>${u?`<span class="pts">${u.score}<small> / ${u.total} (${u.pct}%)</small></span><span class="meta">Done</span>`:op?`<span class="meta"><b>Open</b> · start the test</span>`:`<span class="meta">🔒 Finish all ${MODS.length} modules first</span>`}`;
@@ -468,7 +469,7 @@ function run(list,title,secs,mod,exam,second,unit){
       tries++;const right=pick===q.a,mine=q.o[pick];if(st.m&&st.m[q.id]){delete st.m[q.id]}
       if(unit){xa[q.id]=mine;xs[q.id]=right?"correct":"wrong";if(right)got++;lock();fb.innerHTML=`<div class="fb hint"><span>Answer saved.</span></div>`;chk.dataset.next=1;chk.textContent=i+1<list.length?"Next question →":"Finish the test";return}
       const keep=ok=>{if(exam){xa[q.id]=mine;xs[q.id]=ok?"correct":"wrong"}else{st.a=st.a||{};st.a[q.id]=mine;st[q.id]=ok?"correct":"wrong";if(streak>(st.best||0))st.best=streak;save()}};
-      const expl=`${q.w?`<span><b>Why?</b> ${q.w}</span>`:""}${q.x?`<span><b>Not the others:</b> ${q.x}</span>`:""}${q.r?`<span><b>Remember</b> <span class="rem">${q.r}</span></span>`:""}${q.as_&&SD?`<details><summary>📽 Show the explanation slide</summary><img class="ansl" loading="lazy" src="${slideSrc(q.as_)}" alt="Explanation slide"></details>`:""}`;
+      const expl=`${q.w?`<span><b>Why?</b> ${q.w}</span>`:""}${q.x?`<span><b>Not the others:</b> ${q.x}</span>`:""}${q.r?`<span><b>Remember</b> <span class="rem">${q.r}</span></span>`:""}${q.as_&&SD?`<details${L.calc?" open":""}><summary>📽 Show the explanation slide</summary><img class="ansl" loading="lazy" src="${slideSrc(q.as_)}" alt="Explanation slide"></details>`:""}`;
       if(right){streak++;got++;keep(true);lock();app.querySelector(`.opt[data-j="${q.a}"]`).classList.add("right");
         fb.innerHTML=`<div class="fb good"><b>Correct. +1 point${streak>=3?` · ${streak} in a row 🔥`:""}</b>${expl}</div>`}
       else if(tries==1){const b=app.querySelector(`.opt[data-j="${pick}"]`);b.disabled=true;b.classList.add("off");b.classList.remove("sel");pick=null;
