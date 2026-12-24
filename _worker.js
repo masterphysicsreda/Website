@@ -121,6 +121,24 @@ async function api(req, env, path) {
     return out(await state(db, x), 200, { 'set-cookie': await session(db, x.id) });
   }
   // Science Gate teachers: sign in with their Science Gate session (no second password)
+  // SAAT materials for any signed-in Science Gate user (students read, teachers upload through t/scope)
+  if (path === 'sgfile') {
+    await limit(db, 'sf:' + ip, 600, 15 * 60e3);
+    const t = String(b.token || ''); if (!/^[0-9a-f-]{36}$/i.test(t)) throw new Bad('signed_out', 401);
+    const ck = 'sgok:' + t; let ok = await db.prepare('SELECT until FROM tries WHERE k=?').bind(ck).first();
+    if (!ok || ok.until < now) {
+      const r = await fetch('https://piziqkrlaopypolsmine.supabase.co/rest/v1/rpc/portal_me', { method: 'POST', headers: { 'content-type': 'application/json', apikey: 'sb_publishable_DJU5fmWheTX_xts6tn3c9g_uAXDljEs' }, body: JSON.stringify({ p_token: t }) });
+      const j = r.ok ? await r.json() : null; if (!j?.id) throw new Bad('signed_out', 401);
+      await db.prepare('INSERT OR REPLACE INTO tries(k,n,until) VALUES(?,0,?)').bind(ck, now + 30 * 60e3).run();
+    }
+    if (b.op === 'list') { const k = str(b.k, 60, 4); if (!/^saat-[a-z-]+$/.test(k)) throw new Bad('bad_input');
+      const F = (await db.prepare("SELECT id,k,name,mime,size,parts,at FROM sfile WHERE kind='saat' AND (k=? OR k LIKE ?) ORDER BY at").bind(k, k + '|%').all()).results;
+      return out({ files: F.map(f => ({ ...f, sec: f.k.split('|')[1] || 'other' })) }); }
+    if (b.op === 'get') { const F = await db.prepare("SELECT * FROM sfile WHERE id=? AND kind='saat'").bind(str(b.id, 40, 1)).first(); if (!F) throw new Bad('not_found', 404);
+      const c = await db.prepare('SELECT data FROM schunk WHERE id=? AND n=?').bind(F.id, +b.n | 0).first(); if (!c) throw new Bad('not_found', 404);
+      return out({ data: c.data, parts: F.parts, name: F.name, mime: F.mime }); }
+    throw new Bad('bad_input');
+  }
   if (path === 'sg') {
     await limit(db, 'sg:' + ip, 60, 15 * 60e3);
     const t = String(b.token || ''); if (!/^[0-9a-f-]{36}$/i.test(t)) throw new Bad('bad_input');
@@ -200,9 +218,9 @@ async function api(req, env, path) {
     if (path === 't/scope/get') { const k = K(b.k); const r = await db.prepare('SELECT data,at,by_name FROM scope WHERE k=?').bind(k).first(); return out({ data: r ? JSON.parse(r.data) : null, at: r?.at || 0, by: r?.by_name || '' }); }
     if (path === 't/scope/save') { const k = K(b.k), d = JSON.stringify(b.data ?? null); if (d.length > 500000) throw new Bad('too_large', 413); await db.prepare('INSERT INTO scope(k,data,at,by_name) VALUES(?,?,?,?) ON CONFLICT(k) DO UPDATE SET data=excluded.data,at=excluded.at,by_name=excluded.by_name').bind(k, d, now, u.name).run(); return out({ ok: true, at: now }); }
     if (path === 't/scope/fbegin') {
-      const parts = +b.parts | 0; if (parts < 1 || parts > 30) throw new Bad('too_large', 413);
+      const parts = +b.parts | 0; if (parts < 1 || parts > 80) throw new Bad('too_large', 413);
       if ((await db.prepare('SELECT count(*) n FROM sfile').first()).n > 400) throw new Bad('too_many', 429);
-      const id = rnd(12); await db.prepare('INSERT INTO sfile(id,k,name,mime,size,parts,kind,at,by_name) VALUES(?,?,?,?,?,?,?,?,?)').bind(id, K(b.k), str(b.name, 200, 1), str(b.mime || 'application/octet-stream', 120, 1), +b.size | 0, parts, ['map', 'exam'].includes(b.kind) ? b.kind : 'map', now, u.name).run();
+      const id = rnd(12); await db.prepare('INSERT INTO sfile(id,k,name,mime,size,parts,kind,at,by_name) VALUES(?,?,?,?,?,?,?,?,?)').bind(id, K(b.k), str(b.name, 200, 1), str(b.mime || 'application/octet-stream', 120, 1), +b.size | 0, parts, ['map', 'exam', 'saat'].includes(b.kind) ? b.kind : 'map', now, u.name).run();
       return out({ ok: true, id });
     }
     const F = await db.prepare('SELECT * FROM sfile WHERE id=?').bind(str(b.id, 40, 1)).first(); if (!F) throw new Bad('not_found', 404);
