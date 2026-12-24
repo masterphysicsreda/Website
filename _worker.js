@@ -121,6 +121,29 @@ async function api(req, env, path) {
     return out(await state(db, x), 200, { 'set-cookie': await session(db, x.id) });
   }
   // Science Gate teachers: sign in with their Science Gate session (no second password)
+  // School timetable: every Science Gate user reads it, the admin edits it
+  if (path === 'tt') {
+    await limit(db, 'tt:' + ip, 900, 15 * 60e3);
+    const t = String(b.token || ''); if (!/^[0-9a-f-]{36}$/i.test(t)) throw new Bad('signed_out', 401);
+    const ck = 'sgr:' + t; let c = await db.prepare('SELECT n,until FROM tries WHERE k=?').bind(ck).first();
+    if (!c || c.until < now) {
+      const r = await fetch('https://piziqkrlaopypolsmine.supabase.co/rest/v1/rpc/portal_me', { method: 'POST', headers: { 'content-type': 'application/json', apikey: 'sb_publishable_DJU5fmWheTX_xts6tn3c9g_uAXDljEs' }, body: JSON.stringify({ p_token: t }) });
+      const j = r.ok ? await r.json() : null; if (!j?.id) throw new Bad('signed_out', 401);
+      const n = j.user?.role === 'admin' ? 2 : j.user?.t ? 1 : 0;
+      await db.prepare('INSERT OR REPLACE INTO tries(k,n,until) VALUES(?,?,?)').bind(ck, n, now + 10 * 60e3).run(); c = { n };
+    }
+    const row = await db.prepare("SELECT data,at,by_name FROM scope WHERE k='tt:school'").first();
+    if (b.op === 'ver') return out({ at: row?.at || 0 });
+    if (b.op === 'get') return out({ data: row ? JSON.parse(row.data) : null, at: row?.at || 0, by: row?.by_name || '', role: c.n });
+    if (b.op === 'save') {
+      if (c.n !== 2) throw new Bad('not_allowed', 403);
+      if ((row?.at || 0) !== (+b.at || 0)) return out({ conflict: true, data: row ? JSON.parse(row.data) : null, at: row?.at || 0, by: row?.by_name || '' }, 409);
+      const d = JSON.stringify(b.data ?? null); if (d.length > 590000) throw new Bad('too_large', 413);
+      await db.prepare("INSERT INTO scope(k,data,at,by_name) VALUES('tt:school',?,?,?) ON CONFLICT(k) DO UPDATE SET data=excluded.data,at=excluded.at,by_name=excluded.by_name").bind(d, now, str(String(b.by || 'Admin'), 60, 1)).run();
+      return out({ ok: true, at: now });
+    }
+    throw new Bad('bad_input');
+  }
   // SAAT materials for any signed-in Science Gate user (students read, teachers upload through t/scope)
   if (path === 'sgfile') {
     await limit(db, 'sf:' + ip, 600, 15 * 60e3);
