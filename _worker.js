@@ -158,7 +158,8 @@ async function api(req, env, path) {
     if (b.op === 'list') { const k = SK();
       const F = (await db.prepare("SELECT id,k,name,mime,size,parts,at FROM sfile WHERE kind='saat' AND (k=? OR k LIKE ?) ORDER BY at").bind(k, k + '|%').all()).results;
       const L = await db.prepare('SELECT data FROM scope WHERE k=?').bind('saatv:' + k).first();
-      return out({ files: F.map(f => { const p = f.k.split('|'); return { ...f, sec: p[1] || 'other', part: p[2] || '' }; }), links: L ? JSON.parse(L.data) : {} }); }
+      const SS = await db.prepare('SELECT data FROM scope WHERE k=?').bind('saatsec:' + k.replace(/^saat-(en|ar)-/, '')).first();
+      return out({ files: F.map(f => { const p = f.k.split('|'); return { ...f, sec: p[1] || 'other', part: p[2] || '' }; }), links: L ? JSON.parse(L.data) : {}, secs: SS ? JSON.parse(SS.data) : null }); }
     if (b.op === 'prog' || b.op === 'progset') {
       const r = await fetch('https://piziqkrlaopypolsmine.supabase.co/rest/v1/rpc/portal_me', { method: 'POST', headers: { 'content-type': 'application/json', apikey: 'sb_publishable_DJU5fmWheTX_xts6tn3c9g_uAXDljEs' }, body: JSON.stringify({ p_token: t }) });
       const j = r.ok ? await r.json() : null; if (!j?.id) throw new Bad('signed_out', 401);
