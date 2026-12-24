@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exam Alignment · Exam Standards Mapper</title>
+<meta name="claude:search" content="A tool for teachers to upload a test and match each question to curriculum standards (NGSS, Common Core, school lists) with marks. It builds an editable alignment sheet, proposes new standards for unmatched questions and saves a PDF report. Also called a test blueprint or item alignment tool.">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#18232b;--mute:#5d6a73;--line:#d9d6cc;--acc:#0f5c57;--acct:#fff;--warn:#8a4b00;--warnbg:#fdf0dc}
+@media (prefers-color-scheme:dark){:root{--bg:#11171b;--card:#182127;--ink:#e6ecef;--mute:#98a6ae;--line:#2c3941;--acc:#58bfb4;--acct:#06211f;--warn:#f0b668;--warnbg:#33260f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif;padding:20px 14px 60px}
+main{max-width:1040px;margin:auto}h1{font-size:26px;margin:0}h2{font-size:17px;margin:0 0 10px}p{margin:4px 0;color:var(--mute)}
+section,details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:14px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+label{display:block;font-size:13px;color:var(--mute)}
+input,select,textarea,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 9px;max-width:100%}
+input:not([type=checkbox]),select,textarea{width:100%}textarea{min-height:110px}
+button{cursor:pointer}button.go{background:var(--acc);border-color:var(--acc);color:var(--acct);font-weight:600}button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.msg{color:var(--warn);background:var(--warnbg);border-radius:6px;padding:8px 10px;margin-top:10px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--mute)}td select{min-width:150px}td select,td textarea,td small{display:block;max-width:260px}td input{width:64px!important}
+footer{text-align:center;color:var(--mute);font-size:13px;margin-top:28px}.flag{background:var(--warnbg)}small{color:var(--mute)}summary{cursor:pointer;font-weight:600}
+
+:root{--bg:#f4f6f9;--acc:#13294b;--line:#d5dde7}
+@media (prefers-color-scheme:dark){:root{--bg:#f4f6f9;--card:#fff;--ink:#1b1f24;--mute:#5b6673;--line:#d5dde7;--acc:#13294b;--acct:#fff;--warn:#8a4b00;--warnbg:#fdf0dc}}
+body{font-family:Figtree,system-ui,sans-serif;padding:12px 10px 30px}section,details{border-radius:8px}button.go{border-radius:6px}
+html.embed h1,html.embed h1+p{display:none}
+</style>
+<script>if(window.parent!==window)document.documentElement.classList.add('embed');</script>
+</head>
+<body><main>
+<h1>Exam Standards Mapper</h1>
+<p>Upload a test, check how its questions match the standards, save the alignment report as a PDF.</p>
+
+<section>
+<h2>1. Test details</h2>
+<div class="grid">
+<label>School<input id="school" placeholder="School name"></label>
+<label>Subject / standards<select id="set"></select></label>
+<label id="gradewrap" hidden>Grade level of the standards<select id="gradefilter"></select></label>
+<label>Teacher<input id="teacher"></label>
+<label>Grade / section<input id="grade"></label>
+<label>Test title<input id="title" placeholder="e.g. Term 2 Quiz 1"></label>
+<label>Declared total marks<input id="declared" type="number" min="0" step="0.5"></label>
+</div>
+<p id="setnote"></p>
+</section>
+
+<section>
+<h2>2. The test</h2>
+<label>Upload PDF, Word (.docx) or photos of the pages<input type="file" id="file" multiple accept=".pdf,.docx,.txt,image/*"></label>
+<label style="margin-top:8px">…or paste the questions<textarea id="paste"></textarea></label>
+<label style="margin-top:8px"><input type="checkbox" id="useimg" checked> Also read PDF pages as pictures (diagrams, equations, scanned pages)</label>
+<div class="row"><button class="go" id="run">Analyze test</button><button id="stop" hidden>Stop</button><span id="status" role="status"></span></div>
+<div id="err" class="msg" hidden></div>
+</section>
+
+<section id="results" hidden>
+<h2>3. Alignment sheet <small>(check every row, then export)</small></h2>
+<div id="warns"></div>
+<div class="scroll"><table><thead><tr><th>Q</th><th>Question</th><th>Standard</th><th>Marks</th><th>DOK</th><th>Fit and reason</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="row"><button id="add">Add a question</button></div>
+<h2 style="margin-top:18px">Marks by standard</h2>
+<div class="scroll"><table id="sum"></table></div>
+<div id="extra"></div>
+<p id="gaps"></p>
+<h2 style="margin-top:18px">Recommendations <small>(written by AI, edit before saving)</small></h2>
+<textarea id="rec" style="min-height:200px" aria-label="Recommendations"></textarea>
+<div class="row"><button id="regen">Rewrite recommendations</button><span id="recstat" role="status"></span></div>
+<div class="row"><button class="go" id="pdf">Save PDF report</button><button id="csv">Save spreadsheet (CSV)</button></div>
+</section>
+
+<details id="hod">
+<summary>Update a standards list (head of department)</summary>
+<div id="editor">
+<p>One standard per line as <b>CODE | statement</b>, or <b>CODE | statement | grade</b> where the list has grade levels. Load your document to have the list extracted, check it, then save. Saved lists are used by everyone who opens this tool.</p>
+<div class="grid"><label>List to edit<select id="eset"></select></label><label>Name shown to teachers<input id="ename"></label></div>
+<label style="margin-top:8px">Extract from a PDF or Word document<input type="file" id="efile" accept=".pdf,.docx,.txt"></label>
+<textarea id="etext" style="min-height:220px;margin-top:8px"></textarea>
+<div class="row"><button class="go" id="esave">Save list</button><span id="estat" role="status"></span></div>
+</div>
+</details>
+<footer>Exam Standards Mapper, developed by AHMED ELHUSSINEY</footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="shim.js"></script>
+<script src="app.js"></script>
+</body></html>

@@ -85,7 +85,7 @@ async function api(req, env, path) {
   if (req.method !== 'POST') throw new Bad('not_found', 404);
   const origin = req.headers.get('origin');
   if (!(req.headers.get('content-type') || '').startsWith('application/json') || (origin && origin !== new URL(req.url).origin)) throw new Bad('not_allowed', 403);
-  const raw = await req.text(); if (raw.length > 600000) throw new Bad('too_large', 413);
+  const raw = await req.text(); if (raw.length > (path === 't/ai' ? 14000000 : 600000)) throw new Bad('too_large', 413);
   let b; try { b = JSON.parse(raw); } catch { throw new Bad('bad_input'); } if (!b || typeof b !== 'object') throw new Bad('bad_input');
   const ip = req.headers.get('cf-connecting-ip') || 'local', now = Date.now();
 
@@ -175,6 +175,19 @@ async function api(req, env, path) {
       await db.prepare(k.startsWith('q:') ? 'INSERT OR IGNORE INTO answers(user_id,k,v,at) VALUES(?,?,?,?)' : `INSERT INTO answers(user_id,k,v,at) VALUES(?,?,?,?) ON CONFLICT(user_id,k) DO UPDATE SET mark=CASE WHEN v=excluded.v THEN mark ELSE '' END,v=excluded.v,at=excluded.at`).bind(u.id, k, v, now).run();
       return out({ ok: true, at: now });
     }
+  }
+  if (u.role === 'teacher' && path === 't/ai') {
+    // Claude for teachers' tools (Exam Alignment). The key stays on the server: Pages secret ANTHROPIC_API_KEY.
+    if (!env.ANTHROPIC_API_KEY) throw new Bad('no_key', 503);
+    await limit(db, 'ai:' + u.id, 300, 24 * 3600e3);
+    const prompt = str(b.prompt, 400000, 1), imgs = Array.isArray(b.images) ? b.images.slice(0, 20) : [];
+    const content = [...imgs.filter(i => /^image\/(jpeg|png|gif|webp)$/.test(i?.type) && typeof i.data === 'string').map(i => ({ type: 'image', source: { type: 'base64', media_type: i.type, data: i.data } })), { type: 'text', text: prompt }];
+    const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
+      body: JSON.stringify({ model: env.ANTHROPIC_MODEL || 'claude-sonnet-5-5', max_tokens: Math.min(32000, Math.max(500, +b.max || 16000)), system: b.json ? 'Reply with only the JSON requested, no other text.' : undefined, messages: [{ role: 'user', content }] }) });
+    if (r.status === 429) throw new Bad('rate_limited', 429);
+    if (!r.ok) { const t = await r.text(); throw new Bad(/prompt is too long|too many tokens/i.test(t) ? 'prompt_too_large' : /image/i.test(t) ? 'image_rejected' : 'upstream', 502); }
+    const d = await r.json();
+    return out({ text: (d.content || []).filter(c => c.type === 'text').map(c => c.text).join(''), stop: d.stop_reason });
   }
   if (u.role === 'teacher' && path.startsWith('t/scope')) {
     // Scope and sequence plans and uploaded curriculum maps / exams, shared by all teachers
