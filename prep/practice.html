@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prepare for Exam · Practice</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&family=Tajawal:wght@400;700&display=swap">
+<style>
+/* Practice engine for "Prepare for Exam": the same design as the Grade 11 practice page (one column, module tiles, one question at a time). */
+:root{--bg:#eef4f3;--card:#fff;--fg:#12282b;--muted:#557074;--line:#cddbd9;--accent:#0b7a75;--accent-fg:#fff;--good:#1d7a3e;--good-bg:#e2f4e7;--bad:#b3321f;--bad-bg:#fbe6e1;--hint:#8a5a00;--hint-bg:#fdf1d3;
+ --display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Atkinson Hyperlegible","Tajawal",system-ui,sans-serif}
+:root[data-theme="dark"]{--bg:#0e1b1d;--card:#16282b;--fg:#e4efee;--muted:#93adb0;--line:#2b4347;--accent:#3fc1b8;--accent-fg:#06211f;--good:#6fd492;--good-bg:#153324;--bad:#ff9a85;--bad-bg:#3b1d18;--hint:#f1c666;--hint-bg:#3a2e12;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.5;padding:18px 16px 90px}
+main{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:20px}main.wide{max-width:1180px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.15}h1{font-size:clamp(1.6rem,5vw,2.3rem);font-weight:800}h2{font-size:1.3rem}h3{font-size:1.02rem}p{margin:0}
+.eyebrow{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.score{font-family:var(--display);font-size:2rem;font-weight:800;color:var(--accent)}.score small{font-size:1rem;color:var(--muted);font-weight:600}
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.part{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px;text-align:start;font:inherit;color:inherit;cursor:pointer;min-width:0;transition:transform .2s,box-shadow .2s,border-color .2s}
+.part:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 6px 16px -10px var(--accent)}.part h3{flex:1}.part .meta{font-size:.85rem;color:var(--muted)}
+.part.exam{border-style:dashed;border-color:var(--accent)}
+.pscore{font-family:var(--display);font-weight:800;font-size:1.4rem;color:var(--accent)}.pscore small{font-size:.85rem;color:var(--muted);font-weight:600}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.prompt{font-size:1.12rem;font-weight:700;overflow-wrap:anywhere}
+.tag{align-self:flex-start;font-size:.85rem;font-weight:700;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:2px 10px}
+.sub{color:var(--muted);font-size:.95rem}
+button.btn{font:inherit;font-weight:700;background:var(--accent);color:var(--accent-fg);border:0;border-radius:8px;padding:10px 18px;cursor:pointer}button.btn:hover{filter:brightness(1.08)}
+button.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}button.btn.danger{background:var(--bad)}
+button.link{font:inherit;background:none;border:0;color:var(--accent);cursor:pointer;padding:0;text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+input[type=text],input[type=number],textarea,select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;width:100%;max-width:100%}
+textarea{min-height:90px;resize:vertical}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{font:inherit;color:var(--fg);text-align:start;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer;transition:transform .15s,border-color .2s}
+.opt:hover:not(:disabled){transform:translateX(3px);border-color:var(--accent)}.opt.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.opt:disabled{opacity:.45;text-decoration:line-through;cursor:default}.opt.done:disabled{text-decoration:none;opacity:.6}.opt.right{border-color:var(--good);background:var(--good-bg);color:var(--good);font-weight:700;opacity:1;text-decoration:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.field{display:flex;flex-direction:column;gap:4px}.field label{font-size:.9rem;color:var(--muted)}
+.fb{border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;animation:rise .3s ease backwards}.fb.good{background:var(--good-bg);color:var(--good)}.fb.bad{background:var(--bad-bg);color:var(--bad)}.fb.hint{background:var(--hint-bg);color:var(--hint)}
+.fb b{font-family:var(--display)}.fb span,.fb details{color:var(--fg)}
+details{border-top:1px solid var(--line);padding-top:10px}summary{cursor:pointer;font-weight:700}
+.chip{font:inherit;font-weight:700;color:var(--accent);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}.chip:hover{border-color:var(--accent)}.chip.on{background:var(--accent);color:var(--accent-fg)}
+.live{font-weight:700;color:var(--accent)}.live .low{color:var(--bad)}
+.fig{display:block;max-width:min(100%,520px);height:auto;border:1px solid var(--line);border-radius:8px;background:#fff;padding:6px;cursor:zoom-in}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:start;padding:8px 10px;border-bottom:1px solid var(--line);font-size:.95rem}th{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.qt td,.qt th{border:1px solid var(--line)}.qt th{background:var(--bg);text-transform:none;letter-spacing:0;color:var(--fg);font-size:.92rem}
+.card{font:inherit;color:var(--fg);background:var(--bg);border:2px solid var(--accent);border-radius:14px;min-height:210px;padding:22px;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;text-align:center;cursor:pointer;animation:flipin .4s ease backwards}
+.cterm{font-family:var(--display);font-size:1.6rem}.cdef{font-size:1.05rem;max-width:55ch}
+.gl{margin:0;display:flex;flex-direction:column;gap:14px}.gl div{border-top:1px solid var(--line);padding-top:12px}.gl dt{font-family:var(--display);font-weight:800}.gl dd{margin:4px 0 0}
+.rv{display:flex;flex-direction:column;gap:16px}.rvi{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.okc{color:var(--good);font-weight:700}.noc{color:var(--bad);font-weight:700}
+.checks{display:flex;flex-direction:column;gap:8px}.ck{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.ck input{margin-top:5px;width:18px;height:18px;flex:none;accent-color:var(--accent)}
+.mrow{display:grid;grid-template-columns:1fr minmax(140px,45%);gap:10px;align-items:center}
+.blank{display:inline-block;width:9em;max-width:100%;margin:2px 4px;padding:4px 8px}
+.qbwrap{display:grid;grid-template-columns:220px 1fr;gap:18px;align-items:start}.qbside{position:sticky;top:12px;display:flex;flex-direction:column;gap:10px}
+.qbnums{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.qn{font:inherit;font-weight:700;font-size:.9rem;padding:7px 0;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);cursor:pointer}.qn.cur{background:var(--accent);color:var(--accent-fg)}
+@media(max-width:760px){.qbwrap{grid-template-columns:1fr}.qbside{position:static}.qbnums{grid-template-columns:repeat(8,1fr)}}
+.ed{border:1px dashed var(--accent);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.edq{display:flex;gap:10px;align-items:flex-start;border-top:1px solid var(--line);padding-top:10px}.edq>div{flex:1;min-width:0}.edq .sub{font-size:.85rem}
+.ssb{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:6px;padding:3px 8px;cursor:pointer}.ssb.del{color:var(--bad)}
+.ar{font-family:"Tajawal",sans-serif;color:var(--accent)}
+.tbar{max-width:820px;margin:0 auto 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes flipin{from{transform:rotateX(80deg);opacity:0}to{transform:none;opacity:1}}
+main>*{animation:rise .3s ease backwards}
+dialog{border:0;border-radius:14px;padding:18px;max-width:640px;width:calc(100% - 24px);background:var(--card);color:var(--fg)}dialog::backdrop{background:rgba(0,0,0,.5)}
+@media print{.noprint,#cfab,#calc,.tbar{display:none!important}body{background:#fff;padding:0}.panel{border:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header class="tbar noprint"><div><span class="eyebrow">Prepare for Exam · الاستعداد للاختبار</span><br><b id="who">—</b></div>
+<div class="row"><button class="chip" id="gbtn">📖 Glossary</button><button class="chip" id="fbtn">🃏 Flashcards</button><button class="chip" id="theme">☾ Dark mode</button></div></header>
+<main id="app"><p class="sub">Loading…</p></main>
+<script>
+(function(){
+const app=document.getElementById("app");
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safe=h=>{const t=document.createElement("template");t.innerHTML=String(h||"");t.content.querySelectorAll("*").forEach(e=>{if(!/^(B|I|U|BR|SUB|SUP|STRONG|EM|SPAN|SMALL)$/.test(e.tagName))e.replaceWith(...e.childNodes);else[...e.attributes].forEach(a=>e.removeAttribute(a.name));});const d=document.createElement("div");d.appendChild(t.content);return d.innerHTML;};
+const el=h=>{const d=document.createElement("div");d.innerHTML=h.trim();return d.firstElementChild};
+const plural=n=>n==1?"":"s";
+const shuf=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const fmt=t=>Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
+const post=m=>parent.postMessage(Object.assign({prep:1},m),location.origin);
+let G=null,K="",ID="",TEACH=false,USER={},st={},halt=()=>{};
+const LSK=()=>"prepq:"+(USER.id||"guest")+":"+K+":"+ID;
+const load=()=>{try{st=JSON.parse(localStorage.getItem(LSK())||"{}")}catch(e){st={}}st.s=st.s||{};st.a=st.a||{};st.m=st.m||{};};
+const save=()=>{try{localStorage.setItem(LSK(),JSON.stringify(st))}catch(e){}post({progress:summary()});};
+const TYPES={mcq:"Multiple choice",tf:"True or false",match:"Matching",num:"Calculation (number)",fill:"Fill in the blank",open:"Short answer"};
+const TAG={mcq:"Choose the correct answer",tf:"True or false",match:"Matching",num:"Calculate",fill:"Fill in the blank",open:"Answer in your own words"};
+
+/* ---------- data: practice format (also converts the older study-guide format) ---------- */
+function normalize(g){
+  if(g.mode==="practice"&&Array.isArray(g.parts))return g;
+  const parts=[],gl=[];let n=0;
+  (g.parts||[]).forEach((p,i)=>{const qs=[];(p.blocks||[]).forEach(b=>{
+      if(b.type==="mcq"&&Array.isArray(b.o)&&b.o.length>=2)qs.push({id:"q"+(n++),k:"mcq",q:b.q,o:b.o,a:Number.isInteger(b.a)&&b.a>=0?b.a:-1,exp:b.why||""});
+      if(b.type==="terms")(b.items||[]).forEach(t=>gl.push([t[0],t[1]]));});
+    if(qs.length)parts.push({id:"m"+i,h:p.h||("Module "+(i+1)),qs});});
+  return {mode:"practice",title:g.title,parts,glossary:(g.glossary||[]).concat(gl),imgs:g.imgs||[],grades:g.grades,units:g.units,src:g.src,calc:g.calc,legacy:1};
+}
+const ALL=()=>G.parts.flatMap((p,pi)=>p.qs.map(q=>(q._p=pi,q)));
+const stat=q=>st.s[q.id]||"new";
+const src=s=>{const m=String(s||"").match(/^img:(\d+)$/);return m?G.imgs[+m[1]]:(/^(https:|data:image)/.test(s||"")?s:null);};
+const known=q=>q.k==="mcq"?Number.isInteger(q.a)&&q.a>=0:q.k==="tf"?typeof q.a==="boolean":q.k==="open"?true:true;
+function answerText(q){switch(q.k){case"mcq":return q.o[q.a]||"";case"tf":return q.a?"True":"False"+(q.cor?" — "+q.cor:"");case"match":return q.pairs.map(p=>p[0]+" → "+q.opts[p[1]]).join(" · ");
+  case"num":return q.fields.map(f=>f.l+": "+f.v+(f.unit?" "+f.unit:"")).join(" · ");case"fill":return q.blanks.map(b=>b[0]).join(" · ");default:return q.model||"";}}
+
+/* ---------- checking ---------- */
+const parseNum=s=>{s=String(s).replace(/[−–]/g,"-").replace(/⁻/g,"-").replace(/⁺/g,"").replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g,c=>"⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/(\d)[, ](?=\d{3}(\D|$))/g,"$1");
+  const m=/(-?\d*\.?\d+)\s*(?:(?:[x×*·]|\bX\b)\s*10\s*\^?\s*\(?\s*(-?\s*\d+)\s*\)?|e\s*(-?\d+))?/i.exec(s);if(!m)return NaN;let v=parseFloat(m[1]);const e=m[2]||m[3];if(e!=null)v*=Math.pow(10,parseFloat(e.replace(/\s/g,"")));return v};
+const norm=s=>String(s||"").toLowerCase().replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[^\p{L}\p{N} ]/gu," ").replace(/\s+/g," ").trim();
+function check(q,v){
+  if(q.k==="mcq")return v===q.a;
+  if(q.k==="tf")return v===q.a;
+  if(q.k==="match")return q.pairs.every((p,i)=>+v[i]===p[1]);
+  if(q.k==="num")return q.fields.every((f,i)=>{const x=parseNum(v[i]);return isFinite(x)&&Math.abs(x-f.v)<=Math.max(Math.abs(f.v)*(f.tol==null?0.02:f.tol),1e-9)});
+  if(q.k==="fill")return q.blanks.every((b,i)=>b.some(a=>norm(a)===norm(v[i])));
+  if(q.k==="open"){if(!(q.keys||[]).length)return null;const s=norm(v);return q.keys.every(gr=>String(gr).split("|").some(w=>w.trim()&&s.includes(norm(w))));}
+  return false;}
+
+/* ---------- pieces ---------- */
+function media(q){let h="";const s=src(q.img);if(s)h+=`<img class="fig" src="${s}" alt="Figure for this question" data-zoom>`;
+  if(q.table&&(q.table.rows||[]).length)h+=`<div class="tw"><table class="qt">${(q.table.head||[]).length?`<thead><tr>${q.table.head.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead>`:""}<tbody>${q.table.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;return h;}
+function inputHtml(q,order){
+  if(q.k==="mcq")return `<div class="opts">${order.map((j,n)=>`<button class="opt" data-j="${j}">${"abcdef"[n]}) ${safe(q.o[j])}</button>`).join("")}</div>`;
+  if(q.k==="tf")return `<div class="opts"><button class="opt" data-j="1">✓ True</button><button class="opt" data-j="0">✗ False</button></div>`;
+  if(q.k==="match")return q.pairs.map((p,i)=>`<div class="mrow"><span>${safe(p[0])}</span><select data-f="${i}"><option value="">Choose…</option>${q.opts.map((o,k)=>`<option value="${k}">${esc(o)}</option>`).join("")}</select></div>`).join("");
+  if(q.k==="num")return q.fields.map((f,i)=>`<div class="field"><label for="f${i}">${esc(f.l)}${f.unit?` (${esc(f.unit)})`:""}</label><input type="text" id="f${i}" data-f="${i}" inputmode="decimal" autocomplete="off" placeholder="Type the number"></div>`).join("");
+  if(q.k==="fill")return `<p class="sub">Type the missing word${q.blanks.length>1?"s":""}:</p>`+q.blanks.map((b,i)=>`<div class="field"><label>Blank ${i+1}</label><input type="text" data-f="${i}" autocomplete="off" dir="auto"></div>`).join("");
+  if(q.k==="open")return `<textarea id="ans" dir="auto" placeholder="Write your answer"></textarea>`;
+  return "";}
+function readVal(box,q,pick){if(q.k==="mcq")return pick;if(q.k==="tf")return pick==null?null:pick===1;if(q.k==="open")return box.querySelector("#ans").value;return [...box.querySelectorAll("[data-f]")].map(x=>x.value);}
+function emptyVal(q,v){if(q.k==="mcq"||q.k==="tf")return v==null;if(q.k==="open")return !String(v).trim();return v.some(x=>!String(x).trim());}
+function mineText(q,v){if(q.k==="mcq")return q.o[v]||"";if(q.k==="tf")return v?"True":"False";if(q.k==="open")return v;if(q.k==="match")return q.pairs.map((p,i)=>p[0]+" → "+(q.opts[+v[i]]||"?")).join(" · ");return v.join(" · ");}
+function zoomWire(){app.querySelectorAll("[data-zoom]").forEach(im=>im.onclick=()=>{const d=document.createElement("dialog");d.style.maxWidth="95vw";d.innerHTML=`<img src="${im.src}" style="max-width:100%;max-height:80vh;display:block;margin:auto"><div class="row" style="margin-top:10px"><button class="btn">Close</button></div>`;document.body.appendChild(d);d.querySelector("button").onclick=()=>d.close();d.addEventListener("close",()=>d.remove());d.showModal();});}
+function summary(){const A=ALL();return {score:A.filter(q=>stat(q)=="correct").length,answered:A.filter(q=>stat(q)!="new").length,total:A.length};}
+
+/* ---------- home ---------- */
+const badge=p=>{if(p.qs.some(q=>stat(q)=="new"))return "";const r=p.qs.filter(q=>stat(q)=="correct").length/p.qs.length;return r==1?"★ Gold badge":r>=.8?"★ Silver badge":r>=.5?"★ Bronze badge":""};
+function home(){halt();app.classList.remove("wide");const A=ALL(),score=A.filter(q=>stat(q)=="correct").length,wrong=A.filter(q=>stat(q)=="wrong"),marked=A.filter(q=>st.m[q.id]&&stat(q)=="new");
+  app.innerHTML=`<div class="top"><div><p class="eyebrow">${esc(G.subtitle||"Practice questions")}</p><h1 dir="auto">${esc(G.title||"Practice")}</h1>${TEACH?`<p class="live">Teacher mode: you can see and edit everything.</p>`:USER.n?`<p class="live">Welcome, ${esc(USER.n)}.</p>`:""}</div><div class="score">${score}<small> / ${A.length} points</small></div></div>
+   <div class="row"><button class="chip" id="rep">📊 My report</button><button class="chip" id="fc">🃏 Flashcards</button><button class="chip" id="gls">📖 Glossary</button>${TEACH?`<button class="chip" id="bk">👁 View all questions</button><button class="chip on" id="edit">✏️ Add or edit questions</button>`:""}</div>
+   ${!A.length?`<section class="panel"><h2>No questions yet</h2><p class="sub">${TEACH?"Press “Add or edit questions” to write the first question.":"Your teacher has not added questions yet."}</p></section>`:""}
+   <div class="parts" id="parts"></div>`;
+  const g=app.querySelector("#parts");
+  G.parts.forEach((p,i)=>{if(!p.qs.length)return;const done=p.qs.filter(q=>stat(q)!="new").length,ok=p.qs.filter(q=>stat(q)=="correct").length;
+    const b=el(`<button class="part"><span class="eyebrow">Module ${i+1}</span><h3 dir="auto">${esc(p.h)}</h3><div class="bar"><i style="width:${done/p.qs.length*100}%"></i></div><span class="pscore">${ok}<small> / ${p.qs.length} points</small></span><span class="meta">${done==p.qs.length?"Finished"+(badge(p)?" · "+badge(p):"")+" · tap to reset":done?"Continue · "+(p.qs.length-done)+" left":"Start"}</span></button>`);
+    b.onclick=()=>setup(p,i);g.append(b);});
+  if(A.length){const xb=el(`<button class="part exam"><span class="eyebrow">Customized exam</span><h3>Choose modules and build a shuffled exam</h3><span class="meta">Modules, question types, number of questions, optional timer</span></button>`);xb.onclick=examSetup;g.append(xb);}
+  if(marked.length&&!TEACH){const mp=el(`<section class="panel"><h2>🔖 Marked for review</h2><p class="sub">You skipped ${marked.length} question${plural(marked.length)}.</p><div class="row"><button class="btn">Solve the marked question${plural(marked.length)} now</button></div></section>`);mp.querySelector("button").onclick=()=>run(marked,"Marked for review",0);app.insertBefore(mp,g);}
+  if(wrong.length){const pn=el(`<section class="panel"><h2>Revise before you try again</h2><p class="sub">You missed ${wrong.length} question${plural(wrong.length)} in: ${[...new Set(wrong.map(q=>G.parts[q._p].h))].map(esc).join(", ")}.</p><div class="row"><button class="btn">Solve the ${wrong.length} wrong question${plural(wrong.length)} again</button></div></section>`);pn.querySelector("button").onclick=()=>run(wrong,"Second round: wrong questions",0,{second:1});app.append(pn);}
+  else if(A.length&&score==A.length)app.append(el(`<section class="panel"><h2>Full mark</h2><p>You answered all ${A.length} questions correctly.</p></section>`));
+  app.querySelector("#rep").onclick=report;app.querySelector("#fc").onclick=cards;app.querySelector("#gls").onclick=glossary;
+  if(TEACH){app.querySelector("#bk").onclick=()=>bank("all");app.querySelector("#edit").onclick=editor;}
+  scrollTo(0,0);}
+function setup(p,pi){const list=TEACH?p.qs.slice():p.qs.filter(q=>stat(q)=="new"),ok=p.qs.filter(q=>stat(q)=="correct").length;
+  app.innerHTML=`<p><button class="link" id="back">← All modules</button></p><section class="panel"><p class="eyebrow">Module ${pi+1}</p><h2 dir="auto">${esc(p.h)}</h2>
+   <p class="sub">Module score so far: ${ok} of ${p.qs.length} points. ${list.length} question${plural(list.length)} ${TEACH?"in this module":"left to answer"}.</p>
+   <div class="field"><label for="tmode">Do you want a timer?</label><select id="tmode"><option value="0">No timer</option><option value="1">Yes, a countdown timer</option></select></div>
+   <div class="field" id="tbox" hidden><label for="tmin">Minutes</label><input type="text" id="tmin" inputmode="numeric" value="${Math.max(1,list.length)}"></div>
+   ${p.qs.some(q=>stat(q)!="new")?`<p><button class="link" id="rsm">↺ Reset this module and answer all its questions again</button></p>`:""}
+   <div class="row">${list.length?`<button class="btn" id="go">Start</button>`:`<p class="sub">You answered every question. Reset the module to practise again.</p>`}${TEACH?`<button class="btn ghost" id="tv">Teacher: view the questions with the class</button>`:""}</div></section>`;
+  const $=x=>app.querySelector(x);$("#back").onclick=home;$("#tmode").onchange=()=>$("#tbox").hidden=$("#tmode").value=="0";
+  if($("#tv"))$("#tv").onclick=()=>bank(String(pi));
+  if($("#rsm"))$("#rsm").onclick=()=>{if(!confirm("Clear your answers and score in this module?"))return;p.qs.forEach(q=>{delete st.s[q.id];delete st.a[q.id];delete st.m[q.id]});save();setup(p,pi)};
+  if($("#go"))$("#go").onclick=()=>{let secs=0;if($("#tmode").value=="1"){const n=parseFloat($("#tmin").value);if(!(n>0&&n<=600))return alert("Type the minutes, from 1 to 600.");secs=Math.round(n*60)}run(list,p.h,secs,{part:p})};scrollTo(0,0);}
+
+/* ---------- one question at a time ---------- */
+function run(list,title,secs,o={}){list=list.slice();let i=0,got=0,left=secs||0,iv=null,streak=0;const missed=[],xs={},xa={};
+  halt();const stop=()=>{if(iv)clearInterval(iv);iv=null};halt=stop;
+  if(left)iv=setInterval(()=>{left--;const e=document.getElementById("tm");if(e){e.textContent=fmt(Math.max(left,0));e.classList.toggle("low",left<=30)}if(left<=0){stop();end(true)}},1000);
+  const scoreTxt=()=>o.part?o.part.qs.filter(x=>stat(x)=="correct").length+" / "+o.part.qs.length:got+" / "+list.length;
+  function end(timeUp){stop();
+    app.innerHTML=`<section class="panel"><p class="eyebrow">${esc(title)}</p><h2>${timeUp?"Time is up · ":""}${o.exam?"Exam score: "+got+" of "+list.length+" ("+Math.round(got/list.length*100)+"%)":got+" correct in this round"}</h2>
+      ${o.part?`<p>Module score: <b>${scoreTxt()}</b>.</p>`:""}<p class="sub">${got==list.length?"Well done. Nothing to revise from this set.":"Your wrong questions are listed on the start page, with a button to solve them again."}</p>
+      <div class="row"><button class="btn" id="h">Back to all modules</button><button class="btn ghost" id="rv">Review my answers</button>${missed.length&&o.exam?`<button class="btn ghost" id="rx">Solve the ${missed.length} wrong again</button>`:""}</div></section>`;
+    app.querySelector("#h").onclick=home;app.querySelector("#rv").onclick=()=>review(list.filter(q=>o.exam?xs[q.id]:stat(q)!="new"),title,o.exam?xa:st.a,o.exam?(q=>xs[q.id]):stat);
+    const rx=app.querySelector("#rx");if(rx)rx.onclick=()=>run(missed,title+": wrong questions",0,{exam:1,second:1});scrollTo(0,0);}
+  function show(q){let tries=0,pick=null;const order=q.k==="mcq"?(q.fix?q.o.map((_,j)=>j):shuf(q.o.map((_,j)=>j))):null;
+    app.innerHTML=`<p><button class="link" id="back">← All modules</button></p><section class="panel"><div class="top"><p class="eyebrow">${esc(title)} · Question ${i+1} of ${list.length}</p><p class="live">Score ${scoreTxt()}${secs?` · <span id="tm" class="${left<=30?"low":""}">${fmt(Math.max(left,0))}</span>`:""}</p></div>
+      <span class="tag">${TAG[q.k]||""}</span><p class="prompt" dir="auto">${safe(q.q)}</p>${media(q)}${inputHtml(q,order)}
+      ${TEACH?`<details><summary>Teacher: show the answer</summary><p><b dir="auto">${esc(answerText(q))}</b></p>${q.exp?`<p dir="auto">${safe(q.exp)}</p>`:""}</details>`:""}
+      <div id="fb"></div><div class="row"><button class="btn" id="chk">Check</button>${list.length-i>1?`<button class="btn ghost" id="skip">Skip · mark for review</button>`:""}</div></section>`;
+    zoomWire();const fb=app.querySelector("#fb"),chk=app.querySelector("#chk");app.querySelector("#back").onclick=()=>{stop();home()};
+    app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{pick=+b.dataset.j;app.querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel",x==b))});
+    const lock=()=>{app.querySelectorAll(".opt,select,input,textarea").forEach(x=>{if(!x.disabled)x.classList.add("done");x.disabled=true});const s=app.querySelector("#skip");if(s)s.remove()};
+    const sk=app.querySelector("#skip");if(sk)sk.onclick=()=>{if(!o.exam&&!TEACH){st.m[q.id]=1;save()}list.splice(i,1);list.push(q);show(list[i])};
+    const keep=ok=>{if(o.exam){xs[q.id]=ok?"correct":"wrong";xa[q.id]=mineTxt}else{st.s[q.id]=ok?"correct":"wrong";st.a[q.id]=mineTxt;delete st.m[q.id];if(streak>(st.best||0))st.best=streak;save()}};
+    let mineTxt="";
+    chk.onclick=()=>{if(chk.dataset.next){i++;return i>=list.length?end():show(list[i])}
+      const v=readVal(app,q,pick);if(emptyVal(q,v)){fb.innerHTML=`<div class="fb hint"><span>Answer every part of the question first.</span></div>`;return}
+      mineTxt=mineText(q,v);let right=check(q,v);tries++;
+      if(right===null){lock();fb.innerHTML=`<div class="fb hint"><b>Compare with the model answer</b><span dir="auto">${safe(q.model||q.exp||"")}</span><div class="row"><button class="btn" id="sy">I got it right</button><button class="btn ghost" id="sn">Not yet</button></div></div>`;
+        const fin=ok=>{if(ok){got++;streak++}else{streak=0;missed.push(q)}keep(ok);fb.querySelector(".row").remove();fb.insertAdjacentHTML("beforeend",`<span>${ok?"✓ Saved as correct.":"Saved. Try it again later."}</span>`);chk.dataset.next=1;chk.textContent=i+1<list.length?"Next question":"Finish";chk.hidden=false;};
+        chk.hidden=true;fb.querySelector("#sy").onclick=()=>fin(true);fb.querySelector("#sn").onclick=()=>fin(false);return;}
+      if(q.k==="mcq"&&q.a<0){lock();fb.innerHTML=`<div class="fb hint"><span>Your teacher has not marked the answer to this question yet.</span></div>`;chk.dataset.next=1;chk.textContent="Next question";return}
+      if(right){streak++;got++;keep(true);lock();if(q.k==="mcq")app.querySelector(`.opt[data-j="${q.a}"]`)?.classList.add("right");
+        fb.innerHTML=`<div class="fb good"><b>Correct. +1 point${streak>=3?` · ${streak} correct in a row`:""}</b>${q.exp?`<span dir="auto">${safe(q.exp)}</span>`:""}</div>`;}
+      else if(tries==1&&!o.second){if(q.k==="mcq"||q.k==="tf"){const b=app.querySelector(`.opt[data-j="${pick}"]`);if(b){b.disabled=true;b.classList.remove("sel")}pick=null}
+        fb.innerHTML=`<div class="fb bad"><b>Wrong.</b></div><div class="fb hint" style="margin-top:8px"><b>Hint</b><span dir="auto">${safe(q.hint||"Read the question again carefully.")}</span><span>You have one more chance.</span></div>`;return;}
+      else{streak=0;missed.push(q);keep(false);lock();
+        fb.innerHTML=`<div class="fb bad"><b>Wrong.</b><span><b>The answer:</b> <span dir="auto">${esc(answerText(q))}</span></span>${q.exp?`<span dir="auto">${safe(q.exp)}</span>`:""}</div>`;}
+      chk.dataset.next=1;chk.textContent=i+1<list.length?"Next question":"Finish";};
+    scrollTo(0,0);}
+  list.length?show(list[0]):home();}
+function review(items,title,A,S){halt();
+  app.innerHTML=`<p><button class="link" id="back">← All modules</button></p><section class="panel"><p class="eyebrow">${esc(title)}</p><h2>Review my answers</h2><p class="sub">${items.filter(q=>S(q)=="correct").length} correct of ${items.length} answered.</p><div class="rv">${items.map((q,n)=>{const ok=S(q)=="correct";
+    return `<div class="rvi"><p class="eyebrow">${n+1} · ${TAG[q.k]} · <span class="${ok?"okc":"noc"}">${ok?"Correct":"Wrong"}</span></p><p class="prompt" dir="auto">${safe(q.q)}</p>${media(q)}<p><b>Your answer:</b> <span dir="auto">${esc((A||{})[q.id]||"(not recorded)")}</span></p><p><b>Answer:</b> <span dir="auto">${esc(answerText(q))}</span></p>${q.exp?`<p class="sub" dir="auto">${safe(q.exp)}</p>`:""}</div>`}).join("")||`<p class="sub">No answered questions yet.</p>`}</div></section>`;
+  zoomWire();app.querySelector("#back").onclick=home;scrollTo(0,0);}
+
+/* ---------- glossary, flashcards, report, exam ---------- */
+function glossary(){halt();const GL=G.glossary||[];
+  app.innerHTML=`<p><button class="link" id="back">← All modules</button></p><section class="panel"><div class="top"><div><p class="eyebrow">${esc(G.title)}</p><h2>Glossary</h2></div><button class="btn" id="fcg">Study with flashcards</button></div>
+   <div class="field"><label for="gq">Search for a term</label><input type="text" id="gq" autocomplete="off" dir="auto"></div><dl class="gl" id="gl"></dl><p class="sub" id="gn" hidden>${GL.length?"No term matches your search.":"No terms in this practice yet."}</p></section>`;
+  const draw=()=>{const k=norm(app.querySelector("#gq").value);const r=GL.filter(g=>!k||norm(g[0]+" "+g[1]).includes(k));app.querySelector("#gl").innerHTML=r.map(g=>`<div><dt dir="auto">${esc(g[0])}</dt><dd dir="auto">${esc(g[1])}</dd></div>`).join("");app.querySelector("#gn").hidden=r.length>0};
+  app.querySelector("#gq").oninput=draw;app.querySelector("#back").onclick=home;app.querySelector("#fcg").onclick=cards;draw();scrollTo(0,0);}
+function cards(){halt();const GL=G.glossary||[];let deck=shuf(GL),knownN=0,again=0,flip=false;
+  const draw=()=>{if(!GL.length){app.innerHTML=`<p><button class="link" id="back">← All modules</button></p><section class="panel"><h2>Flashcards</h2><p class="sub">No terms in this practice yet.</p></section>`;app.querySelector("#back").onclick=home;return}
+    if(!deck.length){app.innerHTML=`<p><button class="link" id="back">← All modules</button></p><section class="panel"><p class="eyebrow">Flashcards</p><h2>All ${GL.length} terms done</h2><p class="sub">${again?"You repeated "+again+" card"+plural(again)+".":"You knew every card the first time."}</p><div class="row"><button class="btn" id="re">Shuffle and start again</button></div></section>`;app.querySelector("#back").onclick=home;app.querySelector("#re").onclick=cards;return}
+    const g=deck[0];app.innerHTML=`<p><button class="link" id="back">← All modules</button></p><section class="panel"><div class="top"><p class="eyebrow">Flashcards · ${knownN} of ${GL.length} known</p><p class="live">${deck.length} left</p></div>
+      <button class="card" id="card"><span class="eyebrow">${flip?"Definition":"Term · tap to see the definition"}</span>${flip?`<span class="cdef" dir="auto">${esc(g[1])}</span>`:`<b class="cterm" dir="auto">${esc(g[0])}</b>`}</button>
+      ${flip?`<div class="row"><button class="btn" id="y">I knew it</button><button class="btn ghost" id="n">I did not know it</button></div>`:`<p class="sub">Say the definition to yourself first, then tap the card.</p>`}</section>`;
+    app.querySelector("#back").onclick=home;app.querySelector("#card").onclick=()=>{flip=!flip;draw()};
+    if(flip){app.querySelector("#y").onclick=()=>{deck.shift();knownN++;flip=false;draw()};app.querySelector("#n").onclick=()=>{deck.push(deck.shift());again++;flip=false;draw()}}};draw();scrollTo(0,0);}
+function report(){halt();const A=ALL(),tot=A.filter(q=>stat(q)=="correct").length,ans=A.filter(q=>stat(q)!="new");
+  const weak=G.parts.map((p,i)=>({p,i,a:p.qs.filter(q=>stat(q)!="new").length,ok:p.qs.filter(q=>stat(q)=="correct").length})).filter(x=>x.a>=3&&x.ok<x.a).sort((x,y)=>x.ok/x.a-y.ok/y.a).slice(0,2);
+  app.innerHTML=`<p><button class="link" id="back">← All modules</button></p><section class="panel"><p class="eyebrow">My report · ${new Date().toLocaleDateString()}</p><h2>${USER.n?esc(USER.n)+"'s report":"My report"}</h2>
+   <p><b>${tot} of ${A.length} points</b> · ${ans.length} answered · longest run of correct answers: ${st.best||0}</p>
+   <div class="tw"><table><thead><tr><th>Module</th><th>Answered</th><th>Correct</th><th>Wrong</th><th>Accuracy</th></tr></thead><tbody>${G.parts.map(p=>{const a=p.qs.filter(q=>stat(q)!="new").length,ok=p.qs.filter(q=>stat(q)=="correct").length;return `<tr><td dir="auto">${esc(p.h)}${badge(p)?` <span class="okc">${badge(p)}</span>`:""}</td><td>${a} / ${p.qs.length}</td><td>${ok}</td><td>${a-ok}</td><td>${a?Math.round(ok/a*100)+"%":"–"}</td></tr>`}).join("")}</tbody></table></div>
+   <h3>Modules to work on</h3>${weak.length?weak.map(x=>`<p dir="auto">${esc(x.p.h)}: ${x.ok} correct of ${x.a} answered.</p>`).join(""):`<p class="sub">${ans.length?"No weak module yet.":"Answer some questions first."}</p>`}
+   <div class="row">${weak.length?`<button class="btn" id="wk">Practise these modules (10 questions)</button>`:""}<button class="btn ghost" id="rv">Review all my answers</button></div></section>`;
+  app.querySelector("#back").onclick=home;app.querySelector("#rv").onclick=()=>review(ans,"All modules",st.a,stat);
+  const wk=app.querySelector("#wk");if(wk)wk.onclick=()=>run(shuf(weak.flatMap(x=>x.p.qs)).slice(0,10),"Weak-modules practice",0,{exam:1});scrollTo(0,0);}
+function examSetup(){halt();const T=Object.keys(TYPES).filter(t=>ALL().some(q=>q.k==t));
+  app.innerHTML=`<p><button class="link" id="back">← All modules</button></p><section class="panel"><p class="eyebrow">Customized exam</p><h2>Build your own exam</h2><p class="sub">Tick the modules you want. The questions are picked from them and shuffled.</p>
+   <div class="row"><button class="link" id="all">Select all</button><button class="link" id="none">Clear</button></div>
+   <div class="checks" id="pb">${G.parts.map((p,i)=>p.qs.length?`<label class="ck"><input type="checkbox" value="${i}"><span dir="auto">${esc(p.h)} <small>(${p.qs.length})</small></span></label>`:"").join("")}</div>
+   <p class="sub">Question types:</p><div class="checks" id="tb">${T.map(t=>`<label class="ck"><input type="checkbox" value="${t}" checked><span>${TYPES[t]}</span></label>`).join("")}</div>
+   <div class="field"><label for="en">Number of questions <span id="av"></span></label><input type="text" id="en" inputmode="numeric" value="20"></div>
+   <div class="field"><label for="et">Timer</label><select id="et"><option value="0">No timer</option><option value="1">Yes, 1 minute per question</option></select></div><div class="row"><button class="btn" id="go">Start exam</button></div></section>`;
+  const $=x=>app.querySelector(x),bx=[...app.querySelectorAll("#pb input")],tx=[...app.querySelectorAll("#tb input")];
+  const pool=()=>{const ts=tx.filter(b=>b.checked).map(b=>b.value);return bx.filter(b=>b.checked).flatMap(b=>G.parts[+b.value].qs).filter(q=>ts.includes(q.k))};
+  const upd=()=>$("#av").textContent="(available: "+pool().length+")";bx.concat(tx).forEach(b=>b.onchange=upd);upd();
+  $("#all").onclick=()=>{bx.forEach(b=>b.checked=true);upd()};$("#none").onclick=()=>{bx.forEach(b=>b.checked=false);upd()};$("#back").onclick=home;
+  $("#go").onclick=()=>{const p=shuf(pool());if(!p.length)return alert("Tick at least one module and one type.");const n=Math.min(parseInt($("#en").value)||20,p.length);run(p.slice(0,n),"Customized exam",$("#et").value=="1"?n*60:0,{exam:1})};scrollTo(0,0);}
+
+/* ---------- teacher: view all questions ---------- */
+function bank(sel){halt();app.classList.add("wide");const items=(sel=="all"?G.parts:[G.parts[+sel]]).flatMap(p=>p.qs.map(q=>({q,p})));let cur=0,view="one",type="all";const open={};
+  app.innerHTML=`<p class="noprint"><button class="link" id="back">← All modules</button></p><section class="panel"><p class="eyebrow">Teacher · solve with the class</p><h2 dir="auto">${sel=="all"?"All the questions":esc(G.parts[+sel].h)}</h2>
+   <div class="qbwrap"><aside class="qbside noprint"><div class="field"><label>Type</label><select id="qt"><option value="all">All</option>${Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></div>
+   <div class="field"><label>View</label><select id="qv"><option value="one">One at a time</option><option value="list">All in a list</option></select></div><div class="qbnums" id="nums"></div>
+   <div class="row"><button class="chip" id="sa">Show all answers</button><button class="chip" id="ha">Hide all</button><button class="chip" id="pr">Print</button></div></aside><div class="rv" id="qb"></div></div></section>`;
+  const $=x=>app.querySelector(x),L=()=>items.filter(x=>type=="all"||x.q.k==type);
+  const card=(x,n,t)=>{const q=x.q,o=open[q.id];return `<div class="rvi"><p class="eyebrow">Question ${n} of ${t} · <span dir="auto">${esc(x.p.h)}</span> · ${TAG[q.k]}</p><p class="prompt" dir="auto">${safe(q.q)}</p>${media(q)}
+     ${q.k=="mcq"?`<div class="opts">${q.o.map((t,j)=>`<div class="opt${o&&j==q.a?" right":""}">${"abcdef"[j]}) ${safe(t)}</div>`).join("")}</div>`:q.k=="match"?q.pairs.map(p=>`<div class="mrow"><span dir="auto">${safe(p[0])}</span><span>${o?esc(q.opts[p[1]]):"…"}</span></div>`).join(""):""}
+     <div class="row noprint"><button class="chip" data-tg="${q.id}">${o?"Hide the answer":"Show the answer"}</button>${q.hint?`<span class="sub">💡 ${esc(q.hint)}</span>`:""}</div>${o?`<div class="fb good"><b dir="auto">Answer: ${esc(answerText(q))}</b>${q.exp?`<span dir="auto">${safe(q.exp)}</span>`:""}</div>`:""}</div>`};
+  const draw=()=>{const l=L();if(cur>=l.length)cur=0;$("#nums").innerHTML=l.map((x,k)=>`<button class="qn${view=="one"&&k==cur?" cur":""}" data-k="${k}">${k+1}</button>`).join("");
+    $("#qb").innerHTML=!l.length?`<p class="sub">No questions of this type.</p>`:view=="one"?card(l[cur],cur+1,l.length)+`<div class="row noprint"><button class="btn ghost" id="pv" ${cur==0?"disabled":""}>← Previous</button><button class="btn" id="nx" ${cur>=l.length-1?"disabled":""}>Next question →</button></div>`:l.map((x,k)=>card(x,k+1,l.length)).join("");
+    $("#nums").querySelectorAll("button").forEach(b=>b.onclick=()=>{cur=+b.dataset.k;view="one";$("#qv").value="one";draw()});
+    app.querySelectorAll("[data-tg]").forEach(b=>b.onclick=()=>{open[b.dataset.tg]=!open[b.dataset.tg];draw()});
+    const pv=$("#pv"),nx=$("#nx");if(pv)pv.onclick=()=>{cur--;draw()};if(nx)nx.onclick=()=>{cur++;draw()};zoomWire();};
+  $("#qt").onchange=()=>{type=$("#qt").value;cur=0;draw()};$("#qv").onchange=()=>{view=$("#qv").value;draw()};
+  $("#sa").onclick=()=>{L().forEach(x=>open[x.q.id]=1);draw()};$("#ha").onclick=()=>{L().forEach(x=>delete open[x.q.id]);draw()};
+  $("#pr").onclick=()=>{view="list";$("#qv").value="list";draw();setTimeout(()=>print(),150)};$("#back").onclick=home;draw();scrollTo(0,0);}
+
+/* ---------- teacher: add and edit questions, modules and glossary ---------- */
+let dirty=false;
+function clean(g){const c=JSON.parse(JSON.stringify(g,(k,v)=>k==="_p"?undefined:v));const keep={mcq:["o","a","fix"],tf:["a","cor"],match:["pairs","opts"],num:["fields"],fill:["blanks"],open:["model","keys"]},base=["id","k","q","img","table","hint","exp"];
+  c.parts.forEach(p=>p.qs=p.qs.map(q=>{const o={};base.concat(keep[q.k]||[]).forEach(f=>{if(q[f]!==undefined&&q[f]!==""&&!(Array.isArray(q[f])&&!q[f].length&&f!=="o"))o[f]=q[f];});return o;}));
+  const used=new Set();c.parts.forEach(p=>p.qs.forEach(q=>{const m=String(q.img||"").match(/^img:(\d+)$/);if(m)used.add(+m[1]);}));const map={},imgs=[];(c.imgs||[]).forEach((d,i)=>{if(used.has(i)){map[i]=imgs.length;imgs.push(d);}});c.parts.forEach(p=>p.qs.forEach(q=>{const m=String(q.img||"").match(/^img:(\d+)$/);if(m)q.img="img:"+map[+m[1]];}));c.imgs=imgs;return c;}
+function persist(msg){dirty=false;G=clean(G);post({save:G});const s=document.getElementById("edmsg");if(s)s.textContent=msg||"Saving…";}
+window.addEventListener("message",e=>{if(e.origin!==location.origin||!e.data||!e.data.prepsaved)return;const s=document.getElementById("edmsg");if(s)s.textContent=e.data.ok?"✓ Saved":"Could not save: "+(e.data.err||"");});
+function editor(){halt();app.classList.remove("wide");
+  app.innerHTML=`<p><button class="link" id="back">← All modules</button></p><section class="panel"><p class="eyebrow">Teacher · edit</p><h2>Add or edit questions</h2><p class="sub" id="edmsg">Changes are saved for your students when you press Save in each window.</p>
+   <div class="field"><label for="ttl">Title</label><input type="text" id="ttl" dir="auto" value="${esc(G.title||"")}"></div>
+   <div class="row"><button class="btn" id="addq">＋ Add a question</button><button class="btn ghost" id="addm">＋ Add a module</button><button class="btn ghost" id="gled">📖 Edit the glossary (${(G.glossary||[]).length})</button><button class="chip${G.calc?" on":""}" id="calc">🧮 Calculator: ${G.calc?"on":"off"}</button></div>
+   ${G.parts.map((p,pi)=>`<div class="ed"><div class="row"><b dir="auto" style="flex:1">Module ${pi+1}: ${esc(p.h)}</b><button class="ssb" data-mren="${pi}">✏️ Rename</button><button class="ssb" data-mup="${pi}">↑</button><button class="ssb" data-mdn="${pi}">↓</button><button class="ssb del" data-mdel="${pi}">✕ Delete module</button><button class="ssb" data-addin="${pi}">＋ Question here</button></div>
+     ${p.qs.map((q,qi)=>`<div class="edq"><span class="tag">${TYPES[q.k]}</span><div><p dir="auto">${safe(q.q).slice(0,220)}</p><p class="sub" dir="auto">Answer: ${esc(answerText(q)).slice(0,160)}${q.img?" · 🖼 picture":""}${q.table?" · ▦ table":""}</p></div>
+       <span class="row"><button class="ssb" data-qup="${pi}:${qi}">↑</button><button class="ssb" data-qdn="${pi}:${qi}">↓</button><button class="ssb" data-qed="${pi}:${qi}">✏️</button><button class="ssb del" data-qdel="${pi}:${qi}">✕</button></span></div>`).join("")||`<p class="sub">No questions in this module yet.</p>`}</div>`).join("")}</section>`;
+  const $=x=>app.querySelector(x);$("#back").onclick=home;
+  $("#ttl").onchange=()=>{G.title=$("#ttl").value.trim()||G.title;persist()};$("#calc").onclick=()=>{G.calc=G.calc?0:1;persist();if(G.calc)initCalc2();else{document.getElementById("cfab")?.remove();document.getElementById("calc")?.remove();}editor()};
+  $("#addq").onclick=()=>qDialog(null,G.parts.length?G.parts.length-1:-1);$("#addm").onclick=()=>{const n=prompt("Name of the new module:");if(!n)return;G.parts.push({id:"m"+Date.now().toString(36),h:n.trim(),qs:[]});persist();editor()};
+  $("#gled").onclick=glossEditor;
+  const pq=s=>s.split(":").map(Number);
+  app.querySelectorAll("[data-addin]").forEach(b=>b.onclick=()=>qDialog(null,+b.dataset.addin));
+  app.querySelectorAll("[data-qed]").forEach(b=>b.onclick=()=>{const [pi,qi]=pq(b.dataset.qed);qDialog(G.parts[pi].qs[qi],pi,qi)});
+  app.querySelectorAll("[data-qdel]").forEach(b=>b.onclick=()=>{const [pi,qi]=pq(b.dataset.qdel);if(!confirm("Delete this question?"))return;G.parts[pi].qs.splice(qi,1);persist();editor()});
+  app.querySelectorAll("[data-qup],[data-qdn]").forEach(b=>b.onclick=()=>{const [pi,qi]=pq(b.dataset.qup||b.dataset.qdn),L=G.parts[pi].qs,j=b.dataset.qup?qi-1:qi+1;if(j<0||j>=L.length)return;[L[qi],L[j]]=[L[j],L[qi]];persist();editor()});
+  app.querySelectorAll("[data-mren]").forEach(b=>b.onclick=()=>{const p=G.parts[+b.dataset.mren],n=prompt("New name:",p.h);if(!n)return;p.h=n.trim();persist();editor()});
+  app.querySelectorAll("[data-mdel]").forEach(b=>b.onclick=()=>{const p=G.parts[+b.dataset.mdel];if(!confirm(`Delete the module “${p.h}” and its ${p.qs.length} questions?`))return;G.parts.splice(+b.dataset.mdel,1);persist();editor()});
+  app.querySelectorAll("[data-mup],[data-mdn]").forEach(b=>b.onclick=()=>{const i=+(b.dataset.mup??b.dataset.mdn),j=b.dataset.mup!=null?i-1:i+1;if(j<0||j>=G.parts.length)return;[G.parts[i],G.parts[j]]=[G.parts[j],G.parts[i]];persist();editor()});
+  scrollTo(0,0);}
+function shrink(file){return new Promise(ok=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const w=Math.min(900,im.naturalWidth),h=Math.round(im.naturalHeight*w/im.naturalWidth),c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);ok(c.toDataURL("image/jpeg",.72))};im.onerror=()=>ok(null);im.src=r.result};r.readAsDataURL(file)});}
+function qDialog(q,pi,qi){const isNew=!q;q=q?JSON.parse(JSON.stringify(q)):{k:"mcq",q:"",o:["","","",""],a:0};
+  if(pi<0){G.parts.push({id:"m"+Date.now().toString(36),h:"Module 1",qs:[]});pi=0;}
+  const d=document.createElement("dialog");d.style.maxWidth="760px";document.body.appendChild(d);
+  const tbl=q.table?[(q.table.head||[]).join(" | ")].concat(q.table.rows.map(r=>r.join(" | "))).join("\n"):"";
+  const body=()=>{const k=q.k;
+    if(k=="mcq")return `<div class="field"><label>Options (tick the correct one)</label>${(q.o||[]).map((o,j)=>`<div class="row"><input type="radio" name="qa" value="${j}" ${q.a==j?"checked":""} style="width:auto"><input type="text" data-o="${j}" value="${esc(o)}" dir="auto" style="flex:1"><button class="ssb del" data-orm="${j}" type="button">✕</button></div>`).join("")}<button class="ssb" id="oadd" type="button">＋ Option</button><label class="ck"><input type="checkbox" id="qfix" ${q.fix?"checked":""}><span>Keep this order (do not shuffle)</span></label></div>`;
+    if(k=="tf")return `<div class="field"><label>The statement is</label><select id="qtf"><option value="1" ${q.a!==false?"selected":""}>True</option><option value="0" ${q.a===false?"selected":""}>False</option></select></div><div class="field"><label>Correction, if false (optional)</label><input type="text" id="qcor" dir="auto" value="${esc(q.cor||"")}"></div>`;
+    if(k=="match")return `<div class="field"><label>Pairs: one per line, “left = right”</label><textarea id="qpairs" dir="auto" placeholder="Nucleus = controls the cell\nRibosome = makes proteins">${esc((q.pairs||[]).map(p=>p[0]+" = "+(q.opts||[])[p[1]]).join("\n"))}</textarea></div><div class="field"><label>Extra wrong choices (optional, comma-separated)</label><input type="text" id="qextra" dir="auto" value="${esc((q.opts||[]).filter((o,i)=>!(q.pairs||[]).some(p=>p[1]==i)).join(", "))}"></div>`;
+    if(k=="num")return `<div class="field"><label>Answer boxes: one per line, “label = number unit” (accepts ±2%)</label><textarea id="qnum" dir="auto" placeholder="Molarity = 0.50 M\nVolume = 250 mL">${esc((q.fields||[]).map(f=>f.l+" = "+f.v+(f.unit?" "+f.unit:"")).join("\n"))}</textarea></div><div class="field"><label>Tolerance (%)</label><input type="number" id="qtol" value="${Math.round(((q.fields||[])[0]?.tol??0.02)*1000)/10}" step="0.1" min="0"></div>`;
+    if(k=="fill")return `<div class="field"><label>Write the question with ___ for each blank. Then the answers, one line per blank (separate accepted answers with /)</label><textarea id="qblanks" dir="auto" placeholder="mitochondria / mitochondrion">${esc((q.blanks||[]).map(b=>b.join(" / ")).join("\n"))}</textarea></div>`;
+    if(k=="open")return `<div class="field"><label>Model answer</label><textarea id="qmodel" dir="auto">${esc(q.model||"")}</textarea></div><div class="field"><label>Key words that must appear (optional): one group per line, alternatives with |. Empty = the student compares with the model answer.</label><textarea id="qkeys" dir="auto" placeholder="osmosis|diffusion\nmembrane">${esc((q.keys||[]).join("\n"))}</textarea></div>`;};
+  const draw=()=>{d.innerHTML=`<h3>${isNew?"＋ Add a question":"✏️ Edit the question"}</h3>
+    <div class="row"><div class="field" style="flex:1"><label>Type of question</label><select id="qk">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${q.k==k?"selected":""}>${v}</option>`).join("")}</select></div>
+    <div class="field" style="flex:1"><label>Module</label><select id="qm">${G.parts.map((p,i)=>`<option value="${i}" ${i==pi?"selected":""}>${esc(p.h)}</option>`).join("")}</select></div></div>
+    <div class="field"><label>Question</label><textarea id="qq" dir="auto">${esc(q.q||"")}</textarea></div>
+    <div class="row"><label class="btn ghost" style="cursor:pointer">🖼 ${q.img?"Change the picture":"Add a picture"}<input type="file" id="qimg" accept="image/*" hidden></label>${q.img?`<img src="${src(q.img)||""}" style="max-height:70px;border-radius:6px"><button class="ssb del" id="qimgx" type="button">Remove picture</button>`:""}</div>
+    <div class="field"><label>Table (optional): one row per line, cells separated by |. The first line is the heading.</label><textarea id="qtab" dir="auto" placeholder="Substance | Specific heat\nWater | 4.184">${esc(tbl)}</textarea></div>
+    ${body()}
+    <div class="row"><div class="field" style="flex:1"><label>Hint (optional)</label><input type="text" id="qh" dir="auto" value="${esc(q.hint||"")}"></div><div class="field" style="flex:1"><label>Explanation shown after answering (optional)</label><input type="text" id="qe" dir="auto" value="${esc(q.exp||"")}"></div></div>
+    <p class="sub" id="qmsg"></p><div class="row"><button class="btn" id="qsave">Save</button><button class="btn ghost" id="qx">Cancel</button></div>`;
+    const $=x=>d.querySelector(x);
+    $("#qk").onchange=()=>{grab();q.k=$("#qk").value;if(q.k=="mcq"&&!q.o)q.o=["","","",""];draw()};
+    $("#qimg").onchange=async()=>{const f=$("#qimg").files[0];if(!f)return;grab();const url=await shrink(f);if(!url)return;G.imgs=G.imgs||[];G.imgs.push(url);q.img="img:"+(G.imgs.length-1);draw()};
+    if($("#qimgx"))$("#qimgx").onclick=()=>{grab();delete q.img;draw()};
+    if($("#oadd"))$("#oadd").onclick=()=>{grab();q.o.push("");draw()};
+    d.querySelectorAll("[data-orm]").forEach(b=>b.onclick=()=>{grab();q.o.splice(+b.dataset.orm,1);if(q.a>=q.o.length)q.a=0;draw()});
+    $("#qx").onclick=()=>d.close();
+    $("#qsave").onclick=()=>{grab();const err=validate();if(err){$("#qmsg").textContent=err;return}
+      const to=+$("#qm").value;q.id=q.id||("q"+Date.now().toString(36)+Math.random().toString(36).slice(2,5));
+      if(isNew)G.parts[to].qs.push(q);else if(to!==pi){G.parts[pi].qs.splice(qi,1);G.parts[to].qs.push(q)}else G.parts[pi].qs[qi]=q;
+      d.close();persist("Saving…");editor();};};
+  const grab=()=>{const $=x=>d.querySelector(x);if(!$("#qq"))return;q.q=$("#qq").value.trim();q.hint=$("#qh").value.trim();q.exp=$("#qe").value.trim();
+    const t=$("#qtab").value.trim();if(t){const L=t.split(/\n/).map(l=>l.split("|").map(c=>c.trim()));q.table={head:L[0],rows:L.slice(1)}}else delete q.table;
+    if(q.k=="mcq"){q.o=[...d.querySelectorAll("[data-o]")].map(x=>x.value.trim());const r=d.querySelector("[name=qa]:checked");q.a=r?+r.value:0;q.fix=$("#qfix")?.checked?1:0;}
+    if(q.k=="tf"&&$("#qtf")){q.a=$("#qtf").value=="1";q.cor=$("#qcor").value.trim();}
+    if(q.k=="match"&&$("#qpairs")){const L=$("#qpairs").value.split(/\n/).map(l=>l.split("=")).filter(x=>x.length>=2&&x[0].trim()&&x[1].trim());const opts=[];q.pairs=L.map(x=>{const r=x.slice(1).join("=").trim();let i=opts.indexOf(r);if(i<0){opts.push(r);i=opts.length-1}return [x[0].trim(),i]});
+      $("#qextra").value.split(",").map(s=>s.trim()).filter(Boolean).forEach(x=>{if(!opts.includes(x))opts.push(x)});q.opts=opts;}
+    if(q.k=="num"&&$("#qnum")){const tol=(parseFloat($("#qtol").value)||2)/100;q.fields=$("#qnum").value.split(/\n/).map(l=>{const m=l.split("=");if(m.length<2)return null;const r=m.slice(1).join("=").trim(),v=parseNum(r);const unit=r.replace(/^[^\sA-Za-z°%µ]+/,"").replace(/^\s*[x×]\s*10\^?-?\d+/,"").trim();return isFinite(v)?{l:m[0].trim(),v,tol,unit}:null}).filter(Boolean);}
+    if(q.k=="fill"&&$("#qblanks"))q.blanks=$("#qblanks").value.split(/\n/).map(l=>l.split("/").map(s=>s.trim()).filter(Boolean)).filter(x=>x.length);
+    if(q.k=="open"&&$("#qmodel")){q.model=$("#qmodel").value.trim();q.keys=$("#qkeys").value.split(/\n/).map(s=>s.trim()).filter(Boolean);}};
+  const validate=()=>{if(!q.q&&!q.img)return "Write the question (or add a picture).";
+    if(q.k=="mcq"){q.o=q.o.filter(Boolean);if(q.o.length<2)return "Write at least 2 options.";if(q.a>=q.o.length)q.a=0;}
+    if(q.k=="match"&&(q.pairs||[]).length<2)return "Write at least 2 pairs, like “Nucleus = controls the cell”.";
+    if(q.k=="num"&&!(q.fields||[]).length)return "Write at least one answer box, like “Molarity = 0.50 M”.";
+    if(q.k=="fill"&&!(q.blanks||[]).length)return "Write the answer of each blank.";
+    if(q.k=="open"&&!q.model)return "Write the model answer.";return "";};
+  draw();d.showModal();d.addEventListener("close",()=>d.remove());}
+function glossEditor(){const d=document.createElement("dialog");document.body.appendChild(d);
+  d.innerHTML=`<h3>📖 Glossary</h3><p class="sub">One term per line: “term = meaning”.</p><textarea id="gt" dir="auto" style="min-height:300px">${esc((G.glossary||[]).map(g=>g[0]+" = "+g[1]).join("\n"))}</textarea><div class="row" style="margin-top:10px"><button class="btn" id="gs">Save</button><button class="btn ghost" id="gx">Cancel</button></div>`;
+  d.querySelector("#gx").onclick=()=>d.close();d.querySelector("#gs").onclick=()=>{G.glossary=d.querySelector("#gt").value.split(/\n/).map(l=>l.split("=")).filter(x=>x.length>=2&&x[0].trim()).map(x=>[x[0].trim(),x.slice(1).join("=").trim()]);d.close();persist();editor();};
+  d.showModal();d.addEventListener("close",()=>d.remove());}
+
+/* ---------- calculator (the same one as the SAAT sections) ---------- */
+function initCalc2(){if(!G.calc||document.getElementById("cfab"))return;window.SAATL={molar:/chem/.test(K)};const s=document.createElement("script");s.src="/saat/calc.js";s.onload=()=>{try{window.initCalc()}catch(e){}};document.head.appendChild(s);}
+
+/* ---------- start ---------- */
+document.getElementById("gbtn").onclick=()=>G&&glossary();document.getElementById("fbtn").onclick=()=>G&&cards();
+const root=document.documentElement,tb=document.getElementById("theme");const paintT=()=>tb.textContent=root.dataset.theme=="dark"?"☀ Light mode":"☾ Dark mode";
+try{if(localStorage.getItem("prep-theme")=="dark")root.dataset.theme="dark"}catch(e){}paintT();tb.onclick=()=>{root.dataset.theme=root.dataset.theme=="dark"?"":"dark";try{localStorage.setItem("prep-theme",root.dataset.theme)}catch(e){}paintT()};
+window.addEventListener("message",e=>{if(e.origin!==location.origin||!e.data||!e.data.prepg)return;const m=e.data;
+  G=normalize(m.g);K=m.k;ID=m.id;TEACH=!!m.teacher;USER=m.user||{};if(G.calc==null)G.calc=/chem|phys|math|sci/.test(K)?1:0;
+  document.getElementById("who").textContent=TEACH?"Teacher mode":(USER.n||"Student");load();initCalc2();home();
+  if(G.legacy&&TEACH&&!G.parts.length)editor();});
+post({ready:1});
+})();
+</script>
+</body></html>

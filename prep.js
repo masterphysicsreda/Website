@@ -20,7 +20,7 @@ async function apiList(k){if(isT()){const r=await mwApi("t/scope/get",{k:"prep:"
 async function apiGet(k,id){if(isT()){const r=await mwApi("t/scope/get",{k:"prepd:"+k+":"+id});return r&&r.data;}const r=await saatApi("prepget",{k,id});return r.data;}
 async function apiSave(k,g){const s=JSON.stringify(g);if(s.length>490000)throw new Error("too_large");
   await mwApi("t/scope/save",{k:"prepd:"+k+":"+g.id,data:g});
-  const L=await apiList(k),i=L.findIndex(x=>x.id===g.id),row={id:g.id,t:g.title,at:Date.now(),by:(CRS.user&&CRS.user.n)||"",n:(g.parts||[]).length,hide:i>=0?L[i].hide:0,src:g.src||"",grades:g.grades||[],units:g.units||[]};
+  const L=await apiList(k),i=L.findIndex(x=>x.id===g.id),row={id:g.id,t:g.title,at:Date.now(),by:(CRS.user&&CRS.user.n)||"",n:(g.parts||[]).reduce((a,p)=>a+((p.qs||[]).length||0),0)||(g.parts||[]).length,hide:i>=0?L[i].hide:0,src:g.src||"",grades:g.grades||[],units:g.units||[]};
   if(i>=0)L[i]=row;else L.unshift(row);await mwApi("t/scope/save",{k:"prep:"+k,data:L});P.list=L;}
 async function apiIndex(k,L){await mwApi("t/scope/save",{k:"prep:"+k,data:L});P.list=L;}
 
@@ -56,66 +56,81 @@ async function extract(file,msg){const name=file.name.toLowerCase(),buf=await fi
   if(out.kind==="image")out.imgs.push(out.pages[0]);
   return out;}
 
-/* ---------- quick conversion (no AI) ---------- */
-function quick(ex,title){const box=document.createElement("div");box.innerHTML=ex.html||"";const parts=[];let cur=null;
-  const start=h=>{cur={h:h||title||"Study guide",blocks:[]};parts.push(cur);};
-  const push=b=>{if(!cur)start(title);const last=cur.blocks[cur.blocks.length-1];if(b.type==="text"&&last&&last.type==="text"&&last.html.length<1800)last.html+=b.html;else cur.blocks.push(b);};
-  const nodes=[...box.childNodes];
-  const termRe=/^\s*([^:–—\-]{2,60}?)\s*[:–—]\s+(.{8,})$/;
-  for(let i=0;i<nodes.length;i++){const n=nodes[i];if(n.nodeType!==1){const t=(n.textContent||"").trim();if(t)push({type:"text",html:`<p>${esc(t)}</p>`});continue;}
-    const tag=n.tagName;
-    if(/^H[1-3]$/.test(tag)){const t=n.textContent.trim();if(t){start(t);}continue;}
-    if(tag==="TABLE"){const rows=[...n.querySelectorAll("tr")].map(r=>[...r.children].map(c=>c.textContent.replace(/\s+/g," ").trim()));if(rows.length){const head=n.querySelector("th")?rows.shift():rows.length>1?rows.shift():rows[0].map((_,j)=>"Column "+(j+1));push({type:"table",head,rows});}continue;}
-    if(tag==="IMG"||n.querySelector?.("img")){[...(tag==="IMG"?[n]:n.querySelectorAll("img"))].forEach(im=>{const s=im.getAttribute("src")||"";if(/^img:\d+$/.test(s))push({type:"img",src:s,cap:im.getAttribute("alt")||""});});if(tag==="IMG"||!n.textContent.trim())continue;}
-    if(tag==="UL"||tag==="OL"){const items=[...n.querySelectorAll(":scope>li")].map(li=>li.textContent.replace(/\s+/g," ").trim()).filter(Boolean);
-      const terms=items.map(t=>t.match(termRe)).filter(Boolean);
-      if(terms.length>=2&&terms.length>=items.length*.6)push({type:"terms",items:terms.map(m=>[m[1].trim(),m[2].trim()])});
-      else if(items.length)push({type:tag==="OL"?"steps":"list",items});continue;}
-    const txt=n.textContent.replace(/\s+/g," ").trim();if(!txt)continue;
-    // question with options: "1. Question?" then lines "A) ..." in following paragraphs
-    if(/\?\s*$/.test(txt)||/^(\d+[.)]|Q\d+)/.test(txt)){const opts=[];let j=i+1,ans=-1;while(j<nodes.length&&opts.length<6){const o=(nodes[j].textContent||"").replace(/\s+/g," ").trim();const m=o.match(/^\(?([A-Fa-f])[.)]\s*(.+)/);if(!m)break;const strong=nodes[j].querySelector&&nodes[j].querySelector("strong,b");if(strong||/\(correct\)|✓|✔/.test(o))ans=opts.length;opts.push(m[2].replace(/\(correct\)|✓|✔/g,"").trim());j++;}
-      if(opts.length>=2){push({type:"mcq",q:txt,o:opts,a:ans});i=j-1;continue;}}
-    const tm=txt.match(termRe);if(tm&&txt.length<260&&(n.querySelector?.("strong,b")||/^[A-Z]/.test(tm[1]))){const last=cur&&cur.blocks[cur.blocks.length-1];if(last&&last.type==="terms")last.items.push([tm[1].trim(),tm[2].trim()]);else push({type:"terms",items:[[tm[1].trim(),tm[2].trim()]]});continue;}
-    push({type:"text",html:`<p>${esc(txt)}</p>`});}
-  if(ex.pages.length&&ex.kind==="pdf"){parts.forEach(p=>{const m=p.h.match(/^Page (\d+)$/);if(m){p.page=+m[1]-1;}});}
-  if(ex.kind==="image")parts.push({h:title||"Revision sheet",blocks:[{type:"img",src:"img:0",cap:""}]});
-  // merge tiny parts
-  const out=[];parts.forEach(p=>{if(!p.blocks.length&&out.length)return;const last=out[out.length-1];if(last&&last.blocks.length<2&&p.blocks.length<2&&!last.page){last.blocks.push({type:"text",html:`<h4>${esc(p.h)}</h4>`},...p.blocks);}else out.push(p);});
-  out.forEach(p=>{const t=p.blocks.filter(b=>b.type==="text").map(b=>b.html.replace(/<[^>]+>/g," ")).join(" ").replace(/\s+/g," ").trim();p.sum=t.split(/(?<=[.!?])\s/)[0]?.slice(0,200)||"";});
-  return {title,parts:out.slice(0,40),imgs:ex.imgs,pages:ex.kind==="pdf"?ex.pages.slice(0,12):[],mode:"quick"};}
+/* ---------- quick conversion (no AI): keep only the questions, the glossary, and their pictures and tables ---------- */
+const NOISE=/(teacher|supervisor|principal|head of|coordinator|prepared by|المعلم|المعلمة|معلم المادة|المشرف|المشرفة|مدير|مديرة|وكيل|إعداد|اعداد|school|schools|مدارس|مدرسة|al[- ]?anjal|الأنجال|ministry|وزارة|student'?s? name|name\s*[:：]|الاسم\s*[:：]|اسم الطالب|class\s*[:：]|الفصل\s*[:：]|الشعبة|date\s*[:：]|التاريخ|grade\s*[:：]|الصف\s*[:：]|signature|التوقيع|page \d+|صفحة \d+|copyright|all rights|©|www\.|https?:\/\/|good luck|بالتوفيق|مع تمنياتي)/i;
+const QNUM=/^\s*(?:(?:q(?:uestion)?|س|سؤال)\s*)?[\(\[]?(\d{1,3}|[٠-٩]{1,3})\s*[\)\].:\-–]\s*(.+)/i;
+const OPT=/^\s*[\(\[]?([a-fA-Fأ-ي]|[A-F])\s*[\)\].:\-–]\s*(.+)/;
+const OPTL=/^\s*[\(\[]?([a-fA-F]|[أبجده])\s*[\)\].\-–]\s*/;
+function quick(ex,title){const box=document.createElement("div");box.innerHTML=ex.html||"";
+  // flatten into lines; tables and pictures stay as objects
+  const items=[];const walk=n=>{for(const c of [...n.childNodes]){if(c.nodeType===3){const t=c.textContent.replace(/\s+/g," ").trim();if(t)items.push({t:"x",s:t,b:false});continue}if(c.nodeType!==1)continue;const tag=c.tagName;
+      if(tag==="TABLE"){const rows=[...c.querySelectorAll("tr")].map(r=>[...r.children].map(x=>x.textContent.replace(/\s+/g," ").trim()));if(rows.length)items.push({t:"tab",rows});continue}
+      if(tag==="IMG"){const s=c.getAttribute("src")||"";if(/^img:\d+$/.test(s))items.push({t:"img",src:s});continue}
+      if(/^H[1-4]$/.test(tag)){const t=c.textContent.replace(/\s+/g," ").trim();if(t)items.push({t:"h",s:t});continue}
+      if(/^(P|LI|DIV|TD|SPAN)$/.test(tag)&&!c.querySelector("p,li,table,img,h1,h2,h3,h4,div")){const t=c.textContent.replace(/\s+/g," ").trim();if(t)items.push({t:"x",s:t,b:!!c.querySelector("b,strong,u,mark")||/[✓✔]|\(correct\)|\(صح\)/i.test(t),bt:[...c.querySelectorAll("b,strong")].map(x=>x.textContent.trim()).join(" ")});continue}
+      walk(c)}};walk(box);
+  // drop header/footer lines (names of teachers, supervisors, school, logo) and logo pictures
+  const N=items.length,imgs=items.filter(x=>x.t==="img").map(x=>x.src),seen={};ex.imgs.forEach((d,i)=>{const k=(d||"").slice(-200);seen[k]=(seen[k]||0)+1;});
+  const isLogo=(it,idx)=>{const n=+it.src.split(":")[1],d=ex.imgs[n]||"";return idx<4||idx>N-4||seen[d.slice(-200)]>1;};
+  const L=items.filter((it,idx)=>{if(it.t==="img")return !isLogo(it,idx);if(it.t==="x"||it.t==="h")return !(it.s.length<110&&NOISE.test(it.s));return true;});
+  const parts=[],gl=[];let cur=null,q=null,n=0;
+  const mod=h=>{cur={id:"m"+parts.length,h:h||title||"Questions",qs:[]};parts.push(cur);};
+  const finish=()=>{if(!q)return;if(!cur)mod();
+    if(q.o.length>=2){const a=q.o.findIndex(o=>o.right);q.o=q.o.map(o=>o.t);if(q.o.length===2&&q.o.every(o=>/^(true|false|صح|خطأ|صواب)$/i.test(o)))cur.qs.push({id:"q"+(n++),k:"tf",q:q.q,a:a<0?undefined:/true|صح|صواب/i.test(q.o[a]),img:q.img,table:q.table,_u:a<0});else cur.qs.push({id:"q"+(n++),k:"mcq",q:q.q,o:q.o,a,img:q.img,table:q.table});}
+    else if(/_{3,}|\.{5,}|…{2,}/.test(q.q))cur.qs.push({id:"q"+(n++),k:"open",q:q.q.replace(/_{3,}|\.{5,}|…{2,}/g," ____ "),model:q.ans||"",img:q.img,table:q.table});
+    else if(/\(\s*\)|true or false|صح أم خطأ|صح او خطأ|ضع علامة/i.test(q.q))cur.qs.push({id:"q"+(n++),k:"mcq",q:q.q.replace(/\(\s*\)/g,"").trim(),o:["True","False"],a:-1,fix:1,img:q.img,table:q.table});
+    else cur.qs.push({id:"q"+(n++),k:"open",q:q.q,model:q.ans||"",img:q.img,table:q.table});
+    q=null;};
+  L.forEach(it=>{
+    if(it.t==="h"){finish();if(!/^page \d+$/i.test(it.s))mod(it.s);return}
+    if(it.t==="img"){if(q&&!q.img&&q.o.length===0)q.img=it.src;else if(q&&!q.img)q.img=it.src;return}
+    if(it.t==="tab"){const R=it.rows.filter(r=>r.some(Boolean));
+      if(R.length>=2&&R[0].length===2&&/term|word|المصطلح|الكلمة|concept/i.test(R[0][0])){R.slice(1).forEach(r=>r[0]&&r[1]&&gl.push([r[0],r[1]]));return}
+      if(q&&!q.table)q.table={head:R[0],rows:R.slice(1)};return}
+    const t=it.s;const mq=t.match(QNUM),mo=t.match(OPT);
+    if(q&&mo&&(OPTL.test(t))&&t.length<260){// options; several may share one line: "a) x  b) y  c) z"
+      const parts2=t.split(/\s(?=[\(\[]?[a-fA-Fأبجده]\s*[\)\]]\s)/);parts2.forEach(p=>{const m=p.match(OPT);if(m){const txt=m[2].replace(/[✓✔]|\(correct\)|\(صح\)/gi,"").trim();q.o.push({t:txt,right:it.b&&(!it.bt||it.bt.includes(txt.slice(0,12)))||/[✓✔]|\(correct\)/i.test(p)});}});return}
+    if(mq&&t.length>6){finish();q={q:mq[2].trim(),o:[]};return}
+    if(q&&/^(answer|ans|الإجابة|الجواب)\s*[:：]/i.test(t)){q.ans=t.replace(/^[^:：]+[:：]\s*/,"");const L2=q.o.findIndex(o=>o.t&&q.ans.includes(o.t.slice(0,15)));if(L2>=0)q.o[L2].right=true;else{const lt=q.ans.match(/^\(?([a-fA-Fأبجده])\)?/);if(lt){const k="abcdefأبجده".indexOf(lt[1].toLowerCase())%6;if(q.o[k])q.o[k].right=true;}}return}
+    const tm=t.match(/^\s*([^:：–—]{2,50}?)\s*[:：–—]\s+(.{8,})$/);if(tm&&!q&&t.length<240&&it.b){gl.push([tm[1].trim(),tm[2].trim()]);return}
+    if(q&&q.o.length===0&&t.length<300)q.q+=" "+t;});
+  finish();
+  return {mode:"practice",title,parts:parts.filter(p=>p.qs.length),glossary:gl,imgs:ex.imgs,subtitle:"Practice questions"};}
 
 /* ---------- AI conversion ---------- */
-async function ai(ex,title,msg){msg("Claude is building the interactive guide… (about a minute)");
-  const schema=`{"title":"","parts":[{"h":"part heading","sum":"one-sentence summary","obj":["what the student should be able to do"],"blocks":[
- {"type":"text","html":"<p>short explanation, <b>key words</b></p>"},
- {"type":"table","head":["",""],"rows":[["",""]]},
- {"type":"terms","items":[["term","meaning"]]},
- {"type":"list","items":[""]},{"type":"steps","items":[""]},
- {"type":"img","src":"img:0","cap":"caption"},
- {"type":"chart","kind":"bar|line","title":"","labels":[""],"series":[{"name":"","values":[0]}],"unit":""},
- {"type":"mcq","q":"","o":["","","",""],"a":0,"why":"why the answer is right"},
- {"type":"tip","html":"exam tip"}]}]}`;
-  const prompt=`You turn a teacher's study guide / revision sheet into an interactive revision page for school students.
-Keep ALL the content of the source (definitions, facts, numbers, tables, diagrams). Do not invent facts that are not in the source, except short self-check questions that test the source content.
+async function ai(ex,title,msg){msg("Claude is reading the questions… (about a minute)");
+  const schema=`{"title":"","glossary":[["term","meaning"]],"parts":[{"h":"module / topic name","qs":[
+ {"k":"mcq","q":"question","o":["","","",""],"a":0,"hint":"","exp":"why"},
+ {"k":"tf","q":"statement","a":true,"cor":"correction if false","exp":""},
+ {"k":"match","q":"Match …","pairs":[["left item",0]],"opts":["right item 0","right item 1"]},
+ {"k":"num","q":"calculation","fields":[{"l":"Molarity","v":0.5,"unit":"M","tol":0.02}],"exp":"worked solution"},
+ {"k":"fill","q":"text with ____ for each blank","blanks":[["answer","other accepted spelling"]]},
+ {"k":"open","q":"question","model":"model answer","keys":["key word|synonym","second key idea"]}
+ ],"img":"img:0","table":{"head":[""],"rows":[[""]]}}]}`;
+  const prompt=`You turn a teacher's revision sheet / study guide / worksheet into an interactive PRACTICE for school students.
+Take ONLY the academic content:
+- every QUESTION in the file (multiple choice, true/false, matching, calculations, fill in the blank, short answer), with its picture or table if it has one;
+- the glossary: key terms with their meanings that appear in the file.
+Leave out completely: headers and footers, school name, logos, names of teachers, supervisors or principals, student name/class/date lines, marks boxes, instructions about the exam paper, page numbers.
 Rules:
-- Split into 3–12 logical parts with clear headings in the source's language (keep Arabic as Arabic, English as English).
-- Every table in the source becomes a "table" block with the same cells.
-- Lists of terms with meanings become "terms" blocks.
-- Numeric data that suits a graph also becomes a "chart" block (keep the table too).
-- Pictures from the source are referenced by their id (img:0, img:1, …) in "img" blocks, placed where they belong. There are ${ex.imgs.length} pictures.
-- Add 2–4 "mcq" self-check questions per part, with "a" = index of the correct option and a short "why".
-- Add one "tip" with an exam tip per part when useful.
-- html may only use p, b, i, u, br, ul, ol, li, sub, sup.
+- Keep each question's wording and language (Arabic stays Arabic). Do not invent new questions.
+- Use the answer if the file gives it; otherwise solve the question carefully and put the reasoning in "exp".
+- "a" in mcq is the index of the correct option. tf "a" is true or false.
+- Numbers for "num": the exact numeric answer; "tol" relative tolerance (0.02 = 2%).
+- Pictures: the file has ${ex.imgs.length} pictures (img:0 … img:${Math.max(0,ex.imgs.length-1)}). Attach a picture to a question with "img" only when the question needs it (a diagram, graph, figure). Never use logos or decorations.
+- Tables that belong to a question go in "table".
+- Group the questions into modules by topic or by the sections of the file.
 Reply with only this JSON:
 ${schema}
-Title: ${title}
+Title of the file: ${title}
 SOURCE:
 ${(ex.text||"").slice(0,90000)}`;
   const images=[...(ex.pages.length?ex.pages:ex.imgs)].slice(0,8).map(d=>({type:"image/jpeg",data:String(d).split(",")[1]})).filter(x=>x.data);
   const r=window.SGAI?{text:await SGAI.call({prompt,images,json:1,max:16000})}:await mwApi("t/ai",{prompt,images,json:1,max:16000});
   let t=String(r.text||"").trim().replace(/^```(json)?/i,"").replace(/```$/,"");const a=t.indexOf("{"),b=t.lastIndexOf("}");const g=JSON.parse(t.slice(a,b+1));
-  if(!g||!Array.isArray(g.parts)||!g.parts.length)throw new Error("bad_ai");
-  g.title=g.title||title;g.imgs=ex.imgs;g.pages=[];g.mode="ai";return g;}
+  if(!g||!Array.isArray(g.parts)||!g.parts.some(p=>(p.qs||[]).length))throw new Error("bad_ai");
+  let n=0;g.parts.forEach((p,i)=>{p.id="m"+i;p.qs=(p.qs||[]).filter(q=>q&&q.q&&q.k).map(q=>(q.id="q"+(n++),q));});
+  g.title=g.title||title;g.imgs=ex.imgs;g.mode="practice";g.subtitle="Practice questions";return g;}
 
 function fitSize(g){let s=JSON.stringify(g).length;while(s>480000&&g.pages&&g.pages.length){g.pages.pop();s=JSON.stringify(g).length;}
   while(s>480000&&g.imgs.length){let k=-1,m=0;g.imgs.forEach((x,i)=>{if(x&&x.length>m){m=x.length;k=i;}});if(k<0)break;g.imgs[k]=null;s=JSON.stringify(g).length;}return g;}
@@ -123,8 +138,8 @@ function fitSize(g){let s=JSON.stringify(g).length;while(s>480000&&g.pages&&g.pa
 /* ---------- the convert flow (used by upload and by "Make interactive" on any uploaded file) ---------- */
 async function make(course,file,opts={}){const k=ckey(course);const dlg=modal(`<h3>✨ Make it interactive</h3><p class="psub">${esc(file.name)}</p>
   <label class="prepf">Title<input id="pmt" dir="auto" value="${esc(opts.title||file.name.replace(/\.[a-z0-9]+$/i,""))}"></label>
-  <div class="prepchoice"><label><input type="radio" name="pmm" value="ai" checked> <b>With AI</b> <small>Claude reads the file and builds parts, tables, charts, flip cards and self-check questions.</small></label>
-  <label><input type="radio" name="pmm" value="quick"> <b>Quick (no AI)</b> <small>Turns headings into parts, keeps tables, pictures, lists and any questions with options.</small></label></div>
+  <div class="prepchoice"><label><input type="radio" name="pmm" value="ai" checked> <b>With AI</b> <small>Claude reads the file, keeps every question (and its picture or table) and the glossary, leaves out headers, names and logos, and adds the answers.</small></label>
+  <label><input type="radio" name="pmm" value="quick"> <b>Quick (no AI)</b> <small>Finds numbered questions and their options in the file; you can then mark the answers and add questions in “Add or edit questions”.</small></label></div>
   <div id="pmasg">${assignHtml(k,{grades:opts.grades||[],units:opts.units||(typeof prepHere==="function"?prepHere():[])})}</div>
   <p class="psub" id="pmmsg" aria-live="polite"></p><div class="prepbtns"><button class="pbtn" id="pmgo">Make interactive</button><button class="sbtn" data-close>Cancel</button></div>`);
   assignWire(dlg);dlg.classList.add("prepasg");
@@ -132,8 +147,8 @@ async function make(course,file,opts={}){const k=ckey(course);const dlg=modal(`<
     dlg.querySelector("#pmgo").disabled=true;try{const ex=await extract(file,msg);let g;
       if(mode==="ai"){try{g=await ai(ex,title,msg);}catch(e){const why=/no_key/.test(e.message)?"The AI is not switched on for this site yet (the admin adds the ANTHROPIC_API_KEY secret in Cloudflare).":/rate/.test(e.message)?"The AI limit for today is reached.":"The AI could not read this file.";msg(why+" Making the quick version instead…");g=quick(ex,title);g.note=why;}}
       else g=quick(ex,title);
-      if(!g.parts.length)throw new Error("Nothing readable was found in this file.");
-      g.id=opts.id||newId();g.src=file.name;g.at=Date.now();g.grades=asg.grades;g.units=asg.units;fitSize(g);msg("Saving…");await apiSave(k,g);dlg.close();toast("Interactive guide ready: "+g.title);done(g);
+      if(!g.parts.length||!g.parts.some(p=>(p.qs||p.blocks||[]).length))throw new Error("No questions were found in this file. Try “With AI”, or add the questions yourself with “Add or edit questions”.");
+      g.id=opts.id||newId();g.src=file.name;g.at=Date.now();g.grades=asg.grades;g.units=asg.units;if(g.mode==="practice"){const used=new Set();g.parts.forEach(pp=>pp.qs.forEach(q=>{const m=String(q.img||"").match(/^img:(\d+)$/);if(m)used.add(+m[1]);}));const mp={},im=[];(g.imgs||[]).forEach((d,i)=>{if(used.has(i)){mp[i]=im.length;im.push(d);}});g.parts.forEach(pp=>pp.qs.forEach(q=>{const m=String(q.img||"").match(/^img:(\d+)$/);if(m)q.img="img:"+mp[+m[1]];}));g.imgs=im;}fitSize(g);msg("Saving…");await apiSave(k,g);dlg.close();toast("Interactive guide ready: "+g.title);done(g);
       if($("prepapp")&&$("prepapp").style.display==="flex")openGuide(k,g.id);else openPrep(k,g.id);}
     catch(e){msg(e.message==="too_large"?"This file is too big to keep. Split it into two files.":"Could not convert: "+e.message);dlg.querySelector("#pmgo").disabled=false;}};
     dlg.addEventListener("close",()=>done(null));});}
@@ -168,11 +183,12 @@ function listView(k){$("prepback").hidden=true;const T=isT(),myg=(typeof CRS!=="
   const L=P.list.filter(x=>T||!x.hide).filter(x=>T||!(x.grades||[]).length||(x.grades||[]).includes(myg)).map(x=>({...x,_here:(x.units||[]).some(u=>here.has(u))})).sort((a,b)=>(b._here-a._here)),nm=(typeof COURSES!=="undefined"&&COURSES[k]&&COURSES[k].t)||k;
   $("prepttl").textContent="🎯 Prepare for Exam · "+nm;
   $("prepbody").innerHTML=`<div class="preplist">
-   <p class="psub">${T?"Upload a study guide or revision sheet (PDF, Word, PowerPoint, web page, text or picture). It becomes an interactive guide for your students: parts, tables, charts, flip cards, pictures and self-check questions. Use 👁/🚫 to show or hide a guide.":"Interactive study guides and revision sheets from your teacher. Work through each part, test yourself, and tick it when you understand it."}</p>
-   ${T?`<div class="prepup"><label class="pbtn">📤 Upload a study guide or revision sheet<input type="file" id="prepfile" hidden accept=".pdf,.docx,.pptx,.html,.htm,.txt,.md,.png,.jpg,.jpeg,.webp"></label></div>`:""}
-   <div class="prepgrid">${L.length?L.map(x=>{const p=getP(k,x.id),dn=Object.keys(p.done||{}).length,pc=x.n?Math.round(dn/x.n*100):0;return `<div class="prepcard${x.hide?" hid":""}"><button class="prepopen" data-g="${esc(x.id)}"><span class="prepic">📘</span><b dir="auto">${esc(x.t)}</b><small>${x.n} parts${T?"":` · ${pc}% done`}${x.hide?" · 🚫 hidden from students":""}</small>${x._here?`<span class="ptag here">📍 For this lesson / unit</span>`:""}${(x.grades||[]).length||(x.units||[]).length?`<span class="ptags">${(x.grades||[]).map(gr=>`<span class="ptag">🎓 ${esc(gr)}</span>`).join("")}${unitNames(k,x.units).slice(0,3).map(u=>`<span class="ptag" dir="auto">📚 ${esc(u.length>40?u.slice(0,38)+"…":u)}</span>`).join("")}${(x.units||[]).length>3?`<span class="ptag">+${x.units.length-3}</span>`:""}</span>`:(T?`<span class="ptag dim">All grades · whole course</span>`:"")}${T?"":`<span class="prepbar"><i style="width:${pc}%"></i></span>`}</button>
+   <p class="psub">${T?"Upload a study guide or revision sheet (PDF, Word, PowerPoint, web page, text or picture). Only its questions are kept (with their pictures, graphs and tables) plus the glossary; headers, footers, names and logos are removed. It becomes an interactive practice: modules, hints, a second chance, a customized exam, flashcards and a report. You can add or edit questions of any type. Use 👁/🚫 to show or hide a guide.":"Practice questions from your teacher's study guides and revision sheets. Choose a guide, answer the questions module by module, and check your report."}</p>
+   ${T?`<div class="prepup"><label class="pbtn">📤 Upload a study guide or revision sheet<input type="file" id="prepfile" hidden accept=".pdf,.docx,.pptx,.html,.htm,.txt,.md,.png,.jpg,.jpeg,.webp"></label> <button class="sbtn" id="prepnew">✏️ Write questions myself</button></div>`:""}
+   <div class="prepgrid">${L.length?L.map(x=>{const pq=(()=>{try{return JSON.parse(localStorage.getItem("prepq:"+uid()+":"+k+":"+x.id)||"{}")}catch(_){return {}}})(),dn=Object.values(pq.s||{}).filter(v=>v==="correct").length,pc=x.n?Math.min(100,Math.round(dn/x.n*100)):0;return `<div class="prepcard${x.hide?" hid":""}"><button class="prepopen" data-g="${esc(x.id)}"><span class="prepic">📘</span><b dir="auto">${esc(x.t)}</b><small>${x.n} questions${T?"":` · ${pc}% done`}${x.hide?" · 🚫 hidden from students":""}</small>${x._here?`<span class="ptag here">📍 For this lesson / unit</span>`:""}${(x.grades||[]).length||(x.units||[]).length?`<span class="ptags">${(x.grades||[]).map(gr=>`<span class="ptag">🎓 ${esc(gr)}</span>`).join("")}${unitNames(k,x.units).slice(0,3).map(u=>`<span class="ptag" dir="auto">📚 ${esc(u.length>40?u.slice(0,38)+"…":u)}</span>`).join("")}${(x.units||[]).length>3?`<span class="ptag">+${x.units.length-3}</span>`:""}</span>`:(T?`<span class="ptag dim">All grades · whole course</span>`:"")}${T?"":`<span class="prepbar"><i style="width:${pc}%"></i></span>`}</button>
      ${T?`<span class="prepact"><button class="ssb" data-ph="${esc(x.id)}" title="${x.hide?"Show to students":"Hide from students"}">${x.hide?"🚫":"👁"}</button><button class="ssb" data-pa="${esc(x.id)}" title="Assign to grades and units">🎯</button><button class="ssb" data-pr="${esc(x.id)}" title="Rename">✏️</button><button class="ssb del" data-pd="${esc(x.id)}" title="Delete">✕</button></span>`:""}</div>`;}).join(""):`<p class="psub">${T?"No guides yet.":"Your teacher has not added a study guide yet."}</p>`}</div></div>`;
   const b=$("prepbody");b.querySelectorAll("[data-g]").forEach(x=>x.onclick=()=>openGuide(k,x.dataset.g));
+  const nb=$("prepnew");if(nb)nb.onclick=async()=>{const t=prompt("Title of the new practice:","Revision questions");if(!t)return;const g={mode:"practice",id:newId(),title:t,parts:[{id:"m0",h:"Module 1",qs:[]}],glossary:[],imgs:[],grades:[],units:typeof prepHere==="function"?prepHere():[],at:Date.now()};await apiSave(k,g);openGuide(k,g.id);};
   const f=$("prepfile");if(f)f.onchange=()=>{const fl=f.files[0];if(fl)make(k,fl);f.value="";};
   b.querySelectorAll("[data-ph]").forEach(x=>x.onclick=async()=>{const L=P.list.map(y=>y.id===x.dataset.ph?{...y,hide:y.hide?0:1}:y);await apiIndex(k,L);listView(k);});
   b.querySelectorAll("[data-pa]").forEach(x=>x.onclick=()=>assignDlg(k,x.dataset.pa));
@@ -200,38 +216,15 @@ function block(g,b,pi,bi){switch(b.type){
   case"mcq":{const known=Number.isInteger(b.a)&&b.a>=0;return `<div class="pbq" data-a="${known?b.a:-1}"><p dir="auto"><b>✍️ Check yourself:</b> ${esc(b.q)}</p><div class="pbo">${(b.o||[]).map((o,i)=>`<button class="pbopt" data-i="${i}" dir="auto"><i>${"ABCDEF"[i]}</i> ${esc(o)}</button>`).join("")}</div><p class="pbfb" aria-live="polite" hidden></p>${b.why?`<p class="pbwhy" hidden dir="auto">${esc(b.why)}</p>`:""}</div>`;}
   default:return "";}}
 async function openGuide(k,id){$("prepbody").innerHTML=`<p class="psub">Loading…</p>`;let g;try{g=await apiGet(k,id);}catch(e){g=null;}if(!g){$("prepbody").innerHTML=`<p class="psub">This guide could not be opened.</p>`;return;}
-  P.cur=g;$("prepback").hidden=false;$("prepttl").textContent="📘 "+g.title;const st=getP(k,id);st.done=st.done||{};st.q=st.q||{};
-  const nq=g.parts.reduce((a,p)=>a+(p.blocks||[]).filter(b=>b.type==="mcq"&&Number.isInteger(b.a)&&b.a>=0).length,0);
-  const prog=()=>{const d=Object.keys(st.done).length,ok=Object.values(st.q).filter(v=>v===1).length;return `<div class="prepprog"><span>${d} of ${g.parts.length} parts understood</span><span class="prepbar"><i style="width:${Math.round(d/g.parts.length*100)}%"></i></span>${nq?`<span>✍️ ${ok}/${nq} correct</span>`:""}</div>`;};
-  $("prepbody").innerHTML=`<div class="prepg"><nav class="prepnav" aria-label="Parts">${g.parts.map((p,i)=>`<a href="#pp${i}" data-pp="${i}" class="${st.done[i]?"ok":""}">${st.done[i]?"✓":i+1}. ${esc(p.h)}</a>`).join("")}</nav>
-   <div class="prepmain">${(g.grades||[]).length||(g.units||[]).length?`<p class="ptags">${(g.grades||[]).map(gr=>`<span class="ptag">🎓 ${esc(gr)}</span>`).join("")}${unitNames(k,g.units).map(u=>`<span class="ptag" dir="auto">📚 ${esc(u)}</span>`).join("")}</p>`:""}<div id="prepprog">${prog()}</div>${g.note&&isT()?`<p class="psub prepnote">ℹ️ ${esc(g.note)}</p>`:""}
-   ${g.parts.map((p,i)=>`<section class="preppart" id="pp${i}" data-pi="${i}"><header><span class="ppn">${i+1}</span><div><h3 dir="auto">${esc(p.h)}</h3>${p.sum?`<p class="psub" dir="auto">${esc(p.sum)}</p>`:""}</div><button class="sbtn" data-say="${i}" title="Read this part aloud">🔊</button><button class="sbtn" data-ask="${i}" title="Ask the AI to explain this part simply">🤖 Explain</button></header><div class="pbai" id="pbai${i}" hidden dir="auto"></div>
-     ${(p.obj||[]).length?`<div class="pbobj"><b>🎯 By the end of this part you can:</b><ul>${p.obj.map(o=>`<li dir="auto">${esc(o)}</li>`).join("")}</ul></div>`:""}
-     ${(p.blocks||[]).map((b,bi)=>block(g,b,i,bi)).join("")}
-     ${p.page!=null&&g.pages&&g.pages[p.page]?`<details class="pbpage"><summary>📄 See the original page</summary><img src="${g.pages[p.page]}" alt="Original page ${p.page+1}" data-zoom loading="lazy"></details>`:""}
-     <label class="ppdone"><input type="checkbox" data-done="${i}" ${st.done[i]?"checked":""}> I understand this part</label></section>`).join("")}
-   <div class="prepend"><button class="sbtn" id="prepprint">🖨 Print</button>${isT()?`<button class="sbtn" id="prepredo">🔁 Make interactive again from a new file</button>`:""}</div></div></div>`;
-  const B=$("prepbody"),save=()=>{setP(k,id,st);$("prepprog").innerHTML=prog();};
-  B.querySelectorAll("[data-done]").forEach(c=>c.onchange=()=>{const i=c.dataset.done;if(c.checked)st.done[i]=1;else delete st.done[i];save();const a=B.querySelector(`[data-pp="${i}"]`);a.classList.toggle("ok",c.checked);a.firstChild.textContent=(c.checked?"✓":(+i+1))+". ";});
-  B.querySelectorAll("[data-pp]").forEach(a=>a.onclick=e=>{e.preventDefault();B.querySelector("#pp"+a.dataset.pp).scrollIntoView({behavior:"smooth",block:"start"});});
-  B.querySelectorAll(".pbflip").forEach(f=>f.onclick=()=>{const on=f.classList.toggle("on");f.setAttribute("aria-pressed",on);});
-  B.querySelectorAll("[data-next]").forEach(b=>b.onclick=()=>{const ol=b.previousElementSibling,h=ol.querySelector("li[hidden]");if(h)h.hidden=false;if(!ol.querySelector("li[hidden]"))b.remove();});
-  B.querySelectorAll(".pbtbl").forEach(t=>{const tb=t.querySelector("tbody");t.querySelectorAll("[data-sort]").forEach(h=>{let dir=1;h.onclick=()=>{const j=+h.dataset.sort,rows=[...tb.rows];rows.sort((a,b)=>{const x=a.cells[j]?.textContent||"",y=b.cells[j]?.textContent||"",nx=parseFloat(x),ny=parseFloat(y);return (isFinite(nx)&&isFinite(ny)?nx-ny:x.localeCompare(y))*dir;});dir=-dir;rows.forEach(r=>tb.appendChild(r));};});
-    t.querySelectorAll("[data-cov]").forEach(b=>b.onclick=()=>{const j=b.dataset.cov,on=b.classList.toggle("on");t.querySelectorAll(`td[data-c="${j}"]`).forEach(c=>c.classList.toggle("covered",on));});
-    t.addEventListener("click",e=>{const c=e.target.closest("td.covered");if(c)c.classList.add("peek");});});
-  B.querySelectorAll(".pbq").forEach(q=>{const a=+q.dataset.a,key=q.closest("[data-pi]").dataset.pi+":"+[...q.parentNode.querySelectorAll(".pbq")].indexOf(q);
-    q.querySelectorAll(".pbopt").forEach(o=>o.onclick=()=>{const i=+o.dataset.i,fb=q.querySelector(".pbfb"),wy=q.querySelector(".pbwhy");
-      if(a<0){fb.hidden=false;fb.textContent="Your teacher did not mark an answer for this question. Check it in the guide.";return;}
-      q.querySelectorAll(".pbopt").forEach(x=>x.classList.remove("ok","no"));o.classList.add(i===a?"ok":"no");fb.hidden=false;fb.textContent=i===a?"✓ Correct!":"✗ Not quite. Try again.";
-      if(i===a){q.querySelectorAll(".pbopt")[a].classList.add("ok");if(wy)wy.hidden=false;}if(!(key in st.q))st.q[key]=i===a?1:0;else if(i===a&&st.q[key]!==1&&st.q[key]!==2)st.q[key]=2;save();});});
-  B.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>{if(!window.speechSynthesis)return;speechSynthesis.cancel();const sec=b.closest("section"),txt=sec.innerText.replace(/🔊|✍️|💡|🎯/g,"");const u=new SpeechSynthesisUtterance(txt.slice(0,6000));if(/[\u0600-\u06FF]/.test(txt))u.lang="ar-SA";speechSynthesis.speak(u);});
-  B.querySelectorAll("[data-ask]").forEach(b=>b.onclick=async()=>{const i=+b.dataset.ask,sec=b.closest("section"),box=$("pbai"+i);box.hidden=false;box.textContent="🤖 Thinking…";
-    try{if(!window.SGAI)throw new Error("AI not available");const t=await SGAI.call({system:"You are a kind tutor for school students. Explain simply in the same language as the text (Arabic or English), in at most 8 short lines, with one everyday example and one quick question to check understanding. Plain text only.",prompt:sec.innerText.slice(0,6000),max:900});box.textContent=t;}
-    catch(e){box.innerHTML=e.code==="no_ai"||/no_ai/.test(e.message)?'No AI account yet. <button class="sbtn" type="button">🤖 Connect my AI account</button>':"The AI could not answer: "+esc(e.message);const x=box.querySelector("button");if(x)x.onclick=()=>SGAI.setup();}});
-  B.querySelectorAll("[data-zoom]").forEach(im=>im.onclick=()=>{const d=modal(`<img src="${im.src}" alt="" style="max-width:100%;max-height:80vh;display:block;margin:auto"><div class="prepbtns"><button class="sbtn" data-close>Close</button></div>`);d.classList.add("zoom");});
-  $("prepprint").onclick=()=>{B.querySelectorAll(".pbflip").forEach(f=>f.classList.add("on"));B.querySelectorAll("li[hidden],.pbwhy").forEach(x=>x.hidden=false);window.print();};
-  const r=$("prepredo");if(r)r.onclick=()=>{const f=document.createElement("input");f.type="file";f.accept=".pdf,.docx,.pptx,.html,.htm,.txt,.md,.png,.jpg,.jpeg,.webp";f.onchange=()=>{if(f.files[0])make(k,f.files[0],{id,title:g.title,grades:g.grades,units:g.units});};f.click();};}
-
+  P.cur=g;$("prepback").hidden=false;$("prepttl").textContent="📘 "+(g.title||"Practice");
+  const u=(typeof CRS!=="undefined"&&CRS.user)||{};
+  $("prepbody").innerHTML=`<iframe class="prepfr" src="/prep/practice.html?v=1" title="Practice questions" allow="fullscreen"></iframe>`;
+  const fr=$("prepbody").querySelector("iframe");
+  const onMsg=async e=>{if(e.origin!==location.origin||e.source!==fr.contentWindow||!e.data||!e.data.prep)return;const m=e.data;
+    if(m.ready)fr.contentWindow.postMessage({prepg:1,g,k,id,teacher:isT(),user:{id:uid(),n:u.n||"",g:u.g||""}},location.origin);
+    if(m.save&&isT()){try{const ng={...m.save,id,grades:g.grades||m.save.grades||[],units:g.units||m.save.units||[],src:g.src,at:Date.now()};delete ng.legacy;fitSize(ng);await apiSave(k,ng);g=ng;$("prepttl").textContent="📘 "+(g.title||"Practice");fr.contentWindow.postMessage({prepsaved:1,ok:1},location.origin);}
+      catch(err){fr.contentWindow.postMessage({prepsaved:1,ok:0,err:err.message==="too_large"?"too big (use smaller pictures)":err.message},location.origin);}}};
+  window.addEventListener("message",onMsg);const mo=new MutationObserver(()=>{if(!document.body.contains(fr)){window.removeEventListener("message",onMsg);mo.disconnect();}});mo.observe($("prepbody"),{childList:true});}
 /* ---------- the "Prepare for Exam" bar in every course ---------- */
 function barTick(){const cv=$("coursesview");if(!cv||cv.style.display!=="block"||typeof CRS==="undefined"||!CRS.cur||!CRS.user)return;const k=CRS.cur;if(typeof COURSES!=="undefined"&&COURSES[k]&&COURSES[k].hub)return;
   const host=$("crsbody");if(!host||host.querySelector("#prepbarx"))return;const d=document.createElement("div");d.id="prepbarx";d.className="prepbarx";
