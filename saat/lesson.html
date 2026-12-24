@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SAAT interactive section</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&family=Patrick+Hand&display=swap">
 <style>
 :root{--bg:#f4f8fc;--card:#fff;--fg:#13294b;--muted:#5a6b80;--line:#d5dde7;--accent:#1f6fb2;--navy:#13294b;--good:#1a7f4b;--good-bg:#e3f5ea;--bad:#b3321f;--bad-bg:#fbe7e2;--hint:#8a5a00;--hint-bg:#fdf1d3;--key:#fff4b8}
 *{box-sizing:border-box}
@@ -65,6 +65,51 @@ details{border-top:1px solid var(--line);padding-top:8px}summary{cursor:pointer;
 .nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(19,41,75,.75);color:#fff;font-size:20px;cursor:pointer}.nav:disabled{opacity:.25}.nav.l{left:10px}.nav.r{right:10px}
 .thumbs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.thumbs img{height:58px;border:2px solid transparent;border-radius:6px;cursor:pointer;flex:none}.thumbs img.on{border-color:var(--accent)}
 .stage:fullscreen{border-radius:0}
+
+.deck{display:flex;flex-direction:column;gap:10px;background:transparent}
+.deck:fullscreen{background:#2b3440;justify-content:center;padding:2vh 3vw}
+.slide{position:relative;container-type:inline-size;aspect-ratio:16/9;background:#e9e9e9;border-radius:12px;box-shadow:0 10px 30px -18px rgba(0,0,0,.5);display:grid;grid-template-columns:44% 1fr;grid-template-rows:auto 1fr;gap:1.6cqw 2cqw;padding:2.2cqw 2.4cqw;overflow:hidden;animation:rise .35s ease;font-size:1.55cqw}
+.deck:fullscreen .slide{width:min(94vw,calc(92vh*16/9));margin:0 auto}
+.slide.wide{grid-template-columns:1fr}.slide.isact{aspect-ratio:auto;min-height:56.25cqw}
+.stitle{grid-column:1/-1;justify-self:start;background:linear-gradient(90deg,#c98a2b,#f5b72b);color:#fff;font-weight:800;font-size:1.9cqw;padding:.9cqw 2.2cqw;border-radius:.6cqw;box-shadow:0 .3cqw .8cqw -.4cqw rgba(0,0,0,.4);min-width:34%}
+.snum{position:absolute;top:2.6cqw;right:2.6cqw;font-size:1.1cqw;color:#7a7a7a;font-weight:700}
+.sleft{display:flex;flex-direction:column;gap:1.4cqw;min-height:0}
+.sleft figure{margin:0;position:relative;border-radius:.8cqw;overflow:hidden;background:#fff;flex:0 0 auto}
+.sph{display:block;width:100%;height:15cqw;object-fit:cover}
+.sleft figcaption{position:absolute;left:0;right:0;bottom:0;background:rgba(40,40,40,.72);color:#fff;font-weight:700;font-size:1.2cqw;padding:.5cqw 1cqw}.sleft figcaption small{font-weight:400;font-size:.8cqw;opacity:.8;margin-left:.6cqw}
+.hand{flex:1;background:#fbf7ee;border:.35cqw solid #c2185b;border-radius:.5cqw;padding:1.3cqw 1.6cqw;font-family:"Patrick Hand","Comic Sans MS",cursive;font-size:1.85cqw;line-height:1.3;display:flex;flex-direction:column;gap:1cqw;color:#1b5e20}
+.p2 .hand{border-color:#e07b1a}.p3 .hand{border-color:#00695c}.p4 .hand{border-color:#283593}.p5 .hand{border-color:#6a1b9a}
+.hand p:nth-child(2){color:#1a3a8a}.hand p:nth-child(3){color:#222}
+.hl{font-weight:700;text-decoration:underline;text-underline-offset:.3cqw;margin-right:.3cqw}.hl.g{color:#1b7a3a}.hl.b{color:#1a3a8a}.hl.o{color:#d2691e}
+.hand mark{background:#fff176;padding:0 .3cqw}
+.sright{background:#fff;border-radius:.8cqw;padding:1.6cqw 1.8cqw;display:flex;flex-direction:column;gap:1.1cqw;min-height:0;overflow:auto;font-size:1.45cqw;line-height:1.45}
+.slide.wide .sright{font-size:1.6cqw}
+.sh{font-size:1.9cqw;color:#13294b;margin:0}
+.sright mark{background:#fff176;padding:0 .2em}.sright u{text-decoration:none;background:#ddd;padding:0 .2em;border-radius:.2em}
+.rows{display:flex;flex-direction:column;border-radius:.5cqw;overflow:hidden;border:1px solid #eee}
+.rw{display:grid;grid-template-columns:30% 1fr;border-bottom:1px solid #eee}.rw:last-child{border:0}
+.rw>b{background:#f6b426;color:#3a2a00;padding:.8cqw 1cqw;display:flex;align-items:center;font-size:1.3cqw}.rw>div{padding:.8cqw 1.1cqw;font-size:1.3cqw}
+.inl{display:block;max-width:100%;max-height:9cqw;margin-top:.6cqw}
+.pills{display:flex;flex-direction:column;gap:1.4cqw}
+.pill{display:inline-block;background:#c98a2b;color:#fff;font-weight:700;border-radius:999px;padding:.25cqw 1.1cqw;font-size:1.25cqw;margin-right:.5cqw}.pill.big{font-size:1.4cqw;padding:.7cqw 1.6cqw}.pill.teal{background:#4f9a94;border-radius:.4cqw}
+.tree{display:flex;flex-direction:column;align-items:center;gap:.6cqw}.tree>small{color:#555}
+.tcols{display:grid;grid-template-columns:repeat(3,1fr);gap:.8cqw;width:100%;border-top:.25cqw solid #c98a2b;padding-top:1.4cqw;position:relative}
+.tcol{background:#fafafa;border-radius:.5cqw;padding:.7cqw;display:flex;flex-direction:column;gap:.6cqw;position:relative;text-align:center}
+.tcol i{position:absolute;top:-2.4cqw;left:50%;transform:translateX(-50%);background:#222;color:#fff;font-style:normal;border-radius:50%;width:2cqw;height:2cqw;display:grid;place-items:center;font-size:1cqw}
+.tcol h5{margin:0;background:#dff1f7;border-radius:.4cqw;padding:.4cqw;font-size:1.25cqw}.tcol:nth-child(2) h5{background:#e3f4e8}.tcol:nth-child(3) h5{background:#e6e4f7}
+.tcol small{text-align:left;font-size:1cqw}.tbox{display:flex;flex-direction:column;gap:.3cqw}.tbox b{background:#eef7f9;border-radius:.4cqw;padding:.3cqw;font-size:1.15cqw}.tbox span{font-size:1.1cqw;color:#333}
+.branch{display:grid;grid-template-columns:28% 1fr;gap:1.2cqw;align-items:center}.branch .pill.big{border-radius:2cqw;text-align:center}.branch>div{display:flex;flex-direction:column;gap:.8cqw;border-left:.25cqw solid #c98a2b;padding-left:1.2cqw}
+.branch p{background:#ececec;border-radius:.5cqw;padding:.7cqw 1cqw;text-align:center;font-size:1.25cqw}.exl{background:#fff;font-size:1.3cqw}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:.4cqw;position:relative;padding:1cqw 0}.pyr span{background:#ececec;border-radius:.3cqw;text-align:center;padding:.45cqw;font-size:1.2cqw;font-weight:600}.pyr span:nth-child(odd){background:#f6f6f6}
+.pyr em{font-size:1.1cqw;color:#555;font-style:normal;margin-top:.4cqw}
+.notes{border:.2cqw dashed #bbb;border-radius:.6cqw;padding:1cqw 1.4cqw;background:#fafafa}.notes .nt{background:#ddd;border-radius:.3cqw;padding:.2cqw .8cqw;font-weight:700;font-size:1.2cqw}.notes ul{margin:.6cqw 0 0;padding-left:1.4cqw;display:flex;flex-direction:column;gap:.5cqw;font-size:1.25cqw}
+.sright table{font-size:1.3cqw}.sright .flips{grid-template-columns:repeat(auto-fill,minmax(14cqw,1fr))}.sright .flip{min-height:10cqw;font-size:1.25cqw;padding:1cqw}
+.sright .act{font-size:1.4cqw}.slide.isact .sright{font-size:1.5cqw}
+.sbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.sbar .steps{flex:1}.sbar .steps i{cursor:pointer}
+.sbtn{font:inherit;font-size:1.4rem;line-height:1;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--navy)}.sbtn:disabled{opacity:.4}
+.deck:fullscreen .sbar{justify-content:center;color:#fff}.deck:fullscreen .sbar .live{color:#cfe0f5}
+@container (max-width:640px){.slide{aspect-ratio:auto;grid-template-columns:1fr;font-size:15px;padding:14px;gap:12px}.stitle{font-size:18px;padding:8px 14px}.snum{font-size:12px;top:16px;right:16px}.sph{height:auto;max-height:220px}.sleft figcaption{font-size:12px}.sleft figcaption small{font-size:10px}.hand{font-size:19px;border-width:3px;padding:12px}.sright,.slide.wide .sright,.slide.isact .sright{font-size:15px;padding:12px}.sh{font-size:18px}.rw{grid-template-columns:1fr}.rw>b,.rw>div,.pill,.pill.big,.tcol h5,.tbox b,.tbox span,.branch p,.exl,.notes ul,.notes .nt,.sright table,.sright .flip,.sright .act,.pyr span,.tcol small{font-size:14px}.tcols,.branch{grid-template-columns:1fr}.tcol i{display:none}.inl{max-height:none}.pyr em{display:none}.sright .flips{grid-template-columns:1fr 1fr}.sright .flip{min-height:90px}}
+main{container-type:inline-size}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
@@ -96,7 +141,7 @@ const readN=()=>PARTS.filter(p=>(st.read||{})[p.id]).length;
 const save=()=>{LS(st);if(!TEACH)post({prog:{score:score(),max:QS.length,read:readN(),rmax:PARTS.length,unit:st.u?st.u.pct:null,done:score()==QS.length&&readN()==PARTS.length?1:0}})};
 const img=(src,cls)=>`<img class="${cls||"fig"}" src="${base+src}" alt="" loading="lazy">`;
 const tbl=t=>`<div class="tw"><table><tr>${t[0].map(c=>`<th>${c}</th>`).join("")}</tr>${t.slice(1).map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<td><b>${c}</b></td>`).join("")}</tr>`).join("")}</table></div>`;
-const summary=p=>p.cards.filter(c=>c.t).map(c=>`<p><b>${c.h}.</b> ${c.t}</p>`).join("");
+const summary=p=>p.cards.filter(c=>!c.act).map(c=>[c.rows,c.pills].filter(Boolean).flat().map(r=>`<p><b>${r[0]}:</b> ${String(r[1]).replace(/<img[^>]*>/g,"")}</p>`).join("")+(c.t&&!c.flip?`<p>${c.t}</p>`:"")+(c.s?`<p><b>${c.h}:</b> ${c.s} <span class="rem">${c.tip||""}</span></p>`:"")).join("");
 const top=()=>{scrollTo(0,0);post({top:1})};
 
 /* ================= EXPLANATION ================= */
@@ -113,21 +158,41 @@ function exHome(){
     b.onclick=()=>exPart(p,done?0:at);g.append(b)});
   app.querySelector("#gl").onclick=glossary;app.querySelector("#fc").onclick=cards;top();}
 function exPart(p,k){
-  const c=p.cards[k],last=k==p.cards.length-1;st.pos=st.pos||{};st.pos[p.id]=k;LS(st);
+  const c=p.cards[k],last=k==p.cards.length-1,N=p.cards.length;st.pos=st.pos||{};st.pos[p.id]=k;LS(st);
+  const fx=h=>String(h||"").replace(/src="img\//g,`src="${base}img/`);
+  const left=c.img||c.s;
+  const box=c.s?`<div class="hand"><p><span class="hl g">💡 In simple words</span> ${c.s}</p>${c.e?`<p><span class="hl b">🔍 Example</span> ${c.e}</p>`:""}${c.tip?`<p><span class="hl o">📌 Exam tip</span> <mark>${c.tip}</mark></p>`:""}</div>`:"";
+  const body=[
+    c.rows?`<div class="rows">${c.rows.map(r=>`<div class="rw"><b>${r[0]}</b><div>${fx(r[1])}</div></div>`).join("")}</div>`:"",
+    c.pills?`<div class="pills">${c.pills.map(r=>`<p><span class="pill">${r[0]}</span> ${fx(r[1])}</p>`).join("")}</div>`:"",
+    c.t?`<div class="txt">${fx(c.t)}</div>`:"",
+    c.tree?`<div class="tree"><span class="pill big">${c.tree.root}</span><small>${c.tree.by}</small><div class="tcols">${c.tree.cols.map((col,j)=>`<div class="tcol"><i>${j+1}</i><h5>${col[0]}</h5><small>includes ..</small>${col[1].map(x=>`<div class="tbox"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div>`).join("")}</div></div>`:"",
+    c.branch?`<div class="branch"><span class="pill big">${c.branch.root}</span><div>${c.branch.items.map(x=>`<p>${x}</p>`).join("")}</div></div>${c.branch.ex?`<p class="exl"><span class="pill teal">Example</span> ${c.branch.ex}</p>`:""}`:"",
+    c.pyr?`<div class="pyr">${c.pyr.map((x,j)=>`<span style="width:${34+j*8}%">${x}</span>`).join("")}<em>↑ From domain up to species, the number of members decreases</em></div>`:"",
+    c.flip?`<div class="flips">${c.flip.map((f,j)=>`<button class="flip" data-f="${j}"><b>${f[0]}</b></button>`).join("")}</div>`:"",
+    c.table?tbl(c.table):"",
+    c.notes?`<div class="notes"><span class="nt">⚠️ Two notes</span><ul>${c.notes.map(x=>`<li>${x}</li>`).join("")}</ul></div>`:"",
+    c.act?`<div class="act" id="act"></div>`:""].join("");
   app.innerHTML=`<p><button class="link" id="back">← All parts</button></p>
-   <div class="top"><div><p class="eyebrow">Part ${p.i+1} of ${PARTS.length} · card ${k+1} of ${p.cards.length}</p><h2>${esc(p.n)}</h2></div></div>
-   <div class="steps">${p.cards.map((_,j)=>`<i class="${j<k?"dn":j==k?"on":""}"></i>`).join("")}</div>
-   <section class="lcard"><h3>${c.act?"🧩 ":""}${c.h}</h3>${c.img?img(c.img)+(c.cap?`<p class="cap">${esc(c.cap)}</p>`:""):""}${c.t?`<div class="txt">${c.t}</div>`:""}
-   ${c.flip?`<div class="flips">${c.flip.map((f,j)=>`<button class="flip" data-f="${j}"><b>${f[0]}</b></button>`).join("")}</div><p class="sub">Tap every card.</p>`:""}
-   ${c.table?tbl(c.table):""}${c.act?`<div class="act" id="act"></div>`:""}
-   ${c.key?`<div class="keys">${c.key.map(x=>`<span>${x}</span>`).join("")}</div>`:""}</section>
-   <div class="row"><button class="btn ghost" id="prev" ${k?"":"disabled"}>← Back</button><button class="btn" id="next">${last?"Finish this part ✓":"Next →"}</button></div>`;
+   <div class="deck" id="deck"><div class="slide p${p.i+1}${left?"":" wide"}${c.act?" isact":""}" id="slide">
+     <div class="stitle">${esc(p.st||p.n)}</div><span class="snum">${k+1} / ${N}</span>
+     ${left?`<div class="sleft">${c.img?`<figure>${img(c.img,"sph")}<figcaption>${c.cap||""} ${c.cr?`<small>${esc(c.cr)}</small>`:""}</figcaption></figure>`:""}${box}</div>`:""}
+     <div class="sright"><h3 class="sh">${c.act?"🧩 ":""}${c.h}</h3>${body}</div>
+   </div>
+   <div class="sbar"><button class="sbtn" id="prev" ${k?"":"disabled"} title="Previous slide">‹</button>
+     <div class="steps">${p.cards.map((_,j)=>`<i class="${j<k?"dn":j==k?"on":""}" data-k="${j}"></i>`).join("")}</div>
+     <span class="live">Part ${p.i+1} · slide ${k+1} of ${N}</span><button class="chip" id="fs">⛶ Full screen</button>
+     <button class="btn" id="next">${last?"Finish this part ✓":"Next ›"}</button></div></div>`;
   app.querySelector("#back").onclick=exHome;
-  app.querySelector("#prev").onclick=()=>exPart(p,k-1);
-  app.querySelector("#next").onclick=()=>{if(!last)return exPart(p,k+1);st.read=st.read||{};st.read[p.id]=1;st.pos[p.id]=0;save();exDone(p)};
+  const go=n=>exPart(p,n),fin=()=>{st.read=st.read||{};st.read[p.id]=1;st.pos[p.id]=0;save();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});exDone(p)};
+  app.querySelector("#prev").onclick=()=>go(k-1);
+  app.querySelector("#next").onclick=()=>last?fin():go(k+1);
+  app.querySelectorAll(".steps i").forEach(i=>i.onclick=()=>go(+i.dataset.k));
+  app.querySelector("#fs").onclick=()=>{const d=app.querySelector("#deck");if(document.fullscreenElement)document.exitFullscreen();else if(d.requestFullscreen)d.requestFullscreen();else if(d.webkitRequestFullscreen)d.webkitRequestFullscreen()};
+  document.onkeydown=e=>{if(!app.querySelector("#deck"))return;if(e.target.closest&&e.target.closest("input,textarea"))return;if(e.key=="ArrowRight"||e.key=="PageDown"){e.preventDefault();last?fin():go(k+1)}if((e.key=="ArrowLeft"||e.key=="PageUp")&&k){e.preventDefault();go(k-1)}};
   app.querySelectorAll(".flip").forEach(b=>b.onclick=()=>{const f=c.flip[+b.dataset.f];b.classList.toggle("on");b.innerHTML=b.classList.contains("on")?`<span><b>${f[0]}</b><br>${f[1]}</span>`:`<b>${f[0]}</b>`});
   if(c.act)activity(c.act,app.querySelector("#act"));
-  top();}
+  if(!document.fullscreenElement)top();}
 function exDone(p){
   const nx=PARTS[p.i+1],m=MODS[p.i];
   app.innerHTML=`<p><button class="link" id="back">← All parts</button></p><section class="panel"><div class="done">✓ Part ${p.i+1} finished: ${esc(p.n)}</div>
