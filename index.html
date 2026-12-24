@@ -6621,6 +6621,132 @@ document.head.insertAdjacentHTML("beforeend",`<style>.rxh{display:flex;align-ite
 .rxt{font-weight:600;font-size:14px}.rxt small{display:block;font-weight:400;color:var(--muted)}.rxc p{margin:0;white-space:pre-wrap;font-size:14px;max-height:220px;overflow:auto}.rxc footer{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;margin-top:auto}.rxok{color:#1d8656}.rxw{color:#b8720c}
 .rxfb{display:flex;gap:6px;flex-wrap:wrap;width:100%}.rxfb input{flex:1;min-width:120px;padding:6px;border:1px solid #c3ccd8;border-radius:6px;font:inherit;font-size:13px}.rxfb select{padding:6px;border-radius:6px;border:1px solid #c3ccd8}</style>`);
 
+/* ===== Reports: 1 Progress Analytics · 2 Scope and Sequence · 3 Exam Alignment (teachers and admin) ===== */
+const EXAM_TOOL="https://claude.ai/artifact/LZWadUrU1Ci6s1J12c7dbo";
+let RTAB="prog";
+async function mwApi(path,body){if(!(await mawhSSO()))throw new Error("signin");const r=await fetch("/mawhiba/api/"+path,{method:"POST",credentials:"same-origin",headers:{"content-type":"application/json"},body:JSON.stringify(body||{})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||("http "+r.status));return j;}
+function rtabsMount(){const A=$("analytics");if(!A||!CRS.user?.t)return;let bar=$("rtabs");
+  if(!bar){bar=document.createElement("div");bar.id="rtabs";bar.className="rtabs";bar.setAttribute("role","tablist");
+    bar.innerHTML=[["prog","1","Progress Analytics","تحليل التقدم","📈"],["ss","2","Scope and Sequence","الخطة والتسلسل","🗺️"],["ex","3","Exam Alignment","مواءمة الاختبارات","📝"]].map(([k,n,t,a,i])=>`<button type="button" role="tab" data-rt="${k}"><span class="rti">${i}</span><span><b>${n}. ${t}</b><small>${a}</small></span></button>`).join("");
+    A.querySelector(".tbar").after(bar);bar.onclick=e=>{const b=e.target.closest("[data-rt]");if(b)rtabShow(b.dataset.rt);};
+    const ss=document.createElement("div");ss.id="ssp";ss.hidden=true;bar.after(ss);const ex=document.createElement("div");ex.id="exa";ex.hidden=true;ss.after(ex);}
+  rtabShow(RTAB,true);}
+function rtabShow(k,quiet){RTAB=k;const A=$("analytics");if(!A)return;const keep=new Set(["rtabs","ssp","exa"]);
+  [...A.children].forEach(x=>{if(x.classList.contains("tbar")||keep.has(x.id))return;x.style.display=k==="prog"?"":"none";});
+  $("ssp").hidden=k!=="ss";$("exa").hidden=k!=="ex";A.querySelectorAll(".tbar .cls,.tbar .demo,#mhrep").forEach(x=>x.style.visibility=k==="prog"?"":"hidden");$("rtabs").querySelectorAll("[data-rt]").forEach(b=>b.setAttribute("aria-selected",b.dataset.rt===k));
+  const h=A.querySelector(".tbar h2");if(h)h.innerHTML={prog:'Progress Analytics <span style="font-family:Tajawal;font-size:.7em;color:var(--muted)">· تحليل التقدم</span>',ss:'Scope and Sequence <span style="font-family:Tajawal;font-size:.7em;color:var(--muted)">· الخطة والتسلسل</span>',ex:'Exam Alignment <span style="font-family:Tajawal;font-size:.7em;color:var(--muted)">· مواءمة الاختبارات</span>'}[k];
+  if(k==="ss")ssDraw();if(k==="ex")exDraw();}
+{const oa=openAnalytics;openAnalytics=async function(){const r=await oa.apply(this,arguments);try{rtabsMount();}catch(_){}return r;};}
+function openReportsTab(k){RTAB=k;openAnalytics();}
+
+/* ---------- Scope and Sequence ---------- */
+const SS={course:"bio",grade:"",plan:null,files:[],busy:false,dirty:false,at:0,by:"",t:0,list:null};
+const SS_COURSES=()=>{const L=[["bio","Biology"],["sci8","Science · Grade 8"],["chem","Chemistry"],["phys","Physics"]].filter(([k])=>typeof nmLim!=="function"||!nmLim(k));
+  (RX.mwcur?.courses||[]).filter(c=>c.u.length).forEach(c=>L.push(["mw:"+c.id,"Mawhiba · "+c.t[1]]));if(typeof nmLim!=="function"||!nmLim("mawh"))if(!L.some(x=>x[0].startsWith("mw:")))L.push(["mw:g5","Mawhiba · Advanced Science, Grade 5"]);return L;};
+const SS_GRADES=()=>SS.course.startsWith("mw:")?(MWA?.sections||[]).filter(x=>x.cid===SS.course.slice(3)||!/^g\d$/.test(x.cid)).map(x=>x.name):SS.course==="sci8"?["Grade 8"]:Object.keys(CURR.grades).filter(g=>g!=="Grade 8"&&(typeof admGradeAllowed!=="function"||admGradeAllowed(g)));
+const ssKey=()=>`${SS.course}|${SS.grade||"all"}`;
+const uid=()=>Math.random().toString(36).slice(2,10);
+const ssNew=()=>({units:[],year:"2026-2027",notes:""});
+async function ssLoad(){SS.busy=true;try{const j=await mwApi("t/scope/get",{k:ssKey()});SS.plan=j.data||ssNew();SS.at=j.at;SS.by=j.by;const L=await mwApi("t/scope/list");SS.list=L;SS.files=L.files.filter(f=>f.k===ssKey()&&f.kind==="map");SS.err="";}catch(e){SS.plan=SS.plan||ssNew();SS.err=e.message;}SS.busy=false;SS.dirty=false;}
+function ssSave(now){SS.dirty=true;const s=$("sssave");if(s)s.textContent="Saving…";clearTimeout(SS.t);SS.t=setTimeout(async()=>{try{const j=await mwApi("t/scope/save",{k:ssKey(),data:SS.plan});SS.at=j.at;SS.by=CRS.user?.n||"";SS.dirty=false;const s=$("sssave");if(s)s.textContent="✓ Saved "+new Date(j.at).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});}catch(e){const s=$("sssave");if(s)s.textContent="Not saved: "+e.message;}},now?10:900);}
+function ssCurr(){// lessons from the course curriculum
+  if(SS.course.startsWith("mw:")){const c=(RX.mwcur?.courses||[]).find(x=>"mw:"+x.id===SS.course);return c?c.u.map(u=>({t:u.t[1],c:[{t:u.t[1],l:u.l.map(l=>l.t[1])}]})):[];}
+  const P=PROGS[SS.course];if(!P?.toc)return [];return P.toc.filter(n=>n.k!=="program").map(n=>{const mods=n.k==="unit"?(n.c||[]).filter(m=>m.k==="module"):[n];return {t:n.t,c:mods.map(m=>({t:m.t,l:(m.c||[]).filter(x=>x.k==="lesson").map(x=>x.t)}))};}).filter(u=>u.c.some(c=>c.l.length));}
+function ssImport(){const U=ssCurr();if(!U.length){alert("This course has no lesson list on the site yet. Add units, chapters and lessons yourself.");return;}
+  if(SS.plan.units.length&&!confirm("Add the course's units, chapters and lessons to this plan? Your own rows stay."))return;
+  U.forEach(u=>SS.plan.units.push({id:uid(),t:u.t,from:"",to:"",ch:u.c.map(c=>({id:uid(),t:c.t,ls:c.l.map(t=>({id:uid(),t,wk:"",std:"",obj:"",st:"planned"}))}))}));ssSave(true);ssDraw(true);}
+const ssFind=id=>{for(const u of SS.plan.units){if(u.id===id)return [u,SS.plan.units];for(const c of u.ch){if(c.id===id)return [c,u.ch];for(const l of c.ls)if(l.id===id)return [l,c.ls];}}return [null,null];};
+const ST={planned:["Planned","مخطط"],taught:["Taught","تم تدريسه"],review:["Review","مراجعة"],skip:["Skipped","مؤجل"]};
+function ssBody(){const P=SS.plan,inp=(id,f,v,ph,w)=>`<input data-ssf="${f}" data-ssi="${id}" value="${esc(v||"")}" placeholder="${ph}" ${w?`style="width:${w}"`:""} dir="auto">`;
+  const tools=(id,kind)=>`<span class="sstools"><button type="button" class="ssb" data-ssup="${id}" title="Move up">↑</button><button type="button" class="ssb" data-ssdn="${id}" title="Move down">↓</button><button type="button" class="ssb del" data-ssdel="${id}" title="Delete this ${kind}">✕</button></span>`;
+  let nL=0,nT=0;P.units.forEach(u=>u.ch.forEach(c=>c.ls.forEach(l=>{nL++;if(l.st==="taught")nT++;})));
+  return `<div class="sskp"><div><b>${P.units.length}</b><small>units</small></div><div><b>${P.units.reduce((a,u)=>a+u.ch.length,0)}</b><small>chapters</small></div><div><b>${nL}</b><small>lessons</small></div><div><b>${nL?Math.round(nT/nL*100):0}%</b><small>taught</small></div></div>
+  ${P.units.map((u,ui)=>`<details class="ssu" open><summary><span class="ssn">Unit ${ui+1}</span>${inp(u.id,"t",u.t,"Unit title","min(420px,60%)")}<label class="ssd">From <input type="date" data-ssf="from" data-ssi="${u.id}" value="${esc(u.from||"")}"></label><label class="ssd">To <input type="date" data-ssf="to" data-ssi="${u.id}" value="${esc(u.to||"")}"></label>${tools(u.id,"unit")}</summary>
+    ${u.ch.map((c,ci)=>`<div class="ssc"><div class="sschd"><span class="ssn">Chapter ${ui+1}.${ci+1}</span>${inp(c.id,"t",c.t,"Chapter / module title","min(420px,60%)")}${tools(c.id,"chapter")}</div>
+      <table class="sst"><thead><tr><th>#</th><th>Lesson</th><th>Week</th><th>Standards (NGSS …)</th><th>Objective</th><th>Status</th><th></th></tr></thead><tbody>
+      ${c.ls.map((l,li)=>`<tr><td>${li+1}</td><td>${inp(l.id,"t",l.t,"Lesson title")}</td><td>${inp(l.id,"wk",l.wk,"e.g. W3","70px")}</td><td>${inp(l.id,"std",l.std,"HS-LS2-1")}</td><td>${inp(l.id,"obj",l.obj,"Students will…")}</td><td><select data-ssf="st" data-ssi="${l.id}" class="ss-${l.st||"planned"}">${Object.entries(ST).map(([k,v])=>`<option value="${k}" ${l.st===k?"selected":""}>${v[0]} · ${v[1]}</option>`).join("")}</select></td><td>${tools(l.id,"lesson")}</td></tr>`).join("")}</tbody></table>
+      <button type="button" class="sbtn ssadd" data-ssaddl="${c.id}">＋ Lesson · درس</button></div>`).join("")}
+    <button type="button" class="sbtn ssadd" data-ssaddc="${u.id}">＋ Chapter · فصل</button></details>`).join("")||`<p class="psub" style="padding:18px;text-align:center">No units yet. Add a unit, or bring in the course's units and lessons with <b>Import from the course</b>.</p>`}
+  <div class="ssbar2"><button type="button" class="pbtn" data-ssaddu>＋ Unit · وحدة</button></div>
+  <label class="f ssnotes"><span>Notes for this plan · ملاحظات</span><textarea data-ssf="notes" data-ssi="plan" rows="3" dir="auto" placeholder="Pacing notes, assessments, holidays…">${esc(P.notes||"")}</textarea></label>`;}
+function fileRow(f){return `<li><span class="ssfi">${/pdf/.test(f.mime)?"📕":/sheet|excel|csv/.test(f.mime)?"📗":/word|document/.test(f.mime)?"📘":/image/.test(f.mime)?"🖼️":"📄"}</span><span class="ssfn"><b dir="auto">${esc(f.name)}</b><small>${(f.size/1024/1024).toFixed(2)} MB · ${esc(f.by_name||"")} · ${new Date(f.at).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}${f.k&&RTAB==="ex"?" · "+esc(f.k.replace("|"," · ").replace(/^mw:/,"Mawhiba ")):""}</small></span><button type="button" class="sbtn" data-ssdl="${f.id}">Download</button><button type="button" class="ssb del" data-ssfd="${f.id}" title="Delete file">✕</button></li>`;}
+async function ssDraw(soft){const host=$("ssp");if(!host)return;
+  if(!RX.mwcur){try{await rxCurLoad();}catch(_){}}if(!MWA){try{await mwaLoad();}catch(_){}}
+  const G=SS_GRADES();if(SS.grade&&!G.includes(SS.grade))SS.grade="";
+  if(!soft||!SS.plan){host.innerHTML=`<div class="panel"><p class="psub">Loading the plan…</p></div>`;await ssLoad();}
+  host.innerHTML=`<div class="panel ssp"><div class="sshead"><div><h3>🗺️ Scope and Sequence · الخطة والتسلسل</h3><p class="psub">Plan the year for each course and grade: units, chapters and lessons with weeks, standards and status. Every teacher sees the same plan.</p></div><span class="psub" id="sssave">${SS.err?"⚠ "+esc(SS.err):SS.at?"Last saved "+new Date(SS.at).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+(SS.by?" by "+esc(SS.by):""):"Not saved yet"}</span></div>
+   <div class="ssfil"><label class="f"><span>📚 Course · المقرر</span><select id="sscourse">${SS_COURSES().map(([k,t])=>`<option value="${k}" ${SS.course===k?"selected":""}>${esc(t)}</option>`).join("")}</select></label>
+   <label class="f"><span>🎓 Grade / class · الصف</span><select id="ssgrade"><option value="">All grades of this course</option>${G.map(g=>`<option ${SS.grade===g?"selected":""}>${esc(g)}</option>`).join("")}</select></label>
+   <div class="ssact"><button type="button" class="sbtn" id="ssimp">⬇ Import from the course</button><button type="button" class="sbtn" id="ssprint">🖨 Print</button><label class="pbtn ssup">📎 Upload curriculum map<input type="file" id="ssfile" accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.ppt,.pptx,image/*" hidden></label></div></div>
+   <div class="ssfiles"><h4>Curriculum maps · خرائط المنهج</h4><ul>${SS.files.map(fileRow).join("")||'<li class="psub">No curriculum map uploaded for this course and grade yet.</li>'}</ul></div>
+   <div id="ssbody">${ssBody()}</div></div>`;
+  $("sscourse").onchange=e=>{SS.course=e.target.value;SS.grade="";SS.plan=null;ssDraw();};
+  $("ssgrade").onchange=e=>{SS.grade=e.target.value;SS.plan=null;ssDraw();};
+  $("ssimp").onclick=ssImport;$("ssprint").onclick=ssPrint;
+  $("ssfile").onchange=e=>{const f=e.target.files[0];if(f)upFile(f,ssKey(),"map").then(()=>{SS.plan&&ssDraw();});};
+  host.oninput=e=>{const x=e.target;if(!x.dataset.ssf)return;if(x.dataset.ssi==="plan"){SS.plan[x.dataset.ssf]=x.value;}else{const [o]=ssFind(x.dataset.ssi);if(o)o[x.dataset.ssf]=x.value;}if(x.tagName==="SELECT")x.className="ss-"+x.value;ssSave();};
+  host.onchange=host.oninput;
+  host.onclick=async e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+    if("ssaddu" in d){SS.plan.units.push({id:uid(),t:"",from:"",to:"",ch:[{id:uid(),t:"",ls:[{id:uid(),t:"",wk:"",std:"",obj:"",st:"planned"}]}]});}
+    else if(d.ssaddc){const [u]=ssFind(d.ssaddc);u.ch.push({id:uid(),t:"",ls:[{id:uid(),t:"",wk:"",std:"",obj:"",st:"planned"}]});}
+    else if(d.ssaddl){const [c]=ssFind(d.ssaddl);c.ls.push({id:uid(),t:"",wk:"",std:"",obj:"",st:"planned"});}
+    else if(d.ssdel){const [o,arr]=ssFind(d.ssdel);if(!confirm(`Delete "${o.t||"this row"}"${o.ch||o.ls?" and everything inside it":""}?`))return;arr.splice(arr.indexOf(o),1);}
+    else if(d.ssup||d.ssdn){const id=d.ssup||d.ssdn,[o,arr]=ssFind(id),i=arr.indexOf(o),j=i+(d.ssup?-1:1);if(j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];}
+    else if(d.ssdl){return dlFile(d.ssdl,b);}
+    else if(d.ssfd){if(!confirm("Delete this file for everyone?"))return;try{await mwApi("t/scope/fdel",{id:d.ssfd});}catch(x){alert("Could not delete: "+x.message);}return RTAB==="ex"?exDraw():ssDraw();}
+    else return;
+    ssSave(true);$("ssbody").innerHTML=ssBody();
+    if("ssaddu" in d||d.ssaddc||d.ssaddl){const ins=$("ssbody").querySelectorAll('input[data-ssf="t"]');const last=d.ssaddl?[...$("ssbody").querySelectorAll(`[data-ssaddl="${d.ssaddl}"]`)][0]?.previousElementSibling?.querySelector("tbody tr:last-child input"):ins[ins.length-1];last&&last.focus();}};}
+function ssPrint(){const P=SS.plan,cT=(SS_COURSES().find(c=>c[0]===SS.course)||[,""])[1],w=window.open("","_blank");if(!w)return;
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Scope and Sequence · ${esc(cT)}</title><style>body{font:13px Figtree,Arial,sans-serif;margin:24px;color:#1b1f24}h1{font-size:22px;color:#13294b;margin:0}h2{font-size:16px;background:#13294b;color:#fff;padding:6px 10px;margin:18px 0 6px}h3{font-size:14px;margin:10px 0 4px;color:#0b5cab}table{width:100%;border-collapse:collapse}th,td{border:1px solid #c3ccd8;padding:5px 7px;text-align:left;vertical-align:top}th{background:#dbe9f6}</style></head><body><h1>Scope and Sequence · الخطة والتسلسل</h1><p>${esc(cT)} · ${esc(SS.grade||"All grades")} · ${esc(P.year||"")}</p>
+  ${P.units.map((u,ui)=>`<h2>Unit ${ui+1}: ${esc(u.t)}${u.from||u.to?` <small>(${esc(u.from)} → ${esc(u.to)})</small>`:""}</h2>${u.ch.map((c,ci)=>`<h3>Chapter ${ui+1}.${ci+1}: ${esc(c.t)}</h3><table><tr><th>#</th><th>Lesson</th><th>Week</th><th>Standards</th><th>Objective</th><th>Status</th></tr>${c.ls.map((l,li)=>`<tr><td>${li+1}</td><td>${esc(l.t)}</td><td>${esc(l.wk)}</td><td>${esc(l.std)}</td><td>${esc(l.obj)}</td><td>${ST[l.st]?.[0]||""}</td></tr>`).join("")}</table>`).join("")}`).join("")}${P.notes?`<h3>Notes</h3><p>${esc(P.notes).replace(/\n/g,"<br>")}</p>`:""}</body></html>`);w.document.close();setTimeout(()=>w.print(),400);}
+
+/* ---------- uploads shared by both tabs (stored in chunks) ---------- */
+async function upFile(f,k,kind){if(f.size>12*1024*1024){alert("The file is larger than 12 MB. Please upload a smaller file.");return;}
+  const st=$(kind==="exam"?"exsay":"sssave");st&&(st.textContent=`Uploading ${f.name}…`);
+  try{const b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]||"");r.onerror=no;r.readAsDataURL(f);});
+    const N=450000,parts=Math.max(1,Math.ceil(b64.length/N));const {id}=await mwApi("t/scope/fbegin",{k,name:f.name,mime:f.type||"application/octet-stream",size:f.size,parts,kind});
+    for(let n=0;n<parts;n++){st&&(st.textContent=`Uploading ${f.name}… ${Math.round(n/parts*100)}%`);await mwApi("t/scope/fpart",{id,n,data:b64.slice(n*N,(n+1)*N)});}
+    st&&(st.textContent=`✓ ${f.name} uploaded`);}catch(e){st&&(st.textContent="Upload failed: "+e.message);alert("Upload failed: "+e.message);}
+  if(kind==="exam")exDraw();}
+async function dlFile(id,btn){const t=btn.textContent;btn.disabled=true;try{let n=0,parts=1,s="",name="file",mime="application/octet-stream";do{btn.textContent=`Downloading… ${Math.round(n/parts*100)}%`;const j=await mwApi("t/scope/fget",{id,n});parts=j.parts;name=j.name;mime=j.mime;s+=j.data;n++;}while(n<parts);
+  const bin=atob(s),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);const url=URL.createObjectURL(new Blob([u8],{type:mime}));const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
+  catch(e){alert("Could not download: "+e.message);}btn.disabled=false;btn.textContent=t;}
+
+/* ---------- Exam Alignment ---------- */
+const EX={course:"bio",grade:""};
+async function exDraw(){const host=$("exa");if(!host)return;if(!RX.mwcur){try{await rxCurLoad();}catch(_){}}if(!MWA){try{await mwaLoad();}catch(_){}}
+  const save={course:SS.course,grade:SS.grade};SS.course=EX.course;const G=SS_GRADES();SS.course=save.course;if(EX.grade&&!G.includes(EX.grade))EX.grade="";
+  let F=[];try{F=(await mwApi("t/scope/list")).files.filter(f=>f.kind==="exam");}catch(e){F=null;}
+  const key=`${EX.course}|${EX.grade||"all"}`,mine=F?F.filter(f=>f.k===key):[],other=F?F.filter(f=>f.k!==key):[];
+  host.innerHTML=`<div class="panel exp"><div class="exhero"><div class="exic">📝</div><div><h3>Exam Alignment · مواءمة الاختبارات</h3><p>Upload an exam or quiz and check how well its questions match the standards, objectives and lessons you taught: coverage of each unit, question levels (Bloom / DOK), balance of marks, and gaps to fix before the exam.</p>
+     <a class="pbtn exgo" href="${EXAM_TOOL}" target="_blank" rel="noopener">Open the Exam Alignment tool ↗</a><small class="psub">Opens in a new tab. In the tool, upload your exam or quiz file to have it analysed.</small></div></div>
+   <ol class="exsteps"><li><b>Keep the exam here</b><span>Upload the exam or quiz below so every teacher of the course can find it.</span></li><li><b>Open the tool</b><span>Press <i>Open the Exam Alignment tool</i>.</span></li><li><b>Upload and analyse</b><span>Drop the same file into the tool and read its alignment report.</span></li><li><b>Fix the gaps</b><span>Compare with your Scope and Sequence, then edit the exam.</span></li></ol>
+   <div class="ssfil"><label class="f"><span>📚 Course · المقرر</span><select id="excourse">${SS_COURSES().map(([k,t])=>`<option value="${k}" ${EX.course===k?"selected":""}>${esc(t)}</option>`).join("")}</select></label>
+     <label class="f"><span>🎓 Grade / class · الصف</span><select id="exgrade"><option value="">All grades of this course</option>${G.map(g=>`<option ${EX.grade===g?"selected":""}>${esc(g)}</option>`).join("")}</select></label>
+     <div class="ssact"><label class="pbtn ssup">⬆ Upload exam or quiz<input type="file" id="exfile" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,image/*" hidden></label><span class="psub" id="exsay"></span></div></div>
+   <div class="ssfiles"><h4>Exams and quizzes for this course and grade</h4><ul>${F===null?'<li class="psub">Could not load the exam library.</li>':mine.map(fileRow).join("")||'<li class="psub">No exams uploaded here yet.</li>'}</ul>
+   ${other.length?`<details class="exall"><summary>All other uploaded exams (${other.length})</summary><ul>${other.map(fileRow).join("")}</ul></details>`:""}</div></div>`;
+  $("excourse").onchange=e=>{EX.course=e.target.value;EX.grade="";exDraw();};$("exgrade").onchange=e=>{EX.grade=e.target.value;exDraw();};
+  $("exfile").onchange=e=>{const f=e.target.files[0];if(f)upFile(f,key,"exam");};
+  host.onclick=async e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.ssdl)return dlFile(b.dataset.ssdl,b);if(b.dataset.ssfd){if(!confirm("Delete this file for everyone?"))return;try{await mwApi("t/scope/fdel",{id:b.dataset.ssfd});}catch(x){alert("Could not delete: "+x.message);}exDraw();}};}
+
+/* Reports menu (hover) gets the three parts */
+{const nm=NAVMENUS["#analytics"];NAVMENUS["#analytics"]=()=>{const D=nm?nm():null;if(!CRS.user?.t)return D;const head=[{t:"1. Progress Analytics",a:"تحليل التقدم",ic:"📈",c:"#7fc8ff",go:()=>openReportsTab("prog")},{t:"2. Scope and Sequence",a:"الخطة والتسلسل",ic:"🗺️",c:"#7fc8ff",go:()=>openReportsTab("ss")},{t:"3. Exam Alignment",a:"مواءمة الاختبارات",ic:"📝",c:"#7fc8ff",go:()=>openReportsTab("ex")}];return {h:D?.h||["Reports","التقارير"],...(D||{}),rows:[...head,...(D?.rows||[])]};};}
+document.head.insertAdjacentHTML("beforeend",`<style>
+.rtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}.rtabs button{display:flex;gap:12px;align-items:center;text-align:left;padding:14px 16px;border-radius:8px;border:1px solid #c7dcf1;background:#dbe9f6;color:#13294b;cursor:pointer;font:inherit}.rtabs button b{display:block;font-size:15.5px}.rtabs button small{font-family:Cairo,Tajawal,sans-serif;color:#3d4b5c}.rtabs .rti{font-size:26px}.rtabs button[aria-selected=true]{background:#13294b;color:#fff;border-color:#13294b}.rtabs button[aria-selected=true] small{color:#dbe9f6}.rtabs button:hover:not([aria-selected=true]){background:#c7dcf1}
+@media(max-width:760px){.rtabs{grid-template-columns:1fr}}
+.sshead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}.sshead h3{margin:0 0 4px}.ssfil{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin:12px 0}.ssfil .f{display:flex;flex-direction:column;gap:4px;min-width:220px}.ssfil .f span{font-size:13px;font-weight:600}.ssfil select{padding:8px;border-radius:6px;border:1px solid #c3ccd8;font:inherit}.ssact{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-left:auto}.ssup{cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:9px 14px}
+.ssfiles{border:1px dashed #9fb6d1;border-radius:8px;padding:10px 14px;margin:10px 0 16px;background:#f7f9fc}.ssfiles h4{margin:2px 0 8px;font-size:14px}.ssfiles ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}.ssfiles li{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e3e8ef;border-radius:6px;padding:6px 10px}.ssfn{flex:1;min-width:0}.ssfn b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ssfn small{color:var(--muted)}.ssfi{font-size:22px}
+.sskp{display:grid;grid-template-columns:repeat(4,minmax(110px,1fr));gap:10px;margin-bottom:12px}.sskp div{border:1px solid #d5dde7;border-radius:8px;padding:8px 12px;background:#fff}.sskp b{font-size:22px;display:block}.sskp small{color:var(--muted)}
+.ssu{border:1px solid #c7dcf1;border-radius:8px;margin-bottom:12px;background:#fff}.ssu>summary{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;background:#dbe9f6;border-radius:8px 8px 0 0;cursor:pointer;list-style:none}.ssu>summary::-webkit-details-marker{display:none}.ssn{font-weight:700;color:#13294b;white-space:nowrap}
+.ssu input,.ssc input,.ssnotes textarea{padding:6px 8px;border:1px solid #c3ccd8;border-radius:6px;font:inherit;font-size:14px;background:#fff;color:#1b1f24;min-width:0}.ssu>summary>input[data-ssf=t]{font-weight:600;font-size:15px}.ssd{font-size:12.5px;color:var(--muted);display:flex;gap:4px;align-items:center}
+.ssc{padding:10px 12px 12px;border-top:1px solid #e3e8ef}.sschd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.sst{width:100%;border-collapse:collapse;font-size:13.5px}.sst th{text-align:left;font-weight:600;color:var(--muted);border-bottom:2px solid #d5dde7;padding:5px}.sst td{border-bottom:1px solid #eef1f5;padding:4px}.sst td input{width:100%}.sst td:first-child{width:28px;color:var(--muted)}.sst select{padding:5px;border-radius:6px;border:1px solid #c3ccd8;font:inherit;font-size:13px}
+.ss-taught{background:#d1fae5}.ss-review{background:#fef3c7}.ss-skip{background:#fee2e2}.sstools{display:inline-flex;gap:3px;margin-left:auto}.ssb{border:1px solid #c3ccd8;background:#fff;border-radius:6px;min-width:28px;height:28px;cursor:pointer;color:#13294b}.ssb.del{color:#b91c1c}.ssb:hover{background:#eef4fb}.ssadd{margin:8px 0 0 12px}.ssbar2{margin:6px 0 14px}.ssnotes{display:flex;flex-direction:column;gap:4px}.ssnotes textarea{width:100%}
+.exhero{display:flex;gap:18px;align-items:flex-start;padding:6px 0 12px}.exic{font-size:44px;width:76px;height:76px;border-radius:16px;background:#dbe9f6;display:grid;place-items:center;flex:none}.exhero h3{margin:0 0 6px}.exhero p{margin:0 0 12px;max-width:760px}.exgo{display:inline-block;text-decoration:none;padding:10px 18px;margin-right:10px}
+.exsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:6px 0 10px;padding:0;list-style:none;counter-reset:ex}.exsteps li{counter-increment:ex;border:1px solid #d5dde7;border-radius:8px;padding:10px 12px 10px 46px;position:relative;background:#fff}.exsteps li::before{content:counter(ex);position:absolute;left:12px;top:10px;width:24px;height:24px;border-radius:50%;background:#13294b;color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}.exsteps b{display:block}.exsteps span{font-size:13px;color:var(--muted)}.exall{margin-top:10px}.exall summary{cursor:pointer;font-weight:600}.exall ul{margin-top:8px}
+</style>`);
+
 /* Mawhiba inside the main side icons (teachers and admin) */
 {const MW=(t,a,v)=>({t:"Mawhiba · "+t,a:"موهبة · "+a,ic:ICO.mawh,c:"#c58cff",go:()=>mawhGo(v)});
  const add=(k,row,base)=>{const o=NAVMENUS[k];NAVMENUS[k]=()=>{let D=null;try{D=o?o():null;}catch(_){}if(!CRS.user||!CRS.user.t||(typeof nmLim==="function"&&nmLim("mawh")))return D;D=D||base();return {...D,rows:[...D.rows,row]};};};

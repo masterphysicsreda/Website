@@ -28,7 +28,10 @@ const schema = db => ready ??= db.batch([
   `CREATE TABLE IF NOT EXISTS content(id INTEGER PRIMARY KEY,rev INTEGER NOT NULL,json TEXT NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS tries(k TEXT PRIMARY KEY,n INTEGER NOT NULL,until INTEGER NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS wall(id TEXT PRIMARY KEY,section TEXT NOT NULL,parent TEXT NOT NULL,user_id TEXT NOT NULL,name TEXT NOT NULL,role TEXT NOT NULL,body TEXT NOT NULL,color TEXT NOT NULL,at INTEGER NOT NULL,fb TEXT NOT NULL DEFAULT '',fbat INTEGER NOT NULL DEFAULT 0,likes TEXT NOT NULL DEFAULT '[]')`,
-  `CREATE INDEX IF NOT EXISTS w_section ON wall(section,at)`
+  `CREATE INDEX IF NOT EXISTS w_section ON wall(section,at)`,
+  `CREATE TABLE IF NOT EXISTS scope(k TEXT PRIMARY KEY,data TEXT NOT NULL,at INTEGER NOT NULL,by_name TEXT NOT NULL DEFAULT '')`,
+  `CREATE TABLE IF NOT EXISTS sfile(id TEXT PRIMARY KEY,k TEXT NOT NULL,name TEXT NOT NULL,mime TEXT NOT NULL,size INTEGER NOT NULL,parts INTEGER NOT NULL,kind TEXT NOT NULL DEFAULT 'map',at INTEGER NOT NULL,by_name TEXT NOT NULL DEFAULT '')`,
+  `CREATE TABLE IF NOT EXISTS schunk(id TEXT NOT NULL,n INTEGER NOT NULL,data TEXT NOT NULL,PRIMARY KEY(id,n))`
 ].map(q => db.prepare(q))).catch(e => { ready = null; throw e; });
 // Count attempts per key inside a time window
 async function limit(db, k, max, ms) {
@@ -172,6 +175,28 @@ async function api(req, env, path) {
       await db.prepare(k.startsWith('q:') ? 'INSERT OR IGNORE INTO answers(user_id,k,v,at) VALUES(?,?,?,?)' : `INSERT INTO answers(user_id,k,v,at) VALUES(?,?,?,?) ON CONFLICT(user_id,k) DO UPDATE SET mark=CASE WHEN v=excluded.v THEN mark ELSE '' END,v=excluded.v,at=excluded.at`).bind(u.id, k, v, now).run();
       return out({ ok: true, at: now });
     }
+  }
+  if (u.role === 'teacher' && path.startsWith('t/scope')) {
+    // Scope and sequence plans and uploaded curriculum maps / exams, shared by all teachers
+    const K = v => { v = str(v, 120, 1); if (!/^[A-Za-z0-9 :|_.\-]+$/.test(v)) throw new Bad('bad_input'); return v; };
+    if (path === 't/scope/list') {
+      const P = (await db.prepare('SELECT k,at,by_name,length(data) n FROM scope ORDER BY k').all()).results;
+      const F = (await db.prepare('SELECT id,k,name,mime,size,parts,kind,at,by_name FROM sfile ORDER BY at DESC LIMIT 500').all()).results;
+      return out({ plans: P, files: F });
+    }
+    if (path === 't/scope/get') { const k = K(b.k); const r = await db.prepare('SELECT data,at,by_name FROM scope WHERE k=?').bind(k).first(); return out({ data: r ? JSON.parse(r.data) : null, at: r?.at || 0, by: r?.by_name || '' }); }
+    if (path === 't/scope/save') { const k = K(b.k), d = JSON.stringify(b.data ?? null); if (d.length > 500000) throw new Bad('too_large', 413); await db.prepare('INSERT INTO scope(k,data,at,by_name) VALUES(?,?,?,?) ON CONFLICT(k) DO UPDATE SET data=excluded.data,at=excluded.at,by_name=excluded.by_name').bind(k, d, now, u.name).run(); return out({ ok: true, at: now }); }
+    if (path === 't/scope/fbegin') {
+      const parts = +b.parts | 0; if (parts < 1 || parts > 30) throw new Bad('too_large', 413);
+      if ((await db.prepare('SELECT count(*) n FROM sfile').first()).n > 400) throw new Bad('too_many', 429);
+      const id = rnd(12); await db.prepare('INSERT INTO sfile(id,k,name,mime,size,parts,kind,at,by_name) VALUES(?,?,?,?,?,?,?,?,?)').bind(id, K(b.k), str(b.name, 200, 1), str(b.mime || 'application/octet-stream', 120, 1), +b.size | 0, parts, ['map', 'exam'].includes(b.kind) ? b.kind : 'map', now, u.name).run();
+      return out({ ok: true, id });
+    }
+    const F = await db.prepare('SELECT * FROM sfile WHERE id=?').bind(str(b.id, 40, 1)).first(); if (!F) throw new Bad('not_found', 404);
+    if (path === 't/scope/fpart') { const n = +b.n | 0; if (n < 0 || n >= F.parts) throw new Bad('bad_input'); await db.prepare('INSERT OR REPLACE INTO schunk(id,n,data) VALUES(?,?,?)').bind(F.id, n, str(b.data, 560000, 1)).run(); return out({ ok: true }); }
+    if (path === 't/scope/fget') { const n = +b.n | 0; const c = await db.prepare('SELECT data FROM schunk WHERE id=? AND n=?').bind(F.id, n).first(); if (!c) throw new Bad('not_found', 404); return out({ data: c.data, parts: F.parts, name: F.name, mime: F.mime }); }
+    if (path === 't/scope/fdel') { await db.batch([db.prepare('DELETE FROM schunk WHERE id=?').bind(F.id), db.prepare('DELETE FROM sfile WHERE id=?').bind(F.id)]); return out({ ok: true }); }
+    throw new Bad('not_found', 404);
   }
   if (u.role === 'teacher') {
     if (path === 't/review') {
