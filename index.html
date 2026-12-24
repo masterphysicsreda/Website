@@ -1750,14 +1750,15 @@ const SAATT=[["study","Study","المذاكرة","📖"],["test","Test","الا�
 const SAATS=[["ppt","Presentation","العرض التقديمي","🖥️"],["vid","Explanation","الشرح","🎬"]];
 const saatAr=k=>COURSES[k]?.lang==="ar";
 /* interactive sections built from the SAAT PowerPoint set: section key → /saat/<file>.js */
-const SAATLX={"saat-en-bio|s01":"bio-en/s01"};
+const SAATLX={};[["bio",11],["chem",11],["phys",10],["math",17]].forEach(([k,n])=>{for(let i=1;i<=n;i++){const s="s"+String(i).padStart(2,"0");SAATLX[`saat-en-${k}|${s}`]=`${k}-en/${s}`;}});
 let SAATCUR=null;
 window.addEventListener("message",e=>{const d=e.data;if(!d||!d.saatl||e.origin!==location.origin)return;const fr=[...document.querySelectorAll("iframe.saatlx")].find(f=>f.contentWindow===e.source);if(!fr)return;
   if(d.h)fr.style.height=Math.max(300,d.h+8)+"px";
   if(d.top){const r=fr.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)fr.scrollIntoView({block:"start",behavior:"smooth"});}
   if(d.prog&&SAATCUR)SAATCUR.prog(d.prog);
   if(d.go&&SAATCUR)SAATCUR.go(d.go,d.part);
-  if(SAATCUR&&(d.ready||d.addvid||d.delvid||d.watched))SAATCUR.vid(d,fr);});
+  if(SAATCUR&&(d.ready||d.addvid||d.delvid||d.watched))SAATCUR.vid(d,fr);
+  if(SAATCUR&&d.needclass)SAATCUR.cls(fr);});
 const saatSub=k=>k.replace(/^saat-(en|ar)-/,"");
 const saatSid=i=>"s"+String(i+1).padStart(2,"0");
 async function saatApi(op,b){const r=await fetch("/mawhiba/api/sgfile",{method:"POST",credentials:"same-origin",headers:{"content-type":"application/json"},body:JSON.stringify({token:HS.token,op,...b})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"http "+r.status);return j;}
@@ -1788,13 +1789,16 @@ async function saatWire(key){const body=$("crsbody"),ar=saatAr(key),T=(e,a)=>ar?
     if(v.length){d++;n+=Math.min(1,(p.vid||[]).filter(x=>v.some(y=>y.id===x)).length/v.length);}
     if(files(sid,"test").length||p.score!=null){d++;if(p.score!=null)n+=p.score/p.max;}
     if(files(sid,"qb").length){d++;if(p.qb)n++;}
+    if(lx(sid)&&p.mast!=null&&!p.done)return p.mast;
     if(lx(sid)){d+=2;n+=(p.rmax?p.read/p.rmax:0)+(p.score!=null&&p.max?p.score/p.max:0);if(files(sid,"test").length&&p.score==null)d--;}
     if(p.done){return 100;}return d?Math.round(n/d*100):0;};
   const lx=sid=>SAATLX[key+"|"+sid];
   const lxFrame=(sid,m)=>{const f=lx(sid);return f?`<iframe class="saatlx" src="/saat/lesson.html?d=${encodeURIComponent(f)}&m=${m}&t=${u.t?1:0}&u=${encodeURIComponent(String(CAL.uid||HS.uid||"guest"))}${S.lxp?"&p="+encodeURIComponent(S.lxp):""}" title="${T("Interactive section","القسم التفاعلي")}" allow="fullscreen" allowfullscreen loading="lazy"></iframe>`:"";};
   let progT=null,progQ=null;
   SAATCUR={prog:d=>{if(!S.sid)return;progQ={sid:S.sid,data:{...(progQ&&progQ.sid===S.sid?progQ.data:{}),...d}};clearTimeout(progT);progT=setTimeout(()=>{const q=progQ;progQ=null;mark(q.sid,q.data);},1500);},
-    go:(m,part)=>{if(m==="test"){S.tab="test";S.lxp=part||null;draw();S.lxp=null;}},
+    go:(m,part)=>{if(m==="test"){S.tab="test";S.lxp=part||null;draw();S.lxp=null;}else if(m==="explain"){S.tab="study";S.sub="vid";S.lxp=part||null;draw();S.lxp=null;}},
+    cls:async fr=>{if(!u.t)return;let rows=[];try{rows=((await mwApi("t/scope/saatprog",{})).rows||[]).map(r=>({n:r.n,g:r.g,x:(r.p[key]||{})[S.sid]})).filter(r=>r.x);}catch(_){}
+      try{fr.contentWindow.postMessage({saatclass:1,rows},location.origin);}catch(_){}},
     vid:async(d,fr)=>{const send=()=>{try{fr.contentWindow.postMessage({saatv:1,vids:vids(S.sid)},location.origin);}catch(_){}};
       if(d.ready)return send();
       if(d.watched&&!u.t){const p=myp(S.sid);await mark(S.sid,{vid:[...new Set([...(p.vid||[]),String(d.watched)])]});return;}
@@ -1833,6 +1837,7 @@ async function saatWire(key){const body=$("crsbody"),ar=saatAr(key),T=(e,a)=>ar?
     if(S.tab==="prog"){if(u.t)return `<div class="saatbox"><h4>📈 ${T("Students’ progress in this section","تقدم الطلاب في هذا القسم")}</h4><div id="saatall"><p class="psub">${T("Loading…","جارٍ التحميل…")}</p></div></div>`;
       const v=vids(sid),w=(p.vid||[]).filter(x=>v.some(y=>y.id===x)).length,row=(ok,e,a,x)=>`<li class="${ok?"ok":""}"><span>${ok?"✅":"⬜"}</span>${T(e,a)}<small>${x||""}</small></li>`;
       return `<div class="saatbox"><h4>📈 ${T("My progress","تقدمي")}</h4><div class="saatprog">${ring(pct(sid))}<ul>
+        ${lx(sid)?row(p.mast>=85,"Section mastery (see 🎯 My mastery in the Test)","إتقان القسم",p.mast!=null?p.mast+"%":"0%"):""}
         ${lx(sid)?row(p.rmax&&p.read>=p.rmax,"Read the interactive explanation","قرأت الشرح التفاعلي",p.rmax?`${p.read}/${p.rmax} ${T("parts","أجزاء")}`:`0 ${T("parts","أجزاء")}`):""}
         ${lx(sid)?row(p.max&&p.score>=p.max,"Answered the interactive test questions","أجبت أسئلة الاختبار التفاعلي",p.max?`${p.score}/${p.max} ${T("points","درجة")}`:""):""}
         ${lx(sid)?row(p.unit!=null,"Section test (one attempt)","اختبار القسم (محاولة واحدة)",p.unit!=null?p.unit+"%":""):""}

@@ -172,6 +172,12 @@ async function api(req, env, path) {
       if (v.qb) c.qb = 1; if (v.exam) c.exam = 1; if (v.done) c.done = 1;
       if (v.rmax != null) { const rd = +v.read | 0, rm = +v.rmax | 0; if (rm > 0 && rm <= 50 && rd >= 0 && rd <= rm) { c.read = rd; c.rmax = rm; } }
       if (v.unit != null && +v.unit >= 0 && +v.unit <= 100) c.unit = Math.round(+v.unit);
+      const PK = o => o && typeof o === 'object' ? Object.keys(o).filter(k => /^p\d{1,2}$/.test(k)).slice(0, 30) : [];
+      if (v.parts) { c.parts = {}; for (const k of PK(v.parts)) { const a = v.parts[k]; if (Array.isArray(a) && a.length === 3) c.parts[k] = a.map(n => Math.max(0, Math.min(500, +n | 0))); } }
+      if (Array.isArray(v.wrong)) c.wrong = v.wrong.map(n => +n | 0).filter(n => n >= 0 && n < 1000).slice(0, 100);
+      if (v.conf) { c.conf = {}; for (const k of PK(v.conf)) { const n = +v.conf[k] | 0; if (n >= 1 && n <= 3) c.conf[k] = n; } }
+      if (v.qc) { c.qc = {}; for (const k of PK(v.qc)) { const n = +v.qc[k]; if (n >= 0 && n <= 100) c.qc[k] = Math.round(n); } }
+      if (v.mast != null && +v.mast >= 0 && +v.mast <= 100) c.mast = Math.round(+v.mast);
       P.p = P.p || {}; P.p[k] = P.p[k] || {}; P.p[k][sid] = { ...(P.p[k][sid] || {}), ...c, at: now };
       P.n = String(j.user?.n || P.n || '').slice(0, 60); P.g = String(j.user?.g || P.g || '').slice(0, 30);
       const d = JSON.stringify(P); if (d.length > 200000) throw new Bad('too_large', 413);

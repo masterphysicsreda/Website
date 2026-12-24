@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SAAT interactive section</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&family=Patrick+Hand&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&family=Atkinson+Hyperlegible:wght@400;700&family=Patrick+Hand&display=swap">
 <style>
 :root{--bg:#f4f8fc;--card:#fff;--fg:#13294b;--muted:#5a6b80;--line:#d5dde7;--accent:#1f6fb2;--navy:#13294b;--good:#1a7f4b;--good-bg:#e3f5ea;--bad:#b3321f;--bad-bg:#fbe7e2;--hint:#8a5a00;--hint-bg:#fdf1d3;--key:#fff4b8}
 *{box-sizing:border-box}
@@ -115,12 +115,30 @@ details{border-top:1px solid var(--line);padding-top:8px}summary{cursor:pointer;
 .deck:fullscreen .sbar{justify-content:center;color:#fff}.deck:fullscreen .sbar .live{color:#cfe0f5}
 @container (max-width:640px){.slide{aspect-ratio:auto;grid-template-columns:1fr;font-size:15px;padding:14px;gap:12px}.stitle{font-size:18px;padding:8px 14px}.snum{font-size:12px;top:16px;right:16px}.sph{height:auto;max-height:220px}.sleft figcaption{font-size:12px}.sleft figcaption small{font-size:10px}.hand{font-size:19px;border-width:3px;padding:12px}.sright,.slide.wide .sright,.slide.isact .sright{font-size:15px;padding:12px}.sh{font-size:18px}.rw{grid-template-columns:1fr}.rw>b,.rw>div,.pill,.pill.big,.tcol h5,.tbox b,.tbox span,.branch p,.exl,.notes ul,.notes .nt,.sright table,.sright .flip,.sright .act,.pyr span,.tcol small{font-size:14px}.tcols,.branch{grid-template-columns:1fr}.tcol i{display:none}.inl{max-height:none}.pyr em{display:none}.sright .flips{grid-template-columns:1fr 1fr}.sright .flip{min-height:90px}}
 main{container-type:inline-size}
+#a11y{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;padding:2px 2px 6px}#a11y button{font:inherit;font-size:.82rem;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:4px 11px;cursor:pointer}#a11y button[aria-pressed=true]{background:var(--navy);color:#fff}
+:focus-visible{outline:3px solid #f5a623!important;outline-offset:2px}
+body.hc{--fg:#000;--muted:#222;--line:#444;--accent:#0040a0;--navy:#000;--good:#005a20;--bad:#9a0000}body.hc .tile,body.hc .panel,body.hc .opt,body.hc .lcard,body.hc .sright{border-width:2px}body.hc .slide{background:#fff;border:2px solid #000}
+body.dys,body.dys *{font-family:"Atkinson Hyperlegible",Verdana,sans-serif!important;letter-spacing:.02em}body.dys .hand{font-size:1.6cqw}
+.speaking{outline:3px dashed #f5a623;outline-offset:4px}
+.slide.img{display:block;padding:0;background:#fff}.slide.img>img{display:block;width:100%;height:auto}
+.under{display:flex;flex-direction:column;gap:12px}.under .hand{font-size:1.15rem;flex:none}.under details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.obj{background:#eef6ff;border:1px solid #c9ddf3;border-radius:10px;padding:10px 14px}.obj ul{margin:6px 0 0;padding-left:1.2em}.obj li.ok{color:var(--good);font-weight:700}
+.conf{display:flex;gap:6px;flex-wrap:wrap}.conf button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer}.conf button.on{background:var(--navy);color:#fff}
+.mast{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.mcard{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.mbadge{align-self:flex-start;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:800}.mb3{background:var(--good-bg);color:var(--good)}.mb2{background:var(--hint-bg);color:var(--hint)}.mb1{background:#eef1f5;color:var(--muted)}
+.meter{height:10px;background:var(--line);border-radius:5px;overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,#1f6fb2,#1a7f4b)}
+.heat td.c{text-align:center;font-weight:700}.h0{background:#fbe7e2}.h1{background:#fdf1d3}.h2{background:#e3f5ea}.hn{color:var(--muted)}
+.big{font-size:2rem;font-weight:800;color:var(--accent)}.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px}
+.oimg{max-height:150px;max-width:100%;vertical-align:middle;background:#fff;border-radius:6px}.opt .oimg{display:block;margin-top:4px}
+.ansl{max-width:100%;border:1px solid var(--line);border-radius:8px;margin-top:6px}
+:root{--accent-fg:#fff;--display:Figtree,system-ui,sans-serif;--body:Figtree,system-ui,sans-serif}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
 @keyframes flipin{from{transform:rotateX(70deg);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body><main id="app"><p class="sub">Loading…</p></main>
+</style></head><body><div id="a11y" role="toolbar" aria-label="Reading tools"><button type="button" data-z="-1" title="Smaller text" aria-label="Smaller text">A−</button><button type="button" data-z="1" title="Bigger text" aria-label="Bigger text">A+</button><button type="button" id="tts" aria-pressed="false" title="Read aloud">🔊 Read aloud</button><button type="button" id="hc" aria-pressed="false" title="High contrast">◐ Contrast</button><button type="button" id="dys" aria-pressed="false" title="Easy-to-read font">Aa Easy font</button></div>
+<main id="app" tabindex="-1"><p class="sub">Loading…</p></main>
 <script>
 (function(){
 const Q=new URLSearchParams(location.search),D=(Q.get("d")||"").replace(/[^a-z0-9\/-]/gi,""),MODE=Q.get("m")||"explain",TEACH=Q.get("t")==="1",UID=(Q.get("u")||"guest").replace(/[^A-Za-z0-9-]/g,"").slice(0,40),START=Q.get("p");
@@ -138,11 +156,31 @@ const resize=()=>post({h:Math.ceil(app.getBoundingClientRect().height)+8});new R
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const shuf=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
 const plural=n=>n==1?"":"s";
+/* reading tools: text size, read aloud, contrast, easy font (saved on this device) */
+const A11K="saatl:a11y";let A11={};try{A11=JSON.parse(localStorage.getItem(A11K))||{}}catch(e){}
+const a11yApply=()=>{app.style.zoom=A11.z?String(1+A11.z*.12):"";document.body.classList.toggle("hc",!!A11.hc);document.body.classList.toggle("dys",!!A11.dys);
+  document.getElementById("hc").setAttribute("aria-pressed",!!A11.hc);document.getElementById("dys").setAttribute("aria-pressed",!!A11.dys);try{localStorage.setItem(A11K,JSON.stringify(A11))}catch(e){}};
+document.querySelectorAll("#a11y [data-z]").forEach(b=>b.onclick=()=>{A11.z=Math.max(-2,Math.min(4,(A11.z||0)+ +b.dataset.z));a11yApply()});
+document.getElementById("hc").onclick=()=>{A11.hc=!A11.hc;a11yApply()};document.getElementById("dys").onclick=()=>{A11.dys=!A11.dys;a11yApply()};
+const tts=document.getElementById("tts");let speakEl=null;
+const stopSpeak=()=>{try{speechSynthesis.cancel()}catch(e){}if(speakEl)speakEl.classList.remove("speaking");speakEl=null;tts.setAttribute("aria-pressed","false");tts.textContent="🔊 Read aloud"};
+tts.onclick=()=>{if(!("speechSynthesis" in window)){alert("Read aloud is not available in this browser.");return}if(speakEl)return stopSpeak();
+  const el=app.querySelector(".under .hand")?app.querySelector("#readme")||app.querySelector(".under"):app.querySelector(".slide .sright")?app.querySelector(".slide"):app.querySelector(".panel .prompt")?app.querySelector(".panel"):app;
+  let t=(el.innerText||"").replace(/\s+/g," ").replace(/[▶✓✕🔊📌💡🔍🧩]/g,"").trim().slice(0,4000);if(!t)return;
+  const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.95;u.onend=stopSpeak;speakEl=el;el.classList.add("speaking");tts.setAttribute("aria-pressed","true");tts.textContent="⏹ Stop reading";speechSynthesis.speak(u)};
+a11yApply();
 const s=document.createElement("script");s.src=D+".js";s.onload=boot;s.onerror=()=>{app.innerHTML=`<p class="sub">This section is not ready yet.</p>`};document.head.appendChild(s);
 const base=D.replace(/[^\/]+$/,"");
 function boot(){post({ready:1});
+if(window.SAATL&&window.SAATL.calc){const c=document.createElement("script");c.src="calc.js";c.onload=()=>{try{window.initCalc()}catch(e){}};document.head.appendChild(c)}
 const L=window.SAATL, KEY="saatl:"+L.key+":"+(TEACH?"teacher":UID);
 const PARTS=L.parts; PARTS.forEach((p,i)=>p.i=i);
+const SD=L.slides?base+L.slides.dir:"",slideSrc=n=>SD+String(n).padStart(2,"0")+".jpg";
+const short=t=>{t=String(t).replace(/<[^>]+>/g,"");return t.length>90?t.slice(0,88)+"…":t};
+PARTS.forEach(p=>{const terms=p.cards.flatMap(c=>c.terms||[]);
+  if(!p.obj)p.obj=[`Explain the key ideas of “${p.n}”.`].concat(terms.length?[`Use the key terms correctly: ${terms.slice(0,4).map(t=>String(t[0]).replace(/<[^>]+>/g,"")).join(", ")}.`]:[],[`Answer the SAAT questions about ${p.n}.`]);
+  if(L.auto&&terms.length>=3&&!p.cards.some(c=>c.act)){const T4=shuf(terms).slice(0,Math.min(4,terms.length));p.cards.push({h:"Activity: match the terms",act:{type:"sort",q:"Match each description with its term.",cats:T4.map(t=>t[0]),items:T4.map((t,i)=>[short(t[1]),i])}})}});
+const HOME=()=>MODE=="test"?tHome():exHome();let QC=null;
 const QS=L.qs.map((q,i)=>{q.id=i;q.pi=PARTS.findIndex(p=>p.id===q.p);
   if(!q.fix){const o=shuf(q.o.map((_,k)=>k));q.o=o.map(k=>q.o[k]);q.a=o.indexOf(q.a)}return q});
 const MODS=PARTS.map(p=>({p,qs:QS.filter(q=>q.p===p.id)}));
@@ -151,30 +189,34 @@ let st=LS(); let halt=()=>{};
 const stat=q=>st[q.id]||"new";
 const score=()=>QS.filter(q=>stat(q)=="correct").length;
 const readN=()=>PARTS.filter(p=>(st.read||{})[p.id]).length;
-const save=()=>{LS(st);if(!TEACH)post({prog:{score:score(),max:QS.length,read:readN(),rmax:PARTS.length,unit:st.u?st.u.pct:null,done:score()==QS.length&&readN()==PARTS.length?1:0}})};
+const partStat=p=>{const qs=QS.filter(q=>q.pi==p.i),ans=qs.filter(q=>stat(q)!="new").length,ok=qs.filter(q=>stat(q)=="correct").length,read=!!(st.read||{})[p.id];
+  const sc=Math.round((read?20:0)+(qs.length?80*ok/qs.length:80*(read?1:0)));const lvl=sc>=85&&ans==qs.length?3:(read||ans)?2:1;return {qs,ans,ok,read,sc,lvl,qc:(st.qc||{})[p.id],conf:(st.conf||{})[p.id]}};
+const mastPct=()=>Math.round(PARTS.reduce((a,p)=>a+partStat(p).sc,0)/Math.max(1,PARTS.length));
+const save=()=>{LS(st);if(TEACH)return;const parts={};PARTS.forEach(p=>{const x=partStat(p);parts[p.id]=[x.ok,x.ans,x.qs.length]});
+  post({prog:{score:score(),max:QS.length,read:readN(),rmax:PARTS.length,unit:st.u&&!st.u.partial?st.u.pct:null,done:mastPct()>=95?1:0,parts,wrong:QS.filter(q=>stat(q)=="wrong").map(q=>q.id).slice(0,80),conf:st.conf||{},qc:st.qc||{},mast:mastPct()}})};
 const img=(src,cls)=>`<img class="${cls||"fig"}" src="${base+src}" alt="" loading="lazy">`;
 const tbl=t=>`<div class="tw"><table><tr>${t[0].map(c=>`<th>${c}</th>`).join("")}</tr>${t.slice(1).map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<td><b>${c}</b></td>`).join("")}</tr>`).join("")}</table></div>`;
 const summary=p=>p.cards.filter(c=>!c.act).map(c=>[c.rows,c.pills].filter(Boolean).flat().map(r=>`<p><b>${r[0]}:</b> ${String(r[1]).replace(/<img[^>]*>/g,"")}</p>`).join("")+(c.t&&!c.flip?`<p>${c.t}</p>`:"")+(c.s?`<p><b>${c.h}:</b> ${c.s} <span class="rem">${c.tip||""}</span></p>`:"")).join("");
-const top=()=>{scrollTo(0,0);post({top:1})};
+const top=()=>{scrollTo(0,0);post({top:1});stopSpeak();const h=app.querySelector(".prompt,h2,h3");if(h){h.setAttribute("tabindex","-1");try{h.focus({preventScroll:true})}catch(e){}}};
 
 /* ================= EXPLANATION ================= */
 function exHome(){
   halt();
   app.innerHTML=`<div class="top"><div><p class="eyebrow">${esc(L.eyebrow)} · Explanation</p><h2>${esc(L.title)}</h2><p class="sub">The section is explained in ${PARTS.length} parts. Each part has slides like the presentation, pictures, a video and an activity. Finish a part, then practise its questions in the Test.</p></div>
     <div class="score">${readN()}<small> / ${PARTS.length} parts</small></div></div>
-    <div class="row"><button class="chip" id="gl">📖 Glossary</button><button class="chip" id="fc">🃏 Flashcards</button></div>
+    <div class="row"><button class="chip" id="ms">🎯 My mastery</button><button class="chip" id="gl">📖 Glossary</button><button class="chip" id="fc">🃏 Flashcards</button>${TEACH?`<button class="chip" id="cd">👥 Class dashboard</button>`:""}</div>
     <div class="grid" id="g"></div>`;
   const g=app.querySelector("#g");
   const draw=()=>{g.innerHTML="";PARTS.forEach((p,i)=>{const done=(st.read||{})[p.id],at=(st.pos||{})[p.id]||0,pv=VIDS.filter(v=>v.part===p.id);
     const b=document.createElement("div");b.className="tile ptile";b.style.animation=`rise .4s ease ${i*50}ms backwards`;
-    b.innerHTML=`<button class="pmain"><span class="eyebrow">Part ${i+1} · ${p.cards.length} slides</span><h3>${esc(p.n)}</h3><div class="bar"><i style="width:${done?100:at/p.cards.length*100}%"></i></div><span class="meta">${done?"✓ Finished · tap to read again":at?"Continue · slide "+(at+1):"Start"}</span></button>
+    b.innerHTML=`<button class="pmain"><span class="eyebrow">Part ${i+1} · ${p.cards.length} slides · 🎯 ${p.obj.length} objectives</span><h3>${esc(p.n)}</h3><div class="bar"><i style="width:${done?100:at/p.cards.length*100}%"></i></div><span class="meta">${done?"✓ Finished · tap to read again":at?"Continue · slide "+(at+1):"Start"}</span></button>
       <div class="pvid">${pv.length?`<button class="vchip" data-w>▶ ${pv.length==1?"Watch the video":"Watch "+pv.length+" videos"}</button>`:`<span class="sub">${TEACH?"No video yet":""}</span>`}${TEACH?`<button class="vchip add" data-a>＋ Video link</button>`:""}</div><div class="pplay" hidden></div>`;
     b.querySelector(".pmain").onclick=()=>exPart(p,done?0:at);
     const w=b.querySelector("[data-w]");if(w)w.onclick=()=>{const box=b.querySelector(".pplay");box.hidden=!box.hidden;if(!box.hidden)box.innerHTML=player(pv);wirePlay(box)};
     const a=b.querySelector("[data-a]");if(a)a.onclick=()=>addVid(p);
     g.append(b)})};
   draw();VIDHOOK=()=>{if(app.querySelector("#g"))draw()};
-  app.querySelector("#gl").onclick=glossary;app.querySelector("#fc").onclick=cards;top();}
+  app.querySelector("#gl").onclick=glossary;app.querySelector("#fc").onclick=cards;app.querySelector("#ms").onclick=mastery;if(TEACH)app.querySelector("#cd").onclick=classDash;top();}
 function player(list){return list.map(v=>{const E=embed(v.u)||{k:"l",src:v.u};return `<div class="pv1"><div class="row"><b>${esc(v.t||"Explanation video")}</b>${TEACH?`<button class="link del" data-d="${esc(v.id)}">✕ Remove</button>`:""}</div>
   ${E.k=="l"?`<a class="chip" href="${esc(E.src)}" target="_blank" rel="noopener" data-seen="${esc(v.id)}">▶ Watch on the website</a>`:E.k=="v"?`<div class="vfr"><video src="${esc(E.src)}" controls playsinline data-seen="${esc(v.id)}"></video></div>`:`<div class="vfr" data-play="${esc(E.src)}" data-seen="${esc(v.id)}">${E.th?`<img src="${E.th}" alt="">`:""}<span>▶</span></div>`}</div>`}).join("")}
 function wirePlay(box){box.querySelectorAll("[data-play]").forEach(d=>d.onclick=()=>{d.innerHTML=`<iframe src="${d.dataset.play}${d.dataset.play.includes("?")?"&":"?"}autoplay=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;d.onclick=null;post({watched:d.dataset.seen})});
@@ -198,16 +240,21 @@ function exPart(p,k){
     c.table?tbl(c.table):"",
     c.notes?`<div class="notes"><span class="nt">⚠️ Two notes</span><ul>${c.notes.map(x=>`<li>${x}</li>`).join("")}</ul></div>`:"",
     c.act?`<div class="act" id="act"></div>`:""].join("");
-  app.innerHTML=`<p><button class="link" id="back">← All parts</button></p>
-   <div class="pplay" id="pvbox" hidden></div><div class="deck" id="deck"><div class="slide p${p.i+1}${left?"":" wide"}${c.act?" isact":""}" id="slide">
+  const imgCard=!!c.slide;
+  const under=imgCard?`<div class="under" id="readme">${c.s||c.e||c.tip?`<div class="hand"><p><span class="hl g">💡 In simple words</span> ${esc(c.s)}</p>${c.e?`<p><span class="hl b">🔍 Example</span> ${esc(c.e)}</p>`:""}${c.tip?`<p><span class="hl o">📌 Exam tip</span> <mark>${esc(c.tip)}</mark></p>`:""}</div>`:""}
+    ${c.terms&&c.terms.length?`<div><h3 style="margin-bottom:8px">🃏 Key terms on this slide <span class="sub">(tap a card)</span></h3><div class="flips">${c.terms.map((f,j)=>`<button class="flip" data-tf="${j}"><b>${f[0]}</b></button>`).join("")}</div></div>`:""}
+    ${c.text&&c.text.length?`<details><summary>📝 Read the slide text</summary>${c.text.map(t=>`<p>${t}</p>`).join("")}</details>`:""}</div>`:"";
+  app.innerHTML=`<p><button class="link" id="back">← All parts</button></p>${k==0?`<div class="obj"><b>🎯 In this part you will learn to:</b><ul>${p.obj.map(o=>`<li>${o}</li>`).join("")}</ul></div>`:""}
+   <div class="pplay" id="pvbox" hidden></div><div class="deck" id="deck">${imgCard?`<div class="slide img" id="slide"><img src="${slideSrc(c.slide)}" alt="Slide: ${esc(c.h)}"></div>`:`<div class="slide p${p.i+1}${left?"":" wide"}${c.act?" isact":""}" id="slide">
      <div class="stitle">${esc(p.st||p.n)}</div><span class="snum">${k+1} / ${N}</span>
      ${left?`<div class="sleft">${c.img?`<figure>${img(c.img,"sph")}<figcaption>${c.cap||""} ${c.cr?`<small>${esc(c.cr)}</small>`:""}</figcaption></figure>`:""}${box}</div>`:""}
      <div class="sright"><h3 class="sh">${c.act?"🧩 ":""}${c.h}</h3>${body}</div>
-   </div>
+   </div>`}
    <div class="sbar"><button class="sbtn" id="prev" ${k?"":"disabled"} title="Previous slide">‹</button>
      <div class="steps">${p.cards.map((_,j)=>`<i class="${j<k?"dn":j==k?"on":""}" data-k="${j}"></i>`).join("")}</div>
      <span class="live">Part ${p.i+1} · slide ${k+1} of ${N}</span>${VIDS.some(v=>v.part===p.id)?`<button class="chip" id="pvb">🎬 Part video</button>`:""}<button class="chip" id="fs">⛶ Full screen</button>
-     <button class="btn" id="next">${last?"Finish this part ✓":"Next ›"}</button></div></div>`;
+     <button class="btn" id="next">${last?"Finish this part ✓":"Next ›"}</button></div></div>${under}`;
+  app.querySelectorAll("[data-tf]").forEach(b=>b.onclick=()=>{const f=c.terms[+b.dataset.tf];b.classList.toggle("on");b.innerHTML=b.classList.contains("on")?`<span><b>${f[0]}</b><br>${f[1]}</span>`:`<b>${f[0]}</b>`});
   app.querySelector("#back").onclick=exHome;
   const pvb=app.querySelector("#pvb");if(pvb)pvb.onclick=()=>{const bx=app.querySelector("#pvbox");bx.hidden=!bx.hidden;if(!bx.hidden){bx.innerHTML=player(VIDS.filter(v=>v.part===p.id));wirePlay(bx);bx.scrollIntoView({block:"start"})}};
   const go=n=>exPart(p,n),fin=()=>{st.read=st.read||{};st.read[p.id]=1;st.pos[p.id]=0;save();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});exDone(p)};
@@ -220,38 +267,43 @@ function exPart(p,k){
   if(c.act)activity(c.act,app.querySelector("#act"));
   if(!document.fullscreenElement)top();}
 function exDone(p){
-  const nx=PARTS[p.i+1],m=MODS[p.i];
+  const nx=PARTS[p.i+1],m=MODS[p.i],cf=(st.conf||{})[p.id];
   app.innerHTML=`<p><button class="link" id="back">← All parts</button></p><section class="panel"><div class="done">✓ Part ${p.i+1} finished: ${esc(p.n)}</div>
-    <p>You have read ${readN()} of ${PARTS.length} parts. Now practise the ${m.qs.length} question${plural(m.qs.length)} of this part in the Test, or go on to the next part.</p>
-    <div class="row"><button class="btn" id="qt">📝 Practise this part's questions</button>${nx?`<button class="btn ghost" id="nx">Next part: ${esc(nx.n)} →</button>`:""}</div></section>`;
-  app.querySelector("#back").onclick=exHome;app.querySelector("#qt").onclick=()=>post({go:"test",part:p.id});
+    <div class="obj"><b>🎯 How sure are you about each objective?</b><ul>${p.obj.map(o=>`<li>${o}</li>`).join("")}</ul>
+     <div class="conf" role="group" aria-label="How sure are you">${[[3,"😀 I can do it"],[2,"😐 Almost"],[1,"😟 Not yet"]].map(([v,t])=>`<button data-cf="${v}" class="${cf==v?"on":""}" aria-pressed="${cf==v}">${t}</button>`).join("")}</div></div>
+    <p>You have read ${readN()} of ${PARTS.length} parts. Check your understanding with a quick check, then practise all ${m.qs.length} question${plural(m.qs.length)} of this part in the Test.</p>
+    <div class="row">${m.qs.length?`<button class="btn" id="qc">✅ Quick check (${Math.min(3,m.qs.length)} questions)</button><button class="btn ghost" id="qt">📝 Practise all the questions</button>`:""}${nx?`<button class="btn ghost" id="nx">Next part: ${esc(nx.n)} →</button>`:""}<button class="chip" id="ms">🎯 My mastery</button></div></section>`;
+  app.querySelector("#back").onclick=exHome;app.querySelector("#ms").onclick=mastery;
+  app.querySelectorAll("[data-cf]").forEach(b=>b.onclick=()=>{st.conf=st.conf||{};st.conf[p.id]=+b.dataset.cf;save();exDone(p)});
+  const qc=app.querySelector("#qc");if(qc)qc.onclick=()=>{QC=p.id;run(shuf(m.qs).slice(0,3),"Quick check · Part "+(p.i+1),0,null,true)};
+  const qt=app.querySelector("#qt");if(qt)qt.onclick=()=>post({go:"test",part:p.id});
   if(nx)app.querySelector("#nx").onclick=()=>exPart(nx,0);top();}
 function activity(a,box){
   if(a.type=="order"){let n=0;const items=shuf(a.items.map((t,i)=>[t,i]));
-    box.innerHTML=`<p><b>${a.q}</b></p><div class="seq" id="seq"><em>Your order appears here…</em></div><div class="pool" id="pool">${items.map(([t,i])=>`<button data-i="${i}">${t}</button>`).join("")}</div><div id="afb"></div>`;
+    box.innerHTML=`<p><b>${a.q}</b></p><div class="seq" id="seq"><em>Your order appears here…</em></div><div class="pool" id="pool">${items.map(([t,i])=>`<button data-i="${i}">${t}</button>`).join("")}</div><div id="afb" role="status" aria-live="polite"></div>`;
     box.querySelectorAll("#pool button").forEach(b=>b.onclick=()=>{if(+b.dataset.i===n){const sq=box.querySelector("#seq");if(!n)sq.innerHTML="";sq.insertAdjacentHTML("beforeend",(n?"<em>→</em>":"")+`<span>${b.textContent}</span>`);b.remove();n++;
         if(n==a.items.length)box.querySelector("#afb").innerHTML=`<div class="fb good"><b>Correct order! ✓</b></div>`}
       else{b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");box.querySelector("#afb").innerHTML=`<div class="fb hint"><span>Not that one yet. What comes next?</span></div>`}});}
   if(a.type=="sort"){const items=shuf(a.items),pick={};
-    box.innerHTML=`<p><b>${a.q}</b></p>${items.map(([t],j)=>`<div class="srow" data-j="${j}"><b>${t}</b>${a.cats.map((c,k)=>`<button class="cb" data-k="${k}">${c}</button>`).join("")}</div>`).join("")}<div class="row"><button class="btn" id="ack">Check</button></div><div id="afb"></div>`;
+    box.innerHTML=`<p><b>${a.q}</b></p>${items.map(([t],j)=>`<div class="srow" data-j="${j}"><b>${t}</b>${a.cats.map((c,k)=>`<button class="cb" data-k="${k}">${c}</button>`).join("")}</div>`).join("")}<div class="row"><button class="btn" id="ack">Check</button></div><div id="afb" role="status" aria-live="polite"></div>`;
     box.querySelectorAll(".srow").forEach(r=>r.querySelectorAll(".cb").forEach(b=>b.onclick=()=>{pick[r.dataset.j]=+b.dataset.k;r.querySelectorAll(".cb").forEach(x=>x.classList.toggle("sel",x==b));r.querySelectorAll(".cb").forEach(x=>x.classList.remove("ok","no"))}));
     box.querySelector("#ack").onclick=()=>{if(Object.keys(pick).length<items.length){box.querySelector("#afb").innerHTML=`<div class="fb hint"><span>Choose an answer for every row first.</span></div>`;return}
       let ok=0;box.querySelectorAll(".srow").forEach(r=>{const j=r.dataset.j,good=pick[j]===items[j][1];if(good)ok++;r.querySelectorAll(".cb").forEach(x=>{x.classList.remove("ok","no");if(+x.dataset.k===pick[j])x.classList.add(good?"ok":"no")})});
       box.querySelector("#afb").innerHTML=ok==items.length?`<div class="fb good"><b>All ${ok} correct! ✓</b></div>`:`<div class="fb bad"><b>${ok} of ${items.length} correct.</b><span>Change the red ones and check again.</span></div>`};}
   if(a.type=="pick"){const o=a.opts.map((t,i)=>[t,i]);
-    box.innerHTML=`<p><b>${a.q}</b></p><div class="opts">${shuf(o).map(([t,i])=>`<button class="opt" data-i="${i}">${t}</button>`).join("")}</div><div id="afb"></div>`;
+    box.innerHTML=`<p><b>${a.q}</b></p><div class="opts">${shuf(o).map(([t,i])=>`<button class="opt" data-i="${i}">${t}</button>`).join("")}</div><div id="afb" role="status" aria-live="polite"></div>`;
     box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const ok=+b.dataset.i===a.ans;if(ok){b.classList.add("right");box.querySelectorAll(".opt").forEach(x=>x.disabled=true)}else{b.disabled=true;b.classList.add("off")}
       box.querySelector("#afb").innerHTML=ok?`<div class="fb good"><b>Correct ✓</b><span>${a.why}</span></div>`:`<div class="fb bad"><b>Not this one.</b><span>Try again.</span></div>`});}
 }
 function glossary(){halt();
   app.innerHTML=`<p><button class="link" id="back">← Back</button></p><section class="panel"><div class="top"><div><p class="eyebrow">${esc(L.eyebrow)}</p><h2>Glossary</h2></div><button class="btn" id="fc">Study with flashcards</button></div>
    <input id="gq" placeholder="Search for a term" style="font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px"><dl class="gl" id="glx"></dl></section>`;
-  const draw=()=>{const k=app.querySelector("#gq").value.toLowerCase();app.querySelector("#glx").innerHTML=L.glossary.filter(g=>!k||(g[0]+g[1]).toLowerCase().includes(k)).map(g=>`<div><dt>${g[0]}</dt><dd>${g[1]}</dd></div>`).join("")||`<p class="sub">No term matches.</p>`};
+  const draw=()=>{const k=app.querySelector("#gq").value.toLowerCase();app.querySelector("#glx").innerHTML=L.glossary.filter(g=>!k||(g[0]+g[1]).toLowerCase().includes(k)).map(g=>`<div><dt>${g[0]}${g[2]?` <span dir="rtl" lang="ar" style="color:var(--accent);font-weight:600">· ${g[2]}</span>`:""}</dt><dd>${g[1]}</dd></div>`).join("")||`<p class="sub">No term matches.</p>`};
   app.querySelector("#gq").oninput=draw;app.querySelector("#back").onclick=MODE=="test"?tHome:exHome;app.querySelector("#fc").onclick=cards;draw();top();}
 function cards(){halt();let deck=shuf(L.glossary),known=0,fl=false;
   const draw=()=>{if(!deck.length){app.innerHTML=`<p><button class="link" id="back">← Back</button></p><section class="panel"><h2>All ${L.glossary.length} terms done ✓</h2><div class="row"><button class="btn" id="re">Shuffle and start again</button></div></section>`;app.querySelector("#re").onclick=cards;app.querySelector("#back").onclick=MODE=="test"?tHome:exHome;return}
     const g=deck[0];app.innerHTML=`<p><button class="link" id="back">← Back</button></p><section class="panel"><div class="top"><p class="eyebrow">Flashcards · ${known} of ${L.glossary.length} known</p><p class="live">${deck.length} left</p></div>
-     <button class="fcard" id="c">${fl?`<span class="eyebrow">Definition</span><span>${g[1]}</span>`:`<span class="eyebrow">Term · tap to see the definition</span><b>${g[0]}</b>`}</button>
+     <button class="fcard" id="c">${fl?`<span class="eyebrow">Definition</span><span>${g[1]}</span>`:`<span class="eyebrow">Term · tap to see the definition</span><b>${g[0]}</b>${g[2]?`<span dir="rtl" lang="ar">${g[2]}</span>`:""}`}</button>
      ${fl?`<div class="row"><button class="btn" id="y">I knew it</button><button class="btn ghost" id="n">I did not know it</button></div>`:`<p class="sub">Say the definition to yourself first, then tap the card.</p>`}</section>`;
     app.querySelector("#back").onclick=MODE=="test"?tHome:exHome;app.querySelector("#c").onclick=()=>{fl=!fl;draw()};
     if(fl){app.querySelector("#y").onclick=()=>{deck.shift();known++;fl=false;draw()};app.querySelector("#n").onclick=()=>{deck.push(deck.shift());fl=false;draw()}}};draw();top();}
@@ -259,11 +311,11 @@ function cards(){halt();let deck=shuf(L.glossary),known=0,fl=false;
 
 /* ================= PRESENTATION (slides viewer) ================= */
 function slides(){const S=L.slides;if(!S){app.innerHTML=`<p class="sub">No presentation for this section yet.</p>`;return}
-  let k=+((st.slide)||1),view=st.pview||"ppt";const url=location.origin+"/saat/"+base+S.pptx;
+  let k=+((st.slide)||1),view=S.pptx?(st.pview||"ppt"):"img";const url=location.origin+"/saat/"+base+S.pptx;
   const src=n=>base+S.dir+String(n).padStart(2,"0")+".jpg";
   const draw=()=>{st.slide=k;st.pview=view;LS(st);
-    app.innerHTML=`<div class="pv"><div class="top"><div><p class="eyebrow">${esc(L.eyebrow)} · Presentation</p><h2>${esc(L.title)}</h2></div><div class="row"><a class="chip" href="${base+S.pptx}" download="${esc(S.name||"presentation.pptx")}">⬇ Download</a><button class="chip" id="fs">⛶ Full screen</button></div></div>
-     <div class="pvtabs"><button data-v="ppt" class="${view=="ppt"?"on":""}">PowerPoint view</button><button data-v="img" class="${view=="img"?"on":""}">Slides view (${S.n})</button></div>
+    app.innerHTML=`<div class="pv"><div class="top"><div><p class="eyebrow">${esc(L.eyebrow)} · Presentation</p><h2>${esc(L.title)}</h2></div><div class="row">${S.pptx?`<a class="chip" href="${base+S.pptx}" download="${esc(S.name||"presentation.pptx")}">⬇ Download</a>`:""}<button class="chip" id="fs">⛶ Full screen</button></div></div>
+     <div class="pvtabs">${S.pptx?`<button data-v="ppt" class="${view=="ppt"?"on":""}">PowerPoint view</button>`:""}<button data-v="img" class="${view=="img"?"on":""}">Slides view (${S.n})</button></div>
      ${view=="ppt"?`<div class="stage" id="stage"><iframe src="https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(url)}" allowfullscreen title="Presentation"></iframe></div><p class="sub">The PowerPoint view plays the slides with their animations. If it does not load, use <button class="link" data-v="img">Slides view</button>.</p>`
       :`<div class="stage" id="stage"><img src="${src(k)}" alt="Slide ${k}"><button class="nav l" id="pv" ${k>1?"":"disabled"}>‹</button><button class="nav r" id="nx" ${k<S.n?"":"disabled"}>›</button></div>
        <div class="row"><span class="live">Slide ${k} of ${S.n}</span><input type="range" id="rg" min="1" max="${S.n}" value="${k}" style="flex:1"></div>
@@ -278,6 +330,45 @@ function slides(){const S=L.slides;if(!S){app.innerHTML=`<p class="sub">No prese
   document.onkeydown=e=>{if(view!="img")return;if(e.key=="ArrowRight"&&k<L.slides.n){k++;draw()}if(e.key=="ArrowLeft"&&k>1){k--;draw()}};
   draw();if(!TEACH)post({prog:{ppt:1}});}
 
+/* ================= MASTERY (student) ================= */
+function mastery(){halt();const L3=["","Not started","Developing","Mastered"],ic=["","○","◐","●"];
+  app.innerHTML=`<p><button class="link" id="back">← Back</button></p><section class="panel"><div class="top"><div><p class="eyebrow">${esc(L.eyebrow)} · My mastery</p><h2>How well do I know this section?</h2></div><div class="score">${mastPct()}<small>%</small></div></div>
+   <div class="meter" role="img" aria-label="Section mastery ${mastPct()} percent"><i style="width:${mastPct()}%"></i></div>
+   <p class="sub">Each part counts 20% for reading its slides and 80% for its practice questions. A part is <b>mastered</b> at 85% or more with every question answered.${st.u&&!st.u.partial?` Section test: <b>${st.u.pct}%</b>.`:""}</p>
+   <div class="mast">${PARTS.map(p=>{const x=partStat(p);const nxt=!x.read?["read","📖 Read the slides"]:x.ans<x.qs.length?["prac","📝 Practise the questions"]:x.ok<x.qs.length?["redo","🔁 Redo my wrong answers"]:["","✓ Nothing left: well done"];
+     return `<div class="mcard"><span class="mbadge mb${x.lvl}">${ic[x.lvl]} ${L3[x.lvl]}</span><b>Part ${p.i+1}: ${esc(p.n)}</b>
+      <div class="meter" role="img" aria-label="${x.sc} percent"><i style="width:${x.sc}%"></i></div>
+      <span class="sub">${x.read?"✓ Slides read":"Slides not read"} · ${x.ok}/${x.qs.length} correct${x.qc!=null?` · quick check ${x.qc}%`:""}${x.conf?` · ${["","😟","😐","😀"][x.conf]} self-rating`:""}</span>
+      <ul style="margin:0;padding-left:1.2em">${p.obj.map(o=>`<li class="${x.lvl==3?"okc":""}">${x.lvl==3?"✓ ":""}${o}</li>`).join("")}</ul>
+      ${nxt[0]?`<button class="btn" data-nx="${nxt[0]}" data-p="${p.id}">${nxt[1]}</button>`:`<span class="okc">${nxt[1]}</span>`}</div>`}).join("")}</div></section>`;
+  app.querySelector("#back").onclick=HOME;
+  app.querySelectorAll("[data-nx]").forEach(b=>b.onclick=()=>{const p=PARTS.find(x=>x.id===b.dataset.p),m=MODS[p.i];
+    if(b.dataset.nx=="read"){if(MODE=="test")post({go:"explain",part:p.id});else exPart(p,0)}
+    else if(b.dataset.nx=="prac"){if(MODE=="test")setup(m);else post({go:"test",part:p.id})}
+    else{const w=m.qs.filter(q=>stat(q)=="wrong");if(MODE=="test")run(w,"Part "+(p.i+1)+": wrong questions",0,null,false,true);else post({go:"test",part:p.id})}});top();}
+/* ================= CLASS DASHBOARD (teacher) ================= */
+let CLASSROWS=null;
+window.addEventListener("message",e=>{const d=e.data;if(e.origin!==location.origin||!d||!d.saatclass)return;CLASSROWS=d.rows||[];if(app.querySelector("#cdash"))classDash()});
+function classDash(){halt();if(!TEACH)return HOME();
+  if(CLASSROWS==null){app.innerHTML=`<p><button class="link" id="back">← Back</button></p><section class="panel" id="cdash"><h2>Class dashboard</h2><p class="sub">Loading the students' progress…</p></section>`;app.querySelector("#back").onclick=HOME;post({needclass:1});return}
+  const R=CLASSROWS.filter(r=>r.x),n=R.length,avg=f=>n?Math.round(R.reduce((a,r)=>a+f(r),0)/n):0;
+  const pp=(r,p)=>{const v=(r.x.parts||{})[p.id];return v&&v[2]?Math.round(v[0]/v[2]*100):null};
+  const miss={};R.forEach(r=>(r.x.wrong||[]).forEach(i=>miss[i]=(miss[i]||0)+1));const top8=Object.entries(miss).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  const need=R.filter(r=>(r.x.mast??Math.round((r.x.score||0)/(r.x.max||1)*100))<50);
+  app.innerHTML=`<p><button class="link" id="back">← Back</button></p><section class="panel" id="cdash"><div class="top"><div><p class="eyebrow">Teacher · ${esc(L.eyebrow)}</p><h2>Class dashboard</h2></div><div class="row"><button class="chip" id="rf">↻ Refresh</button><button class="chip" id="csv">⬇ CSV (Excel)</button></div></div>
+   ${n?`<div class="kpis"><div class="kpi"><span class="sub">Students who started</span><div class="big">${n}</div></div><div class="kpi"><span class="sub">Average mastery</span><div class="big">${avg(r=>r.x.mast||0)}%</div></div><div class="kpi"><span class="sub">Average points</span><div class="big">${avg(r=>r.x.max?r.x.score/r.x.max*100:0)}%</div></div><div class="kpi"><span class="sub">Section test average</span><div class="big">${(()=>{const t=R.filter(r=>r.x.unit!=null);return t.length?Math.round(t.reduce((a,r)=>a+r.x.unit,0)/t.length)+"%":"–"})()}</div></div></div>
+   <h3>Class mastery by part</h3>${PARTS.map(p=>{const v=R.map(r=>pp(r,p)).filter(x=>x!=null),a=v.length?Math.round(v.reduce((x,y)=>x+y,0)/v.length):0;return `<div><span class="sub">Part ${p.i+1}: ${esc(p.n)} · ${a}% (${v.length} students)</span><div class="meter"><i style="width:${a}%"></i></div></div>`}).join("")}
+   <h3>Each student</h3><div class="tw"><table class="heat"><tr><th>Student</th><th>Grade</th><th>Mastery</th><th>Slides read</th>${PARTS.map(p=>`<th title="${esc(p.n)}">P${p.i+1}</th>`).join("")}<th>Section test</th><th>Last active</th></tr>
+   ${R.sort((a,b)=>(a.x.mast||0)-(b.x.mast||0)).map(r=>`<tr><td dir="auto">${esc(r.n||"—")}</td><td>${esc(r.g||"")}</td><td class="c">${r.x.mast!=null?r.x.mast+"%":"–"}</td><td class="c">${r.x.rmax?r.x.read+"/"+r.x.rmax:"–"}</td>${PARTS.map(p=>{const v=pp(r,p);return `<td class="c ${v==null?"hn":v>=85?"h2":v>=50?"h1":"h0"}">${v==null?"–":v+"%"}</td>`}).join("")}<td class="c">${r.x.unit!=null?r.x.unit+"%":"–"}</td><td>${r.x.at?new Date(r.x.at).toLocaleDateString("en-GB"):""}</td></tr>`).join("")}</table></div>
+   <p class="sub">Colours: green 85%+, yellow 50–84%, red under 50%. The table starts with the students who need the most help.</p>
+   ${need.length?`<h3>⚠️ Need support (${need.length})</h3><p>${need.map(r=>esc(r.n)).join(", ")}</p>`:""}
+   <h3>Most missed questions</h3>${top8.length?top8.map(([i,c])=>{const q=QS.find(z=>z.id==i);return q?`<div style="border-top:1px solid var(--line);padding-top:8px"><p class="eyebrow">Part ${q.pi+1} · ${c} student${plural(c)} wrong</p><p><b>${q.q}</b></p><p class="sub">Answer: ${q.o[q.a]}</p></div>`:""}).join(""):`<p class="sub">No wrong answers recorded yet.</p>`}`
+   :`<p class="sub">No student has started this section yet.</p>`}</section>`;
+  app.querySelector("#back").onclick=HOME;const rf=app.querySelector("#rf");if(rf)rf.onclick=()=>{CLASSROWS=null;classDash()};
+  const cv=app.querySelector("#csv");if(cv)cv.onclick=()=>{const head=["Student","Grade","Mastery %","Slides read","Points","Out of"].concat(PARTS.map(p=>"Part "+(p.i+1)+" %"),["Section test %"]);
+    const rows=[head].concat(R.map(r=>[r.n,r.g,r.x.mast??"",r.x.read??"",r.x.score??"",r.x.max??""].concat(PARTS.map(p=>pp(r,p)??""),[r.x.unit??""])));
+    const b=new Blob(["\ufeff"+rows.map(l=>l.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n")],{type:"text/csv"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=(L.eyebrow+" class progress.csv").replace(/[^\w .-]/g,"");document.body.appendChild(a);a.click();a.remove()};
+  top();}
 /* ================= TEST (practice engine) ================= */
 const badge=m=>{if(m.qs.some(q=>stat(q)=="new"))return "";const r=m.qs.filter(q=>stat(q)=="correct").length/m.qs.length;return r==1?"★ Gold":r>=.8?"★ Silver":r>=.5?"★ Bronze":""};
 const modDone=m=>m.qs.every(q=>stat(q)!="new");
@@ -287,7 +378,7 @@ function tHome(){
   halt();const sc=score(),wrong=QS.filter(q=>stat(q)=="wrong"),marked=QS.filter(q=>(st.m||{})[q.id]&&stat(q)=="new"),u=st.u;
   app.innerHTML=`<div class="top"><div><p class="eyebrow">${esc(L.eyebrow)} · Test</p><h2>${esc(L.title)}</h2>${TEACH?`<p class="sub"><b>Teacher mode:</b> everything is open and you can show the answers.</p>`:""}</div><div class="score">${sc}<small> / ${QS.length} points</small></div></div>
    <p class="sub">One question at a time. A correct answer gives one point and the explanation. A wrong answer gives a hint and one more chance. Finish all the modules to open the section test.</p>
-   <div class="row"><button class="chip" id="rep">📊 My report</button><button class="chip" id="fc">🃏 Flashcards</button><button class="chip" id="gl">📖 Glossary</button>${TEACH?`<button class="chip" id="bank">👁 View all questions</button>`:""}</div>
+   <div class="row"><button class="chip" id="ms">🎯 My mastery</button><button class="chip" id="rep">📊 My report</button>${TEACH?`<button class="chip" id="cd">👥 Class dashboard</button>`:""}<button class="chip" id="fc">🃏 Flashcards</button><button class="chip" id="gl">📖 Glossary</button>${TEACH?`<button class="chip" id="bank">👁 View all questions</button>`:""}</div>
    <div class="grid" id="g"></div>`;
   const g=app.querySelector("#g");
   MODS.forEach((m,i)=>{const done=m.qs.filter(q=>stat(q)!="new").length,ok=m.qs.filter(q=>stat(q)=="correct").length;
@@ -303,7 +394,7 @@ function tHome(){
     s.innerHTML=`<h3>Revise before you try again</h3><p class="sub">You missed ${wrong.length} question${plural(wrong.length)}. Read these parts, then solve the wrong questions again.</p>${ps.map(i=>`<details><summary>Part ${i+1}: ${esc(PARTS[i].n)} (${wrong.filter(q=>q.pi==i).length})</summary>${summary(PARTS[i])}</details>`).join("")}<div class="row"><button class="btn" id="redo">Solve the ${wrong.length} wrong question${plural(wrong.length)} again</button></div>`;
     app.append(s);s.querySelector("#redo").onclick=()=>run(wrong,"Second round: wrong questions",0,null,false,true)}
   else if(sc==QS.length)app.insertAdjacentHTML("beforeend",`<section class="panel"><div class="done">🏆 Full mark: you answered all ${QS.length} questions correctly.</div></section>`);
-  app.querySelector("#rep").onclick=report;app.querySelector("#fc").onclick=cards;app.querySelector("#gl").onclick=glossary;if(TEACH)app.querySelector("#bank").onclick=()=>bank(QS,"All the questions");
+  app.querySelector("#rep").onclick=report;app.querySelector("#ms").onclick=mastery;if(TEACH)app.querySelector("#cd").onclick=classDash;app.querySelector("#fc").onclick=cards;app.querySelector("#gl").onclick=glossary;if(TEACH)app.querySelector("#bank").onclick=()=>bank(QS,"All the questions");
   if(TEACH){app.insertAdjacentHTML("beforeend",`<p><button class="link" id="rs">Clear the teacher's practice answers</button></p>`);app.querySelector("#rs").onclick=()=>{st={};save();tHome()}}
   top();}
 const fmt=t=>Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
@@ -344,14 +435,18 @@ function run(list,title,secs,mod,exam,second,unit){
       app.innerHTML=`<section class="panel"><p class="eyebrow">${esc(title)}</p><h2>${timeUp?"Time is up · ":""}Section test score: ${got} of ${total} (${pct}%)</h2>
        <p class="sub">${pct>=70?"Well done: 70% or more means you mastered this section.":"Below 70%: revise the parts of your wrong answers, then practise those modules again."}</p>
        ${partTable(list,xs)}<div class="row"><button class="btn" id="h">Back to all modules</button><button class="btn ghost" id="rv">Review the test with answers</button></div></section>`;
-      app.querySelector("#h").onclick=tHome;app.querySelector("#rv").onclick=()=>review(list,title,xa,q=>xs[q.id]||"wrong",true);top();return}
+      app.querySelector("#h").onclick=HOME;app.querySelector("#rv").onclick=()=>review(list,title,xa,q=>xs[q.id]||"wrong",true);top();return}
+    if(QC){st.qc=st.qc||{};st.qc[QC]=Math.round(got/list.length*100);const pq=PARTS.find(x=>x.id===QC);QC=null;save();
+      app.innerHTML=`<section class="panel"><p class="eyebrow">${esc(title)}</p><h2>Quick check: ${got} of ${list.length} correct</h2><p class="sub">${got==list.length?"Great: you understood this part. Now practise all its questions in the Test.":"Read the slides of this part again, then practise all its questions."}</p>
+       <div class="row"><button class="btn" id="qt">📝 Practise all the questions</button><button class="btn ghost" id="rr">📖 Read the part again</button><button class="btn ghost" id="rv">Review my answers</button></div></section>`;
+      app.querySelector("#qt").onclick=()=>post({go:"test",part:pq.id});app.querySelector("#rr").onclick=()=>exPart(pq,0);app.querySelector("#rv").onclick=()=>review(list.filter(q=>xs[q.id]),title,xa,q=>xs[q.id],true);top();return}
     const pl=mod?`<p>Module score: <b>${mod.qs.filter(q=>stat(q)=="correct").length} of ${mod.qs.length} points</b>.</p>`:"";
     const pct=Math.round(got/list.length*100);
     app.innerHTML=`<section class="panel"><p class="eyebrow">${esc(title)}</p><h2>${timeUp?"Time is up · ":""}${exam?`Exam score: ${got} of ${list.length} (${pct}%)`:`${got} correct in this round`}</h2>${pl}
      <p class="sub">${got==list.length?"Well done. Nothing to revise from this set.":exam?"Revise the parts below, then solve your wrong questions again.":"The parts to revise are listed on the Test page, with a button to solve the wrong questions again."}</p>
      ${exam&&missed.length?`<div class="row"><button class="btn" id="redo">Solve the ${missed.length} wrong question${plural(missed.length)} again</button></div>`:""}
      <div class="row"><button class="btn${exam&&missed.length?" ghost":""}" id="h">Back to all modules</button><button class="btn ghost" id="rv">Review my answers</button>${mod&&mod.p.i<MODS.length-1?`<button class="btn ghost" id="nx">Next module →</button>`:""}</div></section>`;
-    app.querySelector("#h").onclick=tHome;
+    app.querySelector("#h").onclick=HOME;
     app.querySelector("#rv").onclick=()=>exam?review(list.filter(q=>xs[q.id]),title,xa,q=>xs[q.id],true):review(list.filter(q=>stat(q)!="new"),title,st.a,stat,second);
     const rd=app.querySelector("#redo");if(rd)rd.onclick=()=>run(missed,title+": wrong questions",0,null,true,true);
     const nx=app.querySelector("#nx");if(nx)nx.onclick=()=>setup(MODS[mod.p.i+1]);top();}
@@ -362,9 +457,9 @@ function run(list,title,secs,mod,exam,second,unit){
      <span class="tag">Part ${q.pi+1} · Choose the correct answer</span><p class="prompt">${q.q}</p>${q.img?img(q.img):""}${q.table?tbl(q.table):""}${q.note?`<p class="note">${q.note}</p>`:""}
      <div class="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${"ABCD"[j]}) ${o}</button>`).join("")}</div>
      ${TEACH?`<details><summary>Teacher: show the answer</summary><p class="okc">${"ABCD"[q.a]}) ${q.o[q.a]}</p><p>${q.w}</p></details>`:""}
-     <div id="fb"></div><div class="row"><button class="btn" id="chk">${unit?"Save answer":"Check"}</button>${list.length-i>1&&!unit?`<button class="btn ghost" id="skip">Skip · mark for review</button>`:""}</div></section>`;
+     <div id="fb" role="status" aria-live="polite"></div><div class="row"><button class="btn" id="chk">${unit?"Save answer":"Check"}</button>${list.length-i>1&&!unit?`<button class="btn ghost" id="skip">Skip · mark for review</button>`:""}</div></section>`;
     const fb=app.querySelector("#fb"),chk=app.querySelector("#chk");
-    app.querySelector("#back").onclick=()=>{stop();if(unit&&!TEACH)end(false);else tHome()};
+    app.querySelector("#back").onclick=()=>{stop();if(unit&&!TEACH)end(false);else HOME()};
     app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{pick=+b.dataset.j;app.querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel",x==b))});
     const sk=app.querySelector("#skip");if(sk)sk.onclick=()=>{if(!exam&&!TEACH){st.m=st.m||{};st.m[q.id]=1;LS(st)}list.splice(i,1);list.push(q);show(list[i])};
     const lock=()=>{app.querySelectorAll(".opt").forEach(x=>x.disabled=true);const s2=app.querySelector("#skip");if(s2)s2.remove()};
@@ -373,7 +468,7 @@ function run(list,title,secs,mod,exam,second,unit){
       tries++;const right=pick===q.a,mine=q.o[pick];if(st.m&&st.m[q.id]){delete st.m[q.id]}
       if(unit){xa[q.id]=mine;xs[q.id]=right?"correct":"wrong";if(right)got++;lock();fb.innerHTML=`<div class="fb hint"><span>Answer saved.</span></div>`;chk.dataset.next=1;chk.textContent=i+1<list.length?"Next question →":"Finish the test";return}
       const keep=ok=>{if(exam){xa[q.id]=mine;xs[q.id]=ok?"correct":"wrong"}else{st.a=st.a||{};st.a[q.id]=mine;st[q.id]=ok?"correct":"wrong";if(streak>(st.best||0))st.best=streak;save()}};
-      const expl=`<span><b>Why?</b> ${q.w}</span><span><b>Not the others:</b> ${q.x}</span><span><b>Remember</b> <span class="rem">${q.r}</span></span>`;
+      const expl=`${q.w?`<span><b>Why?</b> ${q.w}</span>`:""}${q.x?`<span><b>Not the others:</b> ${q.x}</span>`:""}${q.r?`<span><b>Remember</b> <span class="rem">${q.r}</span></span>`:""}${q.as_&&SD?`<details><summary>📽 Show the explanation slide</summary><img class="ansl" loading="lazy" src="${slideSrc(q.as_)}" alt="Explanation slide"></details>`:""}`;
       if(right){streak++;got++;keep(true);lock();app.querySelector(`.opt[data-j="${q.a}"]`).classList.add("right");
         fb.innerHTML=`<div class="fb good"><b>Correct. +1 point${streak>=3?` · ${streak} in a row 🔥`:""}</b>${expl}</div>`}
       else if(tries==1){const b=app.querySelector(`.opt[data-j="${pick}"]`);b.disabled=true;b.classList.add("off");b.classList.remove("sel");pick=null;
@@ -385,9 +480,9 @@ function run(list,title,secs,mod,exam,second,unit){
   next();}
 function partTable(list,xs){return `<div class="tw"><table><tr><th>Part</th><th>Correct</th><th>Mastery</th></tr>${PARTS.map((p,k)=>{const a=list.filter(q=>q.pi==k);if(!a.length)return "";const ok=a.filter(q=>xs[q.id]=="correct").length,pc=Math.round(ok/a.length*100);return `<tr><td>${k+1}. ${esc(p.n)}</td><td>${ok} / ${a.length}</td><td class="${pc>=70?"okc":"noc"}">${pc}%</td></tr>`}).join("")}</table></div>`}
 function review(items,title,A,S,showAll){
-  app.innerHTML=`<p><button class="link" id="back">← All modules</button></p><section class="panel"><p class="eyebrow">${esc(title)}</p><h2>Review my answers</h2><p class="sub">${items.filter(q=>S(q)=="correct").length} correct of ${items.length}.</p>
+  app.innerHTML=`<p><button class="link" id="back">← Back</button></p><section class="panel"><p class="eyebrow">${esc(title)}</p><h2>Review my answers</h2><p class="sub">${items.filter(q=>S(q)=="correct").length} correct of ${items.length}.</p>
    ${items.map((q,n)=>{const ok=S(q)=="correct",sh=ok||showAll||TEACH;return `<div style="border-top:1px solid var(--line);padding-top:10px"><p class="eyebrow">${n+1} · Part ${q.pi+1} · <span class="${ok?"okc":"noc"}">${ok?"Correct":"Wrong"}</span></p><p class="prompt" style="font-size:1rem">${q.q}</p><p><b>Your answer:</b> ${(A&&A[q.id])||"(not recorded)"}</p>${sh?`<p><b>Answer:</b> ${q.o[q.a]}. ${q.w}</p>`:`<p class="sub">The answer stays hidden until you solve this question again. Revise Part ${q.pi+1}.</p>`}</div>`}).join("")||`<p class="sub">No answered questions yet.</p>`}</section>`;
-  app.querySelector("#back").onclick=tHome;top();}
+  app.querySelector("#back").onclick=HOME;top();}
 function report(){
   const ans=QS.filter(q=>stat(q)!="new");
   app.innerHTML=`<p><button class="link" id="back">← All modules</button></p><section class="panel"><p class="eyebrow">My report · ${new Date().toLocaleDateString("en-GB")}</p><h2>My report</h2>
