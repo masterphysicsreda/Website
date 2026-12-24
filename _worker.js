@@ -160,6 +160,13 @@ async function api(req, env, path) {
       const L = await db.prepare('SELECT data FROM scope WHERE k=?').bind('saatv:' + k).first();
       const SS = await db.prepare('SELECT data FROM scope WHERE k=?').bind('saatsec:' + k.replace(/^saat-(en|ar)-/, '')).first();
       return out({ files: F.map(f => { const p = f.k.split('|'); return { ...f, sec: p[1] || 'other', part: p[2] || '' }; }), links: L ? JSON.parse(L.data) : {}, secs: SS ? JSON.parse(SS.data) : null }); }
+    if (b.op === 'preplist' || b.op === 'prepget') { const k = str(b.k, 40, 2); if (!/^[a-z0-9-]+$/.test(k)) throw new Bad('bad_input');
+      if (b.op === 'preplist') { const r = await db.prepare('SELECT data FROM scope WHERE k=?').bind('prep:' + k).first(); const L = r ? JSON.parse(r.data) : []; return out({ list: Array.isArray(L) ? L.filter(x => x && !x.hide) : [] }); }
+      const id = str(b.id, 24, 4); if (!/^[a-z0-9]+$/.test(id)) throw new Bad('bad_input');
+      const r = await db.prepare('SELECT data FROM scope WHERE k=?').bind('prepd:' + k + ':' + id).first(); return out({ data: r ? JSON.parse(r.data) : null }); }
+    if (b.op === 'vis') { const R = (await db.prepare("SELECT k,data FROM scope WHERE k LIKE 'vis:%' LIMIT 200").all()).results, V = {};
+      for (const r of R) { try { const a = JSON.parse(r.data); if (Array.isArray(a)) V[r.k.slice(4)] = a.slice(0, 2000).map(x => String(x).slice(0, 120)); } catch (_) {} }
+      return out({ vis: V }); }
     if (b.op === 'prog' || b.op === 'progset') {
       const r = await fetch('https://piziqkrlaopypolsmine.supabase.co/rest/v1/rpc/portal_me', { method: 'POST', headers: { 'content-type': 'application/json', apikey: 'sb_publishable_DJU5fmWheTX_xts6tn3c9g_uAXDljEs' }, body: JSON.stringify({ p_token: t }) });
       const j = r.ok ? await r.json() : null; if (!j?.id) throw new Bad('signed_out', 401);
