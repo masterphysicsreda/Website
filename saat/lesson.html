@@ -60,6 +60,11 @@ details{border-top:1px solid var(--line);padding-top:8px}summary{cursor:pointer;
 .fcard{font:inherit;color:var(--fg);background:#f2f8fe;border:2px solid var(--accent);border-radius:14px;min-height:190px;padding:22px;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;text-align:center;cursor:pointer;animation:flipin .4s}
 .fcard b{font-size:1.5rem}
 .done{display:flex;align-items:center;gap:10px;background:var(--good-bg);color:var(--good);border-radius:10px;padding:12px 14px;font-weight:700}
+.pv{display:flex;flex-direction:column;gap:10px}.pvtabs{display:flex;gap:6px;flex-wrap:wrap}.pvtabs button{font:inherit;font-weight:700;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;color:var(--navy)}.pvtabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.stage{position:relative;background:#0f1d33;border-radius:12px;overflow:hidden;aspect-ratio:16/9}.stage img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(19,41,75,.75);color:#fff;font-size:20px;cursor:pointer}.nav:disabled{opacity:.25}.nav.l{left:10px}.nav.r{right:10px}
+.thumbs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.thumbs img{height:58px;border:2px solid transparent;border-radius:6px;cursor:pointer;flex:none}.thumbs img.on{border-color:var(--accent)}
+.stage:fullscreen{border-radius:0}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
@@ -159,6 +164,28 @@ function cards(){halt();let deck=shuf(L.glossary),known=0,fl=false;
      ${fl?`<div class="row"><button class="btn" id="y">I knew it</button><button class="btn ghost" id="n">I did not know it</button></div>`:`<p class="sub">Say the definition to yourself first, then tap the card.</p>`}</section>`;
     app.querySelector("#back").onclick=MODE=="test"?tHome:exHome;app.querySelector("#c").onclick=()=>{fl=!fl;draw()};
     if(fl){app.querySelector("#y").onclick=()=>{deck.shift();known++;fl=false;draw()};app.querySelector("#n").onclick=()=>{deck.push(deck.shift());fl=false;draw()}}};draw();top();}
+
+
+/* ================= PRESENTATION (slides viewer) ================= */
+function slides(){const S=L.slides;if(!S){app.innerHTML=`<p class="sub">No presentation for this section yet.</p>`;return}
+  let k=+((st.slide)||1),view=st.pview||"ppt";const url=location.origin+"/saat/"+base+S.pptx;
+  const src=n=>base+S.dir+String(n).padStart(2,"0")+".jpg";
+  const draw=()=>{st.slide=k;st.pview=view;LS(st);
+    app.innerHTML=`<div class="pv"><div class="top"><div><p class="eyebrow">${esc(L.eyebrow)} · Presentation</p><h2>${esc(L.title)}</h2></div><div class="row"><a class="chip" href="${base+S.pptx}" download="${esc(S.name||"presentation.pptx")}">⬇ Download</a><button class="chip" id="fs">⛶ Full screen</button></div></div>
+     <div class="pvtabs"><button data-v="ppt" class="${view=="ppt"?"on":""}">PowerPoint view</button><button data-v="img" class="${view=="img"?"on":""}">Slides view (${S.n})</button></div>
+     ${view=="ppt"?`<div class="stage" id="stage"><iframe src="https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(url)}" allowfullscreen title="Presentation"></iframe></div><p class="sub">The PowerPoint view plays the slides with their animations. If it does not load, use <button class="link" data-v="img">Slides view</button>.</p>`
+      :`<div class="stage" id="stage"><img src="${src(k)}" alt="Slide ${k}"><button class="nav l" id="pv" ${k>1?"":"disabled"}>‹</button><button class="nav r" id="nx" ${k<S.n?"":"disabled"}>›</button></div>
+       <div class="row"><span class="live">Slide ${k} of ${S.n}</span><input type="range" id="rg" min="1" max="${S.n}" value="${k}" style="flex:1"></div>
+       <div class="thumbs" id="th">${Array.from({length:S.n},(_,j)=>`<img loading="lazy" data-k="${j+1}" class="${j+1==k?"on":""}" src="${src(j+1)}" alt="">`).join("")}</div>`}</div>`;
+    app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{view=b.dataset.v;draw()});
+    app.querySelector("#fs").onclick=()=>{const e=app.querySelector("#stage");if(e.requestFullscreen)e.requestFullscreen();else if(e.webkitRequestFullscreen)e.webkitRequestFullscreen()};
+    if(view=="img"){const go=n=>{k=Math.min(S.n,Math.max(1,n));draw()};
+      app.querySelector("#pv").onclick=()=>go(k-1);app.querySelector("#nx").onclick=()=>go(k+1);app.querySelector("#rg").oninput=e=>go(+e.target.value);
+      app.querySelectorAll("#th img").forEach(i=>i.onclick=()=>go(+i.dataset.k));
+      const t=app.querySelector("#th img.on");if(t)t.scrollIntoView({block:"nearest",inline:"center"});
+      if(k<S.n){const pre=new Image();pre.src=src(k+1)}}};
+  document.onkeydown=e=>{if(view!="img")return;if(e.key=="ArrowRight"&&k<L.slides.n){k++;draw()}if(e.key=="ArrowLeft"&&k>1){k--;draw()}};
+  draw();if(!TEACH)post({prog:{ppt:1}});}
 
 /* ================= TEST (practice engine) ================= */
 const badge=m=>{if(m.qs.some(q=>stat(q)=="new"))return "";const r=m.qs.filter(q=>stat(q)=="correct").length/m.qs.length;return r==1?"★ Gold":r>=.8?"★ Silver":r>=.5?"★ Bronze":""};
@@ -289,6 +316,7 @@ function bank(list,title){
   app.querySelector("#sa").onclick=()=>app.querySelectorAll(".bq").forEach(d=>tog(d,true));app.querySelector("#ha").onclick=()=>app.querySelectorAll(".bq").forEach(d=>{tog(d,false);d.querySelector(".fb.hint").hidden=true});
   app.querySelector("#back").onclick=tHome;top();}
 
+if(MODE=="slides")return slides();
 if(MODE=="test"){if(START){const m=MODS.find(x=>x.p.id===START);if(m)return setup(m)}tHome()}else{if(START){const p=PARTS.find(x=>x.id===START);if(p)return exPart(p,0)}exHome()}
 }
 })();

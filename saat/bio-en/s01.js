@@ -1,7 +1,7 @@
 /* SAAT Biology (English) · Section 01 — built from "Section 01 - English - With Answers" (Mr. Reda Elsayed's SAAT set).
    parts: the explanation in parts (cards + activities); qs: the section test questions, one module per part. */
 window.SAATL={
- key:"saat-en-bio|s01", title:"Biology and the Role of Biologists", eyebrow:"SAAT Biology · Section 01",
+ key:"saat-en-bio|s01", slides:{n:45,dir:"s01/slides/s-",pptx:"s01/s01-english.pptx",name:"Section 01 - English.pptx"}, title:"Biology and the Role of Biologists", eyebrow:"SAAT Biology · Section 01",
  parts:[
  {id:"p1",n:"Biology and the role of biologists",cards:[
   {h:"What is biology?",img:"img/microscope.jpg",cap:"A scientist working with a microscope · Photo: National Cancer Institute, public domain",
