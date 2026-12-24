@@ -1084,7 +1084,7 @@ body.nbopen{overflow:hidden}
 
   <section id="teach">
     <div class="card tbar fade">
-      <div><h2>Teacher Dashboard <span style="font-family:Tajawal;font-size:.7em;color:var(--muted)">· لوحة المعلم</span></h2><div class="cls tdwel">Welcome, <b id="tn"></b> <span class="ar" id="tnar"></span> <span id="tc"></span></div></div>
+      <div><h2>Teacher Dashboard <span style="font-family:Tajawal;font-size:.7em;color:var(--muted)">· لوحة المعلم</span></h2><div class="cls tdwel">Welcome, <b id="tn"></b> <span class="ar" id="tnar"></span> <span id="tc" hidden></span></div></div>
       <button class="out" id="out2" hidden style="display:none">Log out · خروج</button>
     </div>
 
@@ -1274,7 +1274,7 @@ function showTeacher(st){
   TEACH=st;renderTiles($("tiles"),st.l);tdHead(st);setTimeout(()=>tdHead(st),400);
 }
 function tdMr(n){n=String(n||"").trim();return /^(mr|mrs|ms|miss|dr|prof)\.?\s/i.test(n)?n:"Mr. "+n;}
-function tdHead(st){const u0=(typeof CAL!=="undefined"&&CAL.user)||st||{};const cl=Array.isArray(u0.cls)&&u0.cls.length?u0.cls:Array.isArray(st?.cls)?st.cls:[];const tc=$("tc");if(tc)tc.textContent=cl.length?"· 🏫 "+cl.join(" · "):(st?.c?"· "+st.c:"");const box=$("tdcrs");if(!box)return;const u=(typeof CAL!=="undefined"&&CAL.user)||st||{};
+function tdHead(st){const u0=(typeof CAL!=="undefined"&&CAL.user)||st||{};const cl=Array.isArray(u0.cls)&&u0.cls.length?u0.cls:Array.isArray(st?.cls)?st.cls:[];const box=$("tdcrs");if(!box)return;const u=(typeof CAL!=="undefined"&&CAL.user)||st||{};
   const ks=TOP.filter(k=>COURSES[k]&&teaCrsOk(k));
   box.innerHTML=ks.length?ks.map(k=>{const C=COURSES[k];return `<button class="tdc" data-tdc="${k}" style="--c:${C.c}"><span class="ti">${ICO[C.ico]||""}</span><b>${esc(C.t)}</b><small dir="auto">${esc(C.ta||"")}</small></button>`;}).join(""):'<p class="psub">No courses assigned yet. Ask the admin to assign your courses.</p>';
   box.querySelectorAll("[data-tdc]").forEach(b=>b.onclick=()=>openCourses(b.dataset.tdc));
