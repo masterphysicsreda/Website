@@ -5574,10 +5574,41 @@ function pfRender(){
 function pfShrink(file){return new Promise((res,rej)=>{const url=URL.createObjectURL(file),im=new Image();im.onload=()=>{const s=Math.min(im.width,im.height),c=document.createElement("canvas");c.width=c.height=240;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,240,240);x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,240,240);URL.revokeObjectURL(url);res(c.toDataURL("image/jpeg",0.82));};im.onerror=()=>{URL.revokeObjectURL(url);rej();};im.src=url;});}
 $("pfbtn").onclick=e=>{e.stopPropagation();let m=$("pfmenu");if(!m){m=document.createElement("div");m.id="pfmenu";m.className="pfmenu";m.hidden=true;document.body.appendChild(m);document.addEventListener("click",()=>m.hidden=true);}
   if(!m.hidden){m.hidden=true;return;}
-  m.innerHTML=`<div class="pfwho" dir="auto">${esc(CAL.user?.n||"")}<small>${esc(CAL.user?.t?"Teacher":CAL.user?.g||"")}</small></div><button type="button" id="pfmo"><span>👤</span> My profile · الملف الشخصي</button><button type="button" class="pflo" id="pfml"><span>⏻</span> Log out · خروج</button>`;
+  m.innerHTML=`<div class="pfwho" dir="auto">${esc(CAL.user?.n||"")}<small>${esc(VA.mode==="student"?"Student view · "+(CAL.user?.g||""):VA.mode==="teacher"?"Teacher view":CAL.user?.t?(CAL.user?.role==="admin"?"Admin":"Teacher"):CAL.user?.g||"")}</small></div>${vaMenu()}<button type="button" id="pfmo"><span>👤</span> My profile · الملف الشخصي</button><button type="button" class="pflo" id="pfml"><span>⏻</span> Log out · خروج</button>`;
   m.hidden=false;const r=$("pfbtn").getBoundingClientRect();m.style.top=(r.bottom+8)+"px";m.style.right=Math.max(8,innerWidth-r.right)+"px";
-  $("pfmo").onclick=()=>{m.hidden=true;openProfile();};$("pfml").onclick=()=>{m.hidden=true;logout();};};
+  $("pfmo").onclick=()=>{m.hidden=true;openProfile();};$("pfml").onclick=()=>{m.hidden=true;logout();};vaWire(m);};
 $("pfback").onclick=()=>goHome();
+/* ===== Switch view (عرض كـ): admins can view the site as Admin, Teacher or Student; teachers as Teacher or Student ===== */
+const VA={real:null,id:null,mode:null,grade:null};
+const VAG=()=>["Grade 8",...Object.keys(CURR.grades)];
+function vaRoles(){const r=VA.real;if(!r||!r.t)return [];return r.role==="admin"?["admin","teacher","student"]:["teacher","student"];}
+function vaMenu(){const R=vaRoles();if(!R.length)return "";const cur=VA.mode||R[0],L={admin:["🛡️","Admin","مدير"],teacher:["🧑‍🏫","Teacher","معلم"],student:["🎒","Student","طالب"]};
+  return `<div class="vasw"><small>Switch view · تبديل العرض</small><div class="vabtns">${R.map(k=>`<button type="button" class="vab${cur===k?" on":""}" data-va="${k}"><span>${L[k][0]}</span>${L[k][1]}<i>${L[k][2]}</i></button>`).join("")}</div>
+   <label class="vag">Student grade · صف الطالب <select id="vagr">${VAG().map(g=>`<option${(VA.grade||"Grade 10")===g?" selected":""}>${g}</option>`).join("")}</select></label></div>`;}
+function vaWire(m){m.querySelectorAll("[data-va]").forEach(b=>b.onclick=e=>{e.stopPropagation();m.hidden=true;viewAs(b.dataset.va,$("vagr")?.value);});
+  const g=$("vagr");if(g){g.onclick=e=>e.stopPropagation();g.onchange=e=>{e.stopPropagation();if(VA.mode==="student"){m.hidden=true;viewAs("student",g.value);}else VA.grade=g.value;};}}
+{const s1=show;show=function(st,id){if(!VA.busy){if(st&&st.t){VA.real=st;VA.id=id;VA.mode=st.role==="admin"?"admin":"teacher";}else{VA.real=null;VA.mode=null;}}const r=s1.apply(this,arguments);vaBar();return r;};}
+{const lo2=logout;logout=function(){VA.real=null;VA.mode=null;VA.grade=null;vaBar();return lo2.apply(this,arguments);};}
+async function viewAs(mode,grade){const R=VA.real;if(!R)return;VA.busy=1;
+  try{if(typeof hideAllViews==="function")hideAllViews();["admview","pfview","schedview","ttview"].forEach(x=>{const e=$(x);if(e)e.style.display="none";});
+    if(mode==="student"){let st=window.HOSTED&&HS.token?await hrpc("portal_preview",{p_token:HS.token,p_grade:grade||"Grade 10"}):{n:R.n,g:grade||"Grade 10",role:"student",crs:R.crs||[],cls:[]};
+      if(st?.error)throw new Error(st.error);st.n=R.n;st.preview=true;if(CURR.grades[st.g]&&typeof hsDemoSc==="function"){st.sc=hsDemoSc(VA.id,st.g);st.ga=hsDemoGa(st.g);}
+      VA.mode="student";VA.grade=st.g;$("teach").style.display="none";show(st,VA.id);}
+    else if(mode==="teacher"){VA.mode="teacher";show({...R,role:"teacher"},VA.id);}
+    else{VA.mode="admin";show(R,VA.id);}
+    if(typeof navSync==="function")try{navSync();}catch(_){}
+    scrollTo(0,0);}catch(e){alert("Could not switch view: "+e.message);}finally{VA.busy=0;vaBar();}}
+function vaBar(){let b=$("vabar");const on=VA.real&&VA.mode&&VA.mode!==(VA.real.role==="admin"?"admin":"teacher");
+  if(!on){if(b)b.remove();document.body.classList.remove("vaon");return;}
+  if(!b){b=document.createElement("div");b.id="vabar";document.body.appendChild(b);}
+  const back=VA.real.role==="admin"?"admin":"teacher";
+  b.innerHTML=`<span>👁️ ${VA.mode==="student"?`Viewing as a <b>student</b> in <b>${esc(VA.grade||"")}</b> · عرض كطالب`:`Viewing as a <b>teacher</b> · عرض كمعلم`}</span>${VA.mode==="student"?`<select id="vabg">${VAG().map(g=>`<option${VA.grade===g?" selected":""}>${g}</option>`).join("")}</select>`:""}<small>${VA.mode==="student"?"Anything you submit here is saved as test data on your own account.":"Admin tools are hidden in this view."}</small><button type="button" id="vabk">↩ Back to ${back==="admin"?"Admin":"Teacher"} · رجوع</button>`;
+  document.body.classList.add("vaon");$("vabk").onclick=()=>viewAs(back);const g=$("vabg");if(g)g.onchange=()=>viewAs("student",g.value);}
+document.head.insertAdjacentHTML("beforeend",`<style>.vasw{padding:8px 6px 10px;border-bottom:1px solid #eef2f6;margin-bottom:4px}.vasw>small{display:block;font:600 11px Inter;color:#53687a;text-transform:uppercase;letter-spacing:.04em;margin:0 4px 6px}
+.vabtns{display:flex;gap:4px}.pfmenu .vab{flex:1;flex-direction:column;gap:2px;padding:8px 4px;border:1px solid #d5dde7;border-radius:8px;font:600 12px Inter;justify-content:center;text-align:center}.pfmenu .vab span{font-size:18px}.pfmenu .vab i{font-style:normal;font:11px Tajawal,Inter;color:#53687a}.pfmenu .vab.on{background:#13294b;color:#fff;border-color:#13294b}.pfmenu .vab.on i{color:#cfe0f5}
+.vag{display:flex;align-items:center;gap:6px;justify-content:space-between;margin:8px 4px 0;font:12px Inter;color:#53687a}.vag select{padding:4px 6px;border:1px solid #c3ccd8;border-radius:6px;font:12px Inter}
+#vabar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:95;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 24px);background:#f5a623;color:#13294b;padding:8px 14px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25);font:14px Inter}#vabar small{opacity:.8;font-size:12px}#vabar select{width:auto;flex:none;padding:4px 6px;border-radius:6px;border:1px solid #13294b;font:13px Inter}#vabar button{border:0;background:#13294b;color:#fff;padding:6px 12px;border-radius:999px;font:600 13px Inter;cursor:pointer}</style>`);
+
 {const s0=show;show=function(st,id){const r=s0.apply(this,arguments);PF.data=null;pfAvatar();pfLoad();return r;};}
 {const lo=logout;logout=function(){PF.data=null;const r=lo.apply(this,arguments);const v=$("pfview");if(v)v.style.display="none";pfAvatar();return r;};}
 {const hv=hideAllViews;hideAllViews=function(){const r=hv.apply(this,arguments);const v=$("pfview");if(v)v.style.display="none";return r;};}
