@@ -71,22 +71,34 @@ Apple sometimes rejects apps that only show a website. In the review notes, expl
 **Short description (Google, 80 characters):** Biology lessons, SAAT preparation and exam practice for Al-Anjal students.
 **Category:** Education · **Keywords (Apple):** biology,science,SAAT,tahsili,exam,quiz,chemistry,physics,math,school,التحصيلي
 
-**Full description:**
-> Science Gate is the science learning platform of Al-Anjal Private Schools, for students and their teachers.
+**Full description (English):**
+> Science Gate: learn science at your own pace
 >
-> • Interactive biology lessons with simulations, videos and self-check questions
-> • SAAT (التحصيلي) preparation in biology, chemistry, physics and math, in English and Arabic
-> • Prepare for Exam: practice by module with hints, a second chance, flashcards, a glossary, a custom exam and a progress report
-> • Tests and assignments from your teacher, with feedback and marks
-> • My notes in every lesson and section
-> • Light and dark themes, full-screen mode, and English and Arabic layouts
+> Science Gate is a private self-learning platform created by Mr. Reda Elsayed to help his students study beyond the classroom. It brings lessons, practice and progress together in one place, so students can prepare for a lesson, review what they missed or move ahead when they are ready.
 >
-> For teachers: courses and units, class rosters, test building and grading, lesson resource boards, visibility controls and class reports.
+> What students can do
+> • Study Biology, Chemistry, Physics and Grade 8 Science
+> • Prepare for the SAAT (Grade 12)
+> • Complete activities and assignments
+> • Follow their own progress and see what to work on next
+> • Keep track of quizzes, tests and tasks on a calendar
 >
-> Accounts are created or approved by the school.
+> Guided by a teacher
+> Students learn independently, but not alone. Their teacher can follow their progress, see where they need support and give feedback.
+>
+> Private by design
+> Science Gate is not open to the public. Students register with their email, and a teacher approves each account before it can be used.
 
-**Arabic description:**
-> بوابة العلوم منصة تعلم العلوم لمدارس الأنجال الأهلية للطلاب والمعلمين: دروس أحياء تفاعلية، والاستعداد للتحصيلي في الأحياء والكيمياء والفيزياء والرياضيات بالعربية والإنجليزية، والاستعداد للاختبار مع التلميحات والبطاقات والمسرد والتقارير، واختبارات ومهام المعلم مع التغذية الراجعة، وملاحظاتي في كل درس. الحسابات تُنشأ أو تُعتمد من المدرسة.
+**Full description (Arabic):**
+> بوابة العلوم: تعلّم العلوم بالسرعة التي تناسبك
+>
+> منصة تعليمية خاصة أنشأها الأستاذ رضا السيد لمساعدة طلابه على التعلّم الذاتي خارج الصف. تجمع المنصة الدروس والأنشطة ومتابعة التقدّم في مكان واحد، ليتمكّن الطالب من التحضير للدرس أو مراجعة ما فاته أو التقدّم حين يكون مستعدًا.
+>
+> تشمل المنصة الأحياء والكيمياء والفيزياء وعلوم الصف الثامن، إضافةً إلى الاستعداد للاختبار التحصيلي لطلاب الصف الثاني عشر. ويتابع المعلم تقدّم كل طالب ويقدّم له الملاحظات والدعم عند الحاجة.
+>
+> المنصة غير متاحة للعامة، ولا يُفعَّل أي حساب إلا بعد موافقة المعلم.
+
+**Distribution note:** because the app is only for approved students, Apple may suggest **unlisted distribution** instead of a public listing. The app is then hidden from App Store search and can be installed only through a direct link that you give your students. If you prefer that, request it on Apple's "Unlisted App Distribution" form after creating the app in App Store Connect.
 
 **Review notes (Apple):**
 > Science Gate is the learning platform of Al-Anjal Private Schools (Saudi Arabia). Students sign in with accounts approved by their teacher; please use the demo accounts below. Native features: offline screen, share sheet for exported files, Android-style back handling, haptics, theme-matched status bar, and in-app account deletion (My profile → Delete my account).
