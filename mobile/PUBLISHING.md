@@ -1,11 +1,11 @@
 # Science Gate: publishing the iOS and Android app
 
-The app is a native shell (Capacitor 9) that opens https://science-alanjal.pages.dev, so every update to the website appears in the app at once. You only build a new app version when something native changes (icon, name, plugins).
+The app is a native shell (Capacitor 9) that opens https://sciencegate.pages.dev, so every update to the website appears in the app at once. You only build a new app version when something native changes (icon, name, plugins).
 
 - **App name:** Science Gate · **Bundle / package ID:** `com.alanjal.sciencegate`
 - **Android:** minimum Android 8 (API 26), targets API 37 (Google Play requires 36 or higher for new apps).
 - **iOS:** iPhone and iPad, iOS 16 or later.
-- **Native features:** splash screen, status bar matched to the theme, offline screen, Android back button, light vibration on main buttons, phone share sheet for downloads (roster templates, files), opening science-alanjal.pages.dev links in the app.
+- **Native features:** splash screen, status bar matched to the theme, offline screen, Android back button, light vibration on main buttons, phone share sheet for downloads (roster templates, files), opening sciencegate.pages.dev links in the app.
 - **Builds:** GitHub Actions in the `Website` repository → **Actions** tab → "Android app" / "iOS app" → **Run workflow**.
 
 ---
@@ -32,7 +32,7 @@ The app is a native shell (Capacitor 9) that opens https://science-alanjal.pages
 5. **Play Console:** Create app → name "Science Gate", app, free. Fill in **App content** (privacy policy URL, data safety, target audience, content rating, ads = none, government app = no). Then Testing → Internal testing → Create release → upload `app-release.aab`.
 6. Google Play requires new personal developer accounts to run a **closed test with at least 12 testers for 14 days** before production. Organization accounts do not have this rule.
 7. **Later uploads, automatic:** in Play Console create a service account with release permission, then add its JSON key as secret `PLAY_SERVICE_ACCOUNT_JSON`. Run the workflow with "Upload to Google Play" ticked, and it sends a draft to internal testing.
-8. **App links (optional):** in Play Console → Setup → App signing, copy the **SHA-256** of the app signing key and ask Claude to add `/.well-known/assetlinks.json` to the site with it. Links to science-alanjal.pages.dev then open in the app.
+8. **App links (optional):** in Play Console → Setup → App signing, copy the **SHA-256** of the app signing key and ask Claude to add `/.well-known/assetlinks.json` to the site with it. Links to sciencegate.pages.dev then open in the app.
 
 ## 3. iOS → App Store
 
@@ -52,8 +52,8 @@ You do **not** need a Mac: the build runs on GitHub's Mac computers.
 ## 4. What the reviewers need
 
 - **A demo account.** Apple and Google cannot register and wait for teacher approval. Create one student and one teacher test account with sample content and put the login details in *App Review Information* (Apple) and *App access* (Google).
-- **Privacy policy:** https://science-alanjal.pages.dev/privacy.html
-- **Support URL:** https://science-alanjal.pages.dev/support.html
+- **Privacy policy:** https://sciencegate.pages.dev/privacy.html
+- **Support URL:** https://sciencegate.pages.dev/support.html
 - **Account deletion** (required by both stores): in the app, My profile → Delete my account. For Google's "delete account URL" field, use the privacy page, which explains it.
 - **Contact:** both stores need a real contact email and phone for the developer. Add a school contact email to `privacy.html` and `support.html` before submitting.
 

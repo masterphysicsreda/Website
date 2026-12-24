@@ -3,11 +3,11 @@
   "appName": "Science Gate",
   "webDir": "www",
   "server": {
-    "url": "https://science-alanjal.pages.dev/?source=app",
-    "hostname": "science-alanjal.pages.dev",
+    "url": "https://sciencegate.pages.dev/?source=app",
+    "hostname": "sciencegate.pages.dev",
     "androidScheme": "https",
     "errorPath": "offline.html",
-    "allowNavigation": ["science-alanjal.pages.dev", "*.supabase.co"]
+    "allowNavigation": ["sciencegate.pages.dev", "*.supabase.co"]
   },
   "appendUserAgent": "ScienceGateApp/1.0",
   "backgroundColor": "#06231a",

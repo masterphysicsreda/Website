@@ -2,7 +2,7 @@
   "name": "science-gate-app",
   "version": "1.0.0",
   "private": true,
-  "description": "Science Gate iOS and Android app (Capacitor shell for https://science-alanjal.pages.dev)",
+  "description": "Science Gate iOS and Android app (Capacitor shell for https://sciencegate.pages.dev)",
   "scripts": {
     "sync": "cap sync",
     "assets": "capacitor-assets generate --iconBackgroundColor '#f4fbf7' --iconBackgroundColorDark '#06231a' --splashBackgroundColor '#f4fbf7' --splashBackgroundColorDark '#06231a'",

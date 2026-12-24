@@ -353,9 +353,26 @@ async function claude(env, prompt, imgs, json, max, cap) {
   }
   throw new Bad(last, last === 'rate_limited' ? 429 : 502);
 }
+
+// The site moved from science-alanjal.pages.dev to sciencegate.pages.dev. Pages opened on the old address
+// carry the visitor's saved notes, progress and sign-in (localStorage/sessionStorage) to the new address in the
+// URL fragment, which never reaches any server, and the new site stores them and removes the fragment.
+const OLD_HOST = 'science-alanjal.pages.dev', NEW_ORIGIN = 'https://sciencegate.pages.dev';
+const MOVE_PAGE = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Science Gate has moved</title>
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font:16px system-ui,sans-serif;background:#06231a;color:#eafff4;text-align:center;padding:20px}a{color:#8fe3b8}</style></head>
+<body><div><p>Science Gate has moved to <b>sciencegate.pages.dev</b> · انتقل الموقع إلى عنوان جديد</p><p><a id="go" href="${NEW_ORIGIN}/">Open Science Gate</a></p></div>
+<script>(function(){var T="${NEW_ORIGIN}"+location.pathname+location.search,d={l:{},s:{}},n=0,MAX=1400000;
+function grab(st,o){try{var a=[];for(var i=0;i<st.length;i++){var k=st.key(i);a.push([k,st.getItem(k)])}a.sort(function(x,y){return x[1].length-y[1].length});a.forEach(function(e){var z=e[0].length+e[1].length;if(n+z<MAX){o[e[0]]=e[1];n+=z}})}catch(_){}}
+grab(sessionStorage,d.s);grab(localStorage,d.l);
+try{navigator.serviceWorker&&navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})})}catch(_){}
+var h="";try{if(n&&localStorage.getItem("sg_moved")!=="1"){h="#sgmove="+btoa(unescape(encodeURIComponent(JSON.stringify(d))));localStorage.setItem("sg_moved","1")}}catch(_){h=""}
+document.getElementById("go").href=T;location.replace(T+h)})()</script></body></html>`;
+
 export default {
   async fetch(req, env) {
-    const { pathname } = new URL(req.url);
+    const { pathname, hostname } = new URL(req.url);
+    if (hostname === OLD_HOST && req.method === 'GET' && (req.headers.get('sec-fetch-mode') === 'navigate' || (req.headers.get('accept') || '').includes('text/html')))
+      return new Response(MOVE_PAGE, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
     // Science Gate pages are served untouched; only /mawhiba/ is the Mawhiba Courses app.
     if (/^\/(mobile|\.github)(\/|$)/.test(pathname)) return new Response('Not found', { status: 404 });
     if (pathname === '/sw.js') { const a = await env.ASSETS.fetch(req), r = new Response(a.body, a); r.headers.set('Cache-Control', 'no-cache'); r.headers.set('Service-Worker-Allowed', '/'); return r; }

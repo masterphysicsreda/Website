@@ -124,7 +124,7 @@
     if (!s.isActive) { away = Date.now(); return; }
     if (away && Date.now() - away > 6 * 3600e3) location.reload();
   });
-  /* links such as https://science-alanjal.pages.dev/... opened from other apps */
+  /* links such as https://sciencegate.pages.dev/... opened from other apps */
   APP && APP.addListener("appUrlOpen", function (e) {
     try { var u = new URL(e.url); if (u.host === location.host && (u.pathname + u.search) !== (location.pathname + location.search)) location.href = u.pathname + u.search + u.hash; } catch (_) {}
   });
