@@ -86,6 +86,44 @@ footer{margin-top:26px;font-size:12.5px;color:#6f9483;text-align:center}
 .tbar{max-width:none;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:22px 26px;margin-bottom:18px}
 .tbar h2{font-family:Fraunces,serif;font-size:clamp(22px,3.4vw,30px)}
 
+
+/* lesson resources board */
+.lrbox{background:#fff;color:#10232f;border:1px solid #dfe6ee;border-radius:16px;padding:16px 18px;margin:0 0 16px;box-shadow:0 6px 24px -18px rgba(16,35,47,.5)}
+.lrhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.lrhead h3{margin:0;font-size:17px}.lrhead .ar{font-family:Tajawal;color:#53687a;font-weight:500}.lrsp{flex:1}
+.lrbox .sbtn{color:#10232f;background:#f4f7fa;border:1px solid #c9d5e0}.lrbox .sbtn.on{background:#13294b;color:#fff;border-color:#13294b}
+.lrbar{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:12px 0;padding:10px 12px;border-radius:12px;background:#f4f7fa}.lrbar label{display:grid;gap:4px;font-size:12.5px;font-weight:700}.lrbar select,.lrbar input{padding:6px 8px;border:1px solid #9fb0c0;border-radius:8px;font:inherit;background:#fff;color:#10232f}
+.lrgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin-top:12px}.lrgrid.one{grid-template-columns:1fr}
+.lrc{border:1px solid #dfe6ee;border-top:4px solid var(--lc);border-radius:14px;background:#fff;display:flex;flex-direction:column;overflow:hidden;min-width:0}.lrc.w2{grid-column:span 2}.lrc.w3{grid-column:1/-1}@media(max-width:760px){.lrc.w2{grid-column:auto}}
+.lrc header{display:flex;gap:10px;align-items:flex-start;padding:10px 12px}.lrc header>div{flex:1;min-width:0}.lrc header b{display:block}.lrc header small{color:#53687a;display:block}.lric{font-size:22px}.lract{display:flex;gap:3px;flex-wrap:wrap}.lract a.ssb{text-decoration:none;color:inherit}
+.lrbody{padding:0 12px 12px}.lrwrap{position:relative;border-radius:10px;overflow:hidden;background:#0f1d33}.lrwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.lrf{width:100%;border:0;border-radius:10px;display:block;background:#fff}.lrimg{max-width:100%;border-radius:10px;display:block;margin:auto}
+.lrplay{position:absolute;inset:0;z-index:2;border:0;cursor:pointer;color:#fff;background:linear-gradient(135deg,#13294b,#1f6fb2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:inherit}
+.lrplay img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}.lrplay>*{position:relative}.lrplay span{width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.95);color:#13294b;display:grid;place-items:center;font-size:22px}.lrplay small{opacity:.85}
+.lrlink{display:flex;flex-direction:column;gap:2px;padding:14px;border-radius:10px;background:#eef5fc;color:#13294b;text-decoration:none}.lrlink:hover{background:#e0edf9}
+.lrnote{line-height:1.7;padding:6px 2px}.lrtask{margin:0;padding:8px 12px;background:#fff7e3;border-top:1px solid #f0d38f;font-size:14px}
+.lrtabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.lrtab{border:1px solid #c9d5e0;background:#f4f7fa;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;color:#10232f}.lrtab.on{background:#13294b;color:#fff}
+.lrempty{padding:10px 0}
+.lrdlg{border:0;border-radius:16px;padding:20px;max-width:760px;width:calc(100% - 30px);background:#fff;color:#10232f;box-shadow:0 20px 60px rgba(0,0,0,.35)}.lrdlg::backdrop{background:rgba(10,20,30,.55)}
+.lrtypes{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;margin:10px 0}.lrty{border:1.5px solid #d5dde7;border-radius:10px;padding:8px;display:flex;gap:6px;align-items:center;cursor:pointer;font-size:13.5px;font-weight:600}.lrty input{position:absolute;opacity:0}.lrty.on{border-color:#1f6fb2;background:#eef5fc}
+.lrf2{display:grid;gap:4px;margin:8px 0;font-weight:600;font-size:13.5px}.lrf2 input,.lrf2 select,.lrf2 textarea{padding:8px 10px;border:1px solid #9fb0c0;border-radius:8px;font:inherit;background:#fff;color:#10232f;width:100%;box-sizing:border-box}.lrf2 input[type=checkbox]{width:auto}
+.lrrow{display:flex;gap:10px;flex-wrap:wrap}.lrrow .lrf2{flex:1;min-width:140px}.lrprev{margin-top:8px}.lrprev .lrwrap{max-height:340px}
+.lrcode{width:100%;box-sizing:border-box;font:13px/1.5 ui-monospace,Consolas,monospace;background:#0f1d33;color:#e6f0ff;border-radius:10px;padding:12px;border:0}.lrdevtabs{display:flex;gap:6px;margin:8px 0}
+.lrfull{max-width:none;width:100vw;height:100vh;max-height:none;margin:0;padding:0;border-radius:0}.lrpres{display:flex;flex-direction:column;height:100%}.lrph{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#13294b;color:#fff}.lrph .sbtn{background:#fff;color:#13294b}.lrph .psub{color:#cfe0f5}
+.lrpb{flex:1;display:flex;flex-direction:column;padding:12px;background:#0f1d33;min-height:0}.lrpb .lrwrap{flex:1;aspect-ratio:auto!important;height:auto!important}.lrpb .lrimg{max-height:100%;object-fit:contain}.lrpb .lrnote{background:#fff;border-radius:12px;padding:30px;font-size:clamp(18px,2.2vw,30px)}.lrpb .lrlink{font-size:22px}.lrpb iframe.lrf{flex:1;height:auto!important}
+/* sidebar fits one screen */
+@media(min-width:761px){#sidenav{overflow:hidden!important}#sidenav .nv{flex:0 1 auto;min-height:0;padding-top:clamp(3px,1.15vh,14px)!important;padding-bottom:clamp(3px,1.05vh,12px)!important;gap:clamp(2px,.45vh,6px)!important}
+ #sidenav .nvi{width:clamp(20px,3.3vh,34px)!important;height:clamp(20px,3.3vh,34px)!important}#sidenav .nvi svg{width:clamp(16px,2.7vh,28px)!important;height:clamp(16px,2.7vh,28px)!important}#sidenav .nvl{font-size:clamp(9px,1.3vh,12.5px)!important;line-height:1.1!important}}
+/* professional polish */
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+*{scrollbar-width:thin;scrollbar-color:rgba(19,41,75,.35) transparent}*::-webkit-scrollbar{width:8px;height:8px}*::-webkit-scrollbar-thumb{background:rgba(19,41,75,.3);border-radius:8px}*::-webkit-scrollbar-track{background:transparent}
+:focus-visible{outline:3px solid #3b8de0;outline-offset:2px}
+.sbtn,.pbtn,.tile,.tdc,.saatcard,.mhcard{transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease,border-color .15s ease}
+.pbtn:active,.sbtn:active{transform:translateY(1px)}
+iframe.saatlx{overflow:hidden}
+.aidlg{border:0;border-radius:16px;padding:20px;max-width:680px;width:calc(100% - 30px);background:#fff;color:#10232f;box-shadow:0 20px 60px rgba(0,0,0,.35)}.aidlg::backdrop{background:rgba(10,20,30,.5)}.aidlg h3 .ar{font-family:Tajawal;color:#53687a;font-weight:500}.aidlg .psub{color:#3d5466}
+.aiprov{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin:12px 0}.aip{display:flex;flex-direction:column;gap:2px;border:1.5px solid #d5dde7;border-radius:12px;padding:10px;cursor:pointer}.aip input{position:absolute;opacity:0}.aip .ic{font-size:20px}.aip small{color:#53687a;font-size:12px}.aip.on{border-color:#1f6fb2;background:#eef5fc;box-shadow:0 0 0 3px #cfe3f7}
+.aif{display:grid;gap:4px;margin:8px 0;font-weight:600;font-size:13.5px}.aif a{font-weight:500;font-size:12.5px;margin-inline-start:6px}.aif input,.aidlg textarea{padding:9px 10px;border:1px solid #9fb0c0;border-radius:8px;font:inherit;background:#fff;color:#10232f;width:100%;box-sizing:border-box}
+.aibtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.aibtns .sbtn{color:#10232f;text-decoration:none}
 .prepbarx{margin:0 0 14px}.prepgo{width:100%;display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:14px;border:1px solid #f0c36b;background:linear-gradient(135deg,#fff7e3,#fdebc8);color:#3d2a05;font:inherit;cursor:pointer;text-align:start}
 .prepgo:hover{filter:brightness(1.03);transform:translateY(-1px)}.prepgo .prepic{font-size:28px}.prepgo b{display:block;font-size:16px}.prepgo small{color:#7a5b1d;font-family:Tajawal,Inter}.prepgo i{margin-inline-start:auto;font-style:normal;font-size:20px}
 #prepapp{position:fixed;inset:0;z-index:95;background:rgba(10,20,30,.55);display:none;align-items:stretch;justify-content:center;padding:18px}
@@ -102,7 +140,7 @@ body.prepopen{overflow:hidden}.prepwin{background:#f6f8fb;color:#10232f;border-r
 .prepprog{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid #e1e7ee;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:14px}.prepprog .prepbar{flex:1;min-width:120px}
 .preppart{background:#fff;border:1px solid #e1e7ee;border-radius:14px;padding:16px 18px;margin-bottom:14px;scroll-margin-top:10px}.preppart header{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px}.preppart header>div{flex:1}
 .ppn{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;background:#1f6fb2;color:#fff;font-weight:700}.preppart h3{margin:2px 0}
-.pbtext{line-height:1.6;margin:8px 0}.pbtip{background:#fff7e3;border:1px solid #f0d38f;border-radius:10px;padding:10px 12px;margin:10px 0}.pbobj{background:#eef5fc;border-radius:10px;padding:10px 14px;margin-bottom:10px}.pbobj ul{margin:6px 0 0;padding-inline-start:20px}
+.pbai{background:#f3f0ff;border:1px solid #cfc3f5;border-radius:10px;padding:10px 12px;margin:6px 0 10px;white-space:pre-wrap;line-height:1.6}.pbtext{line-height:1.6;margin:8px 0}.pbtip{background:#fff7e3;border:1px solid #f0d38f;border-radius:10px;padding:10px 12px;margin:10px 0}.pbobj{background:#eef5fc;border-radius:10px;padding:10px 14px;margin-bottom:10px}.pbobj ul{margin:6px 0 0;padding-inline-start:20px}
 .pbtbl{overflow:auto;margin:10px 0}.pbtbl table{border-collapse:collapse;width:100%;font-size:14px}.pbtbl th,.pbtbl td{border:1px solid #cfd9e3;padding:7px 9px;text-align:start;vertical-align:top}.pbtbl th{background:#eef3f8;white-space:nowrap}.pbtbl [data-sort]{cursor:pointer}
 .pbtbl .cov{border:0;background:none;cursor:pointer;opacity:.5}.pbtbl .cov.on{opacity:1}.pbtbl td.covered{color:transparent;background:repeating-linear-gradient(45deg,#e3e9ef,#e3e9ef 6px,#f1f4f8 6px,#f1f4f8 12px);cursor:pointer}.pbtbl td.covered.peek{color:inherit;background:#fff7e3}
 .pbterms{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin:10px 0 4px}.pbflip{min-height:84px;border-radius:12px;border:1px solid #cfd9e3;background:#fff;font:inherit;cursor:pointer;padding:10px;color:#10232f}.pbflip .b{display:none}.pbflip.on{background:#e4f5ec;border-color:#9fd7b8}.pbflip.on .f{display:none}.pbflip.on .b{display:block;font-size:13.5px}.pbflip .f{font-weight:700}
@@ -115,6 +153,7 @@ body.prepopen{overflow:hidden}.prepwin{background:#f6f8fb;color:#10232f;border-r
 .prepdlg{border:0;border-radius:14px;padding:20px;max-width:560px;width:calc(100% - 30px);color:#10232f}.prepdlg::backdrop{background:rgba(10,20,30,.5)}.prepdlg.zoom{max-width:95vw}.prepf{display:grid;gap:4px;margin:10px 0;font-weight:600}.prepf input{padding:8px;border:1px solid #cfd9e3;border-radius:8px;font:inherit}
 .prepchoice{display:grid;gap:8px;margin:10px 0}.prepchoice label{border:1px solid #d5dde7;border-radius:10px;padding:10px;cursor:pointer}.prepchoice small{display:block;color:#53687a;margin-top:2px}.prepbtns{display:flex;gap:8px;margin-top:12px}
 @media print{body.prepopen>*:not(#prepapp){display:none!important}#prepapp{position:static;background:none;padding:0}.prepwin{box-shadow:none}.prephd,.prepnav,.prepend,.ppdone,[data-say],.cov{display:none!important}.prepbody{overflow:visible}}
+.pgfs{position:fixed;right:18px;bottom:78px;z-index:96;border:0;border-radius:999px;padding:10px 16px;background:#13294b;color:#fff;font:700 13px Inter;box-shadow:0 10px 26px rgba(0,0,0,.28);cursor:pointer}.pgfs[hidden]{display:none}.fsfitpg{overflow:auto;background:#f6f8fb}#lessonview.fsfitpg{padding:16px}
 .nffab{position:fixed;right:18px;bottom:18px;z-index:80;display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;border:0;background:linear-gradient(135deg,#1f6fb2,#2d8f6f);color:#fff;font:700 14px Inter;box-shadow:0 10px 26px rgba(0,0,0,.28);cursor:pointer}
 .nffab[hidden]{display:none}.nffab:hover{filter:brightness(1.08);transform:translateY(-1px)}.nffab .nbc{font-style:normal;background:#fff;color:#1f6fb2;border-radius:999px;min-width:20px;padding:0 6px;font-size:12px;line-height:20px;text-align:center}.nffab .nbc:empty{display:none}
 @media(max-width:600px){.nffab span{display:none}.nffab{padding:14px}}
@@ -640,7 +679,7 @@ html[data-theme=light] .lpkpi>div,html[data-theme=light] .lprow{background:rgba(
 .admdest{display:grid;grid-template-columns:1fr 2fr 1fr;gap:10px}.admdest label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}@media(max-width:700px){.admform,.admdest{grid-template-columns:1fr}}.admrow{display:flex;gap:16px;align-items:end;flex-wrap:wrap}
 .admbtns{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.admbody .sbtn.on,.admdlg .sbtn.on{background:#ff8a65;color:#10232f;border-color:#ff8a65;font-weight:700}.admform .admbtns{grid-column:1/-1}
 .admmsg{min-height:1em;font-weight:600}.admpinbox{border:2px dashed #ff8a65;border-radius:12px;padding:10px;margin:8px 0}.admpin{font:800 18px ui-monospace,monospace;letter-spacing:2px}
-.admdlg{max-width:760px;width:94vw;border:0;border-radius:16px;padding:20px;background:var(--panel,#13232f);color:inherit;box-shadow:0 20px 60px rgba(0,0,0,.4)}.admdlg::backdrop{background:rgba(0,0,0,.5)}.admx{float:right;background:none;border:0;color:inherit;font-size:20px;cursor:pointer}
+.admdlg{max-width:760px;width:94vw;border:0;border-radius:16px;padding:20px;background:#fff;color:#10232f;box-shadow:0 20px 60px rgba(0,0,0,.4)}.admdlg::backdrop{background:rgba(0,0,0,.5)}.admdlg .psub{color:#3d5466}.admdlg input,.admdlg select,.admdlg textarea{background:#fff!important;color:#10232f!important;border:1px solid #9fb0c0!important;border-radius:8px;padding:8px 10px;font:inherit}.admdlg input:focus,.admdlg select:focus,.admdlg textarea:focus{outline:3px solid #8ec5ff;border-color:#1f6fb2!important}.admdlg .admtbl th{background:#eef3f8;color:#10232f}.admdlg .admtbl td{color:#10232f;border-color:#d5dde7}.admdlg .sbtn{color:#10232f;border-color:#9fb0c0;background:#f4f7fa}.admdlg legend{color:#10232f;font-weight:700}.aimdlg{max-width:900px}.aimdlg textarea{width:100%;box-sizing:border-box;margin:8px 0}.imfile{cursor:pointer;align-self:end}.aimprev{margin-top:8px}.admx{float:right;background:none;border:0;color:inherit;font-size:20px;cursor:pointer}
 .admord{list-style:none;padding:0;margin:0}.admord li{display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--line,rgba(255,255,255,.14));border-radius:10px;margin-bottom:5px}.admord li span{flex:1;font-weight:600}.admadd{padding-left:18px}.admadd li{margin:4px 0}
 .admchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.admaireply{background:rgba(255,138,101,.1);border-left:4px solid #ff8a65;border-radius:8px;padding:10px 12px;margin:10px 0;white-space:pre-wrap}.admacts{display:flex;flex-direction:column;gap:6px}.admact1{display:grid;grid-template-columns:auto 150px 1fr;gap:10px;align-items:start;padding:8px 10px;border:1px solid var(--line,rgba(255,255,255,.14));border-radius:10px}.admat{font-weight:700;font-size:12.5px}.admact1 li.ok{font-weight:700;color:#46c48a}.admprev{font-size:13px;opacity:.85}
 .admbadge{position:absolute;top:8px;right:8px;background:#f2c94c;color:#10232f;border-radius:999px;padding:2px 8px;font:700 11px Inter,system-ui}.tile.admtile{position:relative}.admlv.ok{background:#c9f0d9}.admaibulk{border:2px dashed #ff8a65;border-radius:12px;padding:10px;margin-bottom:12px}.taaifb{color:#1d8656}
@@ -1045,10 +1084,10 @@ body.nbopen{overflow:hidden}
 
   <section id="teach">
     <div class="card tbar fade">
-      <div><h2>Teacher Dashboard <span style="font-family:Tajawal;font-size:.7em;color:var(--muted)">· لوحة المعلم</span></h2><div class="cls tdwel">Welcome, <b id="tn"></b> <span class="ar" id="tnar"></span></div></div>
+      <div><h2>Teacher Dashboard <span style="font-family:Tajawal;font-size:.7em;color:var(--muted)">· لوحة المعلم</span></h2><div class="cls tdwel">Welcome, <b id="tn"></b> <span class="ar" id="tnar"></span> <span id="tc"></span></div></div>
       <button class="out" id="out2" hidden style="display:none">Log out · خروج</button>
     </div>
-    <div class="card tdhead fade" id="tdhead"><h4>My courses <span class="ar">مقرراتي</span></h4><div class="tdcrs" id="tdcrs"></div><h4>My classes <span class="ar">فصولي</span></h4><div class="tdcls" id="tdcls"><span id="tc"></span></div></div>
+
     <div class="remind" id="tremind"></div>
     <div class="tiles" id="tiles"></div>
   </section>
@@ -1235,7 +1274,7 @@ function showTeacher(st){
   TEACH=st;renderTiles($("tiles"),st.l);tdHead(st);setTimeout(()=>tdHead(st),400);
 }
 function tdMr(n){n=String(n||"").trim();return /^(mr|mrs|ms|miss|dr|prof)\.?\s/i.test(n)?n:"Mr. "+n;}
-function tdHead(st){const box=$("tdcrs");if(!box)return;const u=(typeof CAL!=="undefined"&&CAL.user)||st||{};
+function tdHead(st){const u0=(typeof CAL!=="undefined"&&CAL.user)||st||{};const cl=Array.isArray(u0.cls)&&u0.cls.length?u0.cls:Array.isArray(st?.cls)?st.cls:[];const tc=$("tc");if(tc)tc.textContent=cl.length?"· 🏫 "+cl.join(" · "):(st?.c?"· "+st.c:"");const box=$("tdcrs");if(!box)return;const u=(typeof CAL!=="undefined"&&CAL.user)||st||{};
   const ks=TOP.filter(k=>COURSES[k]&&teaCrsOk(k));
   box.innerHTML=ks.length?ks.map(k=>{const C=COURSES[k];return `<button class="tdc" data-tdc="${k}" style="--c:${C.c}"><span class="ti">${ICO[C.ico]||""}</span><b>${esc(C.t)}</b><small dir="auto">${esc(C.ta||"")}</small></button>`;}).join(""):'<p class="psub">No courses assigned yet. Ask the admin to assign your courses.</p>';
   box.querySelectorAll("[data-tdc]").forEach(b=>b.onclick=()=>openCourses(b.dataset.tdc));
@@ -1799,13 +1838,15 @@ const SAATTOP={
  phys:[["Physics and Scientific Law","الفيزياء والقانون العلمي"],["Displacement and Distance","الإزاحة والمسافة"],["Systems and Collisions","الأنظمة والتصادمات"],["Thermal Energy","الطاقة الحرارية"],["Periodic Motion","الحركة الدورية"],["Geometric Optics","البصريات الهندسية"],["Electric Charge","الشحنة الكهربائية"],["The Magnetic Field","المجال المغناطيسي"],["Radiation from Incandescent Bodies","إشعاع الأجسام المتوهجة"],["Describing the Nucleus","وصف النواة"]],
  chem:[["The Science of Chemistry","علم الكيمياء"],["Philosophers’ Ideas about the Atom","أفكار الفلاسفة عن الذرة"],["Attractive Forces","قوى التجاذب"],["The Mole and Molar Mass","المول والكتلة المولية"],["Average Reaction Rate","متوسط سرعة التفاعل"],["The Mixture","المخاليط"],["Physical Properties of Acids and Bases","الخواص الفيزيائية للأحماض والقواعد"],["Oxidation and Reduction","الأكسدة والاختزال"],["Organic Chemistry","الكيمياء العضوية"],["Alkyl Halides and Aryl Halides","هاليدات الألكيل وهاليدات الأريل"],["Proteins","البروتينات"]],
  math:[["Counterexample","المثال المضاد"],["The Triangle","المثلث"],["Parallelogram","متوازي الأضلاع"],["The Circle and Its Circumference","الدائرة ومحيطها"],["Real Numbers","الأعداد الحقيقية"],["The Imaginary Unit and Complex Numbers","الوحدة التخيلية والأعداد المركبة"],["Composition of Two Functions","تركيب دالتين"],["The Arithmetic Sequence","المتتابعة الحسابية"],["Random Experiment and Probability","التجربة العشوائية والاحتمال"],["Degree and Radian Measures of Angles","قياس الزوايا بالدرجات والراديان"],["Analyzing the Graph of a Function","تحليل التمثيل البياني للدالة"],["Exponential Functions and Equations","الدوال والمعادلات الأسية"],["The Parabola","القطع المكافئ"],["Some Relations Between Two Vectors","بعض العلاقات بين متجهين"],["The Polar Plane","المستوى القطبي"],["Estimating Limits Graphically","تقدير النهايات بيانيًا"],["Basic Rules of Differentiation","قواعد الاشتقاق الأساسية"]]};
-const SAATT=[["study","Study","المذاكرة","📖"],["test","Test","الاختبار","📝"],["qb","Question bank","بنك الأسئلة","❓"],["exam","Past & mock exams","اختبارات سابقة وتجريبية","🗂️"],["prog","My progress","تقدمي","📈"]];
+const SAATT=[["study","Study","المذاكرة","📖"],["test","Test","الاختبار","📝"],["notes","My notes","ملاحظاتي","✍️"],["exam","Past & mock exams","اختبارات سابقة وتجريبية","🗂️"],["prog","My progress","تقدمي","📈"]];
 const SAATS=[["ppt","Presentation","العرض التقديمي","🖥️"],["vid","Explanation","الشرح","🎬"]];
 const saatAr=k=>COURSES[k]?.lang==="ar";
 /* interactive sections built from the SAAT PowerPoint set: section key → /saat/<file>.js */
 const SAATLX={};[["bio",14],["chem",11],["phys",10],["math",17]].forEach(([k,n])=>{for(let i=1;i<=n;i++){const s="s"+String(i).padStart(2,"0");SAATLX[`saat-en-${k}|${s}`]=`${k}-en/${s}`;}});
+/* Arabic interactive sections (generated from the Arabic "مع الإجابات" decks) */
+const SAATLXAR=/*AR*/{"bio": ["s01", "s02", "s03", "s04", "s12", "s13", "s14"], "chem": ["s01", "s02"]}/*AR*/;Object.entries(SAATLXAR).forEach(([k,L])=>L.forEach(s=>{SAATLX[`saat-ar-${k}|${s}`]=`${k}-ar/${s}`;}));
 let SAATCUR=null;
-window.addEventListener("message",e=>{const d=e.data;if(!d||!d.saatl||e.origin!==location.origin)return;const fr=[...document.querySelectorAll("iframe.saatlx")].find(f=>f.contentWindow===e.source);if(!fr)return;
+window.addEventListener("message",e=>{const d=e.data;if(!d||!d.saatl||e.origin!==location.origin)return;if(d.notes&&SAATCUR&&SAATCUR.ctx){const c=SAATCUR.ctx();if(c){openNotes(c.id+"|"+String(d.notes.part||"").replace(/[^a-z0-9]/gi,"").slice(0,8),c.t+" · "+String(d.notes.title||"").slice(0,80));}return;}const fr=[...document.querySelectorAll("iframe.saatlx")].find(f=>f.contentWindow===e.source);if(!fr)return;
   if(d.h)fr.style.height=Math.max(300,d.h+8)+"px";
   if(d.top){const r=fr.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)fr.scrollIntoView({block:"start",behavior:"smooth"});}
   if(d.prog&&SAATCUR)SAATCUR.prog(d.prog);
@@ -1886,7 +1927,9 @@ async function saatWire(key){const body=$("crsbody"),ar=saatAr(key),T=(e,a)=>ar?
             :`<div class="saatplay" data-svplay="${v.id}" data-src="${esc(E.src)}" data-kind="${E.kind}">${E.thumb?`<img src="${E.thumb}" alt="" loading="lazy">`:""}<span>▶</span></div>`}</div>`;}).join("")}</div>`:`<p class="psub saatempty">${u.t?T("No videos yet. Paste a link above.","لا توجد فيديوهات بعد. الصق رابطًا بالأعلى."):T("Your teacher will add explanation videos here.","سيضيف معلمك فيديوهات الشرح هنا.")}</p>`}</div>`);}
     if(S.tab==="test")return `${lx(sid)?`<div class="saatbox saatlxb"><h4>✨ ${T("Interactive test","الاختبار التفاعلي")}</h4>${lxFrame(sid,"test")}</div>`:""}<div class="saatbox"><h4>📝 ${lx(sid)?T("Test files","ملفات الاختبار"):T("Section test","اختبار القسم")}</h4>${upBar("test")}${fileList(files(sid,"test"),"test")}
       ${u.t||lx(sid)?"":`<div class="saatscore"><b>${T("Record my score","سجّل درجتي")}</b><input id="ssc" type="number" min="0" value="${p.score??""}" placeholder="${T("Score","الدرجة")}"> / <input id="ssm" type="number" min="1" value="${p.max??""}" placeholder="${T("Out of","من")}"><button class="pbtn" id="sssave">${T("Save","حفظ")}</button>${p.score!=null?`<span class="saatok">✓ ${p.score}/${p.max} · ${Math.round(p.score/p.max*100)}%</span>`:""}</div>`}</div>`;
-    if(S.tab==="qb")return `<div class="saatbox"><h4>❓ ${T("Question bank","بنك الأسئلة")}</h4>${upBar("qb")}${fileList(files(sid,"qb"),"qb")}</div>`;
+    if(S.tab==="notes"){const nid="saat:"+key+"|"+sid;let n=0;try{n=nbLoad(nid).length;}catch(_){}
+      return `<div class="saatbox saatnotes"><h4>✍️ ${T("My notes","ملاحظاتي")} · <span dir="auto">${esc(ti(sid))}</span></h4><p class="psub">${T("Write or draw with your finger, a stylus or Apple Pencil, like the Notes app. Your notes are saved inside this section. In the Explanation, each part also has its own ✍️ notes button.","اكتب أو ارسم بإصبعك أو بالقلم مثل تطبيق الملاحظات. تُحفظ ملاحظاتك داخل هذا القسم. وفي الشرح لكل جزء زر ملاحظات خاص به.")}</p>
+        <button class="pbtn" data-snotes="${sid}">✍️ ${T("Open my notebook for this section","افتح دفتر ملاحظات هذا القسم")}${n?` <span class="nbc">${n}</span>`:""}</button>${u.t&&files(sid,"qb").length?`<h4 style="margin-top:14px">❓ ${T("Question bank files (old)","ملفات بنك الأسئلة (سابقًا)")}</h4>${fileList(files(sid,"qb"),"qb")}`:""}</div>`;}
     if(S.tab==="exam")return `<div class="saatbox"><h4>🗂️ ${T("Past & mock exams","اختبارات سابقة وتجريبية")}</h4>${upBar("exam")}${fileList(files(sid,"exam"),"exam")}</div>`;
     if(S.tab==="prog"){if(u.t)return `<div class="saatbox"><h4>📈 ${T("Students’ progress in this section","تقدم الطلاب في هذا القسم")}</h4><div id="saatall"><p class="psub">${T("Loading…","جارٍ التحميل…")}</p></div></div>`;
       const v=vids(sid),w=(p.vid||[]).filter(x=>v.some(y=>y.id===x)).length,row=(ok,e,a,x)=>`<li class="${ok?"ok":""}"><span>${ok?"✅":"⬜"}</span>${T(e,a)}<small>${x||""}</small></li>`;
@@ -1929,6 +1972,7 @@ async function saatWire(key){const body=$("crsbody"),ar=saatAr(key),T=(e,a)=>ar?
         const order=[...document.querySelectorAll("#saatmain [data-row]")].map(r=>r.dataset.row);L.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));await saveSecs(L);S.edit=false;draw();}
       else if(d.sup||d.sdn){const id=d.sup||d.sdn,L=S.secs.slice(),i=L.findIndex(x=>x.id===id),j=i+(d.sup?-1:1);if(j<0||j>=L.length)return;
         document.querySelectorAll("#saatmain [data-row]").forEach(r=>{const x=L.find(y=>y.id===r.dataset.row);if(x){x.en=r.querySelector("[data-en]").value;x.ar=r.querySelector("[data-ar]").value;}});[L[i],L[j]]=[L[j],L[i]];await saveSecs(L);draw();}
+      else if(d.snotes){openNotes("saat:"+key+"|"+d.snotes,(COURSES[key]?.t||"SAAT")+" · "+ti(d.snotes));}
       else if(d.shide){const L=await freshSecs(),x=L.find(y=>y.id===d.shide);if(x){if(x.hide)delete x.hide;else x.hide=1;await saveSecs(L);}draw();}
       else if(d.srm){const n=S.F.filter(f=>f.sec===d.srm).length+vids(d.srm).length;if(!confirm(T(`Delete the section “${ti(d.srm)}”?`,`حذف القسم «${ti(d.srm)}»؟`)+(n?"\n"+T(`Its ${n} files and videos will be hidden from students.`,`سيتم إخفاء ${n} من ملفاته وفيديوهاته عن الطلاب.`):"")))return;
         const L=(await freshSecs()).filter(x=>x.id!==d.srm);await saveSecs(L);draw();}
@@ -5680,9 +5724,9 @@ function pfRender(){
 function pfShrink(file){return new Promise((res,rej)=>{const url=URL.createObjectURL(file),im=new Image();im.onload=()=>{const s=Math.min(im.width,im.height),c=document.createElement("canvas");c.width=c.height=240;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,240,240);x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,240,240);URL.revokeObjectURL(url);res(c.toDataURL("image/jpeg",0.82));};im.onerror=()=>{URL.revokeObjectURL(url);rej();};im.src=url;});}
 $("pfbtn").onclick=e=>{e.stopPropagation();let m=$("pfmenu");if(!m){m=document.createElement("div");m.id="pfmenu";m.className="pfmenu";m.hidden=true;document.body.appendChild(m);document.addEventListener("click",()=>m.hidden=true);}
   if(!m.hidden){m.hidden=true;return;}
-  m.innerHTML=`<div class="pfwho" dir="auto">${esc(CAL.user?.n||"")}<small>${esc(VA.mode==="student"?"Student view · "+(CAL.user?.g||""):VA.mode==="teacher"?"Teacher view":CAL.user?.t?(CAL.user?.role==="admin"?"Admin":"Teacher"):CAL.user?.g||"")}</small></div>${vaMenu()}<button type="button" id="pfmo"><span>👤</span> My profile · الملف الشخصي</button><button type="button" class="pflo" id="pfml"><span>⏻</span> Log out · خروج</button>`;
+  m.innerHTML=`<div class="pfwho" dir="auto">${esc(CAL.user?.n||"")}<small>${esc(VA.mode==="student"?"Student view · "+(CAL.user?.g||""):VA.mode==="teacher"?"Teacher view":CAL.user?.t?(CAL.user?.role==="admin"?"Admin":"Teacher"):CAL.user?.g||"")}</small></div>${vaMenu()}<button type="button" id="pfmo"><span>👤</span> My profile · الملف الشخصي</button><button type="button" id="pfai"><span>🤖</span> My AI account · حساب الذكاء الاصطناعي</button><button type="button" class="pflo" id="pfml"><span>⏻</span> Log out · خروج</button>`;
   m.hidden=false;const r=$("pfbtn").getBoundingClientRect();m.style.top=(r.bottom+8)+"px";m.style.right=Math.max(8,innerWidth-r.right)+"px";
-  $("pfmo").onclick=()=>{m.hidden=true;openProfile();};$("pfml").onclick=()=>{m.hidden=true;logout();};vaWire(m);};
+  $("pfmo").onclick=()=>{m.hidden=true;openProfile();};$("pfai").onclick=()=>{m.hidden=true;window.SGAI&&SGAI.setup();};$("pfml").onclick=()=>{m.hidden=true;logout();};vaWire(m);};
 $("pfback").onclick=()=>goHome();
 /* ===== Switch view (عرض كـ): admins can view the site as Admin, Teacher or Student; teachers as Teacher or Student ===== */
 const VA={real:null,id:null,mode:null,grade:null};
@@ -7229,7 +7273,7 @@ function admRosterDraw(){const B=$("admbody"),U=ADM.users||[],q=ADM.q.toLowerCas
   const grades=[...new Set([...admGrades(),...U.filter(u=>u.role==="student").map(u=>u.g)])].filter(Boolean);
   const L=U.filter(u=>(!ADM.fr||u.role===ADM.fr)&&(!ADM.fg||u.g===ADM.fg||(u.cls||[]).includes(ADM.fg))&&(!q||u.n.toLowerCase().includes(q)||u.id.includes(q)));
   const cn=k=>COURSES[k]?.t||k;
-  B.innerHTML=`<div class="admbar"><button class="sbtn on" data-add="student">＋ Add student</button><button class="sbtn on" data-add="teacher">＋ Add teacher</button><button class="sbtn" data-admgo="grades">🎓 Grades</button><button class="sbtn" id="admimp">⬆ Import a class list</button>${ADM_MHROSTER?`<a class="sbtn" href="${esc(ADM_MHROSTER)}" target="_blank" rel="noopener" style="text-decoration:none">McGraw Hill roster ↗</a>`:""}<button class="sbtn" id="admcsv">⬇ Export roster</button>
+  B.innerHTML=`<div class="admbar"><button class="sbtn on" data-add="student">＋ Add student</button><button class="sbtn on" data-add="teacher">＋ Add teacher</button><button class="sbtn" data-admgo="grades">🎓 Grades</button><button class="sbtn" id="admimp">⬆ Import students (Excel / CSV)</button><button class="sbtn" id="admimpt">⬆ Import teachers (Excel / CSV)</button>${ADM_MHROSTER?`<a class="sbtn" href="${esc(ADM_MHROSTER)}" target="_blank" rel="noopener" style="text-decoration:none">McGraw Hill roster ↗</a>`:""}<button class="sbtn" id="admcsv">⬇ Export roster</button>
     <span class="admsp"></span><input id="admq" placeholder="Search name or ID" value="${esc(ADM.q)}"><select id="admfr"><option value="">All roles</option><option value="student" ${ADM.fr==="student"?"selected":""}>Students</option><option value="teacher" ${ADM.fr==="teacher"?"selected":""}>Teachers</option><option value="admin" ${ADM.fr==="admin"?"selected":""}>Admins</option></select><select id="admfg"><option value="">All grades</option>${grades.map(g=>`<option ${ADM.fg===g?"selected":""}>${esc(g)}</option>`).join("")}</select></div>
     <p class="psub">${L.length} of ${U.length} accounts · new PINs are shown once, so note them or export them</p><div id="admpins"></div>
     <div class="lxtblwrap"><table class="lxtbl admtbl"><thead><tr><th>Name</th><th>ID</th><th>Role</th><th>Grade / classes</th><th>Courses</th><th>Last activity</th><th></th></tr></thead><tbody>${L.map(u=>`<tr><td dir="auto"><b>${esc(u.n)}</b>${u.locked?' <span class="admlv warn">locked</span>':""}</td><td>${esc(u.id)}</td><td><span class="admrole ${u.role}">${u.role}</span></td><td>${u.role==="student"?esc(u.g||""):(u.cls||[]).length?(u.cls||[]).map(esc).join(", "):'<span class="psub">all classes</span>'}</td><td>${u.role==="student"?'<span class="psub">by grade</span>':(u.crs||[]).includes("*")?"all courses":(u.crs||[]).map(cn).map(esc).join(", ")||'<span class="psub">none</span>'}</td><td>${admFmtD(u.last)}</td>
@@ -7239,7 +7283,7 @@ function admRosterDraw(){const B=$("admbody"),U=ADM.users||[],q=ADM.q.toLowerCas
   B.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>admUserDlg(null,b.dataset.add));B.querySelectorAll("[data-ed]").forEach(b=>b.onclick=()=>admUserDlg(U.find(u=>u.id===b.dataset.ed)));
   B.querySelectorAll("[data-pin]").forEach(b=>b.onclick=async()=>{const u=U.find(x=>x.id===b.dataset.pin);if(!confirm(`Give ${u.n} a new PIN? The old PIN stops working.`))return;try{const r=await admApi("admin_reset_pin",{p_id:u.id});if(r.pin){u.locked=false;admPinNote([{n:u.n,id:u.id,g:u.g,pin:r.pin}]);}}catch(_){lxToast("Could not reset.",true);}});
   B.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{const u=U.find(x=>x.id===b.dataset.del);if(!confirm(`Delete ${u.n} (${u.id})? Their saved lessons, submissions and test attempts are deleted too. This cannot be undone.`))return;try{const r=await admApi("admin_user_delete",{p_id:u.id});if(r.ok){ADM.users=U.filter(x=>x.id!==u.id);admRosterDraw();admRefreshRoster();lxToast("Account deleted");}}catch(_){lxToast("Could not delete.",true);}});
-  $("admimp").onclick=admImportDlg;$("admcsv").onclick=()=>admDownload("roster.csv",[["ID","Name","Role","Grade","Classes","Courses"],...U.map(u=>[u.id,u.n,u.role,u.g||"",(u.cls||[]).join(" "),(u.crs||[]).join(" ")])]);}
+  $("admimp").onclick=()=>admImportDlg("student");const it=$("admimpt");if(it)it.onclick=()=>admImportDlg("teacher");$("admcsv").onclick=()=>admDownload("roster.csv",[["ID","Name","Role","Grade","Classes","Courses"],...U.map(u=>[u.id,u.n,u.role,u.g||"",(u.cls||[]).join(" "),(u.crs||[]).join(" ")])]);}
 function admPinNote(rows){ADM.pins=[...(ADM.pins||[]),...rows];const box=$("admpins");if(!box)return;
   box.innerHTML=`<div class="admpinbox"><b>New PINs (shown only now)</b><table class="lxtbl">${ADM.pins.map(p=>`<tr><td dir="auto">${esc(p.n)}</td><td>${esc(p.id)}</td><td>${esc(p.g||"")}</td><td><b class="admpin">${p.pin}</b></td></tr>`).join("")}</table><div class="admbtns"><button class="sbtn" id="admpdl">⬇ Download PIN slips (CSV)</button><button class="sbtn" id="admpcl">Clear</button></div></div>`;
   $("admpdl").onclick=()=>admDownload("new-pins.csv",[["ID","Name","Grade","PIN","Website"],...ADM.pins.map(p=>[p.id,p.n,p.g||"",p.pin,"https://science-alanjal.pages.dev"])]);$("admpcl").onclick=()=>{ADM.pins=[];box.innerHTML="";};}
@@ -7262,14 +7306,30 @@ function admUserDlg(u,role){const isNew=!u;u=u||{id:"",n:"",g:admGrades()[0],rol
     msg.textContent="Saving…";try{const res=await admApi("admin_user_save",{p_id:id,p_name:n,p_grade:$("aug").value.trim(),p_role:r,p_courses:crs,p_classes:cls,p_new:isNew});
       if(res.error){msg.textContent={exists:"An account with this ID already exists.",bad_id:"The ID must be 10 digits.",self_role:"You cannot remove your own admin role."}[res.error]||res.error;return;}
       d.close();await admRoster();if(res.pin)admPinNote([{n,id,g:r==="student"?$("aug").value.trim():"Teacher",pin:res.pin}]);admRefreshRoster();lxToast(isNew?"Account created":"Saved");}catch(e){msg.textContent="Could not save: "+e.message;}};}
-function admImportDlg(){const d=admDlg(`<h3>Import a class list</h3><p class="psub">Paste rows from Excel or Classera: <b>ID, name, grade</b> (one student per line; tab or comma separated). Each new student gets a PIN.</p>
-  <textarea id="aimp" rows="10" dir="auto" placeholder="1155687898, Ahmed Ali, Grade 10"></textarea><label>Grade for rows without one <input id="aimpg" list="augl2" value="${(admGrades()[1]||admGrades()[0])}"><datalist id="augl2">${admGrades().map(g=>`<option>${g}</option>`).join("")}</datalist></label><p class="admmsg" id="aimsg"></p><div class="admbtns"><button class="sbtn on" id="aimgo">Import</button></div>`);
-  $("aimgo").onclick=async()=>{const def=$("aimpg").value.trim(),rows=$("aimp").value.split(/\r?\n/).map(l=>l.split(/\t|,|;/).map(s=>s.trim())).filter(r=>r[0]).map(r=>{const id=(r.find(x=>/^\d{10}$/.test(x))||r[0]),rest=r.filter(x=>x!==id);return {id,n:rest[0]||"",g:rest[1]||def};});
-    if(!rows.length){$("aimsg").textContent="Paste at least one row.";return;}$("aimsg").textContent=`Importing ${rows.length}…`;
-    try{const out=await admApi("admin_import",{p_rows:rows});const ok=out.filter(o=>o.pin),bad=out.filter(o=>o.error);d.close();await admRoster();admPinNote(ok.map(o=>({n:o.n,id:o.id,g:o.g,pin:o.pin})));admRefreshRoster();
-      lxToast(`${ok.length} added${bad.length?` · ${bad.length} skipped (${[...new Set(bad.map(b=>b.error==="exists"?"already exists":"bad ID or name"))].join(", ")})`:""}`,!!bad.length);}catch(e){$("aimsg").textContent="Could not import: "+e.message;}};}
-
-/* destination picker */
+function admImportDlg(role0){if(typeof role0!=="string")role0="";const d=admDlg(`<h3>Import a list of students or teachers <span class="ar">استيراد قائمة</span></h3>
+  <p class="psub">Upload an <b>Excel (.xlsx)</b> or <b>CSV</b> file, or paste rows from Excel or Classera. Columns are found from the header row: <b>Name</b> (الاسم), <b>Email</b>, <b>Grade</b> (الصف) for students, <b>Role</b> (student / teacher), and for teachers <b>Courses</b> and <b>Classes</b>. National ID numbers are never stored.</p>
+  <div class="admrow"><label>These rows are<select id="aimr"><option value="student">Students</option><option value="teacher">Teachers</option><option value="auto">Read the Role column</option></select></label>
+   <label class="pbtn imfile">📤 Choose Excel or CSV file<input type="file" id="aimf" accept=".xlsx,.xls,.csv,.txt" hidden></label><button class="sbtn" id="aimtpl">⬇ Download a template</button></div>
+  <textarea id="aimp" rows="8" dir="auto" placeholder="Name, Email, Grade\nAhmed Ali, ahmed@example.com, Grade 10"></textarea>
+  <label>Grade for student rows without one <input id="aimpg" list="augl2" value="${(admGrades()[1]||admGrades()[0])}"><datalist id="augl2">${admGrades().map(g=>`<option>${g}</option>`).join("")}</datalist></label>
+  <div id="aimprev" class="aimprev"></div><p class="admmsg" id="aimsg"></p><div class="admbtns"><button class="sbtn on" id="aimgo">Import</button></div>`);
+  d.classList.add("aimdlg");if(role0)$("aimr").value=role0;
+  let rows=[];const H={n:/^(name|full ?name|student|teacher|الاسم|اسم|الاسم الكامل|اسم الطالب|اسم المعلم)$/i,e:/^(e-?mail|البريد|البريد الإلكتروني|الايميل)$/i,g:/^(grade|class|level|الصف|الفصل|المرحلة)$/i,r:/^(role|type|الدور|النوع)$/i,c:/^(courses?|subjects?|المقررات|المواد|المادة)$/i,k:/^(classes|sections|الفصول|الشعب)$/i};
+  const parse=tab=>{tab=tab.map(r=>r.map(c=>String(c??"").trim()));let hi=-1,map={};for(let i=0;i<Math.min(5,tab.length);i++){const m={};tab[i].forEach((c,j)=>{for(const k in H)if(H[k].test(c))m[k]=j;});if(m.n!=null){hi=i;map=m;break;}}
+    const body=hi>=0?tab.slice(hi+1):tab;if(hi<0){map={n:0};const ex=body[0]||[];ex.forEach((c,j)=>{if(/@/.test(c))map.e=j;else if(/grade|الصف|^\d{1,2}[A-Z]?$/i.test(c)&&j)map.g=j;});}
+    const def=$("aimpg").value.trim(),R=$("aimr").value,spl=v=>String(v||"").split(/[;|،,\/]+/).map(x=>x.trim()).filter(Boolean);
+    const ck=v=>{const all=admCourseKeys();return spl(v).map(x=>{const lx=x.toLowerCase();return all.find(k=>k===lx||String(COURSES[k]?.t||"").toLowerCase()===lx||COURSES[k]?.ta===x)||lx;});};
+    return body.filter(r=>r.some(Boolean)).map(r=>{const at=k=>map[k]!=null?r[map[k]]||"":"";let role=R==="auto"?(/teach|معلم|admin/i.test(at("r"))?"teacher":"student"):R;
+      const n=at("n").replace(/^\d{6,}\s*/,"");return {n,email:/@/.test(at("e"))?at("e"):"",g:role==="student"?(at("g")||def):"Teacher",role,crs:role==="teacher"?ck(at("c")):[],cls:role==="teacher"?spl(at("k")):[]};}).filter(x=>x.n&&!/^\d+$/.test(x.n));};
+  const prev=()=>{const B=$("aimprev");if(!rows.length){B.innerHTML="";return;}const t=rows.filter(r=>r.role==="teacher").length;
+    B.innerHTML=`<p class="psub"><b>${rows.length}</b> rows ready · ${rows.length-t} students · ${t} teachers</p><div class="lxtblwrap"><table class="lxtbl admtbl"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Grade</th><th>Courses</th><th>Classes</th></tr></thead><tbody>${rows.slice(0,8).map(r=>`<tr><td dir="auto">${esc(r.n)}</td><td>${esc(r.email)}</td><td><span class="admrole ${r.role}">${r.role}</span></td><td>${esc(r.g)}</td><td>${esc(r.crs.join(", "))}</td><td>${esc(r.cls.join(", "))}</td></tr>`).join("")}</tbody></table></div>${rows.length>8?`<p class="psub">…and ${rows.length-8} more</p>`:""}`;};
+  const fromText=()=>{const t=$("aimp").value;rows=t.trim()?parse(t.split(/\r?\n/).map(l=>l.split(/\t/.test(l)?/\t/:/,/.test(l)?/,/:/;/))):[];prev();};
+  $("aimp").oninput=fromText;$("aimr").onchange=()=>{if($("aimp").value.trim())fromText();else if(d._tab){rows=parse(d._tab);prev();}};$("aimpg").onchange=$("aimr").onchange;
+  $("aimf").onchange=async()=>{const f=$("aimf").files[0];if(!f)return;$("aimsg").textContent="Reading "+f.name+"…";try{d._tab=await readTable(f);$("aimp").value="";rows=parse(d._tab);prev();$("aimsg").textContent=rows.length?"":"No rows with a name were found. Check the header row (Name, Email, Grade).";}catch(e){$("aimsg").textContent="Could not read the file: "+e.message;}};
+  $("aimtpl").onclick=()=>dl($("aimr").value==="teacher"?"teachers-template.csv":"students-template.csv",$("aimr").value==="teacher"?"Name,Email,Role,Courses,Classes\nReda Elsayed,teacher@example.com,teacher,bio;saat,Grade 10;Grade 12\n":"Name,Email,Grade\nAhmed Ali,ahmed@example.com,Grade 10\n");
+  $("aimgo").onclick=async()=>{if(!rows.length)fromText();if(!rows.length){$("aimsg").textContent="Choose a file or paste at least one row.";return;}$("aimsg").textContent=`Importing ${rows.length}…`;
+    try{const out=[];for(let i=0;i<rows.length;i+=200)out.push(...await admApi("admin_import",{p_rows:rows.slice(i,i+200)}));const ok=out.filter(o=>o.id),bad=out.filter(o=>o.error);d.close();await admRoster();admRefreshRoster();
+      lxToast(`${ok.length} added${bad.length?` · ${bad.length} skipped (${[...new Set(bad.map(b=>b.error==="exists"?"email already used":"missing name or grade"))].join(", ")})`:""}`,!!bad.length);}catch(e){$("aimsg").textContent="Could not import: "+e.message;}};}
 function admTargets(course){if(course==="bio"||course==="sci8"){BIOX.prog=course;const out=[["","— choose a unit, module or lesson —"]];const walk=(l,dep)=>l.forEach(n=>{if(n.k==="program")return;out.push([n.id,"  ".repeat(dep)+n.t]);if(n.c&&n.k!=="lesson")walk(n.c,dep+1);});walk(PROGS[course].toc,0);return out;}
   const c=COURSES[course]?.custom?.data;const out=[["","Whole course"]];(c?.modules||[]).forEach(m=>{out.push([m.id,m.name]);(m.lessons||[]).forEach(l=>out.push([l.id,"  "+l.name]));});return out;}
 const LSECS8=["Lesson Planning Resources","Science Probe","Engage","Explore and Explain","Elaborate","Evaluate","Lesson Library","Language Resources","Teacher-added Resources"],MSECS8=["Module Planning Resources","Module Opener","STEM Module Project","Module Wrap-Up","Module Assessment","Module Library","Language Resources"];
@@ -7430,6 +7490,16 @@ function nfTick(){let b=$("nffab");if(!b){b=document.createElement("button");b.i
   const c=CRS.user?nfCtx():null,open=$("notesapp")?.style.display==="flex";b.hidden=!c||open;
   if(c){b.title="My notes for: "+c.t+" (write or draw with a stylus; saved in this place)";b.setAttribute("aria-label",b.title);if(b.dataset.ctx!==c.id){b.dataset.ctx=c.id;let n=0;try{n=nbLoad(c.id).length;}catch(_){}b.querySelector(".nbc").textContent=n?n:"";}}}
 setInterval(nfTick,700);
+
+/* keep the side bar inside one screen: shrink it a little if the items still do not fit */
+(function(){const fit=()=>{const n=document.getElementById("sidenav");if(!n||n.style.display==="none"||innerWidth<=760){if(n)n.style.zoom="";return;}n.style.zoom="";const k=n.clientHeight/n.scrollHeight;if(k<1)n.style.zoom=String(Math.max(.6,k-.01));};addEventListener("resize",fit);setInterval(fit,1500);})();
+
+/* full screen for lessons, study guides and assessments in the main page (the SAAT engine has its own button) */
+(function(){let b=null;const target=()=>{const pa=document.getElementById("prepapp");if(pa&&pa.style.display==="flex")return pa.querySelector(".prepwin");const lv=document.getElementById("lessonview");if(lv&&lv.style.display==="block")return lv;const gv=document.getElementById("gbview");return null;};
+ const fit=()=>{const el=document.fullscreenElement;document.querySelectorAll(".fsfitpg").forEach(x=>{if(x!==el){x.classList.remove("fsfitpg");x.style.zoom="";}});if(!el)return;el.classList.add("fsfitpg");el.style.zoom="";const k=innerHeight/el.scrollHeight;el.style.zoom=k<1&&!el.classList.contains("prepwin")?String(Math.max(.6,k)):"";};
+ document.addEventListener("fullscreenchange",()=>{fit();if(b)b.textContent=document.fullscreenElement?"⛶ Exit full screen":"⛶ Full screen";});
+ setInterval(()=>{const t=target();if(!b){b=document.createElement("button");b.id="pgfs";b.type="button";b.className="pgfs";b.textContent="⛶ Full screen";b.onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else{const t=target();if(t&&t.requestFullscreen)t.requestFullscreen().catch(()=>{});}};document.body.appendChild(b);}
+  b.hidden=!t&&!document.fullscreenElement;},800);})();
 /* settings tab */
 function admSettings(){const B=$("admbody"),S={title:"Science Gate",announcement:"",ai:true,saat:true,pinchange:true,theme:"user",...SITE};
   B.innerHTML=`<div class="panel"><h3>Website settings <span class="ar">إعدادات الموقع</span></h3><div class="admform">
@@ -7450,17 +7520,33 @@ function admContext(){const bio=[];MHTOC.forEach(u=>{if(u.k==="program")return;(
   const items=CONTENT.filter(x=>x.kind!=="course").map(x=>`#${x.id} ${x.kind} | ${x.course} | ${x.target} | ${x.section} | ${x.title}${x.hidden?" (hidden)":""}${x.teacher?" (teacher only)":""}`);
   return `BIOLOGY COURSE (lesson sections: ${LSECS.join(", ")}; module sections: ${MSECS.join(", ")})\n${bio.join("\n")}\nCUSTOM COURSES (sections: ${CSECS.join(", ")})\n${cust.join("\n")||"none"}\nCOURSE KEYS: ${admCourseKeys().join(", ")}\nADDED CONTENT\n${items.join("\n")||"none"}\nSETTINGS ${JSON.stringify(SITE)}\nSTATS ${JSON.stringify(ADM.stats||{})}`.slice(0,58000);}
 function admAI(){const B=$("admbody");const pre=ADM.aiPre||"";ADM.aiPre="";
-  B.innerHTML=`<div class="panel"><h3>✨ AI assistant <span class="ar">المساعد الذكي</span></h3><p class="psub">Ask in English or Arabic. The AI <b>suggests</b> changes; nothing changes until you tick and approve them.</p><p id="aistat" class="psub">Checking the AI connection…</p>
+  B.innerHTML=`<div class="panel aiacct"><h3>🤖 My AI account <span class="ar">حساب الذكاء الاصطناعي</span></h3><p class="psub">The AI tools first use <b>your own AI account</b> (Claude, ChatGPT, Gemini, OpenRouter, any OpenAI-compatible service, or copy-and-paste with any chat AI). If it is not set or stops working, the school's spare account is used. Now using: <b data-aistate></b></p><div class="admbtns"><button class="sbtn on" id="aiacct">Connect or change my AI account</button></div></div><div class="panel"><h3>✨ AI assistant <span class="ar">المساعد الذكي</span></h3><p class="psub">Ask in English or Arabic. The AI <b>suggests</b> changes; nothing changes until you tick and approve them.</p><p id="aistat" class="psub">Checking the AI connection…</p>
     <div class="admchips">${["Run a health check of the website and suggest fixes","Add a good free simulation to every interactive lesson that has fewer than 3","Make Module 2 Lesson 2 more interactive with 3 extra Lesson Check questions","Write a welcome announcement for students for this week","Create a Chemistry course for Grade 10 with 3 units and lessons"].map(s=>`<button class="sbtn" data-ps="${esc(s)}">${esc(s)}</button>`).join("")}</div>
     <textarea id="aip" rows="4" dir="auto" placeholder="e.g. Add the PhET Greenhouse Effect simulation to Module 2 Lesson 3 Explore, and hide the Lab tab in Module 1 Lesson 2">${esc(pre)}</textarea>
     <div class="admbtns"><button class="sbtn on" id="aigo">Ask the AI</button><span class="psub" id="aist"></span></div><div id="aiout"></div></div>
     <div class="panel"><h3>AI marking <span class="ar">التصحيح الذكي</span></h3><p class="psub">Written answers in Lesson Checks and Launch CER answers are marked by AI automatically when students submit (switch it off in Settings). In <b>Assignments</b>, each submitted activity now has <b>✨ AI suggest</b>: the AI proposes a mark and feedback that you can edit before saving.</p></div>`;
-  B.querySelectorAll("[data-ps]").forEach(b=>b.onclick=()=>{$("aip").value=b.dataset.ps;});
+  B.querySelectorAll("[data-ps]").forEach(b=>b.onclick=()=>{$("aip").value=b.dataset.ps;});if(window.SGAI){SGAI.badge();$("aiacct").onclick=()=>SGAI.setup();if(!isAdmin())SGAI.maybeAsk();}
   admFn({action:"ai_status"}).then(s=>{ADM.aist=s;const e=$("aistat");if(e)e.innerHTML=s.key?(s.allowed?'<span class="admlv ok">AI connected ✓</span>':'<span class="admlv warn">The admin has switched the AI assistant off for teachers</span>'):'<span class="admlv warn">AI not connected yet</span> Add your Anthropic API key in Supabase → Edge Functions → Secrets as <b>ANTHROPIC_API_KEY</b>. Everything else in the panel works without it.';}).catch(()=>{const e=$("aistat");if(e)e.textContent="";});
   $("aigo").onclick=async()=>{const p=$("aip").value.trim();if(!p)return;const st=$("aist"),out=$("aiout");st.textContent="Thinking…";out.innerHTML="";
-    try{if(!ADM.stats&&isAdmin())ADM.stats=await admApi("admin_stats").catch(()=>null);const r=await admFn({action:"ai",prompt:p,context:admContext()});const s=String(r.text||""),a=s.indexOf("{"),b=s.lastIndexOf("}");let j;try{j=JSON.parse(s.slice(a,b+1));}catch(_){j={reply:s,actions:[]};}
+    try{if(!ADM.stats&&isAdmin())ADM.stats=await admApi("admin_stats").catch(()=>null);let r;const ctx=admContext();if(window.SGAI&&SGAI.hasOwn())r={text:await SGAI.call({system:ADM_AI_SYS,prompt:`CONTEXT (current site, role: ${isAdmin()?"admin":"teacher"}):\n${ctx}\n\nREQUEST:\n${p}`,json:1,max:4000})};else{try{r=await admFn({action:"ai",prompt:p,context:ctx});}catch(e){if(window.SGAI&&/no_key|upstream|rate/.test(e.code||e.message)){st.textContent="The school account is not available. Using your own AI account…";if(!SGAI.hasOwn())SGAI.setup();throw e;}throw e;}}const s=String(r.text||""),a=s.indexOf("{"),b=s.lastIndexOf("}");let j;try{j=JSON.parse(s.slice(a,b+1));}catch(_){j={reply:s,actions:[]};}
       st.textContent="";ADM.ai=j;admAIDraw();}
     catch(e){st.textContent=e.code==="no_key"?"The AI is off: add the ANTHROPIC_API_KEY secret in Supabase (Edge Functions → Secrets).":e.code==="rate_limited"?"Today's AI limit is used up. Try again tomorrow.":"Could not reach the AI: "+e.message;}};}
+const ADM_AI_SYS=`You are the built-in assistant of a school Science Gate portal (Al-Anjal schools, Saudi Arabia). You help an admin or teacher manage the website and mark student work.
+You NEVER change anything yourself: you PROPOSE actions that a human approves.
+Reply with ONLY one JSON object: {"reply": "short explanation for the teacher", "actions": [ ... ]}.
+Allowed action types (use only ids/keys that appear in the CONTEXT):
+- {"type":"add_link","course":key,"target":nodeOrLessonId,"section":sectionName,"title":..,"url":https-url,"desc":..,"teacher":false}
+- {"type":"add_tool","course":key,"target":id,"section":"Explore","title":..,"url":embeddable-https-url,"desc":..,"tasks":[..]}
+- {"type":"add_dash_tool","title":..,"url":..,"who":"all|students|teachers"}
+- {"type":"hide_item","id":contentId} / {"type":"show_item","id":contentId} / {"type":"delete_item","id":contentId}
+- {"type":"lesson_tabs","lesson":lessonNodeId,"hide":[tabKeys],"order":[tabKeys]}  tab keys: launch, learn, lab, sims, practice, flash, check, report
+- {"type":"lesson_card","lesson":lessonNodeId,"h":heading,"html":"<p>..</p>"}
+- {"type":"lesson_question","lesson":lessonNodeId,"q":{"type":"mcq","stem":..,"opts":[4 options],"a":indexOfCorrect,"why":..,"hint":..}}
+- {"type":"add_course","key":lowercase-key,"t":English title,"ta":Arabic title,"color":"#hex","grades":[..],"modules":[{"name":..,"lessons":[..]}]}
+- {"type":"setting","key":settingKey,"value":..}  keys: title, announcement, ai, saat, pinchange, theme, tai, autocheck
+- {"type":"mark","ref":givenRef,"score":number,"max":number,"feedback":..}
+- {"type":"note","text":..} for advice that needs no change.
+Rules: prefer few, precise actions. Only suggest well-known, reliable educational URLs (phet.colorado.edu, geogebra.org, desmos.com, youtube.com …) and say if the teacher should check a link. Arabic is welcome in replies when the teacher writes Arabic. When marking, be fair, kind and specific, follow the model answer, give partial credit in steps of 0.5, never more than the maximum.`;
 const AIACT={add_link:"Add link",add_tool:"Add simulation / tool",add_dash_tool:"Add dashboard tile",hide_item:"Hide item",show_item:"Show item",delete_item:"Delete item",lesson_tabs:"Reorganise lesson parts",lesson_card:"Add Learn card",lesson_question:"Add Lesson Check question",add_course:"Create course",setting:"Change setting",mark:"Mark",note:"Advice"};
 function admAIDesc(a){const where=a.target?admPlaceName({course:a.course||"bio",target:a.target}):a.lesson?(LXBASE[a.lesson]||LXLESSONS[a.lesson])?.title||a.lesson:"";
   switch(a.type){case"add_link":case"add_tool":return `<b>${esc(a.title)}</b> → ${esc(where)} › ${esc(a.section||"")}<br><small><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.url)}</a></small>${a.tasks?.length?`<ol>${a.tasks.map(t=>`<li>${esc(t)}</li>`).join("")}</ol>`:""}`;
@@ -7691,7 +7777,7 @@ if(typeof admRosterDraw==="function"){const rd=admRosterDraw;admRosterDraw=funct
     else c.innerHTML=`${esc(u.id)}${u.email?`<br><span class="psub" dir="ltr">${esc(u.email)}</span>`:""}`;});
   const q=$("admq");if(q)q.placeholder="Search name or email";
   let pend=$("acpendhost");if(!pend){pend=document.createElement("div");pend.id="acpendhost";B.querySelector(".admbar")?.after(pend);}acPending(pend,()=>admRoster());
-  const imp=$("admimp");if(imp)imp.textContent="⬆ Import names (no login)";
+  const imp=$("admimp");
   const csv=$("admcsv");if(csv)csv.onclick=()=>admDownload("roster.csv",[["Name","Role","Grade","Email","Classes","Courses"],...U.map(u=>[u.n,u.role,u.g||"",u.email||"",(u.cls||[]).join(" "),(u.crs||[]).join(" ")])]);
   return r;};}
 /* add student: no ID field */
@@ -7703,11 +7789,6 @@ if(typeof admUserDlg==="function"){const ud=admUserDlg;admUserDlg=function(u,rol
     return orig.apply(this,arguments);};
   return r;};}
 /* import: names and grades only */
-if(typeof admImportDlg==="function"){admImportDlg=function(){const d=admDlg(`<h3>Import student names</h3><p class="psub">Paste rows from Excel: <b>name, grade</b> (one student per line). No national IDs are stored. Students then get a login with <b>Set login</b>, or they register themselves and you approve them.</p>
-  <textarea id="aimp" rows="10" dir="auto" placeholder="Ahmed Alsaleh, Grade 10"></textarea><label>Grade for rows without one <input id="aimpg" list="augl2" value="${(admGrades()[1]||admGrades()[0])}"><datalist id="augl2">${admGrades().map(g=>`<option>${g}</option>`).join("")}</datalist></label><p class="admmsg" id="aimsg"></p><div class="admbtns"><button class="sbtn on" id="aimgo">Import</button></div>`);
-  $("aimgo").onclick=async()=>{const def=$("aimpg").value.trim(),rows=$("aimp").value.split(/\r?\n/).map(l=>l.split(/\t|,|;/).map(s=>s.trim())).filter(r=>r[0]).map(r=>{const rest=r.filter(x=>!/^\d{6,}$/.test(x));return {n:rest[0]||"",g:rest[1]||def};});
-    if(!rows.length){$("aimsg").textContent="Paste at least one row.";return;}$("aimsg").textContent=`Importing ${rows.length}…`;
-    try{const out=await admApi("admin_import",{p_rows:rows});const ok=out.filter(o=>!o.error);d.close();await admRoster();admRefreshRoster();lxToast(`${ok.length} added`);}catch(e){$("aimsg").textContent="Could not import: "+e.message;}};};}
 /* teacher "My Classes": pending panel + email + set login */
 if(typeof openRoster==="function"){const orr=openRoster;openRoster=function(){const r=orr.apply(this,arguments);if(!window.HOSTED||(typeof isAdmin==="function"&&isAdmin()))return r;const v=$("adminview");if(!v)return r;
   const body=v.querySelector(".admbody");let pend=document.createElement("div");pend.id="acpendhost";body?.prepend(pend);acPending(pend,()=>{admRefreshRoster().then(()=>openRoster());});
@@ -8843,6 +8924,8 @@ body.mwfull #mwview{max-width:none}body.mwfull #sidenav,body.mwfull #navhist,bod
 </style>`);
 })();
 </script>
-<script src="/prep.js?v=1"></script>
+<script src="/ai.js?v=1"></script>
+<script src="/prep.js?v=2"></script>
+<script src="/resources.js?v=1"></script>
 </body>
 </html>

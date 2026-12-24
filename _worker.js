@@ -164,6 +164,13 @@ async function api(req, env, path) {
       if (b.op === 'preplist') { const r = await db.prepare('SELECT data FROM scope WHERE k=?').bind('prep:' + k).first(); const L = r ? JSON.parse(r.data) : []; return out({ list: Array.isArray(L) ? L.filter(x => x && !x.hide) : [] }); }
       const id = str(b.id, 24, 4); if (!/^[a-z0-9]+$/.test(id)) throw new Bad('bad_input');
       const r = await db.prepare('SELECT data FROM scope WHERE k=?').bind('prepd:' + k + ':' + id).first(); return out({ data: r ? JSON.parse(r.data) : null }); }
+    if (b.op === 'ai') { const r = await fetch('https://piziqkrlaopypolsmine.supabase.co/rest/v1/rpc/portal_me', { method: 'POST', headers: { 'content-type': 'application/json', apikey: 'sb_publishable_DJU5fmWheTX_xts6tn3c9g_uAXDljEs' }, body: JSON.stringify({ p_token: t }) });
+      const j = r.ok ? await r.json() : null; if (!j?.id) throw new Bad('signed_out', 401);
+      await limit(db, 'aist:' + String(j.id).slice(0, 60), 40, 24 * 3600e3);
+      const sys = str(b.system || '', 4000, 0), p = str(b.prompt, 20000, 1);
+      return out(await claude(env, (sys ? sys + '\n\n' : '') + p, [], b.json, Math.min(2500, +b.max || 1500), 2500)); }
+    if (b.op === 'lres') { const k = str(b.k, 120, 6); if (!/^lres:[A-Za-z0-9:|_.\-]{1,114}$/.test(k)) throw new Bad('bad_input');
+      const r = await db.prepare('SELECT data FROM scope WHERE k=?').bind(k).first(); return out({ data: r ? JSON.parse(r.data) : null }); }
     if (b.op === 'vis') { const R = (await db.prepare("SELECT k,data FROM scope WHERE k LIKE 'vis:%' LIMIT 200").all()).results, V = {};
       for (const r of R) { try { const a = JSON.parse(r.data); if (Array.isArray(a)) V[r.k.slice(4)] = a.slice(0, 2000).map(x => String(x).slice(0, 120)); } catch (_) {} }
       return out({ vis: V }); }
@@ -251,17 +258,10 @@ async function api(req, env, path) {
     }
   }
   if (u.role === 'teacher' && path === 't/ai') {
-    // Claude for teachers' tools (Exam Alignment). The key stays on the server: Pages secret ANTHROPIC_API_KEY.
-    if (!env.ANTHROPIC_API_KEY) throw new Bad('no_key', 503);
+    // Claude for teachers' tools. Keys stay on the server: Pages secrets ANTHROPIC_API_KEY (+ spare ANTHROPIC_API_KEY_2 … _5).
     await limit(db, 'ai:' + u.id, 300, 24 * 3600e3);
     const prompt = str(b.prompt, 400000, 1), imgs = Array.isArray(b.images) ? b.images.slice(0, 20) : [];
-    const content = [...imgs.filter(i => /^image\/(jpeg|png|gif|webp)$/.test(i?.type) && typeof i.data === 'string').map(i => ({ type: 'image', source: { type: 'base64', media_type: i.type, data: i.data } })), { type: 'text', text: prompt }];
-    const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-      body: JSON.stringify({ model: env.ANTHROPIC_MODEL || 'claude-sonnet-5-5', max_tokens: Math.min(32000, Math.max(500, +b.max || 16000)), system: b.json ? 'Reply with only the JSON requested, no other text.' : undefined, messages: [{ role: 'user', content }] }) });
-    if (r.status === 429) throw new Bad('rate_limited', 429);
-    if (!r.ok) { const t = await r.text(); throw new Bad(/prompt is too long|too many tokens/i.test(t) ? 'prompt_too_large' : /image/i.test(t) ? 'image_rejected' : 'upstream', 502); }
-    const d = await r.json();
-    return out({ text: (d.content || []).filter(c => c.type === 'text').map(c => c.text).join(''), stop: d.stop_reason });
+    return out(await claude(env, prompt, imgs, b.json, b.max));
   }
   if (u.role === 'teacher' && path.startsWith('t/scope')) {
     // Scope and sequence plans and uploaded curriculum maps / exams, shared by all teachers
@@ -335,6 +335,23 @@ async function api(req, env, path) {
     }
   }
   throw new Bad('not_allowed', 403);
+}
+
+async function claude(env, prompt, imgs, json, max, cap) {
+  const keys = [env.ANTHROPIC_API_KEY, env.ANTHROPIC_API_KEY_2, env.ANTHROPIC_API_KEY_3, env.ANTHROPIC_API_KEY_4, env.ANTHROPIC_API_KEY_5].filter(Boolean);
+  if (!keys.length) throw new Bad('no_key', 503);
+  const content = [...(imgs || []).filter(i => /^image\/(jpeg|png|gif|webp)$/.test(i?.type) && typeof i.data === 'string').map(i => ({ type: 'image', source: { type: 'base64', media_type: i.type, data: i.data } })), { type: 'text', text: prompt }];
+  let last = 'upstream';
+  for (const k of keys) {
+    const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'x-api-key': k, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
+      body: JSON.stringify({ model: env.ANTHROPIC_MODEL || 'claude-sonnet-5-5', max_tokens: Math.min(cap || 32000, Math.max(200, +max || 16000)), system: json ? 'Reply with only the JSON requested, no other text.' : undefined, messages: [{ role: 'user', content }] }) });
+    if (r.ok) { const d = await r.json(); return { text: (d.content || []).filter(c => c.type === 'text').map(c => c.text).join(''), stop: d.stop_reason }; }
+    const t = await r.text();
+    if (/prompt is too long|too many tokens/i.test(t)) throw new Bad('prompt_too_large', 502);
+    if (/image/i.test(t) && r.status === 400) throw new Bad('image_rejected', 502);
+    last = r.status === 429 ? 'rate_limited' : 'upstream';
+  }
+  throw new Bad(last, last === 'rate_limited' ? 429 : 502);
 }
 export default {
   async fetch(req, env) {

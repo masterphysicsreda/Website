@@ -112,7 +112,7 @@ Title: ${title}
 SOURCE:
 ${(ex.text||"").slice(0,90000)}`;
   const images=[...(ex.pages.length?ex.pages:ex.imgs)].slice(0,8).map(d=>({type:"image/jpeg",data:String(d).split(",")[1]})).filter(x=>x.data);
-  const r=await mwApi("t/ai",{prompt,images,json:1,max:16000});
+  const r=window.SGAI?{text:await SGAI.call({prompt,images,json:1,max:16000})}:await mwApi("t/ai",{prompt,images,json:1,max:16000});
   let t=String(r.text||"").trim().replace(/^```(json)?/i,"").replace(/```$/,"");const a=t.indexOf("{"),b=t.lastIndexOf("}");const g=JSON.parse(t.slice(a,b+1));
   if(!g||!Array.isArray(g.parts)||!g.parts.length)throw new Error("bad_ai");
   g.title=g.title||title;g.imgs=ex.imgs;g.pages=[];g.mode="ai";return g;}
@@ -187,7 +187,7 @@ async function openGuide(k,id){$("prepbody").innerHTML=`<p class="psub">Loading�
   const prog=()=>{const d=Object.keys(st.done).length,ok=Object.values(st.q).filter(v=>v===1).length;return `<div class="prepprog"><span>${d} of ${g.parts.length} parts understood</span><span class="prepbar"><i style="width:${Math.round(d/g.parts.length*100)}%"></i></span>${nq?`<span>✍️ ${ok}/${nq} correct</span>`:""}</div>`;};
   $("prepbody").innerHTML=`<div class="prepg"><nav class="prepnav" aria-label="Parts">${g.parts.map((p,i)=>`<a href="#pp${i}" data-pp="${i}" class="${st.done[i]?"ok":""}">${st.done[i]?"✓":i+1}. ${esc(p.h)}</a>`).join("")}</nav>
    <div class="prepmain"><div id="prepprog">${prog()}</div>${g.note&&isT()?`<p class="psub prepnote">ℹ️ ${esc(g.note)}</p>`:""}
-   ${g.parts.map((p,i)=>`<section class="preppart" id="pp${i}" data-pi="${i}"><header><span class="ppn">${i+1}</span><div><h3 dir="auto">${esc(p.h)}</h3>${p.sum?`<p class="psub" dir="auto">${esc(p.sum)}</p>`:""}</div><button class="sbtn" data-say="${i}" title="Read this part aloud">🔊</button></header>
+   ${g.parts.map((p,i)=>`<section class="preppart" id="pp${i}" data-pi="${i}"><header><span class="ppn">${i+1}</span><div><h3 dir="auto">${esc(p.h)}</h3>${p.sum?`<p class="psub" dir="auto">${esc(p.sum)}</p>`:""}</div><button class="sbtn" data-say="${i}" title="Read this part aloud">🔊</button><button class="sbtn" data-ask="${i}" title="Ask the AI to explain this part simply">🤖 Explain</button></header><div class="pbai" id="pbai${i}" hidden dir="auto"></div>
      ${(p.obj||[]).length?`<div class="pbobj"><b>🎯 By the end of this part you can:</b><ul>${p.obj.map(o=>`<li dir="auto">${esc(o)}</li>`).join("")}</ul></div>`:""}
      ${(p.blocks||[]).map((b,bi)=>block(g,b,i,bi)).join("")}
      ${p.page!=null&&g.pages&&g.pages[p.page]?`<details class="pbpage"><summary>📄 See the original page</summary><img src="${g.pages[p.page]}" alt="Original page ${p.page+1}" data-zoom loading="lazy"></details>`:""}
@@ -207,6 +207,9 @@ async function openGuide(k,id){$("prepbody").innerHTML=`<p class="psub">Loading�
       q.querySelectorAll(".pbopt").forEach(x=>x.classList.remove("ok","no"));o.classList.add(i===a?"ok":"no");fb.hidden=false;fb.textContent=i===a?"✓ Correct!":"✗ Not quite. Try again.";
       if(i===a){q.querySelectorAll(".pbopt")[a].classList.add("ok");if(wy)wy.hidden=false;}if(!(key in st.q))st.q[key]=i===a?1:0;else if(i===a&&st.q[key]!==1&&st.q[key]!==2)st.q[key]=2;save();});});
   B.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>{if(!window.speechSynthesis)return;speechSynthesis.cancel();const sec=b.closest("section"),txt=sec.innerText.replace(/🔊|✍️|💡|🎯/g,"");const u=new SpeechSynthesisUtterance(txt.slice(0,6000));if(/[\u0600-\u06FF]/.test(txt))u.lang="ar-SA";speechSynthesis.speak(u);});
+  B.querySelectorAll("[data-ask]").forEach(b=>b.onclick=async()=>{const i=+b.dataset.ask,sec=b.closest("section"),box=$("pbai"+i);box.hidden=false;box.textContent="🤖 Thinking…";
+    try{if(!window.SGAI)throw new Error("AI not available");const t=await SGAI.call({system:"You are a kind tutor for school students. Explain simply in the same language as the text (Arabic or English), in at most 8 short lines, with one everyday example and one quick question to check understanding. Plain text only.",prompt:sec.innerText.slice(0,6000),max:900});box.textContent=t;}
+    catch(e){box.innerHTML=e.code==="no_ai"||/no_ai/.test(e.message)?'No AI account yet. <button class="sbtn" type="button">🤖 Connect my AI account</button>':"The AI could not answer: "+esc(e.message);const x=box.querySelector("button");if(x)x.onclick=()=>SGAI.setup();}});
   B.querySelectorAll("[data-zoom]").forEach(im=>im.onclick=()=>{const d=modal(`<img src="${im.src}" alt="" style="max-width:100%;max-height:80vh;display:block;margin:auto"><div class="prepbtns"><button class="sbtn" data-close>Close</button></div>`);d.classList.add("zoom");});
   $("prepprint").onclick=()=>{B.querySelectorAll(".pbflip").forEach(f=>f.classList.add("on"));B.querySelectorAll("li[hidden],.pbwhy").forEach(x=>x.hidden=false);window.print();};
   const r=$("prepredo");if(r)r.onclick=()=>{const f=document.createElement("input");f.type="file";f.accept=".pdf,.docx,.pptx,.html,.htm,.txt,.md,.png,.jpg,.jpeg,.webp";f.onchange=()=>{if(f.files[0])make(k,f.files[0],{id,title:g.title});};f.click();};}

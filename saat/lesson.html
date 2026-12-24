@@ -132,6 +132,19 @@ body.dys,body.dys *{font-family:"Atkinson Hyperlegible",Verdana,sans-serif!impor
 .oimg{max-height:150px;max-width:100%;vertical-align:middle;background:#fff;border-radius:6px}.opt .oimg{display:block;margin-top:4px}
 .ansl{max-width:100%;border:1px solid var(--line);border-radius:8px;margin-top:6px}
 :root{--accent-fg:#fff;--display:Figtree,system-ui,sans-serif;--body:Figtree,system-ui,sans-serif}
+
+.qimg{display:block;max-width:100%;height:auto;max-height:42vh;object-fit:contain;background:#fff;border-radius:8px}
+body.rtl{direction:rtl;font-family:Tajawal,Figtree,system-ui,sans-serif}body.rtl .tile,body.rtl .opt{text-align:right}body.rtl .obj ul{padding-left:0;padding-right:1.2em}body.rtl .eyebrow{letter-spacing:0}
+body.rtl .opt .oimg{display:inline-block;margin:0}
+body.rtl .opt{display:flex;align-items:center;justify-content:flex-start;padding:6px 12px;min-height:0}body.rtl .opt .oimg{background:transparent;mix-blend-mode:multiply}body.rtl .qimg{mix-blend-mode:multiply;background:transparent}
+.fsbtn{position:fixed;right:12px;bottom:12px;z-index:60;font:inherit;font-weight:800;font-size:.85rem;border:0;border-radius:999px;padding:9px 14px;background:#13294b;color:#fff;box-shadow:0 8px 20px -8px rgba(0,0,0,.5);cursor:pointer;opacity:.9}.fsbtn:hover{opacity:1}
+body.rtl .fsbtn{right:auto;left:12px}
+body.fsfit{background:var(--bg);overflow:hidden}body.fsfit main{padding:10px 16px 60px;max-width:1400px;margin:0 auto}
+body.fsfit .slide.img>img,body.fsfit .stage img{max-height:calc(100vh - 150px);width:auto;max-width:100%;margin:0 auto}
+body.fsfit .qimg{max-height:30vh}body.fsfit .oimg{max-height:12vh}
+.sright{scrollbar-width:none}.sright::-webkit-scrollbar{display:none}
+*{scrollbar-width:thin}
+.pnotes{font:inherit;font-weight:700;font-size:.9rem;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:6px 12px;cursor:pointer}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
@@ -171,13 +184,30 @@ tts.onclick=()=>{if(!("speechSynthesis" in window)){alert("Read aloud is not ava
 a11yApply();
 const s=document.createElement("script");s.src=D+".js";s.onload=boot;s.onerror=()=>{app.innerHTML=`<p class="sub">This section is not ready yet.</p>`};document.head.appendChild(s);
 const base=D.replace(/[^\/]+$/,"");
+
+/* full screen for the whole section (questions, explanation, presentation) and fit-to-screen */
+function fsInit(){if(document.getElementById("fsbtn"))return;const b=document.createElement("button");b.id="fsbtn";b.type="button";b.className="fsbtn";b.textContent="⛶ Full screen";b.title="Show this section in full screen";
+  const D=document.documentElement;b.onclick=()=>{if(document.fullscreenElement||document.webkitFullscreenElement)(document.exitFullscreen||document.webkitExitFullscreen).call(document);else{const r=D.requestFullscreen||D.webkitRequestFullscreen;if(r)r.call(D).catch?.(()=>post({fs:1}));else post({fs:1});}};
+  document.body.appendChild(b);const ch=()=>{const on=!!(document.fullscreenElement||document.webkitFullscreenElement);document.body.classList.toggle("fsfit",on);b.textContent=on?"⛶ Exit full screen":"⛶ Full screen";fsFit();};
+  document.addEventListener("fullscreenchange",ch);document.addEventListener("webkitfullscreenchange",ch);addEventListener("resize",()=>{clearTimeout(fsFit.t);fsFit.t=setTimeout(fsFit,120)});
+  new MutationObserver(()=>{clearTimeout(fsFit.t);fsFit.t=setTimeout(fsFit,150)}).observe(document.getElementById("app"),{childList:true,subtree:true});}
+function fsFit(){const a=document.getElementById("app");if(!a)return;document.querySelectorAll(".sright").forEach(fitBox);
+  if(!document.body.classList.contains("fsfit")){a.style.transform="";a.style.transformOrigin="";a.style.width="";return;}
+  a.style.transform="";a.style.width="";const H=innerHeight-20,h=a.scrollHeight;let z=Math.min(1.35,H/h);if(z>0.98&&z<1.02)z=1;
+  if(z<1){z=Math.max(.55,z);a.style.transformOrigin="top center";a.style.width=(100/z)+"%";a.style.marginInline=((100-100/z)/2)+"%";a.style.transform=`scale(${z})`;}
+  else if(z>1){a.style.transformOrigin="top center";a.style.transform=`scale(${z})`;a.style.width=(100/z)+"%";a.style.marginInline=((100-100/z)/2)+"%";}else a.style.marginInline="";}
+function fitBox(el){if(el.dataset.fit)return;el.dataset.fit=1;let fs=parseFloat(getComputedStyle(el).fontSize),n=0;while(el.scrollHeight>el.clientHeight+2&&n<14){fs*=.93;el.style.fontSize=fs+"px";n++;}}
 function boot(){post({ready:1});
+if(window.SAATL&&window.SAATL.ar){const a=document.createElement("script");a.src="ar-ui.js";a.onload=()=>{try{window.saatArUI()}catch(e){}};document.head.appendChild(a);const f=document.createElement("link");f.rel="stylesheet";f.href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap";document.head.appendChild(f);}
+fsInit();
+if(window.SAATL&&window.SAATL.ar){const sc=im=>{if(im.dataset.sc)return;const f=()=>{im.dataset.sc=1;im.style.width=Math.round(im.naturalWidth*(im.classList.contains("qimg")?.46:.42))+"px";im.style.maxWidth="100%";im.style.maxHeight="none";};im.complete&&im.naturalWidth?f():im.addEventListener("load",f,{once:true});};new MutationObserver(()=>document.querySelectorAll("img.qimg,img.oimg").forEach(sc)).observe(document.getElementById("app"),{childList:true,subtree:true});}
 if(window.SAATL&&window.SAATL.calc){const c=document.createElement("script");c.src="calc.js";c.onload=()=>{try{window.initCalc()}catch(e){}};document.head.appendChild(c)}
 const L=window.SAATL, KEY="saatl:"+L.key+":"+(TEACH?"teacher":UID);
 const PARTS=L.parts; PARTS.forEach((p,i)=>p.i=i);
 const SD=L.slides?base+L.slides.dir:"",slideSrc=n=>SD+String(n).padStart(2,"0")+".jpg";
 const short=t=>{t=String(t).replace(/<[^>]+>/g,"");return t.length>90?t.slice(0,88)+"…":t};
 PARTS.forEach(p=>{const terms=p.cards.flatMap(c=>c.terms||[]);
+  if(!p.obj&&L.ar)p.obj=[`أشرح الأفكار الرئيسة في «${p.n}».`,`أجيب عن أسئلة التحصيلي في «${p.n}».`];
   if(!p.obj)p.obj=[`Explain the key ideas of “${p.n}”.`].concat(terms.length?[`Use the key terms correctly: ${terms.slice(0,4).map(t=>String(t[0]).replace(/<[^>]+>/g,"")).join(", ")}.`]:[],[`Answer the SAAT questions about ${p.n}.`]);
   if(L.auto&&terms.length>=3&&!p.cards.some(c=>c.act)){const T4=shuf(terms).slice(0,Math.min(4,terms.length));p.cards.push({h:"Activity: match the terms",act:{type:"sort",q:"Match each description with its term.",cats:T4.map(t=>t[0]),items:T4.map((t,i)=>[short(t[1]),i])}})}});
 const HOME=()=>MODE=="test"?tHome():exHome();let QC=null;
@@ -252,10 +282,10 @@ function exPart(p,k){
    </div>`}
    <div class="sbar"><button class="sbtn" id="prev" ${k?"":"disabled"} title="Previous slide">‹</button>
      <div class="steps">${p.cards.map((_,j)=>`<i class="${j<k?"dn":j==k?"on":""}" data-k="${j}"></i>`).join("")}</div>
-     <span class="live">Part ${p.i+1} · slide ${k+1} of ${N}</span>${VIDS.some(v=>v.part===p.id)?`<button class="chip" id="pvb">🎬 Part video</button>`:""}<button class="chip" id="fs">⛶ Full screen</button>
+     <span class="live">Part ${p.i+1} · slide ${k+1} of ${N}</span>${VIDS.some(v=>v.part===p.id)?`<button class="chip" id="pvb">🎬 Part video</button>`:""}<button class="chip" id="fs">⛶ Full screen</button><button class="pnotes" id="pnotes" title="My notes for this part">✍️ My notes</button>
      <button class="btn" id="next">${last?"Finish this part ✓":"Next ›"}</button></div></div>${under}`;
   app.querySelectorAll("[data-tf]").forEach(b=>b.onclick=()=>{const f=c.terms[+b.dataset.tf];b.classList.toggle("on");b.innerHTML=b.classList.contains("on")?`<span><b>${f[0]}</b><br>${f[1]}</span>`:`<b>${f[0]}</b>`});
-  app.querySelector("#back").onclick=exHome;
+  app.querySelector("#back").onclick=exHome;{const nb=app.querySelector("#pnotes");if(nb)nb.onclick=()=>post({notes:{part:p.id,title:p.n}});}
   const pvb=app.querySelector("#pvb");if(pvb)pvb.onclick=()=>{const bx=app.querySelector("#pvbox");bx.hidden=!bx.hidden;if(!bx.hidden){bx.innerHTML=player(VIDS.filter(v=>v.part===p.id));wirePlay(bx);bx.scrollIntoView({block:"start"})}};
   const go=n=>exPart(p,n),fin=()=>{st.read=st.read||{};st.read[p.id]=1;st.pos[p.id]=0;save();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});exDone(p)};
   app.querySelector("#prev").onclick=()=>go(k-1);
@@ -456,7 +486,7 @@ function run(list,title,secs,mod,exam,second,unit){
      <section class="panel"><div class="top"><p class="eyebrow">${esc(title)} · Question ${i+1} of ${list.length}</p><p class="live">${unit?"Section test":"Score "+(mod?mod.qs.filter(x=>stat(x)=="correct").length+" / "+mod.qs.length:got+" / "+list.length)}${secs?` · <span id="tmr" class="${left<=30?"low":""}">${fmt(Math.max(left,0))}</span>`:""}</p></div>
      <div class="bar"><i style="width:${i/list.length*100}%"></i></div>
      <span class="tag">Part ${q.pi+1} · Choose the correct answer</span><p class="prompt">${q.q}</p>${q.img?img(q.img):""}${q.table?tbl(q.table):""}${q.note?`<p class="note">${q.note}</p>`:""}
-     <div class="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${"ABCD"[j]}) ${o}</button>`).join("")}</div>
+     <div class="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${L.ar&&/class="oimg"/.test(o)?"":"ABCD"[j]+") "}${o}</button>`).join("")}</div>
      ${TEACH?`<details><summary>Teacher: show the answer</summary><p class="okc">${"ABCD"[q.a]}) ${q.o[q.a]}</p><p>${q.w}</p></details>`:""}
      <div id="fb" role="status" aria-live="polite"></div><div class="row"><button class="btn" id="chk">${unit?"Save answer":"Check"}</button>${list.length-i>1&&!unit?`<button class="btn ghost" id="skip">Skip · mark for review</button>`:""}</div></section>`;
     const fb=app.querySelector("#fb"),chk=app.querySelector("#chk");
@@ -496,7 +526,7 @@ function bank(list,title){
   app.innerHTML=`<p><button class="link" id="back">← All modules</button></p><section class="panel"><p class="eyebrow">Teacher · solve with the class</p><h2>${esc(title)}</h2>
    <div class="row"><button class="chip" id="sa">Show all answers</button><button class="chip" id="ha">Hide all answers</button></div>
    ${list.map((q,n)=>`<div class="bq" style="border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:8px"><p class="eyebrow">Question ${n+1} · Part ${q.pi+1}</p><p class="prompt">${q.q}</p>${q.img?img(q.img):""}${q.table?tbl(q.table):""}
-     <div class="opts">${q.o.map((o,j)=>`<div class="opt" data-ok="${j==q.a?1:0}">${"ABCD"[j]}) ${o}</div>`).join("")}</div>
+     <div class="opts">${q.o.map((o,j)=>`<div class="opt" data-ok="${j==q.a?1:0}">${L.ar&&/class="oimg"/.test(o)?"":"ABCD"[j]+") "}${o}</div>`).join("")}</div>
      <div class="row"><button class="chip" data-h>Hint</button><button class="chip" data-s>Show answer</button></div><div class="fb hint" hidden>${q.h}</div><div class="fb good" hidden><b>${"ABCD"[q.a]}) ${q.o[q.a]}</b><span>${q.w}</span><span><b>Not the others:</b> ${q.x}</span><span class="rem">${q.r}</span></div></div>`).join("")}</section>`;
   const tog=(d,v)=>{d.querySelector(".fb.good").hidden=!v;d.querySelectorAll(".opt").forEach(o=>o.classList.toggle("right",v&&o.dataset.ok=="1"))};
   app.querySelectorAll(".bq").forEach(d=>{d.querySelector("[data-h]").onclick=()=>d.querySelector(".fb.hint").hidden=false;d.querySelector("[data-s]").onclick=()=>tog(d,true)});
