@@ -15,7 +15,7 @@ h2,h3{margin:0;line-height:1.2}h2{font-size:1.35rem}h3{font-size:1.05rem}p{margi
 .chip{font:inherit;font-weight:700;font-size:.9rem;color:var(--accent);background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}.chip:hover{border-color:var(--accent)}
 .btn{font:inherit;font-weight:700;background:var(--navy);color:#fff;border:0;border-radius:8px;padding:10px 18px;cursor:pointer}.btn:hover{filter:brightness(1.15)}.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--navy)}.btn:disabled{opacity:.5;cursor:default}
 .link{font:inherit;background:none;border:0;color:var(--accent);cursor:pointer;padding:0;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;align-items:start}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:7px;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:.15s}
 .tile:hover:not(:disabled){border-color:var(--accent);transform:translateY(-2px);box-shadow:0 6px 16px -10px var(--accent)}.tile:disabled{opacity:.7;cursor:default}
 .tile h3{flex:1}.tile .meta{font-size:.85rem;color:var(--muted)}.tile.unit{border:2px solid var(--navy);background:linear-gradient(135deg,#fff,#e6eff9)}.tile.exam{border-style:dashed;border-color:var(--accent)}
@@ -105,6 +105,11 @@ details{border-top:1px solid var(--line);padding-top:8px}summary{cursor:pointer;
 .notes{border:.2cqw dashed #bbb;border-radius:.6cqw;padding:1cqw 1.4cqw;background:#fafafa}.notes .nt{background:#ddd;border-radius:.3cqw;padding:.2cqw .8cqw;font-weight:700;font-size:1.2cqw}.notes ul{margin:.6cqw 0 0;padding-left:1.4cqw;display:flex;flex-direction:column;gap:.5cqw;font-size:1.25cqw}
 .sright table{font-size:1.3cqw}.sright .flips{grid-template-columns:repeat(auto-fill,minmax(14cqw,1fr))}.sright .flip{min-height:10cqw;font-size:1.25cqw;padding:1cqw}
 .sright .act{font-size:1.4cqw}.slide.isact .sright{font-size:1.5cqw}
+.ptile{padding:0;cursor:default;gap:0}.ptile .pmain{font:inherit;color:inherit;text-align:left;background:none;border:0;padding:14px;display:flex;flex-direction:column;gap:7px;cursor:pointer;flex:1}.ptile .pmain h3{flex:1}
+.pvid{display:flex;gap:6px;flex-wrap:wrap;align-items:center;border-top:1px dashed var(--line);padding:8px 14px}
+.vchip{font:inherit;font-size:.85rem;font-weight:700;border:1px solid #c2185b;color:#c2185b;background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}.vchip:hover{background:#fdeef4}.vchip.add{border-color:var(--accent);color:var(--accent)}
+.pplay{display:flex;flex-direction:column;gap:10px;padding:0 14px 14px}#pvbox{padding:0}.pv1{display:flex;flex-direction:column;gap:6px}.del{color:var(--bad);font-size:.85rem}
+.vfr{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#13294b;cursor:pointer}.vfr img{width:100%;height:100%;object-fit:cover}.vfr span{position:absolute;inset:0;display:grid;place-items:center;font-size:40px;color:#fff;text-shadow:0 2px 8px #000}.vfr iframe,.vfr video{position:absolute;inset:0;width:100%;height:100%;border:0}
 .sbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.sbar .steps{flex:1}.sbar .steps i{cursor:pointer}
 .sbtn{font:inherit;font-size:1.4rem;line-height:1;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--navy)}.sbtn:disabled{opacity:.4}
 .deck:fullscreen .sbar{justify-content:center;color:#fff}.deck:fullscreen .sbar .live{color:#cfe0f5}
@@ -121,13 +126,21 @@ main{container-type:inline-size}
 const Q=new URLSearchParams(location.search),D=(Q.get("d")||"").replace(/[^a-z0-9\/-]/gi,""),MODE=Q.get("m")||"explain",TEACH=Q.get("t")==="1",UID=(Q.get("u")||"guest").replace(/[^A-Za-z0-9-]/g,"").slice(0,40),START=Q.get("p");
 const app=document.getElementById("app");
 const post=o=>{try{parent.postMessage(Object.assign({saatl:1},o),"*")}catch(e){}};
+let VIDS=[],VIDHOOK=()=>{};
+window.addEventListener("message",e=>{const d=e.data;if(e.origin!==location.origin||!d||!d.saatv)return;VIDS=Array.isArray(d.vids)?d.vids:[];VIDHOOK()});
+const embed=url=>{try{const u=new URL(url),h=u.hostname.replace(/^www\.|^m\./,"");let id="";
+  if(h==="youtu.be")id=u.pathname.slice(1);else if(/youtube(-nocookie)?\.com$/.test(h))id=u.searchParams.get("v")||(u.pathname.match(/\/(shorts|embed|live)\/([\w-]{6,})/)||[])[2]||"";
+  if(id&&/^[\w-]{6,20}$/.test(id))return {k:"f",src:"https://www.youtube-nocookie.com/embed/"+id+"?rel=0",th:"https://i.ytimg.com/vi/"+id+"/mqdefault.jpg"};
+  if(h==="vimeo.com"){const m=u.pathname.match(/\/(\d{5,})/);if(m)return {k:"f",src:"https://player.vimeo.com/video/"+m[1]}}
+  if(h==="drive.google.com"){const m=u.pathname.match(/\/file\/d\/([\w-]{10,})/);if(m)return {k:"f",src:"https://drive.google.com/file/d/"+m[1]+"/preview"}}
+  if(/\.(mp4|webm|ogg)$/i.test(u.pathname))return {k:"v",src:u.href};return {k:"l",src:u.href}}catch(e){return null}};
 const resize=()=>post({h:Math.ceil(app.getBoundingClientRect().height)+8});new ResizeObserver(resize).observe(app);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const shuf=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
 const plural=n=>n==1?"":"s";
 const s=document.createElement("script");s.src=D+".js";s.onload=boot;s.onerror=()=>{app.innerHTML=`<p class="sub">This section is not ready yet.</p>`};document.head.appendChild(s);
 const base=D.replace(/[^\/]+$/,"");
-function boot(){
+function boot(){post({ready:1});
 const L=window.SAATL, KEY="saatl:"+L.key+":"+(TEACH?"teacher":UID);
 const PARTS=L.parts; PARTS.forEach((p,i)=>p.i=i);
 const QS=L.qs.map((q,i)=>{q.id=i;q.pi=PARTS.findIndex(p=>p.id===q.p);
@@ -147,16 +160,28 @@ const top=()=>{scrollTo(0,0);post({top:1})};
 /* ================= EXPLANATION ================= */
 function exHome(){
   halt();
-  app.innerHTML=`<div class="top"><div><p class="eyebrow">${esc(L.eyebrow)} · Explanation</p><h2>${esc(L.title)}</h2><p class="sub">The section is explained in ${PARTS.length} parts. Each part has short cards, pictures and an activity. Finish a part, then practise its questions in the Test.</p></div>
+  app.innerHTML=`<div class="top"><div><p class="eyebrow">${esc(L.eyebrow)} · Explanation</p><h2>${esc(L.title)}</h2><p class="sub">The section is explained in ${PARTS.length} parts. Each part has slides like the presentation, pictures, a video and an activity. Finish a part, then practise its questions in the Test.</p></div>
     <div class="score">${readN()}<small> / ${PARTS.length} parts</small></div></div>
     <div class="row"><button class="chip" id="gl">📖 Glossary</button><button class="chip" id="fc">🃏 Flashcards</button></div>
     <div class="grid" id="g"></div>`;
   const g=app.querySelector("#g");
-  PARTS.forEach((p,i)=>{const done=(st.read||{})[p.id],at=(st.pos||{})[p.id]||0;
-    const b=document.createElement("button");b.className="tile";b.style.animation=`rise .4s ease ${i*50}ms backwards`;
-    b.innerHTML=`<span class="eyebrow">Part ${i+1} · ${p.cards.length} cards</span><h3>${esc(p.n)}</h3><div class="bar"><i style="width:${done?100:at/p.cards.length*100}%"></i></div><span class="meta">${done?"✓ Finished · tap to read again":at?"Continue · card "+(at+1):"Start"}</span>`;
-    b.onclick=()=>exPart(p,done?0:at);g.append(b)});
+  const draw=()=>{g.innerHTML="";PARTS.forEach((p,i)=>{const done=(st.read||{})[p.id],at=(st.pos||{})[p.id]||0,pv=VIDS.filter(v=>v.part===p.id);
+    const b=document.createElement("div");b.className="tile ptile";b.style.animation=`rise .4s ease ${i*50}ms backwards`;
+    b.innerHTML=`<button class="pmain"><span class="eyebrow">Part ${i+1} · ${p.cards.length} slides</span><h3>${esc(p.n)}</h3><div class="bar"><i style="width:${done?100:at/p.cards.length*100}%"></i></div><span class="meta">${done?"✓ Finished · tap to read again":at?"Continue · slide "+(at+1):"Start"}</span></button>
+      <div class="pvid">${pv.length?`<button class="vchip" data-w>▶ ${pv.length==1?"Watch the video":"Watch "+pv.length+" videos"}</button>`:`<span class="sub">${TEACH?"No video yet":""}</span>`}${TEACH?`<button class="vchip add" data-a>＋ Video link</button>`:""}</div><div class="pplay" hidden></div>`;
+    b.querySelector(".pmain").onclick=()=>exPart(p,done?0:at);
+    const w=b.querySelector("[data-w]");if(w)w.onclick=()=>{const box=b.querySelector(".pplay");box.hidden=!box.hidden;if(!box.hidden)box.innerHTML=player(pv);wirePlay(box)};
+    const a=b.querySelector("[data-a]");if(a)a.onclick=()=>addVid(p);
+    g.append(b)})};
+  draw();VIDHOOK=()=>{if(app.querySelector("#g"))draw()};
   app.querySelector("#gl").onclick=glossary;app.querySelector("#fc").onclick=cards;top();}
+function player(list){return list.map(v=>{const E=embed(v.u)||{k:"l",src:v.u};return `<div class="pv1"><div class="row"><b>${esc(v.t||"Explanation video")}</b>${TEACH?`<button class="link del" data-d="${esc(v.id)}">✕ Remove</button>`:""}</div>
+  ${E.k=="l"?`<a class="chip" href="${esc(E.src)}" target="_blank" rel="noopener" data-seen="${esc(v.id)}">▶ Watch on the website</a>`:E.k=="v"?`<div class="vfr"><video src="${esc(E.src)}" controls playsinline data-seen="${esc(v.id)}"></video></div>`:`<div class="vfr" data-play="${esc(E.src)}" data-seen="${esc(v.id)}">${E.th?`<img src="${E.th}" alt="">`:""}<span>▶</span></div>`}</div>`}).join("")}
+function wirePlay(box){box.querySelectorAll("[data-play]").forEach(d=>d.onclick=()=>{d.innerHTML=`<iframe src="${d.dataset.play}${d.dataset.play.includes("?")?"&":"?"}autoplay=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;d.onclick=null;post({watched:d.dataset.seen})});
+  box.querySelectorAll("a[data-seen],video[data-seen]").forEach(x=>x.addEventListener(x.tagName=="A"?"click":"play",()=>post({watched:x.dataset.seen}),{once:true}));
+  box.querySelectorAll("[data-d]").forEach(x=>x.onclick=()=>{if(confirm("Remove this video from the part?"))post({delvid:x.dataset.d})})}
+function addVid(p){const u=prompt("Paste the video link for Part "+(p.i+1)+" ("+p.n+"): YouTube, Vimeo, Google Drive or any video website");if(!u)return;
+  if(!/^https?:\/\//i.test(u.trim())){alert("Paste a full link starting with https://");return}const t=prompt("Title of the video (optional):",p.n)||"";post({addvid:{part:p.id,u:u.trim(),t:t.trim()}})}
 function exPart(p,k){
   const c=p.cards[k],last=k==p.cards.length-1,N=p.cards.length;st.pos=st.pos||{};st.pos[p.id]=k;LS(st);
   const fx=h=>String(h||"").replace(/src="img\//g,`src="${base}img/`);
@@ -174,16 +199,17 @@ function exPart(p,k){
     c.notes?`<div class="notes"><span class="nt">⚠️ Two notes</span><ul>${c.notes.map(x=>`<li>${x}</li>`).join("")}</ul></div>`:"",
     c.act?`<div class="act" id="act"></div>`:""].join("");
   app.innerHTML=`<p><button class="link" id="back">← All parts</button></p>
-   <div class="deck" id="deck"><div class="slide p${p.i+1}${left?"":" wide"}${c.act?" isact":""}" id="slide">
+   <div class="pplay" id="pvbox" hidden></div><div class="deck" id="deck"><div class="slide p${p.i+1}${left?"":" wide"}${c.act?" isact":""}" id="slide">
      <div class="stitle">${esc(p.st||p.n)}</div><span class="snum">${k+1} / ${N}</span>
      ${left?`<div class="sleft">${c.img?`<figure>${img(c.img,"sph")}<figcaption>${c.cap||""} ${c.cr?`<small>${esc(c.cr)}</small>`:""}</figcaption></figure>`:""}${box}</div>`:""}
      <div class="sright"><h3 class="sh">${c.act?"🧩 ":""}${c.h}</h3>${body}</div>
    </div>
    <div class="sbar"><button class="sbtn" id="prev" ${k?"":"disabled"} title="Previous slide">‹</button>
      <div class="steps">${p.cards.map((_,j)=>`<i class="${j<k?"dn":j==k?"on":""}" data-k="${j}"></i>`).join("")}</div>
-     <span class="live">Part ${p.i+1} · slide ${k+1} of ${N}</span><button class="chip" id="fs">⛶ Full screen</button>
+     <span class="live">Part ${p.i+1} · slide ${k+1} of ${N}</span>${VIDS.some(v=>v.part===p.id)?`<button class="chip" id="pvb">🎬 Part video</button>`:""}<button class="chip" id="fs">⛶ Full screen</button>
      <button class="btn" id="next">${last?"Finish this part ✓":"Next ›"}</button></div></div>`;
   app.querySelector("#back").onclick=exHome;
+  const pvb=app.querySelector("#pvb");if(pvb)pvb.onclick=()=>{const bx=app.querySelector("#pvbox");bx.hidden=!bx.hidden;if(!bx.hidden){bx.innerHTML=player(VIDS.filter(v=>v.part===p.id));wirePlay(bx);bx.scrollIntoView({block:"start"})}};
   const go=n=>exPart(p,n),fin=()=>{st.read=st.read||{};st.read[p.id]=1;st.pos[p.id]=0;save();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});exDone(p)};
   app.querySelector("#prev").onclick=()=>go(k-1);
   app.querySelector("#next").onclick=()=>last?fin():go(k+1);
