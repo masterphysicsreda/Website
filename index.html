@@ -4,6 +4,15 @@
 <script>window.HOSTED={"url": "https://piziqkrlaopypolsmine.supabase.co", "key": "sb_publishable_DJU5fmWheTX_xts6tn3c9g_uAXDljEs"};</script>
 <meta charset="utf-8" data-own>
 <meta name="viewport" content="width=device-width, initial-scale=1" data-own>
+<meta name="theme-color" content="#06231a" data-own>
+<meta name="description" content="Science Gate: biology lessons, SAAT preparation, exam practice and class tools for Al-Anjal students and teachers." data-own>
+<link rel="manifest" href="/manifest.webmanifest" data-own>
+<link rel="icon" type="image/png" sizes="32x32" href="/img/app/favicon-32.png" data-own>
+<link rel="apple-touch-icon" href="/img/app/apple-touch-icon.png" data-own>
+<meta name="apple-mobile-web-app-capable" content="yes" data-own>
+<meta name="mobile-web-app-capable" content="yes" data-own>
+<meta name="apple-mobile-web-app-title" content="Science Gate" data-own>
+<meta name="apple-mobile-web-app-status-bar-style" content="default" data-own>
 <title data-own>Science Gate</title>
 <script data-own id="themeinit">(function(){var m="dark";try{m=localStorage.getItem("bio_theme")||"dark"}catch(e){}var d=m==="auto"?(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):m;document.documentElement.setAttribute("data-theme",d);document.documentElement.setAttribute("data-theme-mode",m);})();</script>
 <link data-own href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
@@ -125,6 +134,10 @@ iframe.saatlx{overflow:hidden}
 .aif{display:grid;gap:4px;margin:8px 0;font-weight:600;font-size:13.5px}.aif a{font-weight:500;font-size:12.5px;margin-inline-start:6px}.aif input,.aidlg textarea{padding:9px 10px;border:1px solid #9fb0c0;border-radius:8px;font:inherit;background:#fff;color:#10232f;width:100%;box-sizing:border-box}
 .aibtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.aibtns .sbtn{color:#10232f;text-decoration:none}
 .prepdlg{margin:auto;max-height:92vh;overflow:auto}.prepdlg input[type=radio],.prepdlg input[type=checkbox]{width:auto!important;height:auto!important;min-height:0!important;margin:0 6px 0 0!important;flex:none;padding:0!important;box-shadow:none!important;transform:none}.prepdlg label{text-align:start!important;justify-content:flex-start!important}.prepchoice label{display:block!important}.prepchoice label b{margin-inline-end:4px}.pau{display:flex!important;flex-direction:row!important}.pau span{flex:1;text-align:start}
+.netbar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:99999;background:#7a1f1f;color:#fff;padding:9px 16px;border-radius:999px;font:600 14px Inter,Tajawal,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .3s;max-width:92vw;text-align:center}.netbar.on{background:#1f7a4f}.netbar.show{transform:translate(-50%,0)}
+.appdlg ol{margin:8px 0 12px 20px;line-height:1.7}.appdlg ol[dir=rtl]{margin:8px 20px 12px 0}
+.pfdel{border-top:1px solid rgba(255,90,90,.35);margin-top:18px;padding-top:14px}.pfdelb{background:transparent!important;color:#ff8f8f!important;border:1px solid #ff8f8f!important}[data-theme=light] .pfdelb{color:#b42318!important;border-color:#b42318!important}
+html.isapp,html.isapp body{overscroll-behavior-y:none}html.native *{-webkit-tap-highlight-color:transparent}html.native body{-webkit-touch-callout:none}html.native input,html.native textarea,html.native [contenteditable]{-webkit-touch-callout:default}
 .prepfr{width:100%;height:100%;min-height:calc(100vh - 140px);border:0;border-radius:12px;background:#eef4f3;display:block}.prepbody:has(.prepfr){padding:0;overflow:hidden}.prepasg{max-width:720px}.pasg{border:1px solid #d5dde7;border-radius:12px;padding:10px 12px;margin:10px 0}.pasg legend{font-weight:700;padding:0 6px}.pagr{display:flex;flex-wrap:wrap;gap:6px}.pchip{display:inline-flex;gap:6px;align-items:center;border:1px solid #c9d5e0;border-radius:999px;padding:5px 12px;cursor:pointer;font-size:13.5px}.pchip:has(input:checked){background:#e4f0fb;border-color:#1f6fb2}.pchip input,.pau input{width:auto!important;margin:0}
 .pafind{width:100%;box-sizing:border-box;padding:7px 10px;border:1px solid #9fb0c0;border-radius:8px;font:inherit;margin-bottom:6px}.patree{list-style:none;margin:0;padding:0;max-height:280px;overflow:auto}.patree ul{list-style:none;padding-inline-start:20px;margin:2px 0}.pau{display:flex;gap:8px;align-items:flex-start;padding:3px 0;cursor:pointer;font-size:13.5px}.patree summary{font-size:12px;color:#53687a;cursor:pointer;padding-inline-start:22px}
 .ptags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.ptag{font-size:11.5px;background:#eef3f8;border:1px solid #d5dde7;border-radius:999px;padding:2px 8px;color:#33495a}.ptag.here{background:#fff7e3;border-color:#f0c36b;color:#6b4a0d;font-weight:700}.ptag.dim{opacity:.7}
@@ -5712,7 +5725,12 @@ function pfRender(){
       <div class="pfed"><label for="pfmob">Mobile <span class="ar">رقم الجوال</span></label><input id="pfmob" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" value="${esc(d.mobile||"")}" placeholder="05XXXXXXXX or +9665XXXXXXXX" dir="ltr"></div>
       <div class="pfbtns"><button class="sbtn pri" type="submit">Save changes · حفظ</button><span class="pfmsg" id="pfmsg"></span></div>
       ${pfHosted()?`<div class="pfsec"><h3>PIN · الرقم السري</h3><p class="pfhint">Change the 6-digit PIN you use to log in.</p><div class="pfpin"><input id="pfold" type="password" inputmode="numeric" maxlength="6" placeholder="Current PIN" autocomplete="current-password"><input id="pfnew" type="password" inputmode="numeric" maxlength="6" placeholder="New PIN" autocomplete="new-password"><button class="sbtn" type="button" id="pfpinb">Change PIN</button></div><span class="pfmsg" id="pfpinm"></span></div>`:""}
+    ${pfHosted()?`<div class="pfsec pfdel"><h3>Delete my account · حذف حسابي</h3><p class="pfhint">This removes your account and the work saved with it. It cannot be undone. · يحذف حسابك وأعمالك المحفوظة نهائيًا.</p><button class="sbtn pfdelb" id="pfdelb" type="button">🗑 Delete my account</button><span class="pfmsg" id="pfdelm"></span></div>`:""}
     </form></div>`;
+  const db=$("pfdelb");if(db)db.onclick=async()=>{const m=$("pfdelm"),c=prompt("This deletes your Science Gate account and your saved work. It cannot be undone.\nسيتم حذف حسابك وأعمالك نهائيًا.\n\nType DELETE to confirm:");if(c==null)return;
+    if(c.trim().toUpperCase()!=="DELETE"){m.textContent="Not deleted: type DELETE to confirm.";m.className="pfmsg bad";return;}
+    m.textContent="Deleting…";m.className="pfmsg";
+    try{const r=await hrpc("portal_delete_me",{p_token:HS.token,p_confirm:"DELETE"});if(r&&r.ok){alert("Your account has been deleted. · تم حذف حسابك.");logout();}else{m.textContent=r&&r.error==="last_admin"?"You are the only admin. Make another admin first.":"Could not delete the account.";m.className="pfmsg bad";}}catch(_){m.textContent="Could not delete. Check the internet and try again.";m.className="pfmsg bad";}};
   $("pffile").onchange=async e=>{const f=e.target.files[0];if(!f)return;const m=$("pfmsg");if(!/^image\//.test(f.type)){m.textContent="Choose an image file.";m.className="pfmsg bad";return;}
     try{PF.photo=await pfShrink(f);$("pfbig").innerHTML=`<img src="${PF.photo}" alt="Profile photo">`;m.textContent="Photo ready · press Save to keep it.";m.className="pfmsg";}catch(_){m.textContent="Could not read this image.";m.className="pfmsg bad";}};
   const rm=$("pfrm");if(rm)rm.onclick=()=>{PF.photo="";$("pfbig").innerHTML=`<span>${esc(pfInitials(u.n))}</span>`;$("pfmsg").textContent="Photo removed · press Save to confirm.";};
@@ -7310,7 +7328,8 @@ function admUserDlg(u,role){const isNew=!u;u=u||{id:"",n:"",g:admGrades()[0],rol
     msg.textContent="Saving…";try{const res=await admApi("admin_user_save",{p_id:id,p_name:n,p_grade:$("aug").value.trim(),p_role:r,p_courses:crs,p_classes:cls,p_new:isNew});
       if(res.error){msg.textContent={exists:"An account with this ID already exists.",bad_id:"The ID must be 10 digits.",self_role:"You cannot remove your own admin role."}[res.error]||res.error;return;}
       d.close();await admRoster();if(res.pin)admPinNote([{n,id,g:r==="student"?$("aug").value.trim():"Teacher",pin:res.pin}]);admRefreshRoster();lxToast(isNew?"Account created":"Saved");}catch(e){msg.textContent="Could not save: "+e.message;}};}
-function admDlFile(name,text){try{const b=new Blob(["\ufeff"+text],{type:"text/csv;charset=utf-8"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;a.rel="noopener";(document.querySelector("dialog[open]")||document.body).appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove();},2000);lxToast("⬇ "+name+" downloaded");}catch(e){lxToast("Could not download: "+e.message,true);}}
+function admDlFile(name,text){if(window.SGAPP&&(SGAPP.native||SGAPP.standalone)){SGAPP.saveFile(name,text,"text/csv").then(ok=>{if(!ok)admDlFile0(name,text)}).catch(()=>admDlFile0(name,text));return;}admDlFile0(name,text);}
+function admDlFile0(name,text){try{const b=new Blob(["\ufeff"+text],{type:"text/csv;charset=utf-8"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;a.rel="noopener";(document.querySelector("dialog[open]")||document.body).appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove();},2000);lxToast("⬇ "+name+" downloaded");}catch(e){lxToast("Could not download: "+e.message,true);}}
 function admImportDlg(role0){if(typeof role0!=="string")role0="";const d=admDlg(`<h3>Import a list of students or teachers <span class="ar">استيراد قائمة</span></h3>
   <p class="psub">Upload an <b>Excel (.xlsx)</b> or <b>CSV</b> file, or paste rows from Excel or Classera. Columns are found from the header row: <b>Name</b> (الاسم), <b>Email</b>, <b>Grade</b> (الصف) for students, <b>Role</b> (student / teacher), and for teachers <b>Courses</b> and <b>Classes</b>. National ID numbers are never stored.</p>
   <div class="admrow"><label>These rows are<select id="aimr"><option value="student">Students</option><option value="teacher">Teachers</option><option value="auto">Read the Role column</option></select></label>
@@ -8940,6 +8959,7 @@ body.mwfull #mwview{max-width:none}body.mwfull #sidenav,body.mwfull #navhist,bod
 </style>`);
 })();
 </script>
+<script src="/app.js?v=1"></script>
 <script src="/ai.js?v=1"></script>
 <script src="/prep.js?v=4"></script>
 <script src="/resources.js?v=1"></script>

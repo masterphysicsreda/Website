@@ -357,6 +357,8 @@ export default {
   async fetch(req, env) {
     const { pathname } = new URL(req.url);
     // Science Gate pages are served untouched; only /mawhiba/ is the Mawhiba Courses app.
+    if (/^\/(mobile|\.github)(\/|$)/.test(pathname)) return new Response('Not found', { status: 404 });
+    if (pathname === '/sw.js') { const a = await env.ASSETS.fetch(req), r = new Response(a.body, a); r.headers.set('Cache-Control', 'no-cache'); r.headers.set('Service-Worker-Allowed', '/'); return r; }
     if (!pathname.startsWith('/mawhiba')) return env.ASSETS.fetch(req);
     if (pathname.startsWith('/mawhiba/api/')) {
       if (!env.DB) return out({ error: 'server' }, 503);

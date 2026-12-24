@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Science Gate</string>
+    <string name="title_activity_main">Science Gate</string>
+    <string name="package_name">com.alanjal.sciencegate</string>
+    <string name="custom_url_scheme">com.alanjal.sciencegate</string>
+</resources>

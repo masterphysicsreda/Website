@@ -1,0 +1,41 @@
+{
+  "id": "/",
+  "name": "Science Gate · بوابة العلوم",
+  "short_name": "Science Gate",
+  "description": "Biology lessons, SAAT preparation, exam practice and class tools for Al-Anjal students and teachers.",
+  "lang": "en",
+  "dir": "auto",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": [
+    "window-controls-overlay",
+    "standalone"
+  ],
+  "orientation": "any",
+  "background_color": "#06231a",
+  "theme_color": "#06231a",
+  "categories": [
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "/img/app/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/app/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
