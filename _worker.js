@@ -154,9 +154,26 @@ async function api(req, env, path) {
       const j = r.ok ? await r.json() : null; if (!j?.id) throw new Bad('signed_out', 401);
       await db.prepare('INSERT OR REPLACE INTO tries(k,n,until) VALUES(?,0,?)').bind(ck, now + 30 * 60e3).run();
     }
-    if (b.op === 'list') { const k = str(b.k, 60, 4); if (!/^saat-[a-z-]+$/.test(k)) throw new Bad('bad_input');
+    const SK = () => { const k = str(b.k, 60, 4); if (!/^saat-[a-z-]+$/.test(k)) throw new Bad('bad_input'); return k; };
+    if (b.op === 'list') { const k = SK();
       const F = (await db.prepare("SELECT id,k,name,mime,size,parts,at FROM sfile WHERE kind='saat' AND (k=? OR k LIKE ?) ORDER BY at").bind(k, k + '|%').all()).results;
-      return out({ files: F.map(f => ({ ...f, sec: f.k.split('|')[1] || 'other' })) }); }
+      const L = await db.prepare('SELECT data FROM scope WHERE k=?').bind('saatv:' + k).first();
+      return out({ files: F.map(f => { const p = f.k.split('|'); return { ...f, sec: p[1] || 'other', part: p[2] || '' }; }), links: L ? JSON.parse(L.data) : {} }); }
+    if (b.op === 'prog' || b.op === 'progset') {
+      const r = await fetch('https://piziqkrlaopypolsmine.supabase.co/rest/v1/rpc/portal_me', { method: 'POST', headers: { 'content-type': 'application/json', apikey: 'sb_publishable_DJU5fmWheTX_xts6tn3c9g_uAXDljEs' }, body: JSON.stringify({ p_token: t }) });
+      const j = r.ok ? await r.json() : null; if (!j?.id) throw new Bad('signed_out', 401);
+      const pk = 'saatp:' + String(j.id).replace(/[^A-Za-z0-9-]/g, '').slice(0, 60);
+      const row = await db.prepare('SELECT data FROM scope WHERE k=?').bind(pk).first(); const P = row ? JSON.parse(row.data) : { n: '', g: '', p: {} };
+      if (b.op === 'prog') return out({ p: P.p || {} });
+      const k = SK(), sid = str(b.sid, 8, 1); if (!/^s\d{1,2}$/.test(sid)) throw new Bad('bad_input');
+      const v = b.data || {}, c = {}; if (v.ppt) c.ppt = 1; if (Array.isArray(v.vid)) c.vid = v.vid.map(x => str(String(x), 16, 1)).slice(0, 40);
+      if (v.score != null && v.max != null) { const sc = +v.score, mx = +v.max; if (mx > 0 && mx <= 500 && sc >= 0 && sc <= mx) { c.score = sc; c.max = mx; } }
+      if (v.qb) c.qb = 1; if (v.exam) c.exam = 1; if (v.done) c.done = 1;
+      P.p = P.p || {}; P.p[k] = P.p[k] || {}; P.p[k][sid] = { ...(P.p[k][sid] || {}), ...c, at: now };
+      P.n = String(j.user?.n || P.n || '').slice(0, 60); P.g = String(j.user?.g || P.g || '').slice(0, 30);
+      const d = JSON.stringify(P); if (d.length > 200000) throw new Bad('too_large', 413);
+      await db.prepare('INSERT INTO scope(k,data,at,by_name) VALUES(?,?,?,?) ON CONFLICT(k) DO UPDATE SET data=excluded.data,at=excluded.at,by_name=excluded.by_name').bind(pk, d, now, P.n).run();
+      return out({ ok: true, p: P.p }); }
     if (b.op === 'get') { const F = await db.prepare("SELECT * FROM sfile WHERE id=? AND kind='saat'").bind(str(b.id, 40, 1)).first(); if (!F) throw new Bad('not_found', 404);
       const c = await db.prepare('SELECT data FROM schunk WHERE id=? AND n=?').bind(F.id, +b.n | 0).first(); if (!c) throw new Bad('not_found', 404);
       return out({ data: c.data, parts: F.parts, name: F.name, mime: F.mime }); }
@@ -233,6 +250,8 @@ async function api(req, env, path) {
   if (u.role === 'teacher' && path.startsWith('t/scope')) {
     // Scope and sequence plans and uploaded curriculum maps / exams, shared by all teachers
     const K = v => { v = str(v, 120, 1); if (!/^[A-Za-z0-9 :|_.\-]+$/.test(v)) throw new Bad('bad_input'); return v; };
+    if (path === 't/scope/saatprog') { const R = (await db.prepare("SELECT k,data FROM scope WHERE k LIKE 'saatp:%'").all()).results;
+      return out({ rows: R.map(r => { const d = JSON.parse(r.data); return { id: r.k.slice(6), n: d.n, g: d.g, p: d.p || {} }; }) }); }
     if (path === 't/scope/list') {
       const P = (await db.prepare('SELECT k,at,by_name,length(data) n FROM scope ORDER BY k').all()).results;
       const F = (await db.prepare('SELECT id,k,name,mime,size,parts,kind,at,by_name FROM sfile ORDER BY at DESC LIMIT 500').all()).results;
@@ -242,7 +261,7 @@ async function api(req, env, path) {
     if (path === 't/scope/save') { const k = K(b.k), d = JSON.stringify(b.data ?? null); if (d.length > 500000) throw new Bad('too_large', 413); await db.prepare('INSERT INTO scope(k,data,at,by_name) VALUES(?,?,?,?) ON CONFLICT(k) DO UPDATE SET data=excluded.data,at=excluded.at,by_name=excluded.by_name').bind(k, d, now, u.name).run(); return out({ ok: true, at: now }); }
     if (path === 't/scope/fbegin') {
       const parts = +b.parts | 0; if (parts < 1 || parts > 80) throw new Bad('too_large', 413);
-      if ((await db.prepare('SELECT count(*) n FROM sfile').first()).n > 400) throw new Bad('too_many', 429);
+      if ((await db.prepare('SELECT count(*) n FROM sfile').first()).n > 3000) throw new Bad('too_many', 429);
       const id = rnd(12); await db.prepare('INSERT INTO sfile(id,k,name,mime,size,parts,kind,at,by_name) VALUES(?,?,?,?,?,?,?,?,?)').bind(id, K(b.k), str(b.name, 200, 1), str(b.mime || 'application/octet-stream', 120, 1), +b.size | 0, parts, ['map', 'exam', 'saat'].includes(b.kind) ? b.kind : 'map', now, u.name).run();
       return out({ ok: true, id });
     }

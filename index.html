@@ -1738,40 +1738,133 @@ function curriculumPage(key){
   return `<div class="panel crshero" style="--c:${C.c}"><span class="ti big">${ICO[C.ico]}</span><div style="flex:1;min-width:0"><h3>${C.t} · ${C.ta}</h3><p class="psub">${C.parent?"SAAT · Achievement Test preparation":(u.t?"Teacher view":esc(u.g))}</p></div>${extra}</div>${mods}`;
 }
 
-/* ===== SAAT subject pages (English and Arabic): materials teachers upload, students open and download ===== */
+/* ===== SAAT subject pages (English and Arabic): sections from the التحصيلي علمي 2025 set; each section has Study (Presentation, Explanation), Test, Question bank, Past & mock exams, My progress ===== */
 const SAATK={bio:"Biology",phys:"Physics",chem:"Chemistry",math:"Math"};
 const SAATSEC=[["sum","Summaries & lessons","ملخصات ودروس","📘"],["ppt","Presentations","العروض التقديمية","🖥️"],["q","Question banks","بنوك الأسئلة","❓"],["ans","Answered questions","أسئلة محلولة","✅"],["exam","Past & mock exams","اختبارات سابقة وتجريبية","📝"],["other","Other files","ملفات أخرى","📎"]];
+const SAATTOP={
+ bio:[["Biology and the Role of Biologists","علم الأحياء ودور علماء الأحياء"],["Modern Classification","التصنيف الحديث"],["Protists","الطلائعيات"],["Reproduction in Animals","التكاثر في الحيوانات"],["Characteristics of Vertebrates","خصائص الفقاريات"],["The Skeletal System","الجهاز الهيكلي"],["Nonvascular Plants","النباتات غير الوعائية"],["The Plasma Membrane and Cytoskeleton","الغشاء البلازمي والهيكل الخلوي"],["Mendelian Genetics","الوراثة المندلية"],["Ecology","علم البيئة"],["Biodiversity","التنوع الحيوي"]],
+ phys:[["Physics and Scientific Law","الفيزياء والقانون العلمي"],["Displacement and Distance","الإزاحة والمسافة"],["Systems and Collisions","الأنظمة والتصادمات"],["Thermal Energy","الطاقة الحرارية"],["Periodic Motion","الحركة الدورية"],["Geometric Optics","البصريات الهندسية"],["Electric Charge","الشحنة الكهربائية"],["The Magnetic Field","المجال المغناطيسي"],["Radiation from Incandescent Bodies","إشعاع الأجسام المتوهجة"],["Describing the Nucleus","وصف النواة"]],
+ chem:[["The Science of Chemistry","علم الكيمياء"],["Philosophers’ Ideas about the Atom","أفكار الفلاسفة عن الذرة"],["Attractive Forces","قوى التجاذب"],["The Mole and Molar Mass","المول والكتلة المولية"],["Average Reaction Rate","متوسط سرعة التفاعل"],["The Mixture","المخاليط"],["Physical Properties of Acids and Bases","الخواص الفيزيائية للأحماض والقواعد"],["Oxidation and Reduction","الأكسدة والاختزال"],["Organic Chemistry","الكيمياء العضوية"],["Alkyl Halides and Aryl Halides","هاليدات الألكيل وهاليدات الأريل"],["Proteins","البروتينات"]],
+ math:[["Counterexample","المثال المضاد"],["The Triangle","المثلث"],["Parallelogram","متوازي الأضلاع"],["The Circle and Its Circumference","الدائرة ومحيطها"],["Real Numbers","الأعداد الحقيقية"],["The Imaginary Unit and Complex Numbers","الوحدة التخيلية والأعداد المركبة"],["Composition of Two Functions","تركيب دالتين"],["The Arithmetic Sequence","المتتابعة الحسابية"],["Random Experiment and Probability","التجربة العشوائية والاحتمال"],["Degree and Radian Measures of Angles","قياس الزوايا بالدرجات والراديان"],["Analyzing the Graph of a Function","تحليل التمثيل البياني للدالة"],["Exponential Functions and Equations","الدوال والمعادلات الأسية"],["The Parabola","القطع المكافئ"],["Some Relations Between Two Vectors","بعض العلاقات بين متجهين"],["The Polar Plane","المستوى القطبي"],["Estimating Limits Graphically","تقدير النهايات بيانيًا"],["Basic Rules of Differentiation","قواعد الاشتقاق الأساسية"]]};
+const SAATT=[["study","Study","المذاكرة","📖"],["test","Test","الاختبار","📝"],["qb","Question bank","بنك الأسئلة","❓"],["exam","Past & mock exams","اختبارات سابقة وتجريبية","🗂️"],["prog","My progress","تقدمي","📈"]];
+const SAATS=[["ppt","Presentation","العرض التقديمي","🖥️"],["vid","Explanation","الشرح","🎬"]];
 const saatAr=k=>COURSES[k]?.lang==="ar";
+const saatSub=k=>k.replace(/^saat-(en|ar)-/,"");
+const saatSid=i=>"s"+String(i+1).padStart(2,"0");
 async function saatApi(op,b){const r=await fetch("/mawhiba/api/sgfile",{method:"POST",credentials:"same-origin",headers:{"content-type":"application/json"},body:JSON.stringify({token:HS.token,op,...b})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"http "+r.status);return j;}
-function saatPage(key){const C=COURSES[key],ar=saatAr(key),u=CRS.user,T=(e,a)=>ar?a:e;
-  const other=key.replace(/^saat-(en|ar)-/,(m,l)=>`saat-${l==="en"?"ar":"en"}-`);
+function saatEmbed(url){try{const u=new URL(url),h=u.hostname.replace(/^www\.|^m\./,"");let id="";
+  if(h==="youtu.be")id=u.pathname.slice(1);else if(/youtube(-nocookie)?\.com$/.test(h))id=u.searchParams.get("v")||(u.pathname.match(/\/(shorts|embed|live)\/([\w-]{6,})/)||[])[2]||"";
+  if(id&&/^[\w-]{6,20}$/.test(id))return {kind:"yt",src:"https://www.youtube-nocookie.com/embed/"+id+(u.searchParams.get("t")?"?start="+parseInt(u.searchParams.get("t")):""),thumb:"https://i.ytimg.com/vi/"+id+"/mqdefault.jpg"};
+  if(h==="vimeo.com"){const m=u.pathname.match(/\/(\d{5,})/);if(m)return {kind:"vimeo",src:"https://player.vimeo.com/video/"+m[1]};}
+  if(h==="drive.google.com"){const m=u.pathname.match(/\/file\/d\/([\w-]{10,})/);if(m)return {kind:"drive",src:"https://drive.google.com/file/d/"+m[1]+"/preview"};}
+  if(/\.(mp4|webm|ogg)$/i.test(u.pathname))return {kind:"file",src:u.href};
+  return {kind:"link",src:u.href};}catch(e){return null;}}
+function saatPage(key){const C=COURSES[key],ar=saatAr(key),T=(e,a)=>ar?a:e,other=key.replace(/^saat-(en|ar)-/,(m,l)=>`saat-${l==="en"?"ar":"en"}-`);
   return `<div class="panel crshero" style="--c:${C.c}" ${ar?'dir="rtl"':""}><span class="ti big">${ICO[C.ico]}</span><div style="flex:1;min-width:0"><h3>${esc(C.t)} · ${esc(C.ta)}</h3><p class="psub">${T("SAAT · Achievement Test preparation in English","الاختبار التحصيلي · الإعداد باللغة العربية")}</p></div>
    <a class="sbtn" href="#" data-saatgo="${other}">${ar?"English version →":"← النسخة العربية"}</a></div>
-   <div class="panel saatp" ${ar?'dir="rtl"':""}><div class="saathd"><h3>${T("Course materials","مواد المقرر")}</h3><span class="psub" id="saatsay"></span>
-   ${u.t?`<div class="saatup"><select id="saatsec">${SAATSEC.map(x=>`<option value="${x[0]}">${x[3]} ${T(x[1],x[2])}</option>`).join("")}</select><label class="pbtn ssup">⬆ ${T("Upload files","رفع ملفات")}<input type="file" id="saatfile" multiple accept=".pdf,.ppt,.pptx,.doc,.docx,.xls,.xlsx,image/*,video/mp4" hidden></label><label class="xtog saatcp"><input type="checkbox" id="saatboth"> ${T("Also add to the Arabic SAAT","أضف أيضًا إلى التحصيلي بالإنجليزي")}</label></div>`:""}</div>
-   <div id="saatlist"><p class="psub">${T("Loading…","جارٍ التحميل…")}</p></div></div>`;}
+   <div class="panel saatp" id="saatmain" ${ar?'dir="rtl"':""}><p class="psub">${T("Loading…","جارٍ التحميل…")}</p></div>`;}
 async function saatWire(key){const body=$("crsbody"),ar=saatAr(key),T=(e,a)=>ar?a:e,u=CRS.user,other=key.replace(/^saat-(en|ar)-/,(m,l)=>`saat-${l==="en"?"ar":"en"}-`);
-  body.querySelectorAll("[data-saatgo]").forEach(a=>a.onclick=e=>{e.preventDefault();openCourses(a.dataset.saatgo);});
-  const draw=async()=>{const box=$("saatlist");if(!box)return;let F;try{F=(await saatApi("list",{k:key})).files;}catch(e){box.innerHTML=`<p class="psub">${T("Could not load the materials. Sign out and sign in again.","تعذّر تحميل المواد. سجّل الخروج ثم ادخل مرة أخرى.")}</p>`;return;}
-    const sec=f=>(f.sec||"other");
-    box.innerHTML=SAATSEC.map(([s,e,a,i])=>{const L=F.filter(f=>sec(f)===s);if(!L.length&&!u.t)return "";
-      return `<div class="saatsec"><h4>${i} ${T(e,a)} <small>(${L.length})</small></h4>${L.length?`<ul class="saatul">${L.map(f=>`<li><span class="ssfi">${/pdf/.test(f.mime)?"📕":/presentation|powerpoint/.test(f.mime)||/\.pptx?$/i.test(f.name)?"📙":/sheet|excel/.test(f.mime)?"📗":/word|document/.test(f.mime)?"📘":/image/.test(f.mime)?"🖼️":/video/.test(f.mime)?"🎬":"📄"}</span><span class="ssfn"><b dir="auto">${esc(f.name.replace(/\.[a-z0-9]+$/i,""))}</b><small>${(f.size/1024/1024).toFixed(1)} MB · ${new Date(f.at).toLocaleDateString(ar?"ar-SA-u-nu-latn-ca-gregory":"en-GB",{day:"numeric",month:"short",year:"numeric"})}</small></span>${/pdf|image|video/.test(f.mime)?`<button class="sbtn" data-sview="${f.id}">${T("Open","فتح")}</button>`:""}<button class="sbtn" data-sdl="${f.id}">${T("Download","تنزيل")}</button>${u.t?`<button class="ssb del" data-sdel="${f.id}" title="${T("Delete","حذف")}">✕</button>`:""}</li>`).join("")}</ul>`:`<p class="psub">${T("Nothing here yet.","لا توجد ملفات بعد.")}</p>`}</div>`;}).join("")||`<p class="psub" style="padding:20px;text-align:center">${T("Your teacher will add the SAAT materials here.","سيضيف معلمك مواد التحصيلي هنا.")}</p>`;};
+  const TOP=SAATTOP[saatSub(key)]||[],S={sid:null,tab:"study",sub:"ppt",F:[],L:{},P:{},all:null};
+  const N=i=>ar?"القسم "+(i+1):"Section "+(i+1);
+  const ti=sid=>{const i=+sid.slice(1)-1;return TOP[i]?T(TOP[i][0],TOP[i][1]):sid;};
+  const files=(sid,part)=>S.F.filter(f=>f.sec===sid&&f.part===part);
+  const vids=sid=>(S.L[sid]||[]);
+  const myp=sid=>(S.P[key]||{})[sid]||{};
+  const pct=sid=>{const p=myp(sid),v=vids(sid);let n=0,d=0;
+    if(files(sid,"ppt").length){d++;if(p.ppt)n++;}
+    if(v.length){d++;n+=Math.min(1,(p.vid||[]).filter(x=>v.some(y=>y.id===x)).length/v.length);}
+    if(files(sid,"test").length||p.score!=null){d++;if(p.score!=null)n+=p.score/p.max;}
+    if(files(sid,"qb").length){d++;if(p.qb)n++;}
+    if(p.done){return 100;}return d?Math.round(n/d*100):0;};
+  const mark=async(sid,data)=>{if(u.t)return;try{const j=await saatApi("progset",{k:key,sid,data});S.P=j.p||S.P;}catch(e){}};
+  const fi=f=>/pdf/.test(f.mime)?"📕":/presentation|powerpoint/.test(f.mime)||/\.pptx?$/i.test(f.name)?"📙":/sheet|excel/.test(f.mime)?"📗":/word|document/.test(f.mime)?"📘":/image/.test(f.mime)?"🖼️":/video/.test(f.mime)?"🎬":"📄";
+  const fileList=(L,part)=>L.length?`<ul class="saatul">${L.map(f=>`<li><span class="ssfi">${fi(f)}</span><span class="ssfn"><b dir="auto">${esc(f.name.replace(/\.[a-z0-9]+$/i,""))}</b><small>${(f.size/1024/1024).toFixed(1)} MB · ${new Date(f.at).toLocaleDateString(ar?"ar-SA-u-nu-latn-ca-gregory":"en-GB",{day:"numeric",month:"short",year:"numeric"})}</small></span>${/pdf|image|video/.test(f.mime)?`<button class="sbtn" data-sview="${f.id}" data-part="${part}">${T("Open","فتح")}</button>`:""}<button class="sbtn" data-sdl="${f.id}" data-part="${part}">${T("Download","تنزيل")}</button>${u.t?`<button class="ssb del" data-sdel="${f.id}" title="${T("Delete","حذف")}">✕</button>`:""}</li>`).join("")}</ul>`:`<p class="psub saatempty">${u.t?T("Nothing uploaded yet. Use the upload button above.","لم يُرفع شيء بعد. استخدم زر الرفع بالأعلى."):T("Your teacher will add this soon.","سيضيفه معلمك قريبًا.")}</p>`;
+  const upBar=part=>u.t?`<div class="saatup"><label class="pbtn ssup">⬆ ${T("Upload files","رفع ملفات")}<input type="file" class="saatfile" data-part="${part}" multiple accept=".pdf,.ppt,.pptx,.doc,.docx,.xls,.xlsx,image/*,video/mp4" hidden></label><label class="xtog"><input type="checkbox" class="saatboth"> ${T("Also add to the Arabic SAAT","أضف أيضًا إلى التحصيلي بالإنجليزي")}</label><span class="psub saatsay"></span></div>`:"";
+  const ring=v=>`<span class="saatring" style="--p:${v}"><b>${v}%</b></span>`;
+  const home=()=>{const legacy=S.F.filter(f=>!/^s\d+$/.test(f.sec));
+    return `<div class="saathd"><h3>${T("Sections","الأقسام")} <small class="psub">(${TOP.length})</small></h3>${!u.t?`<span class="psub">${T("Overall progress","التقدم العام")}: <b>${TOP.length?Math.round(TOP.reduce((a,_,i)=>a+pct(saatSid(i)),0)/TOP.length):0}%</b></span>`:`<span class="psub">${T("Open a section to add its presentation, explanation videos, tests and question banks.","افتح القسم لإضافة العرض التقديمي وفيديوهات الشرح والاختبارات وبنوك الأسئلة.")}</span>`}</div>
+    <div class="saatgrid">${TOP.map((t,i)=>{const sid=saatSid(i),nf=S.F.filter(f=>f.sec===sid).length+vids(sid).length;
+      return `<button class="saatcard" data-sopen="${sid}"><span class="saatnum">${String(i+1).padStart(2,"0")}</span><span class="saatct"><small>${N(i)}</small><b dir="auto">${esc(T(t[0],t[1]))}</b><small>${nf?nf+" "+T("items","عنصر"):T("No materials yet","لا توجد مواد بعد")}</small></span>${u.t?"":ring(pct(sid))}</button>`;}).join("")}</div>
+    ${legacy.length?`<div class="saatsec" style="margin-top:14px"><h4>📎 ${T("General materials","مواد عامة")} <small>(${legacy.length})</small></h4>${fileList(legacy,"")}</div>`:""}`;};
+  const tabs=()=>`<div class="saattabs">${SAATT.map(([k,e,a,i])=>`<button class="saattab${S.tab===k?" on":""}" data-stab="${k}"><span>${i}</span>${T(e,a)}</button>`).join("")}</div>`;
+  const pane=()=>{const sid=S.sid,p=myp(sid);
+    if(S.tab==="study"){return `<div class="saatsubs">${SAATS.map(([k,e,a,i])=>`<button class="saatsub${S.sub===k?" on":""}" data-ssub="${k}"><span>${i}</span>${T(e,a)}<small>${k==="ppt"?files(sid,"ppt").length:vids(sid).length}</small></button>`).join("")}</div>`+
+      (S.sub==="ppt"?`<div class="saatbox"><h4>🖥️ ${T("Presentation","العرض التقديمي")}</h4>${upBar("ppt")}${fileList(files(sid,"ppt"),"ppt")}</div>`
+      :`<div class="saatbox"><h4>🎬 ${T("Explanation","الشرح")}</h4>${u.t?`<div class="saatvadd"><input id="svurl" type="url" placeholder="${T("Paste a YouTube, Vimeo, Google Drive or other video link","الصق رابط يوتيوب أو فيميو أو جوجل درايف أو أي موقع فيديو")}"><input id="svtitle" placeholder="${T("Title (optional)","العنوان (اختياري)")}"><button class="pbtn" id="svadd">＋ ${T("Add video","إضافة فيديو")}</button><label class="xtog"><input type="checkbox" id="svboth"> ${T("Also add to the Arabic SAAT","أضف أيضًا إلى التحصيلي بالإنجليزي")}</label></div>`:""}
+        ${vids(sid).length?`<div class="saatvids">${vids(sid).map((v,j)=>{const E=saatEmbed(v.u)||{kind:"link",src:v.u},seen=(p.vid||[]).includes(v.id);
+          return `<div class="saatvid"><div class="saatvhd"><b dir="auto">${j+1}. ${esc(v.t||T("Explanation video","فيديو الشرح"))}</b>${!u.t&&seen?`<span class="saatok">✓ ${T("Watched","تمت المشاهدة")}</span>`:""}${u.t?`<button class="ssb del" data-svdel="${v.id}" title="${T("Delete","حذف")}">✕</button>`:""}</div>
+            ${E.kind==="link"?`<a class="sbtn" href="${esc(E.src)}" target="_blank" rel="noopener" data-svseen="${v.id}">▶ ${T("Watch on the website","شاهد على الموقع")}</a>`
+            :`<div class="saatplay" data-svplay="${v.id}" data-src="${esc(E.src)}" data-kind="${E.kind}">${E.thumb?`<img src="${E.thumb}" alt="" loading="lazy">`:""}<span>▶</span></div>`}</div>`;}).join("")}</div>`:`<p class="psub saatempty">${u.t?T("No videos yet. Paste a link above.","لا توجد فيديوهات بعد. الصق رابطًا بالأعلى."):T("Your teacher will add explanation videos here.","سيضيف معلمك فيديوهات الشرح هنا.")}</p>`}</div>`);}
+    if(S.tab==="test")return `<div class="saatbox"><h4>📝 ${T("Section test","اختبار القسم")}</h4>${upBar("test")}${fileList(files(sid,"test"),"test")}
+      ${u.t?"":`<div class="saatscore"><b>${T("Record my score","سجّل درجتي")}</b><input id="ssc" type="number" min="0" value="${p.score??""}" placeholder="${T("Score","الدرجة")}"> / <input id="ssm" type="number" min="1" value="${p.max??""}" placeholder="${T("Out of","من")}"><button class="pbtn" id="sssave">${T("Save","حفظ")}</button>${p.score!=null?`<span class="saatok">✓ ${p.score}/${p.max} · ${Math.round(p.score/p.max*100)}%</span>`:""}</div>`}</div>`;
+    if(S.tab==="qb")return `<div class="saatbox"><h4>❓ ${T("Question bank","بنك الأسئلة")}</h4>${upBar("qb")}${fileList(files(sid,"qb"),"qb")}</div>`;
+    if(S.tab==="exam")return `<div class="saatbox"><h4>🗂️ ${T("Past & mock exams","اختبارات سابقة وتجريبية")}</h4>${upBar("exam")}${fileList(files(sid,"exam"),"exam")}</div>`;
+    if(S.tab==="prog"){if(u.t)return `<div class="saatbox"><h4>📈 ${T("Students’ progress in this section","تقدم الطلاب في هذا القسم")}</h4><div id="saatall"><p class="psub">${T("Loading…","جارٍ التحميل…")}</p></div></div>`;
+      const v=vids(sid),w=(p.vid||[]).filter(x=>v.some(y=>y.id===x)).length,row=(ok,e,a,x)=>`<li class="${ok?"ok":""}"><span>${ok?"✅":"⬜"}</span>${T(e,a)}<small>${x||""}</small></li>`;
+      return `<div class="saatbox"><h4>📈 ${T("My progress","تقدمي")}</h4><div class="saatprog">${ring(pct(sid))}<ul>
+        ${row(p.ppt,"Opened the presentation","فتحت العرض التقديمي")}
+        ${row(v.length&&w>=v.length,"Watched the explanation videos","شاهدت فيديوهات الشرح",v.length?`${w}/${v.length}`:T("none yet","لا يوجد بعد"))}
+        ${row(p.qb,"Practised the question bank","تدربت على بنك الأسئلة")}
+        ${row(p.score!=null,"Section test","اختبار القسم",p.score!=null?`${p.score}/${p.max}`:"")}
+        ${row(p.exam,"Tried a past or mock exam","حللت اختبارًا سابقًا أو تجريبيًا")}</ul></div>
+        <button class="pbtn" id="sdone">${p.done?T("✓ Marked as mastered","✓ تم تحديده كمُتقن"):T("Mark this section as mastered","حدّد هذا القسم كمُتقن")}</button></div>`;}
+    return "";};
+  const draw=()=>{const box=$("saatmain");if(!box)return;
+    if(!S.sid){box.innerHTML=home();return;}
+    const i=+S.sid.slice(1)-1;
+    box.innerHTML=`<div class="saatcrumb"><a href="#" data-sback>${ar?"→":"←"} ${T("All sections","كل الأقسام")}</a></div><div class="saathd"><h3><span class="saatnum sm">${String(i+1).padStart(2,"0")}</span> ${esc(ti(S.sid))}</h3>${u.t?"":ring(pct(S.sid))}</div>${tabs()}<div id="saatpane">${pane()}</div>`;
+    if(S.tab==="prog"&&u.t)drawAll();
+    wireUp();};
+  const drawAll=async()=>{const el=$("saatall");if(!el)return;try{if(!S.all)S.all=(await mwApi("t/scope/saatprog",{})).rows;}catch(e){el.innerHTML=`<p class="psub">${esc(e.message)}</p>`;return;}
+    const R=S.all.map(r=>({...r,x:(r.p[key]||{})[S.sid]})).filter(r=>r.x);
+    el.innerHTML=R.length?`<table class="saattbl"><tr><th>${T("Student","الطالب")}</th><th>${T("Grade","الصف")}</th><th>🖥️</th><th>🎬</th><th>❓</th><th>📝</th><th>🗂️</th><th>${T("Mastered","مُتقن")}</th></tr>${R.map(r=>`<tr><td dir="auto">${esc(r.n||"—")}</td><td>${esc(r.g||"")}</td><td>${r.x.ppt?"✓":""}</td><td>${(r.x.vid||[]).length||""}</td><td>${r.x.qb?"✓":""}</td><td>${r.x.score!=null?r.x.score+"/"+r.x.max:""}</td><td>${r.x.exam?"✓":""}</td><td>${r.x.done?"✓":""}</td></tr>`).join("")}</table>`:`<p class="psub">${T("No student has opened this section yet.","لم يفتح أي طالب هذا القسم بعد.")}</p>`;};
+  const wireUp=()=>{if(!u.t)return;document.querySelectorAll("#saatmain .saatfile").forEach(inp=>inp.onchange=async()=>{const part=inp.dataset.part,both=inp.closest(".saatup").querySelector(".saatboth").checked,say=inp.closest(".saatup").querySelector(".saatsay");
+      for(const f of inp.files){for(const k of both?[key,other]:[key]){say.textContent=`${T("Uploading","جارٍ رفع")} ${f.name}…`;await saatUpload(f,k,S.sid+"|"+part,say);}}say.textContent=T("✓ Uploaded","✓ تم الرفع");inp.value="";await load();});
+    const add=$("svadd");if(add)add.onclick=async()=>{const url=$("svurl").value.trim(),t=$("svtitle").value.trim();if(!saatEmbed(url)||!/^https?:/i.test(url)){alert(T("Paste a full video link starting with https://","الصق رابط الفيديو كاملًا يبدأ بـ https://"));return;}
+      add.disabled=true;try{for(const k of $("svboth").checked?[key,other]:[key])await saatLinks(k,L=>{(L[S.sid]=L[S.sid]||[]).push({id:Math.random().toString(36).slice(2,10),u:url,t:t.slice(0,120),at:Date.now()});});await load();}catch(e){alert(e.message);}finally{add.disabled=false;}};};
+  const load=async()=>{try{const j=await saatApi("list",{k:key});S.F=j.files||[];S.L=j.links||{};}catch(e){const b=$("saatmain");if(b)b.innerHTML=`<p class="psub">${T("Could not load the materials. Sign out and sign in again.","تعذّر تحميل المواد. سجّل الخروج ثم ادخل مرة أخرى.")}</p>`;return;}
+    if(!u.t){try{S.P=(await saatApi("prog",{})).p||{};}catch(e){}}draw();};
   const fetchFile=async(id,btn)=>{const t=btn.textContent;btn.disabled=true;let n=0,parts=1,s="",name="file",mime="";try{do{btn.textContent=Math.round(n/parts*100)+"%";const j=await saatApi("get",{id,n});parts=j.parts;name=j.name;mime=j.mime;s+=j.data;n++;}while(n<parts);}finally{btn.disabled=false;btn.textContent=t;}
     const bin=atob(s),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);return {blob:new Blob([u8],{type:mime}),name};};
-  body.onclick=async e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
-    try{if(d.sdl){const {blob,name}=await fetchFile(d.sdl,b);const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
-      else if(d.sview){const w=window.open("","_blank");const {blob}=await fetchFile(d.sview,b);const url=URL.createObjectURL(blob);if(w)w.location.href=url;else location.href=url;}
-      else if(d.sdel){if(!confirm(T("Delete this file for everyone?","حذف هذا الملف للجميع؟")))return;await mwApi("t/scope/fdel",{id:d.sdel});draw();}}catch(x){alert(x.message);}};
-  if(u.t){const inp=$("saatfile");inp.onchange=async()=>{const sec=$("saatsec").value,both=$("saatboth").checked,say=$("saatsay");for(const f of inp.files){for(const k of both?[key,other]:[key]){say.textContent=`${T("Uploading","جارٍ رفع")} ${f.name}…`;await saatUpload(f,k,sec,say);}}say.textContent=T("✓ Uploaded","✓ تم الرفع");inp.value="";draw();};
-    const cp=body.querySelector(".saatcp");if(cp)cp.lastChild.textContent=" "+T("Also add to the Arabic SAAT","أضف أيضًا إلى التحصيلي بالإنجليزي");}
-  draw();}
+  const seenPart=part=>{if(!S.sid)return;const m={ppt:{ppt:1},qb:{qb:1},exam:{exam:1}}[part];if(m)mark(S.sid,m);};
+  body.querySelectorAll("[data-saatgo]").forEach(a=>a.onclick=e=>{e.preventDefault();openCourses(a.dataset.saatgo);});
+  body.onclick=async e=>{const el=e.target.closest("button,a,[data-svplay]");if(!el)return;const d=el.dataset;
+    try{if(d.sopen){S.sid=d.sopen;S.tab="study";S.sub="ppt";draw();$("saatmain").scrollIntoView({block:"start",behavior:"smooth"});}
+      else if("sback" in d){e.preventDefault();S.sid=null;draw();}
+      else if(d.stab){S.tab=d.stab;draw();}
+      else if(d.ssub){S.sub=d.ssub;draw();}
+      else if(d.svplay){const fr=d.kind==="file"?`<video src="${d.src}" controls autoplay playsinline></video>`:`<iframe src="${d.src}${d.kind==="yt"?(d.src.includes("?")?"&":"?")+"autoplay=1&rel=0":""}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`;el.outerHTML=`<div class="saatframe">${fr}</div>`;
+        if(!u.t){const p=myp(S.sid),v=[...new Set([...(p.vid||[]),d.svplay])];await mark(S.sid,{vid:v});}}
+      else if(d.svseen){if(!u.t){const p=myp(S.sid);mark(S.sid,{vid:[...new Set([...(p.vid||[]),d.svseen])]});}}
+      else if(d.svdel){if(!confirm(T("Remove this video?","حذف هذا الفيديو؟")))return;await saatLinks(key,L=>{L[S.sid]=(L[S.sid]||[]).filter(v=>v.id!==d.svdel);});await load();}
+      else if(d.sdl){const {blob,name}=await fetchFile(d.sdl,el);const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);seenPart(d.part);}
+      else if(d.sview){const w=window.open("","_blank");const {blob}=await fetchFile(d.sview,el);const url=URL.createObjectURL(blob);if(w)w.location.href=url;else location.href=url;seenPart(d.part);}
+      else if(d.sdel){if(!confirm(T("Delete this file for everyone?","حذف هذا الملف للجميع؟")))return;await mwApi("t/scope/fdel",{id:d.sdel});await load();}
+      else if(el.id==="sssave"){const sc=+$("ssc").value,mx=+$("ssm").value;if(!(mx>0&&sc>=0&&sc<=mx)){alert(T("Enter a score between 0 and the total.","أدخل درجة بين 0 والدرجة الكلية."));return;}await mark(S.sid,{score:sc,max:mx});draw();}
+      else if(el.id==="sdone"){await mark(S.sid,{done:1});draw();}}catch(x){alert(x.message);}};
+  load();}
+async function saatLinks(k,fn){const r=await mwApi("t/scope/get",{k:"saatv:"+k});const L=(r&&r.data)||{};fn(L);await mwApi("t/scope/save",{k:"saatv:"+k,data:L});}
 async function saatUpload(f,k,sec,say){if(f.size>25*1024*1024){alert(f.name+": larger than 25 MB.");return;}
   const b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]||"");r.onerror=no;r.readAsDataURL(f);});
   const N=450000,parts=Math.max(1,Math.ceil(b64.length/N));const {id}=await mwApi("t/scope/fbegin",{k:k+"|"+sec,name:f.name,mime:f.type||(/\.pptx$/i.test(f.name)?"application/vnd.openxmlformats-officedocument.presentationml.presentation":"application/octet-stream"),size:f.size,parts,kind:"saat"});
   for(let n=0;n<parts;n++){say&&(say.textContent=`${f.name} ${Math.round(n/parts*100)}%`);await mwApi("t/scope/fpart",{id,n,data:b64.slice(n*N,(n+1)*N)});}}
 document.head.insertAdjacentHTML("beforeend",`<style>.saathd{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.saathd h3{margin:0}.saatup{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-inline-start:auto}.saatup select{padding:8px;border-radius:6px;border:1px solid #c3ccd8;font:inherit}
 .saatsec{border:1px solid #d5dde7;border-radius:8px;margin-bottom:12px;overflow:hidden}.saatsec h4{margin:0;padding:10px 14px;background:#dbe9f6;color:#13294b;font-size:15px}.saatsec h4 small{color:var(--muted);font-weight:400}.saatsec>p{padding:8px 14px;margin:0}
-.saatul{list-style:none;margin:0;padding:8px;display:grid;gap:6px}.saatul li{display:flex;align-items:center;gap:10px;border:1px solid #e3e8ef;border-radius:6px;padding:6px 10px;background:#fff}</style>`);
+.saatul{list-style:none;margin:0;padding:8px;display:grid;gap:6px}.saatul li{display:flex;align-items:center;gap:10px;border:1px solid #e3e8ef;border-radius:6px;padding:6px 10px;background:#fff}
+.saatgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}.saatcard{display:flex;align-items:center;gap:12px;text-align:start;border:1px solid #d5dde7;border-radius:10px;padding:12px;background:#fff;cursor:pointer;font:inherit;transition:.15s}.saatcard:hover{border-color:#1f6fb2;box-shadow:0 3px 10px rgba(19,41,75,.12);transform:translateY(-1px)}
+.saatnum{flex:none;width:42px;height:42px;border-radius:10px;background:#13294b;color:#fff;display:grid;place-items:center;font-weight:700;font-size:16px}.saatnum.sm{display:inline-grid;width:32px;height:32px;font-size:14px;vertical-align:middle;margin-inline-end:6px}
+.saatct{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.saatct b{font-size:15px;color:#13294b}.saatct small{color:var(--muted);font-size:12px}
+.saatring{flex:none;width:46px;height:46px;border-radius:50%;background:conic-gradient(#1aa260 calc(var(--p)*1%),#e3e8ef 0);display:grid;place-items:center}.saatring b{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:11px;color:#13294b}
+.saatcrumb{margin-bottom:6px}.saatcrumb a{color:#1f6fb2;text-decoration:none;font-weight:600}
+.saattabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}.saattab{flex:1 1 130px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px;border:1px solid #c9d6e5;border-radius:10px;background:#f4f8fc;font:inherit;font-weight:600;color:#13294b;cursor:pointer}.saattab span{font-size:24px}.saattab.on{background:#13294b;color:#fff;border-color:#13294b}
+.saatsubs{display:flex;gap:8px;margin-bottom:10px}.saatsub{display:flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid #c9d6e5;border-radius:999px;background:#fff;font:inherit;font-weight:600;color:#13294b;cursor:pointer}.saatsub span{font-size:18px}.saatsub small{background:#dbe9f6;border-radius:999px;padding:0 8px;font-size:12px}.saatsub.on{background:#1f6fb2;color:#fff;border-color:#1f6fb2}.saatsub.on small{background:rgba(255,255,255,.25)}
+.saatbox{border:1px solid #d5dde7;border-radius:10px;padding:12px;background:#fbfdff}.saatbox h4{margin:0 0 10px;color:#13294b}.saatbox .saatup{margin:0 0 10px}.saatup .xtog,.saatvadd .xtog{display:inline-flex;align-items:center;gap:6px;width:auto;white-space:nowrap;font-size:13px}.saatempty{padding:10px 4px}
+.saatvadd{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.saatvadd input[type=url]{flex:2 1 260px}.saatvadd input{flex:1 1 160px;padding:8px;border:1px solid #c3ccd8;border-radius:6px;font:inherit}
+.saatvids{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.saatvid{border:1px solid #e3e8ef;border-radius:8px;background:#fff;padding:8px}.saatvhd{display:flex;align-items:center;gap:8px;margin-bottom:6px}.saatvhd b{flex:1}
+.saatplay,.saatframe{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#13294b;cursor:pointer}.saatplay img{width:100%;height:100%;object-fit:cover}.saatplay span{position:absolute;inset:0;display:grid;place-items:center;font-size:42px;color:#fff;text-shadow:0 2px 8px #000}.saatframe iframe,.saatframe video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.saatok{color:#1a7f4b;font-weight:600;font-size:13px}.saatscore{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px dashed #c9d6e5}.saatscore input{width:90px;padding:7px;border:1px solid #c3ccd8;border-radius:6px;font:inherit}
+.saatprog{display:flex;gap:18px;align-items:center;margin-bottom:12px}.saatprog .saatring{width:90px;height:90px}.saatprog .saatring b{width:72px;height:72px;font-size:18px}.saatprog ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;flex:1}.saatprog li{display:flex;gap:8px;align-items:center}.saatprog li small{color:var(--muted);margin-inline-start:auto}.saatprog li.ok{color:#1a7f4b;font-weight:600}
+.saattbl{width:100%;border-collapse:collapse;font-size:14px}.saattbl th,.saattbl td{border:1px solid #e3e8ef;padding:6px 8px;text-align:center}.saattbl td:first-child{text-align:start}.saattbl th{background:#dbe9f6}</style>`);
 
 /* ===== Mawhiba as a course (teachers and admin), same place as Biology ===== */
 const MAWH_TABS=[["lessons","Lessons & curriculum","الدروس والمنهج","/mawhiba/?sg=1#thinking","Browse every unit and lesson exactly as students see it: Explain parts, formative checks, CER with rubric feedback, labs, simulations and games."],
