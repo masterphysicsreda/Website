@@ -29,9 +29,10 @@ jobs:
         with: { node-version: 24, cache: npm, cache-dependency-path: mobile/package-lock.json }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
-      - uses: android-actions/setup-android@v3
       - run: npm ci
       - run: npx cap sync android
+      - name: Android SDK location
+        run: echo "sdk.dir=$ANDROID_HOME" > android/local.properties && ls "$ANDROID_HOME/platforms" | tail -3
       - name: Debug APK (install on any Android phone to test)
         run: cd android && chmod +x gradlew && ./gradlew --no-daemon assembleDebug
       - name: Signing key

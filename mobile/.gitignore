@@ -12,3 +12,4 @@ ios/App/build/
 ios/DerivedData/
 *.xcuserstate
 xcuserdata/
+ios/App/CapApp-SPM/symlinks/
