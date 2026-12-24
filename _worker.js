@@ -170,6 +170,8 @@ async function api(req, env, path) {
       const v = b.data || {}, c = {}; if (v.ppt) c.ppt = 1; if (Array.isArray(v.vid)) c.vid = v.vid.map(x => str(String(x), 16, 1)).slice(0, 40);
       if (v.score != null && v.max != null) { const sc = +v.score, mx = +v.max; if (mx > 0 && mx <= 500 && sc >= 0 && sc <= mx) { c.score = sc; c.max = mx; } }
       if (v.qb) c.qb = 1; if (v.exam) c.exam = 1; if (v.done) c.done = 1;
+      if (v.rmax != null) { const rd = +v.read | 0, rm = +v.rmax | 0; if (rm > 0 && rm <= 50 && rd >= 0 && rd <= rm) { c.read = rd; c.rmax = rm; } }
+      if (v.unit != null && +v.unit >= 0 && +v.unit <= 100) c.unit = Math.round(+v.unit);
       P.p = P.p || {}; P.p[k] = P.p[k] || {}; P.p[k][sid] = { ...(P.p[k][sid] || {}), ...c, at: now };
       P.n = String(j.user?.n || P.n || '').slice(0, 60); P.g = String(j.user?.g || P.g || '').slice(0, 30);
       const d = JSON.stringify(P); if (d.length > 200000) throw new Bad('too_large', 413);

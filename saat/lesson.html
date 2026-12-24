@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAAT interactive section</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap">
+<style>
+:root{--bg:#f4f8fc;--card:#fff;--fg:#13294b;--muted:#5a6b80;--line:#d5dde7;--accent:#1f6fb2;--navy:#13294b;--good:#1a7f4b;--good-bg:#e3f5ea;--bad:#b3321f;--bad-bg:#fbe7e2;--hint:#8a5a00;--hint-bg:#fdf1d3;--key:#fff4b8}
+*{box-sizing:border-box}
+html,body{margin:0;background:transparent;color:var(--fg);font:16px/1.5 Figtree,system-ui,sans-serif}
+main{display:flex;flex-direction:column;gap:16px;padding:4px 2px 18px}
+h2,h3{margin:0;line-height:1.2}h2{font-size:1.35rem}h3{font-size:1.05rem}p{margin:0}
+.eyebrow{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.score{font-weight:800;font-size:1.9rem;color:var(--accent);font-variant-numeric:tabular-nums}.score small{font-size:.95rem;color:var(--muted);font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{font:inherit;font-weight:700;font-size:.9rem;color:var(--accent);background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}.chip:hover{border-color:var(--accent)}
+.btn{font:inherit;font-weight:700;background:var(--navy);color:#fff;border:0;border-radius:8px;padding:10px 18px;cursor:pointer}.btn:hover{filter:brightness(1.15)}.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--navy)}.btn:disabled{opacity:.5;cursor:default}
+.link{font:inherit;background:none;border:0;color:var(--accent);cursor:pointer;padding:0;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:7px;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:.15s}
+.tile:hover:not(:disabled){border-color:var(--accent);transform:translateY(-2px);box-shadow:0 6px 16px -10px var(--accent)}.tile:disabled{opacity:.7;cursor:default}
+.tile h3{flex:1}.tile .meta{font-size:.85rem;color:var(--muted)}.tile.unit{border:2px solid var(--navy);background:linear-gradient(135deg,#fff,#e6eff9)}.tile.exam{border-style:dashed;border-color:var(--accent)}
+.pts{font-weight:800;font-size:1.3rem;color:var(--accent)}.pts small{font-size:.85rem;color:var(--muted);font-weight:600}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--good);transition:width .6s}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.prompt{font-size:1.12rem;font-weight:700}
+.tag{align-self:flex-start;font-size:.8rem;font-weight:700;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:2px 10px}
+.sub{color:var(--muted);font-size:.93rem}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{font:inherit;color:var(--fg);text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 13px;cursor:pointer;transition:.12s}
+.opt:hover:not(:disabled){border-color:var(--accent);transform:translateX(3px)}.opt.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:#eaf3fc}
+.opt:disabled{opacity:.45;cursor:default}.opt.right{border-color:var(--good);background:var(--good-bg);color:var(--good);font-weight:700;opacity:1}.opt.off{text-decoration:line-through}
+.fb{border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;animation:rise .3s ease}
+.fb.good{background:var(--good-bg);color:var(--good)}.fb.bad{background:var(--bad-bg);color:var(--bad);animation:shake .4s}.fb.hint{background:var(--hint-bg);color:var(--hint)}
+.fb span,.fb details{color:var(--fg)}.fb b{font-weight:800}
+.rem{display:inline-block;background:var(--key);border-radius:6px;padding:1px 8px;font-weight:700;color:var(--fg)}
+.fig{max-width:min(100%,520px);border:1px solid var(--line);border-radius:10px;background:#fff;padding:6px;display:block}
+.note{border:1px dashed var(--muted);border-radius:8px;padding:6px 10px;font-size:.9rem;color:var(--muted);align-self:flex-start}
+table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{border:1px solid var(--line);padding:6px 9px;text-align:left}th{background:#dbe9f6}.tw{overflow-x:auto}
+.okc{color:var(--good);font-weight:700}.noc{color:var(--bad);font-weight:700}
+details{border-top:1px solid var(--line);padding-top:8px}summary{cursor:pointer;font-weight:700}
+.live{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}.low{color:var(--bad)}
+/* explanation */
+.steps{display:flex;gap:5px;flex-wrap:wrap}.steps i{width:26px;height:6px;border-radius:3px;background:var(--line)}.steps i.on{background:var(--accent)}.steps i.dn{background:var(--good)}
+.lcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px;animation:rise .35s ease}
+.lcard .txt{font-size:1.05rem}.lcard .txt b{color:var(--navy);background:linear-gradient(transparent 62%,#ffe58a 62%)}
+.lcard ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+.cap{font-size:.78rem;color:var(--muted);margin-top:-8px}
+.keys{display:flex;gap:8px;flex-wrap:wrap}.keys span{background:var(--key);border-radius:8px;padding:4px 10px;font-weight:700}.keys span::before{content:"📌 "}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.flip{font:inherit;color:var(--fg);min-height:120px;border:2px solid var(--accent);border-radius:12px;background:#f2f8fe;padding:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;animation:flipin .4s ease backwards}
+.flip.on{background:#fff;border-color:var(--good);font-size:.93rem;text-align:left}.flip b{font-size:1.05rem}
+.act{border:2px dashed var(--accent);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:12px;background:#f7fbff}
+.pool{display:flex;gap:8px;flex-wrap:wrap}.pool button{font:inherit;font-weight:700;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 12px;cursor:pointer}.pool button:hover{border-color:var(--accent)}
+.pool button.shake{animation:shake .4s;border-color:var(--bad);color:var(--bad)}
+.seq{display:flex;gap:6px;flex-wrap:wrap;align-items:center;min-height:40px}.seq span{background:var(--good-bg);color:var(--good);border-radius:8px;padding:7px 11px;font-weight:700;animation:pop .35s}.seq em{color:var(--muted);font-style:normal}
+.srow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px}.srow>b{flex:1 1 220px;font-weight:600}
+.srow .cb{font:inherit;font-size:.85rem;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 10px;cursor:pointer}.srow .cb.sel{background:var(--accent);color:#fff;border-color:var(--accent)}
+.srow .cb.ok{background:var(--good);color:#fff;border-color:var(--good)}.srow .cb.no{background:var(--bad);color:#fff;border-color:var(--bad)}
+.gl{display:flex;flex-direction:column;gap:10px}.gl div{border-top:1px solid var(--line);padding-top:8px}.gl dt{font-weight:800}.gl dd{margin:2px 0 0}
+.fcard{font:inherit;color:var(--fg);background:#f2f8fe;border:2px solid var(--accent);border-radius:14px;min-height:190px;padding:22px;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;text-align:center;cursor:pointer;animation:flipin .4s}
+.fcard b{font-size:1.5rem}
+.done{display:flex;align-items:center;gap:10px;background:var(--good-bg);color:var(--good);border-radius:10px;padding:12px 14px;font-weight:700}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+@keyframes flipin{from{transform:rotateX(70deg);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main id="app"><p class="sub">Loading…</p></main>
+<script>
+(function(){
+const Q=new URLSearchParams(location.search),D=(Q.get("d")||"").replace(/[^a-z0-9\/-]/gi,""),MODE=Q.get("m")||"explain",TEACH=Q.get("t")==="1",UID=(Q.get("u")||"guest").replace(/[^A-Za-z0-9-]/g,"").slice(0,40),START=Q.get("p");
+const app=document.getElementById("app");
+const post=o=>{try{parent.postMessage(Object.assign({saatl:1},o),"*")}catch(e){}};
+const resize=()=>post({h:Math.ceil(app.getBoundingClientRect().height)+8});new ResizeObserver(resize).observe(app);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const plural=n=>n==1?"":"s";
+const s=document.createElement("script");s.src=D+".js";s.onload=boot;s.onerror=()=>{app.innerHTML=`<p class="sub">This section is not ready yet.</p>`};document.head.appendChild(s);
+const base=D.replace(/[^\/]+$/,"");
+function boot(){
+const L=window.SAATL, KEY="saatl:"+L.key+":"+(TEACH?"teacher":UID);
+const PARTS=L.parts; PARTS.forEach((p,i)=>p.i=i);
+const QS=L.qs.map((q,i)=>{q.id=i;q.pi=PARTS.findIndex(p=>p.id===q.p);
+  if(!q.fix){const o=shuf(q.o.map((_,k)=>k));q.o=o.map(k=>q.o[k]);q.a=o.indexOf(q.a)}return q});
+const MODS=PARTS.map(p=>({p,qs:QS.filter(q=>q.p===p.id)}));
+const LS=(v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(KEY))||{};localStorage.setItem(KEY,JSON.stringify(v))}catch(e){return {}}};
+let st=LS(); let halt=()=>{};
+const stat=q=>st[q.id]||"new";
+const score=()=>QS.filter(q=>stat(q)=="correct").length;
+const readN=()=>PARTS.filter(p=>(st.read||{})[p.id]).length;
+const save=()=>{LS(st);if(!TEACH)post({prog:{score:score(),max:QS.length,read:readN(),rmax:PARTS.length,unit:st.u?st.u.pct:null,done:score()==QS.length&&readN()==PARTS.length?1:0}})};
+const img=(src,cls)=>`<img class="${cls||"fig"}" src="${base+src}" alt="" loading="lazy">`;
+const tbl=t=>`<div class="tw"><table><tr>${t[0].map(c=>`<th>${c}</th>`).join("")}</tr>${t.slice(1).map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<td><b>${c}</b></td>`).join("")}</tr>`).join("")}</table></div>`;
+const summary=p=>p.cards.filter(c=>c.t).map(c=>`<p><b>${c.h}.</b> ${c.t}</p>`).join("");
+const top=()=>{scrollTo(0,0);post({top:1})};
+
+/* ================= EXPLANATION ================= */
+function exHome(){
+  halt();
+  app.innerHTML=`<div class="top"><div><p class="eyebrow">${esc(L.eyebrow)} · Explanation</p><h2>${esc(L.title)}</h2><p class="sub">The section is explained in ${PARTS.length} parts. Each part has short cards, pictures and an activity. Finish a part, then practise its questions in the Test.</p></div>
+    <div class="score">${readN()}<small> / ${PARTS.length} parts</small></div></div>
+    <div class="row"><button class="chip" id="gl">📖 Glossary</button><button class="chip" id="fc">🃏 Flashcards</button></div>
+    <div class="grid" id="g"></div>`;
+  const g=app.querySelector("#g");
+  PARTS.forEach((p,i)=>{const done=(st.read||{})[p.id],at=(st.pos||{})[p.id]||0;
+    const b=document.createElement("button");b.className="tile";b.style.animation=`rise .4s ease ${i*50}ms backwards`;
+    b.innerHTML=`<span class="eyebrow">Part ${i+1} · ${p.cards.length} cards</span><h3>${esc(p.n)}</h3><div class="bar"><i style="width:${done?100:at/p.cards.length*100}%"></i></div><span class="meta">${done?"✓ Finished · tap to read again":at?"Continue · card "+(at+1):"Start"}</span>`;
+    b.onclick=()=>exPart(p,done?0:at);g.append(b)});
+  app.querySelector("#gl").onclick=glossary;app.querySelector("#fc").onclick=cards;top();}
+function exPart(p,k){
+  const c=p.cards[k],last=k==p.cards.length-1;st.pos=st.pos||{};st.pos[p.id]=k;LS(st);
+  app.innerHTML=`<p><button class="link" id="back">← All parts</button></p>
+   <div class="top"><div><p class="eyebrow">Part ${p.i+1} of ${PARTS.length} · card ${k+1} of ${p.cards.length}</p><h2>${esc(p.n)}</h2></div></div>
+   <div class="steps">${p.cards.map((_,j)=>`<i class="${j<k?"dn":j==k?"on":""}"></i>`).join("")}</div>
+   <section class="lcard"><h3>${c.act?"🧩 ":""}${c.h}</h3>${c.img?img(c.img)+(c.cap?`<p class="cap">${esc(c.cap)}</p>`:""):""}${c.t?`<div class="txt">${c.t}</div>`:""}
+   ${c.flip?`<div class="flips">${c.flip.map((f,j)=>`<button class="flip" data-f="${j}"><b>${f[0]}</b></button>`).join("")}</div><p class="sub">Tap every card.</p>`:""}
+   ${c.table?tbl(c.table):""}${c.act?`<div class="act" id="act"></div>`:""}
+   ${c.key?`<div class="keys">${c.key.map(x=>`<span>${x}</span>`).join("")}</div>`:""}</section>
+   <div class="row"><button class="btn ghost" id="prev" ${k?"":"disabled"}>← Back</button><button class="btn" id="next">${last?"Finish this part ✓":"Next →"}</button></div>`;
+  app.querySelector("#back").onclick=exHome;
+  app.querySelector("#prev").onclick=()=>exPart(p,k-1);
+  app.querySelector("#next").onclick=()=>{if(!last)return exPart(p,k+1);st.read=st.read||{};st.read[p.id]=1;st.pos[p.id]=0;save();exDone(p)};
+  app.querySelectorAll(".flip").forEach(b=>b.onclick=()=>{const f=c.flip[+b.dataset.f];b.classList.toggle("on");b.innerHTML=b.classList.contains("on")?`<span><b>${f[0]}</b><br>${f[1]}</span>`:`<b>${f[0]}</b>`});
+  if(c.act)activity(c.act,app.querySelector("#act"));
+  top();}
+function exDone(p){
+  const nx=PARTS[p.i+1],m=MODS[p.i];
+  app.innerHTML=`<p><button class="link" id="back">← All parts</button></p><section class="panel"><div class="done">✓ Part ${p.i+1} finished: ${esc(p.n)}</div>
+    <p>You have read ${readN()} of ${PARTS.length} parts. Now practise the ${m.qs.length} question${plural(m.qs.length)} of this part in the Test, or go on to the next part.</p>
+    <div class="row"><button class="btn" id="qt">📝 Practise this part's questions</button>${nx?`<button class="btn ghost" id="nx">Next part: ${esc(nx.n)} →</button>`:""}</div></section>`;
+  app.querySelector("#back").onclick=exHome;app.querySelector("#qt").onclick=()=>post({go:"test",part:p.id});
+  if(nx)app.querySelector("#nx").onclick=()=>exPart(nx,0);top();}
+function activity(a,box){
+  if(a.type=="order"){let n=0;const items=shuf(a.items.map((t,i)=>[t,i]));
+    box.innerHTML=`<p><b>${a.q}</b></p><div class="seq" id="seq"><em>Your order appears here…</em></div><div class="pool" id="pool">${items.map(([t,i])=>`<button data-i="${i}">${t}</button>`).join("")}</div><div id="afb"></div>`;
+    box.querySelectorAll("#pool button").forEach(b=>b.onclick=()=>{if(+b.dataset.i===n){const sq=box.querySelector("#seq");if(!n)sq.innerHTML="";sq.insertAdjacentHTML("beforeend",(n?"<em>→</em>":"")+`<span>${b.textContent}</span>`);b.remove();n++;
+        if(n==a.items.length)box.querySelector("#afb").innerHTML=`<div class="fb good"><b>Correct order! ✓</b></div>`}
+      else{b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");box.querySelector("#afb").innerHTML=`<div class="fb hint"><span>Not that one yet. What comes next?</span></div>`}});}
+  if(a.type=="sort"){const items=shuf(a.items),pick={};
+    box.innerHTML=`<p><b>${a.q}</b></p>${items.map(([t],j)=>`<div class="srow" data-j="${j}"><b>${t}</b>${a.cats.map((c,k)=>`<button class="cb" data-k="${k}">${c}</button>`).join("")}</div>`).join("")}<div class="row"><button class="btn" id="ack">Check</button></div><div id="afb"></div>`;
+    box.querySelectorAll(".srow").forEach(r=>r.querySelectorAll(".cb").forEach(b=>b.onclick=()=>{pick[r.dataset.j]=+b.dataset.k;r.querySelectorAll(".cb").forEach(x=>x.classList.toggle("sel",x==b));r.querySelectorAll(".cb").forEach(x=>x.classList.remove("ok","no"))}));
+    box.querySelector("#ack").onclick=()=>{if(Object.keys(pick).length<items.length){box.querySelector("#afb").innerHTML=`<div class="fb hint"><span>Choose an answer for every row first.</span></div>`;return}
+      let ok=0;box.querySelectorAll(".srow").forEach(r=>{const j=r.dataset.j,good=pick[j]===items[j][1];if(good)ok++;r.querySelectorAll(".cb").forEach(x=>{x.classList.remove("ok","no");if(+x.dataset.k===pick[j])x.classList.add(good?"ok":"no")})});
+      box.querySelector("#afb").innerHTML=ok==items.length?`<div class="fb good"><b>All ${ok} correct! ✓</b></div>`:`<div class="fb bad"><b>${ok} of ${items.length} correct.</b><span>Change the red ones and check again.</span></div>`};}
+  if(a.type=="pick"){const o=a.opts.map((t,i)=>[t,i]);
+    box.innerHTML=`<p><b>${a.q}</b></p><div class="opts">${shuf(o).map(([t,i])=>`<button class="opt" data-i="${i}">${t}</button>`).join("")}</div><div id="afb"></div>`;
+    box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const ok=+b.dataset.i===a.ans;if(ok){b.classList.add("right");box.querySelectorAll(".opt").forEach(x=>x.disabled=true)}else{b.disabled=true;b.classList.add("off")}
+      box.querySelector("#afb").innerHTML=ok?`<div class="fb good"><b>Correct ✓</b><span>${a.why}</span></div>`:`<div class="fb bad"><b>Not this one.</b><span>Try again.</span></div>`});}
+}
+function glossary(){halt();
+  app.innerHTML=`<p><button class="link" id="back">← Back</button></p><section class="panel"><div class="top"><div><p class="eyebrow">${esc(L.eyebrow)}</p><h2>Glossary</h2></div><button class="btn" id="fc">Study with flashcards</button></div>
+   <input id="gq" placeholder="Search for a term" style="font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px"><dl class="gl" id="glx"></dl></section>`;
+  const draw=()=>{const k=app.querySelector("#gq").value.toLowerCase();app.querySelector("#glx").innerHTML=L.glossary.filter(g=>!k||(g[0]+g[1]).toLowerCase().includes(k)).map(g=>`<div><dt>${g[0]}</dt><dd>${g[1]}</dd></div>`).join("")||`<p class="sub">No term matches.</p>`};
+  app.querySelector("#gq").oninput=draw;app.querySelector("#back").onclick=MODE=="test"?tHome:exHome;app.querySelector("#fc").onclick=cards;draw();top();}
+function cards(){halt();let deck=shuf(L.glossary),known=0,fl=false;
+  const draw=()=>{if(!deck.length){app.innerHTML=`<p><button class="link" id="back">← Back</button></p><section class="panel"><h2>All ${L.glossary.length} terms done ✓</h2><div class="row"><button class="btn" id="re">Shuffle and start again</button></div></section>`;app.querySelector("#re").onclick=cards;app.querySelector("#back").onclick=MODE=="test"?tHome:exHome;return}
+    const g=deck[0];app.innerHTML=`<p><button class="link" id="back">← Back</button></p><section class="panel"><div class="top"><p class="eyebrow">Flashcards · ${known} of ${L.glossary.length} known</p><p class="live">${deck.length} left</p></div>
+     <button class="fcard" id="c">${fl?`<span class="eyebrow">Definition</span><span>${g[1]}</span>`:`<span class="eyebrow">Term · tap to see the definition</span><b>${g[0]}</b>`}</button>
+     ${fl?`<div class="row"><button class="btn" id="y">I knew it</button><button class="btn ghost" id="n">I did not know it</button></div>`:`<p class="sub">Say the definition to yourself first, then tap the card.</p>`}</section>`;
+    app.querySelector("#back").onclick=MODE=="test"?tHome:exHome;app.querySelector("#c").onclick=()=>{fl=!fl;draw()};
+    if(fl){app.querySelector("#y").onclick=()=>{deck.shift();known++;fl=false;draw()};app.querySelector("#n").onclick=()=>{deck.push(deck.shift());fl=false;draw()}}};draw();top();}
+
+/* ================= TEST (practice engine) ================= */
+const badge=m=>{if(m.qs.some(q=>stat(q)=="new"))return "";const r=m.qs.filter(q=>stat(q)=="correct").length/m.qs.length;return r==1?"★ Gold":r>=.8?"★ Silver":r>=.5?"★ Bronze":""};
+const modDone=m=>m.qs.every(q=>stat(q)!="new");
+const unitOpen=()=>TEACH||MODS.every(modDone);
+const UNITN=Math.min(15,QS.length);
+function tHome(){
+  halt();const sc=score(),wrong=QS.filter(q=>stat(q)=="wrong"),marked=QS.filter(q=>(st.m||{})[q.id]&&stat(q)=="new"),u=st.u;
+  app.innerHTML=`<div class="top"><div><p class="eyebrow">${esc(L.eyebrow)} · Test</p><h2>${esc(L.title)}</h2>${TEACH?`<p class="sub"><b>Teacher mode:</b> everything is open and you can show the answers.</p>`:""}</div><div class="score">${sc}<small> / ${QS.length} points</small></div></div>
+   <p class="sub">One question at a time. A correct answer gives one point and the explanation. A wrong answer gives a hint and one more chance. Finish all the modules to open the section test.</p>
+   <div class="row"><button class="chip" id="rep">📊 My report</button><button class="chip" id="fc">🃏 Flashcards</button><button class="chip" id="gl">📖 Glossary</button>${TEACH?`<button class="chip" id="bank">👁 View all questions</button>`:""}</div>
+   <div class="grid" id="g"></div>`;
+  const g=app.querySelector("#g");
+  MODS.forEach((m,i)=>{const done=m.qs.filter(q=>stat(q)!="new").length,ok=m.qs.filter(q=>stat(q)=="correct").length;
+    const b=document.createElement("button");b.className="tile";b.style.animation=`rise .4s ease ${i*50}ms backwards`;
+    b.innerHTML=`<span class="eyebrow">Module ${i+1} · Part ${i+1}</span><h3>${esc(m.p.n)}</h3><div class="bar"><i style="width:${done/m.qs.length*100}%"></i></div><span class="pts">${ok}<small> / ${m.qs.length} points</small></span><span class="meta">${done==m.qs.length?"Finished"+(badge(m)?" · "+badge(m):"")+" · tap to reset":done?"Continue · "+(m.qs.length-done)+" left":"Start"}</span>`;
+    b.onclick=()=>setup(m);g.append(b)});
+  const ub=document.createElement("button");ub.className="tile unit";const op=unitOpen();ub.disabled=(!!u&&!TEACH)||!op;
+  ub.innerHTML=`<span class="eyebrow">Section test</span><h3>📝 Section 01 test</h3><span class="meta">${UNITN} questions from all parts · one attempt · no hints</span>${u?`<span class="pts">${u.score}<small> / ${u.total} (${u.pct}%)</small></span><span class="meta">Done</span>`:op?`<span class="meta"><b>Open</b> · start the test</span>`:`<span class="meta">🔒 Finish all ${MODS.length} modules first</span>`}`;
+  ub.onclick=unitStart;g.append(ub);
+  const xb=document.createElement("button");xb.className="tile exam";xb.innerHTML=`<span class="eyebrow">Customized exam</span><h3>Build a shuffled exam</h3><span class="meta">Pick parts, number of questions and a timer</span>`;xb.onclick=examSetup;g.append(xb);
+  if(marked.length&&!TEACH){const s=document.createElement("section");s.className="panel";s.innerHTML=`<h3>🔖 Marked for review</h3><p class="sub">You skipped ${marked.length} question${plural(marked.length)}.</p><div class="row"><button class="btn" id="mk">Solve them now</button></div>`;app.append(s);s.querySelector("#mk").onclick=()=>run(marked,"Marked for review")}
+  if(wrong.length){const ps=[...new Set(wrong.map(q=>q.pi))];const s=document.createElement("section");s.className="panel";
+    s.innerHTML=`<h3>Revise before you try again</h3><p class="sub">You missed ${wrong.length} question${plural(wrong.length)}. Read these parts, then solve the wrong questions again.</p>${ps.map(i=>`<details><summary>Part ${i+1}: ${esc(PARTS[i].n)} (${wrong.filter(q=>q.pi==i).length})</summary>${summary(PARTS[i])}</details>`).join("")}<div class="row"><button class="btn" id="redo">Solve the ${wrong.length} wrong question${plural(wrong.length)} again</button></div>`;
+    app.append(s);s.querySelector("#redo").onclick=()=>run(wrong,"Second round: wrong questions",0,null,false,true)}
+  else if(sc==QS.length)app.insertAdjacentHTML("beforeend",`<section class="panel"><div class="done">🏆 Full mark: you answered all ${QS.length} questions correctly.</div></section>`);
+  app.querySelector("#rep").onclick=report;app.querySelector("#fc").onclick=cards;app.querySelector("#gl").onclick=glossary;if(TEACH)app.querySelector("#bank").onclick=()=>bank(QS,"All the questions");
+  if(TEACH){app.insertAdjacentHTML("beforeend",`<p><button class="link" id="rs">Clear the teacher's practice answers</button></p>`);app.querySelector("#rs").onclick=()=>{st={};save();tHome()}}
+  top();}
+const fmt=t=>Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
+function setup(m){
+  const list=TEACH?m.qs.slice():m.qs.filter(q=>stat(q)=="new"),ok=m.qs.filter(q=>stat(q)=="correct").length;
+  app.innerHTML=`<p><button class="link" id="back">← All modules</button></p><section class="panel"><p class="eyebrow">Module ${m.p.i+1}</p><h2>${esc(m.p.n)}</h2>
+   <p class="sub">Score so far: ${ok} of ${m.qs.length} points. ${list.length} question${plural(list.length)} ${TEACH?"in this module":"left"}.</p>
+   <label class="sub">Timer: <select id="tm"><option value="0">No timer</option><option value="1">Countdown, 1 minute per question</option></select></label>
+   ${!TEACH&&m.qs.some(q=>stat(q)!="new")?`<p><button class="link" id="rs">↺ Reset this module and answer all its questions again</button></p>`:""}
+   <div class="row">${list.length?`<button class="btn" id="go">Start</button>`:`<p class="sub">You answered every question. Reset the module to practise again.</p>`}${TEACH?`<button class="btn ghost" id="tv">Teacher: view the questions</button>`:""}</div></section>`;
+  app.querySelector("#back").onclick=tHome;
+  const rs=app.querySelector("#rs");if(rs)rs.onclick=()=>{if(!confirm("Clear your answers and score in this module?"))return;m.qs.forEach(q=>{delete st[q.id];if(st.a)delete st.a[q.id];if(st.m)delete st.m[q.id]});save();setup(m)};
+  if(TEACH)app.querySelector("#tv").onclick=()=>bank(m.qs,m.p.n);
+  const go=app.querySelector("#go");if(go)go.onclick=()=>run(list,m.p.n,app.querySelector("#tm").value=="1"?list.length*60:0,m);top();}
+function unitStart(){if(!unitOpen()||(st.u&&!TEACH))return;const mins=Math.ceil(UNITN*1.5);
+  app.innerHTML=`<p><button class="link" id="back">← All modules</button></p><section class="panel"><p class="eyebrow">Section test</p><h2>Section 01 test</h2>
+   <ul><li><b>${UNITN} questions</b> picked from all ${PARTS.length} parts, ${mins} minutes.</li><li><b>One attempt</b> per question and no hints. The answers appear at the end.</li><li>${TEACH?"<b>Teacher preview:</b> nothing is saved.":"Your result is saved and your teacher sees it in My progress."}</li></ul>
+   <div class="row"><button class="btn" id="go">Start the section test</button></div></section>`;
+  app.querySelector("#back").onclick=tHome;
+  app.querySelector("#go").onclick=()=>{const pick=shuf(QS).slice(0,UNITN);if(!TEACH){st.u={score:0,total:UNITN,pct:0,partial:1};save()}run(pick,"Section 01 test",mins*60,null,true,false,true)};top();}
+function examSetup(){
+  app.innerHTML=`<p><button class="link" id="back">← All modules</button></p><section class="panel"><p class="eyebrow">Customized exam</p><h2>Build your own exam</h2>
+   ${MODS.map((m,i)=>`<label><input type="checkbox" value="${i}" checked> ${esc(m.p.n)} <span class="sub">(${m.qs.length})</span></label>`).join("")}
+   <label class="sub">Number of questions <input id="en" type="number" min="1" value="15" style="width:80px;font:inherit;padding:6px"></label>
+   <label class="sub">Timer <select id="et"><option value="0">No timer</option><option value="1">1 minute per question</option></select></label>
+   <div id="eerr"></div><div class="row"><button class="btn" id="go">Start exam</button></div></section>`;
+  app.querySelector("#back").onclick=tHome;
+  app.querySelector("#go").onclick=()=>{const ch=[...app.querySelectorAll("input[type=checkbox]:checked")].map(b=>+b.value),pool=shuf(ch.flatMap(i=>MODS[i].qs)),n=Math.min(+app.querySelector("#en").value||0,pool.length);
+    if(!pool.length||n<1){app.querySelector("#eerr").innerHTML=`<div class="fb hint"><span>Tick at least one part and choose the number of questions.</span></div>`;return}
+    run(pool.slice(0,n),"Customized exam",app.querySelector("#et").value=="1"?n*60:0,null,true)};top();}
+function run(list,title,secs,mod,exam,second,unit){
+  list=list.slice();const xa={},xs={},missed=[];let i=0,got=0,streak=0,left=secs||0,iv=null;halt();
+  const stop=()=>{if(iv)clearInterval(iv);iv=null};halt=stop;
+  if(left)iv=setInterval(()=>{left--;const e=document.getElementById("tmr");if(e){e.textContent=fmt(Math.max(left,0));e.classList.toggle("low",left<=30)}if(left<=0){stop();end(true)}},1000);
+  const next=()=>i>=list.length?end():show(list[i]);
+  function end(timeUp){stop();
+    if(unit){const total=list.length,pct=Math.round(got/total*100);if(!TEACH){st.u={score:got,total,pct,ts:Date.now()};save()}
+      app.innerHTML=`<section class="panel"><p class="eyebrow">${esc(title)}</p><h2>${timeUp?"Time is up · ":""}Section test score: ${got} of ${total} (${pct}%)</h2>
+       <p class="sub">${pct>=70?"Well done: 70% or more means you mastered this section.":"Below 70%: revise the parts of your wrong answers, then practise those modules again."}</p>
+       ${partTable(list,xs)}<div class="row"><button class="btn" id="h">Back to all modules</button><button class="btn ghost" id="rv">Review the test with answers</button></div></section>`;
+      app.querySelector("#h").onclick=tHome;app.querySelector("#rv").onclick=()=>review(list,title,xa,q=>xs[q.id]||"wrong",true);top();return}
+    const pl=mod?`<p>Module score: <b>${mod.qs.filter(q=>stat(q)=="correct").length} of ${mod.qs.length} points</b>.</p>`:"";
+    const pct=Math.round(got/list.length*100);
+    app.innerHTML=`<section class="panel"><p class="eyebrow">${esc(title)}</p><h2>${timeUp?"Time is up · ":""}${exam?`Exam score: ${got} of ${list.length} (${pct}%)`:`${got} correct in this round`}</h2>${pl}
+     <p class="sub">${got==list.length?"Well done. Nothing to revise from this set.":exam?"Revise the parts below, then solve your wrong questions again.":"The parts to revise are listed on the Test page, with a button to solve the wrong questions again."}</p>
+     ${exam&&missed.length?`<div class="row"><button class="btn" id="redo">Solve the ${missed.length} wrong question${plural(missed.length)} again</button></div>`:""}
+     <div class="row"><button class="btn${exam&&missed.length?" ghost":""}" id="h">Back to all modules</button><button class="btn ghost" id="rv">Review my answers</button>${mod&&mod.p.i<MODS.length-1?`<button class="btn ghost" id="nx">Next module →</button>`:""}</div></section>`;
+    app.querySelector("#h").onclick=tHome;
+    app.querySelector("#rv").onclick=()=>exam?review(list.filter(q=>xs[q.id]),title,xa,q=>xs[q.id],true):review(list.filter(q=>stat(q)!="new"),title,st.a,stat,second);
+    const rd=app.querySelector("#redo");if(rd)rd.onclick=()=>run(missed,title+": wrong questions",0,null,true,true);
+    const nx=app.querySelector("#nx");if(nx)nx.onclick=()=>setup(MODS[mod.p.i+1]);top();}
+  function show(q){let tries=0,pick=null;const P=PARTS[q.pi];
+    app.innerHTML=`<p><button class="link" id="back">${unit&&!TEACH?"← Finish the test now":"← All modules"}</button></p>
+     <section class="panel"><div class="top"><p class="eyebrow">${esc(title)} · Question ${i+1} of ${list.length}</p><p class="live">${unit?"Section test":"Score "+(mod?mod.qs.filter(x=>stat(x)=="correct").length+" / "+mod.qs.length:got+" / "+list.length)}${secs?` · <span id="tmr" class="${left<=30?"low":""}">${fmt(Math.max(left,0))}</span>`:""}</p></div>
+     <div class="bar"><i style="width:${i/list.length*100}%"></i></div>
+     <span class="tag">Part ${q.pi+1} · Choose the correct answer</span><p class="prompt">${q.q}</p>${q.img?img(q.img):""}${q.table?tbl(q.table):""}${q.note?`<p class="note">${q.note}</p>`:""}
+     <div class="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${"ABCD"[j]}) ${o}</button>`).join("")}</div>
+     ${TEACH?`<details><summary>Teacher: show the answer</summary><p class="okc">${"ABCD"[q.a]}) ${q.o[q.a]}</p><p>${q.w}</p></details>`:""}
+     <div id="fb"></div><div class="row"><button class="btn" id="chk">${unit?"Save answer":"Check"}</button>${list.length-i>1&&!unit?`<button class="btn ghost" id="skip">Skip · mark for review</button>`:""}</div></section>`;
+    const fb=app.querySelector("#fb"),chk=app.querySelector("#chk");
+    app.querySelector("#back").onclick=()=>{stop();if(unit&&!TEACH)end(false);else tHome()};
+    app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{pick=+b.dataset.j;app.querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel",x==b))});
+    const sk=app.querySelector("#skip");if(sk)sk.onclick=()=>{if(!exam&&!TEACH){st.m=st.m||{};st.m[q.id]=1;LS(st)}list.splice(i,1);list.push(q);show(list[i])};
+    const lock=()=>{app.querySelectorAll(".opt").forEach(x=>x.disabled=true);const s2=app.querySelector("#skip");if(s2)s2.remove()};
+    chk.onclick=()=>{if(chk.dataset.next){i++;return next()}
+      if(pick===null){fb.innerHTML=`<div class="fb hint"><span>Choose an answer first.</span></div>`;return}
+      tries++;const right=pick===q.a,mine=q.o[pick];if(st.m&&st.m[q.id]){delete st.m[q.id]}
+      if(unit){xa[q.id]=mine;xs[q.id]=right?"correct":"wrong";if(right)got++;lock();fb.innerHTML=`<div class="fb hint"><span>Answer saved.</span></div>`;chk.dataset.next=1;chk.textContent=i+1<list.length?"Next question →":"Finish the test";return}
+      const keep=ok=>{if(exam){xa[q.id]=mine;xs[q.id]=ok?"correct":"wrong"}else{st.a=st.a||{};st.a[q.id]=mine;st[q.id]=ok?"correct":"wrong";if(streak>(st.best||0))st.best=streak;save()}};
+      const expl=`<span><b>Why?</b> ${q.w}</span><span><b>Not the others:</b> ${q.x}</span><span><b>Remember</b> <span class="rem">${q.r}</span></span>`;
+      if(right){streak++;got++;keep(true);lock();app.querySelector(`.opt[data-j="${q.a}"]`).classList.add("right");
+        fb.innerHTML=`<div class="fb good"><b>Correct. +1 point${streak>=3?` · ${streak} in a row 🔥`:""}</b>${expl}</div>`}
+      else if(tries==1){const b=app.querySelector(`.opt[data-j="${pick}"]`);b.disabled=true;b.classList.add("off");b.classList.remove("sel");pick=null;
+        fb.innerHTML=`<div class="fb bad"><b>Wrong.</b></div><div class="fb hint"><b>💡 Hint</b><span>${q.h}</span><span>You have one more chance.</span></div>`;return}
+      else{streak=0;if(exam)missed.push(q);keep(false);lock();
+        fb.innerHTML=`<div class="fb bad"><b>Wrong.</b><span>Revise <b>Part ${q.pi+1}: ${esc(P.n)}</b> in the Explanation. ${second||exam?"":"You can solve this question again from the Test page."}</span>${second?`<span><b>The answer:</b> ${"ABCD"[q.a]}) ${q.o[q.a]}. ${q.w}</span>`:""}<details><summary>Show the summary of this part</summary>${summary(P)}</details></div>`}
+      chk.dataset.next=1;chk.textContent=i+1<list.length?"Next question →":"Finish"};
+    top();}
+  next();}
+function partTable(list,xs){return `<div class="tw"><table><tr><th>Part</th><th>Correct</th><th>Mastery</th></tr>${PARTS.map((p,k)=>{const a=list.filter(q=>q.pi==k);if(!a.length)return "";const ok=a.filter(q=>xs[q.id]=="correct").length,pc=Math.round(ok/a.length*100);return `<tr><td>${k+1}. ${esc(p.n)}</td><td>${ok} / ${a.length}</td><td class="${pc>=70?"okc":"noc"}">${pc}%</td></tr>`}).join("")}</table></div>`}
+function review(items,title,A,S,showAll){
+  app.innerHTML=`<p><button class="link" id="back">← All modules</button></p><section class="panel"><p class="eyebrow">${esc(title)}</p><h2>Review my answers</h2><p class="sub">${items.filter(q=>S(q)=="correct").length} correct of ${items.length}.</p>
+   ${items.map((q,n)=>{const ok=S(q)=="correct",sh=ok||showAll||TEACH;return `<div style="border-top:1px solid var(--line);padding-top:10px"><p class="eyebrow">${n+1} · Part ${q.pi+1} · <span class="${ok?"okc":"noc"}">${ok?"Correct":"Wrong"}</span></p><p class="prompt" style="font-size:1rem">${q.q}</p><p><b>Your answer:</b> ${(A&&A[q.id])||"(not recorded)"}</p>${sh?`<p><b>Answer:</b> ${q.o[q.a]}. ${q.w}</p>`:`<p class="sub">The answer stays hidden until you solve this question again. Revise Part ${q.pi+1}.</p>`}</div>`}).join("")||`<p class="sub">No answered questions yet.</p>`}</section>`;
+  app.querySelector("#back").onclick=tHome;top();}
+function report(){
+  const ans=QS.filter(q=>stat(q)!="new");
+  app.innerHTML=`<p><button class="link" id="back">← All modules</button></p><section class="panel"><p class="eyebrow">My report · ${new Date().toLocaleDateString("en-GB")}</p><h2>My report</h2>
+   <p><b>${score()} of ${QS.length} points</b> · ${ans.length} answered · ${readN()} of ${PARTS.length} explanation parts read · longest run: ${st.best||0}</p>
+   <div class="tw"><table><tr><th>Module</th><th>Answered</th><th>Correct</th><th>Wrong</th><th>Accuracy</th></tr>${MODS.map(m=>{const a=m.qs.filter(q=>stat(q)!="new").length,ok=m.qs.filter(q=>stat(q)=="correct").length;return `<tr><td>${esc(m.p.n)} ${badge(m)?`<span class="okc">${badge(m)}</span>`:""}</td><td>${a} / ${m.qs.length}</td><td>${ok}</td><td>${a-ok}</td><td>${a?Math.round(ok/a*100)+"%":"–"}</td></tr>`}).join("")}</table></div>
+   <p><b>Section test:</b> ${st.u&&!st.u.partial?st.u.score+" / "+st.u.total+" ("+st.u.pct+"%)":"not taken yet"}</p>
+   <div class="row"><button class="btn ghost" id="rv">Review all my answers</button></div></section>`;
+  app.querySelector("#back").onclick=tHome;app.querySelector("#rv").onclick=()=>review(ans,"All modules",st.a,stat);top();}
+function bank(list,title){
+  app.innerHTML=`<p><button class="link" id="back">← All modules</button></p><section class="panel"><p class="eyebrow">Teacher · solve with the class</p><h2>${esc(title)}</h2>
+   <div class="row"><button class="chip" id="sa">Show all answers</button><button class="chip" id="ha">Hide all answers</button></div>
+   ${list.map((q,n)=>`<div class="bq" style="border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:8px"><p class="eyebrow">Question ${n+1} · Part ${q.pi+1}</p><p class="prompt">${q.q}</p>${q.img?img(q.img):""}${q.table?tbl(q.table):""}
+     <div class="opts">${q.o.map((o,j)=>`<div class="opt" data-ok="${j==q.a?1:0}">${"ABCD"[j]}) ${o}</div>`).join("")}</div>
+     <div class="row"><button class="chip" data-h>Hint</button><button class="chip" data-s>Show answer</button></div><div class="fb hint" hidden>${q.h}</div><div class="fb good" hidden><b>${"ABCD"[q.a]}) ${q.o[q.a]}</b><span>${q.w}</span><span><b>Not the others:</b> ${q.x}</span><span class="rem">${q.r}</span></div></div>`).join("")}</section>`;
+  const tog=(d,v)=>{d.querySelector(".fb.good").hidden=!v;d.querySelectorAll(".opt").forEach(o=>o.classList.toggle("right",v&&o.dataset.ok=="1"))};
+  app.querySelectorAll(".bq").forEach(d=>{d.querySelector("[data-h]").onclick=()=>d.querySelector(".fb.hint").hidden=false;d.querySelector("[data-s]").onclick=()=>tog(d,true)});
+  app.querySelector("#sa").onclick=()=>app.querySelectorAll(".bq").forEach(d=>tog(d,true));app.querySelector("#ha").onclick=()=>app.querySelectorAll(".bq").forEach(d=>{tog(d,false);d.querySelector(".fb.hint").hidden=true});
+  app.querySelector("#back").onclick=tHome;top();}
+
+if(MODE=="test"){if(START){const m=MODS.find(x=>x.p.id===START);if(m)return setup(m)}tHome()}else{if(START){const p=PARTS.find(x=>x.id===START);if(p)return exPart(p,0)}exHome()}
+}
+})();
+</script></body></html>
