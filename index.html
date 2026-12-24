@@ -1844,9 +1844,9 @@ const saatAr=k=>COURSES[k]?.lang==="ar";
 /* interactive sections built from the SAAT PowerPoint set: section key → /saat/<file>.js */
 const SAATLX={};[["bio",14],["chem",11],["phys",10],["math",17]].forEach(([k,n])=>{for(let i=1;i<=n;i++){const s="s"+String(i).padStart(2,"0");SAATLX[`saat-en-${k}|${s}`]=`${k}-en/${s}`;}});
 /* Arabic interactive sections (generated from the Arabic "مع الإجابات" decks) */
-const SAATLXAR=/*AR*/{"bio": ["s01", "s02", "s03", "s04", "s12", "s13", "s14"], "chem": ["s01", "s02"]}/*AR*/;Object.entries(SAATLXAR).forEach(([k,L])=>L.forEach(s=>{SAATLX[`saat-ar-${k}|${s}`]=`${k}-ar/${s}`;}));
+const SAATLXAR=/*AR*/{"bio": ["s01", "s02", "s03", "s04", "s05", "s06", "s07", "s08", "s09", "s10", "s11", "s12", "s13", "s14"], "chem": ["s01", "s02", "s03", "s04", "s05", "s06", "s07", "s08", "s09", "s10", "s11"], "phys": ["s01", "s02", "s03", "s04", "s05", "s06", "s07", "s08", "s09", "s10"], "math": ["s01", "s02", "s03", "s04", "s05", "s06", "s07", "s08", "s09", "s10", "s11", "s12", "s13", "s14", "s15", "s16", "s17"]}/*AR*/;Object.entries(SAATLXAR).forEach(([k,L])=>L.forEach(s=>{SAATLX[`saat-ar-${k}|${s}`]=`${k}-ar/${s}`;}));
 let SAATCUR=null;
-window.addEventListener("message",e=>{const d=e.data;if(!d||!d.saatl||e.origin!==location.origin)return;if(d.notes&&SAATCUR&&SAATCUR.ctx){const c=SAATCUR.ctx();if(c){openNotes(c.id+"|"+String(d.notes.part||"").replace(/[^a-z0-9]/gi,"").slice(0,8),c.t+" · "+String(d.notes.title||"").slice(0,80));}return;}const fr=[...document.querySelectorAll("iframe.saatlx")].find(f=>f.contentWindow===e.source);if(!fr)return;
+window.addEventListener("message",e=>{const d=e.data;if(!d||!d.saatl||e.origin!==location.origin)return;if(d.ready||d.h){try{e.source.postMessage({saatvh:innerHeight},location.origin);}catch(_){}}if(d.notes&&SAATCUR&&SAATCUR.ctx){const c=SAATCUR.ctx();if(c){openNotes(c.id+"|"+String(d.notes.part||"").replace(/[^a-z0-9]/gi,"").slice(0,8),c.t+" · "+String(d.notes.title||"").slice(0,80));}return;}const fr=[...document.querySelectorAll("iframe.saatlx")].find(f=>f.contentWindow===e.source);if(!fr)return;
   if(d.h)fr.style.height=Math.max(300,d.h+8)+"px";
   if(d.top){const r=fr.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)fr.scrollIntoView({block:"start",behavior:"smooth"});}
   if(d.prog&&SAATCUR)SAATCUR.prog(d.prog);
@@ -7500,6 +7500,7 @@ setInterval(nfTick,700);
  document.addEventListener("fullscreenchange",()=>{fit();if(b)b.textContent=document.fullscreenElement?"⛶ Exit full screen":"⛶ Full screen";});
  setInterval(()=>{const t=target();if(!b){b=document.createElement("button");b.id="pgfs";b.type="button";b.className="pgfs";b.textContent="⛶ Full screen";b.onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else{const t=target();if(t&&t.requestFullscreen)t.requestFullscreen().catch(()=>{});}};document.body.appendChild(b);}
   b.hidden=!t&&!document.fullscreenElement;},800);})();
+addEventListener("resize",()=>document.querySelectorAll("iframe.saatlx").forEach(f=>{try{f.contentWindow.postMessage({saatvh:innerHeight},location.origin);}catch(_){}}));
 /* settings tab */
 function admSettings(){const B=$("admbody"),S={title:"Science Gate",announcement:"",ai:true,saat:true,pinchange:true,theme:"user",...SITE};
   B.innerHTML=`<div class="panel"><h3>Website settings <span class="ar">إعدادات الموقع</span></h3><div class="admform">
