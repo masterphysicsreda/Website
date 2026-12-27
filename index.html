@@ -146,7 +146,6 @@ iframe.saatlx{overflow:hidden}
 .asgpick{display:grid;gap:6px;margin:10px 0;max-height:46vh;overflow:auto}.asgpick label,.asgst label,.asgall,.asgsame{display:flex!important;justify-content:flex-start!important;align-items:center;gap:4px;font-weight:500!important;cursor:pointer;margin:0!important}
 .asgsame{margin:6px 0 10px!important;font-size:13px}.asgmv{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin:10px 0}.asgmv label{display:grid!important;gap:4px;min-width:180px}.asgall{margin:6px 0!important}
 .asgst{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;max-height:300px;overflow:auto;padding:4px}
-.acmust h3{margin:0 0 4px;font-size:20px}.acmust h3 .ar{display:block;font-size:16px;font-weight:600;margin-top:2px}
 .netbar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:99999;background:#7a1f1f;color:#fff;padding:9px 16px;border-radius:999px;font:600 14px Inter,Tajawal,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .3s;max-width:92vw;text-align:center}.netbar.on{background:#1f7a4f}.netbar.show{transform:translate(-50%,0)}
 .appdlg ol{margin:8px 0 12px 20px;line-height:1.7}.appdlg ol[dir=rtl]{margin:8px 20px 12px 0}
 .pfdel{border-top:1px solid rgba(255,90,90,.35);margin-top:18px;padding-top:14px}.pfdelb{background:transparent!important;color:#ff8f8f!important;border:1px solid #ff8f8f!important}[data-theme=light] .pfdelb{color:#b42318!important;border-color:#b42318!important}
@@ -1545,8 +1544,7 @@ function brandXlsxCover(info={}){const e=s=>String(s??"").replace(/[&<>"]/g,c=>(
 function capUse(n){try{return window.claude&&typeof window.claude.use==="function"?Promise.resolve(window.claude.use(n)).catch(()=>null):Promise.resolve(null);}catch(_){return Promise.resolve(null);}}
 /* ===== Shared calendar: quizzes, tests, tasks, reminders ===== */
 const EVT={quiz:{c:"#6f7fe6",i:"✎",t:"Quiz",ta:"اختبار قصير"},test:{c:"#e0614f",i:"★",t:"Chapter test",ta:"اختبار فصل"},assign:{c:"#bd8018",i:"▣",t:"Assignment",ta:"واجب"},task:{c:"#2ea474",i:"✓",t:"Task",ta:"مهمة"},remind:{c:"#b35fc4",i:"◷",t:"Reminder",ta:"تذكير"}};
-const GRADES=["Grade 9B","Grade 10A","Grade 10B","Grade 11","Grade 12A","Grade 12B"];
-const gOrd=g=>{const m=/^Grade (\d+)([A-Z]?)$/.exec(g||"");return m?+m[1]+(m[2]?(m[2].charCodeAt(0)-64)/10:0):99;};
+const GRADES=["Grade 9B","Grade 10","Grade 11","Grade 12"];
 const REMS=[[0,"No reminder"],[60,"1 hour before"],[1440,"1 day before"],[2880,"2 days before"],[10080,"1 week before"]];
 const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
 const DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
@@ -1796,7 +1794,7 @@ function teaCrsOk(k){if(typeof isAdmin==="function"&&isAdmin())return true;const
   if(c.includes(k))return true;if(k==="saat")return c.some(x=>isSaat(x));if(isSaat(k))return c.includes("saat");return false;}
 function crsVisible(k){const u=CRS.user;if(!u)return true;if(u.t)return teaCrsOk(k);
   const sc=stuCrs(u.g);if(sc){if(COURSES[k]?.staff&&!sc.includes(k))return false;return sc.includes(k)||(isSaat(k)&&sc.includes("saat"));}if(COURSES[k]?.staff)return false;const g8=u.g==="Grade 8";if(k==="sci8")return g8;if(g8)return false;return true;}
-const canSAAT=()=>!!CRS.user&&(CRS.user.t?teaCrsOk("saat"):stuCrs(CRS.user.g)?stuCrs(CRS.user.g).includes("saat"):(/^Grade 12[A-Z]?$/.test(CRS.user.g||"")&&(typeof SITE==="undefined"||SITE.saat!==false)));
+const canSAAT=()=>!!CRS.user&&(CRS.user.t?teaCrsOk("saat"):stuCrs(CRS.user.g)?stuCrs(CRS.user.g).includes("saat"):(CRS.user.g==="Grade 12"&&(typeof SITE==="undefined"||SITE.saat!==false)));
 
 function courseTile(k){const C=COURSES[k];
   return `<a class="tile ctile" href="#" data-k="${k}" style="--c:${C.c}"><span class="ti">${ICO[C.ico]}</span><span class="tl">${C.t}</span><span class="ta">${C.ta}</span><span class="go">${k==="saat"?"English · Arabic →":C.hub?(C.lang==="ar"?"أحياء · فيزياء · كيمياء · رياضيات ←":"Biology · Physics · Chemistry · Math →"):"Open curriculum →"}</span></a>`;}
@@ -5266,7 +5264,7 @@ window.hostedLogin=async function(id){
 (async()=>{let t=null;try{t=sessionStorage.getItem("bio_tok")}catch(_){}if(!t)return;HS.token=t;
   try{const r=await hrpc("portal_me",{p_token:t});const st=await hsPrepare(r.user,r.id);show(st,r.id);}catch(_){HS.token=null;try{sessionStorage.removeItem("bio_tok")}catch(__){}}})();
 $("pinwrap").style.display="block";
-{const _h=document.querySelector("#login .hint");if(_h)_h.textContent="Use your school ID number and the PIN your teacher gave you.";}
+document.querySelector("#login .hint").textContent="Use your school ID number and the PIN your teacher gave you.";
 
 /* logout: end the session and clear this device's cached copy */
 {const lo=logout;logout=function(){const t=HS.token,id=HS.uid;hsFlush();HS.token=null;HS.uid=null;clearInterval(HS.liveT);
@@ -5324,10 +5322,11 @@ async function hsLiveDraw(){
   const cell=r=>r?`<b class="${r.s>=80?"g":r.s>=60?"a":"r"}">${r.s}%</b><small>CER ${r.e?.[0]??"–"}/4 · Check ${r.mk??r.q?.[0]}/${r.q?.[1]}</small>`:'<span class="psub">–</span>';
   body.innerHTML=`<div class="hsltop"><label>Grade <select id="hslg">${grades.map(g=>`<option ${g===sel?"selected":""}>${esc(g)}</option>`).join("")}</select></label><span class="psub">${studs.length} students · last update ${new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}</span><button class="sbtn" id="hslref">↻ Refresh</button></div>
     <div class="lpkpi">${sumL.map(x=>`<div><b>${x.n}<small>/${studs.length}</small></b><span>${esc(x.t)}: started</span><span>avg ${x.avg??"–"}% · CER ${x.cer??"–"}/4 · Check ${x.chk??"–"}%</span></div>`).join("")}</div>
-    <div class="lxtblwrap"><table class="lxtbl hsltbl"><thead><tr><th>Student</th><th>Username</th>${lessons.map(([k,t])=>`<th>${esc(t)}</th>`).join("")}<th>Last activity</th><th>Password</th></tr></thead><tbody>${studs.map(s=>{const m=by[s.g+"|"+s.id.slice(-4)+"|"+s.n]||{};const last=Object.values(m).map(r=>r.upd).sort().pop();
-      return `<tr><td dir="auto">${esc(s.n)}</td><td dir="ltr">${esc(s.un||s.email||"–")}</td>${lessons.map(([k])=>`<td class="hsc">${cell(m[k])}</td>`).join("")}<td>${last?new Date(last).toLocaleString([], {day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"–"}</td><td><button class="sbtn" data-reset="${esc(s.id)}">${s.locked?"Unlock & reset":"🔑 New password"}</button></td></tr>`;}).join("")}</tbody></table></div>`;
+    <div class="lxtblwrap"><table class="lxtbl hsltbl"><thead><tr><th>Student</th><th>ID</th>${lessons.map(([k,t])=>`<th>${esc(t)}</th>`).join("")}<th>Last activity</th><th>PIN</th></tr></thead><tbody>${studs.map(s=>{const m=by[s.g+"|"+s.id.slice(-4)+"|"+s.n]||{};const last=Object.values(m).map(r=>r.upd).sort().pop();
+      return `<tr><td dir="auto">${esc(s.n)}</td><td>…${esc(s.id.slice(-4))}</td>${lessons.map(([k])=>`<td class="hsc">${cell(m[k])}</td>`).join("")}<td>${last?new Date(last).toLocaleString([], {day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"–"}</td><td><button class="sbtn" data-reset="${esc(s.id)}">${s.locked?"Unlock & reset":"Reset PIN"}</button></td></tr>`;}).join("")}</tbody></table></div>`;
   $("hslg").onchange=e=>{HS.liveG=e.target.value;hsLiveDraw();};$("hslref").onclick=hsLiveDraw;
-  body.querySelectorAll("[data-reset]").forEach(b=>b.onclick=()=>{const s=roster.find(x=>x.id===b.dataset.reset);resetPw(s,x=>{b.outerHTML=`<span class="hspin" dir="ltr">${esc(x.un)} · <b>${esc(x.pw)}</b></span>`;});});
+  body.querySelectorAll("[data-reset]").forEach(b=>b.onclick=async()=>{const s=roster.find(x=>x.id===b.dataset.reset);if(!confirm(`Give ${s.n} a new PIN? The old PIN will stop working.`))return;
+    try{const r=await hrpc("portal_reset_pin",{p_token:HS.token,p_id:s.id});if(r.pin){b.outerHTML=`<span class="hspin">New PIN: <b>${r.pin}</b></span>`;s.locked=false;}}catch(_){alert("Could not reset the PIN.");}});
 }
 {const a0=openAnalytics;openAnalytics=function(){const r=a0.apply(this,arguments);if(CAL.user?.t&&$("analytics").style.display==="block")hsLivePanel();return r;};}
 
@@ -5354,7 +5353,7 @@ function gbRoster(g){
   return (TEACH?.r?.[g]||[]).map(s=>({k:s.n+"|"+s.i,n:s.n,i:s.i})).sort((a,b)=>a.n.localeCompare(b.n,"ar"));
 }
 function gbGrades(){const set=new Set();if(window.HOSTED&&window.HS?.roster)HS.roster.forEach(s=>set.add(s.g));else Object.keys(TEACH?.r||{}).forEach(g=>set.add(g));
-  return [...set].sort((a,b)=>(gOrd(a)-gOrd(b)));}
+  return [...set].sort((a,b)=>({"Grade 9B":9,"Grade 10":10,"Grade 11":11,"Grade 12":12}[a]||99)-({"Grade 9B":9,"Grade 10":10,"Grade 11":11,"Grade 12":12}[b]||99));}
 
 /* ---------- storage ---------- */
 async function gbLoad(){
@@ -5769,7 +5768,7 @@ const VAG=()=>["Grade 8",...Object.keys(CURR.grades)];
 function vaRoles(){const r=VA.real;if(!r||!r.t)return [];return r.role==="admin"?["admin","teacher","student"]:["teacher","student"];}
 function vaMenu(){const R=vaRoles();if(!R.length)return "";const cur=VA.mode||R[0],L={admin:["🛡️","Admin","مدير"],teacher:["🧑‍🏫","Teacher","معلم"],student:["🎒","Student","طالب"]};
   return `<div class="vasw"><small>Switch view · تبديل العرض</small><div class="vabtns">${R.map(k=>`<button type="button" class="vab${cur===k?" on":""}" data-va="${k}"><span>${L[k][0]}</span>${L[k][1]}<i>${L[k][2]}</i></button>`).join("")}</div>
-   <label class="vag">Student grade · صف الطالب <select id="vagr">${VAG().map(g=>`<option${(VA.grade||"Grade 10A")===g?" selected":""}>${g}</option>`).join("")}</select></label></div>`;}
+   <label class="vag">Student grade · صف الطالب <select id="vagr">${VAG().map(g=>`<option${(VA.grade||"Grade 10")===g?" selected":""}>${g}</option>`).join("")}</select></label></div>`;}
 function vaWire(m){m.querySelectorAll("[data-va]").forEach(b=>b.onclick=e=>{e.stopPropagation();m.hidden=true;viewAs(b.dataset.va,$("vagr")?.value);});
   const g=$("vagr");if(g){g.onclick=e=>e.stopPropagation();g.onchange=e=>{e.stopPropagation();if(VA.mode==="student"){m.hidden=true;viewAs("student",g.value);}else VA.grade=g.value;};}}
 {const s1=show;show=function(st,id){if(!VA.busy){if(st&&st.t){VA.real=st;VA.id=id;VA.mode=st.role==="admin"?"admin":"teacher";}else{VA.real=null;VA.mode=null;}}const r=s1.apply(this,arguments);vaBar();return r;};}
@@ -7164,7 +7163,7 @@ const isAdmin=()=>admRole()==="admin";
 const admCrs=()=>CAL.user?.crs||[];
 const canEditCourse=k=>isAdmin()||(admRole()==="teacher"&&(admCrs().includes("*")||admCrs().includes(k)));
 const canManage=()=>isAdmin()||(admRole()==="teacher"&&admCrs().length>0);
-const ADM_GRADES0=["Grade 9B","Grade 10A","Grade 10B","Grade 11","Grade 12A","Grade 12B"];
+const ADM_GRADES0=["Grade 9B","Grade 10","Grade 11","Grade 12"];
 const admGrades=()=>Array.isArray(SITE.grades)&&SITE.grades.length?SITE.grades:ADM_GRADES0;
 const LSECS=["Lesson Planning and Presentation Resources","Learning Resources","Engage","Explain","Explore","Elaborate","Evaluate","Lesson Library","Teacher-added Resources"];
 const MSECS=["Module Planning and Presentation Resources","Learning Resources","Module Opener","Module Wrap-Up","Module Assessment","Module Library"];
@@ -7306,61 +7305,37 @@ async function admRoster(){const B=$("admbody");B.innerHTML='<p class="psub">Loa
 function admCourseKeys(){return [...new Set(["sci8","bio","chem","phys","mawh","saat",...admCourses().map(c=>c.data?.key).filter(Boolean)])];}
 function admRosterDraw(){const B=$("admbody"),U=ADM.users||[],q=ADM.q.toLowerCase();
   const grades=[...new Set([...admGrades(),...U.filter(u=>u.role==="student").map(u=>u.g)])].filter(Boolean);
-  const L=U.filter(u=>(!ADM.fr||u.role===ADM.fr)&&(!ADM.fg||u.g===ADM.fg||(u.cls||[]).includes(ADM.fg))&&(!q||u.n.toLowerCase().includes(q)||(u.un||"").includes(q)||(u.email||"").includes(q)));
+  const L=U.filter(u=>(!ADM.fr||u.role===ADM.fr)&&(!ADM.fg||u.g===ADM.fg||(u.cls||[]).includes(ADM.fg))&&(!q||u.n.toLowerCase().includes(q)||u.id.includes(q)));
   const cn=k=>COURSES[k]?.t||k;
-  B.innerHTML=`<div class="admbar"><button class="sbtn on" data-add="student">＋ Add student</button><button class="sbtn on" data-add="teacher">＋ Add teacher</button><button class="sbtn" data-admgo="grades">🎓 Grades</button><button class="sbtn on" id="admccodes">🔑 Class codes</button><button class="sbtn" id="admimp">⬆ Import students (Excel / CSV)</button><button class="sbtn" id="admimpt">⬆ Import teachers (Excel / CSV)</button>${ADM_MHROSTER?`<a class="sbtn" href="${esc(ADM_MHROSTER)}" target="_blank" rel="noopener" style="text-decoration:none">McGraw Hill roster ↗</a>`:""}<button class="sbtn" id="admcsv">⬇ Export roster</button>
-    <span class="admsp"></span><input id="admq" placeholder="Search name or username" value="${esc(ADM.q)}"><select id="admfr"><option value="">All roles</option><option value="student" ${ADM.fr==="student"?"selected":""}>Students</option><option value="teacher" ${ADM.fr==="teacher"?"selected":""}>Teachers</option><option value="admin" ${ADM.fr==="admin"?"selected":""}>Admins</option></select><select id="admfg"><option value="">All grades</option>${grades.map(g=>`<option ${ADM.fg===g?"selected":""}>${esc(g)}</option>`).join("")}</select></div>
-    <p class="psub">${L.length} of ${U.length} accounts · new passwords are shown once, so print the slips or export them</p><div id="admpins"></div>
-    <div class="lxtblwrap"><table class="lxtbl admtbl"><thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Grade / classes</th><th>Courses</th><th>Last activity</th><th></th></tr></thead><tbody>${L.map(u=>`<tr><td dir="auto"><b>${esc(u.n)}</b>${u.locked?' <span class="admlv warn">locked</span>':""}${u.mc?' <span class="admlv">new</span>':""}</td><td dir="ltr">${esc(u.un||u.email||"–")}</td><td><span class="admrole ${u.role}">${u.role}</span></td><td>${u.role==="student"?esc(u.g||""):(u.cls||[]).length?(u.cls||[]).map(esc).join(", "):'<span class="psub">all classes</span>'}</td><td>${u.role==="student"?'<span class="psub">by grade</span>':(u.crs||[]).includes("*")?"all courses":(u.crs||[]).map(cn).map(esc).join(", ")||'<span class="psub">none</span>'}</td><td>${admFmtD(u.last)}</td>
-      <td class="admact"><button class="sbtn" data-ed="${u.id}">Edit</button><button class="sbtn" data-pin="${u.id}">🔑 Password</button>${u.id!==CAL.uid?`<button class="sbtn" data-del="${u.id}">Delete</button>`:""}</td></tr>`).join("")}</tbody></table></div>`;
+  B.innerHTML=`<div class="admbar"><button class="sbtn on" data-add="student">＋ Add student</button><button class="sbtn on" data-add="teacher">＋ Add teacher</button><button class="sbtn" data-admgo="grades">🎓 Grades</button><button class="sbtn" id="admimp">⬆ Import students (Excel / CSV)</button><button class="sbtn" id="admimpt">⬆ Import teachers (Excel / CSV)</button>${ADM_MHROSTER?`<a class="sbtn" href="${esc(ADM_MHROSTER)}" target="_blank" rel="noopener" style="text-decoration:none">McGraw Hill roster ↗</a>`:""}<button class="sbtn" id="admcsv">⬇ Export roster</button>
+    <span class="admsp"></span><input id="admq" placeholder="Search name or ID" value="${esc(ADM.q)}"><select id="admfr"><option value="">All roles</option><option value="student" ${ADM.fr==="student"?"selected":""}>Students</option><option value="teacher" ${ADM.fr==="teacher"?"selected":""}>Teachers</option><option value="admin" ${ADM.fr==="admin"?"selected":""}>Admins</option></select><select id="admfg"><option value="">All grades</option>${grades.map(g=>`<option ${ADM.fg===g?"selected":""}>${esc(g)}</option>`).join("")}</select></div>
+    <p class="psub">${L.length} of ${U.length} accounts · new PINs are shown once, so note them or export them</p><div id="admpins"></div>
+    <div class="lxtblwrap"><table class="lxtbl admtbl"><thead><tr><th>Name</th><th>ID</th><th>Role</th><th>Grade / classes</th><th>Courses</th><th>Last activity</th><th></th></tr></thead><tbody>${L.map(u=>`<tr><td dir="auto"><b>${esc(u.n)}</b>${u.locked?' <span class="admlv warn">locked</span>':""}</td><td>${esc(u.id)}</td><td><span class="admrole ${u.role}">${u.role}</span></td><td>${u.role==="student"?esc(u.g||""):(u.cls||[]).length?(u.cls||[]).map(esc).join(", "):'<span class="psub">all classes</span>'}</td><td>${u.role==="student"?'<span class="psub">by grade</span>':(u.crs||[]).includes("*")?"all courses":(u.crs||[]).map(cn).map(esc).join(", ")||'<span class="psub">none</span>'}</td><td>${admFmtD(u.last)}</td>
+      <td class="admact"><button class="sbtn" data-ed="${u.id}">Edit</button><button class="sbtn" data-pin="${u.id}">PIN</button>${u.id!==CAL.uid?`<button class="sbtn" data-del="${u.id}">Delete</button>`:""}</td></tr>`).join("")}</tbody></table></div>`;
   $("admq").oninput=e=>{ADM.q=e.target.value;clearTimeout(ADM.qt);ADM.qt=setTimeout(()=>{admRosterDraw();const i=$("admq");i.focus();i.setSelectionRange(i.value.length,i.value.length);},250);};
   $("admfr").onchange=e=>{ADM.fr=e.target.value;admRosterDraw();};$("admfg").onchange=e=>{ADM.fg=e.target.value;admRosterDraw();};
   B.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>admUserDlg(null,b.dataset.add));B.querySelectorAll("[data-ed]").forEach(b=>b.onclick=()=>admUserDlg(U.find(u=>u.id===b.dataset.ed)));
-  B.querySelectorAll("[data-pin]").forEach(b=>b.onclick=()=>{const u=U.find(x=>x.id===b.dataset.pin);resetPw(u,x=>{u.mc=true;admPwNote([x]);});});
-  B.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{const u=U.find(x=>x.id===b.dataset.del);if(!confirm(`Delete ${u.n}${u.un?" ("+u.un+")":""}? Their saved lessons, submissions and test attempts are deleted too. This cannot be undone.`))return;try{const r=await admApi("admin_user_delete",{p_id:u.id});if(r.ok){ADM.users=U.filter(x=>x.id!==u.id);admRosterDraw();admRefreshRoster();lxToast("Account deleted");}}catch(_){lxToast("Could not delete.",true);}});
-  $("admccodes").onclick=admClassCodes;
-  $("admimp").onclick=()=>admImportDlg("student");const it=$("admimpt");if(it)it.onclick=()=>admImportDlg("teacher");$("admcsv").onclick=()=>admDownload("roster.csv",[["Username","Name","Role","Grade","Classes","Courses"],...U.map(u=>[u.un||u.email||"",u.n,u.role,u.g||"",(u.cls||[]).join(" "),(u.crs||[]).join(" ")])]);}
-/* class codes: students use their class's code once, at their first sign-in */
-async function admClassCodes(){const d=document.createElement("dialog");d.className="admdlg";d.innerHTML='<p class="psub">Loading…</p>';document.body.appendChild(d);d.showModal();d.addEventListener("close",()=>d.remove());
-  let L;try{L=await admApi("class_codes");}catch(e){d.innerHTML=`<p>Could not load: ${esc(e.message)}</p><button class="sbtn" value="x" onclick="this.closest('dialog').close()">Close</button>`;return;}
-  const draw=()=>{d.innerHTML=`<h3 style="margin:0 0 4px">🔑 Class codes · رموز الصفوف</h3><p class="psub" style="margin:0 0 12px">A student enters his class's code <b>once</b>, at his first sign-in (Al-Anjal student → grade → class → name). After that he uses his own password. Changing a code stops the old one; students who have already set up are not affected.</p>
-    <div class="lxtblwrap"><table class="lxtbl"><thead><tr><th>Class</th><th>Code</th><th>Set up</th><th></th></tr></thead><tbody>${L.map((c,i)=>`<tr><td><b>${esc(c.g)}</b></td><td dir="ltr"><b style="font-size:18px;letter-spacing:3px">${esc(c.code)}</b></td><td>${c.a} of ${c.n}</td><td class="admact"><button class="sbtn" data-cp="${i}">Copy</button><button class="sbtn" data-nw="${i}">New code</button></td></tr>`).join("")}</tbody></table></div>
-    <div class="admbtns"><button class="sbtn on" id="ccprint">🖨 Print code cards</button><button class="sbtn" id="ccclose">Close</button><span class="admmsg" id="ccmsg"></span></div>`;
-    d.querySelector("#ccclose").onclick=()=>d.close();
-    d.querySelectorAll("[data-cp]").forEach(b=>b.onclick=async()=>{const c=L[+b.dataset.cp];try{await navigator.clipboard.writeText(`Science Gate · ${c.g} class code: ${c.code}\nhttps://sciencegate.pages.dev → Al-Anjal student`);d.querySelector("#ccmsg").textContent="✓ Copied";}catch(_){d.querySelector("#ccmsg").textContent=c.code;}});
-    d.querySelectorAll("[data-nw]").forEach(b=>b.onclick=async()=>{const c=L[+b.dataset.nw];if(!confirm(`Make a new code for ${c.g}? The old code ${c.code} stops working.`))return;try{const r=await admApi("class_code_new",{p_grade:c.g});if(r.code){c.code=r.code;draw();}else d.querySelector("#ccmsg").textContent="Not allowed for this class";}catch(e){d.querySelector("#ccmsg").textContent="Could not change: "+e.message;}});
-    d.querySelector("#ccprint").onclick=()=>{const w=window.open("","_blank");if(!w){lxToast("Allow pop-ups to print",true);return;}
-      w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Class codes</title><style>@page{size:A4;margin:12mm}body{font:15px Arial,Tahoma,sans-serif;margin:0}.g{display:grid;grid-template-columns:1fr 1fr;gap:8mm}.c{border:2px solid #13294b;border-radius:12px;padding:8mm;text-align:center;break-inside:avoid}h2{margin:0 0 4mm;color:#13294b}.k{font-size:34px;font-weight:bold;letter-spacing:8px;margin:4mm 0;color:#0b5cab}p{margin:2mm 0;color:#333}</style></head><body><div class="g">${L.map(c=>`<div class="c"><h2>Science Gate · ${esc(c.g)}</h2><p>sciencegate.pages.dev → <b>Al-Anjal student</b></p><div class="k">${esc(c.code)}</div><p>Grade → Class → your name → enter this code once, then your email and a new password.</p><p dir="rtl">اختر صفك وشعبتك واسمك، ثم أدخل هذا الرمز مرة واحدة مع بريدك وكلمة مرور جديدة.</p></div>`).join("")}</div><script>onload=()=>print()<\/script></body></html>`);w.document.close();};};
-  draw();}
-function admPinNote(rows){admPwNote(rows.map(p=>({n:p.n,g:p.g,un:p.un||p.id,pw:p.pin})));}
-/* new logins (username + temporary password) are shown once: print slips or download them */
-function admPwNote(rows){ADM.pins=[...(ADM.pins||[]),...rows];const box=$("admpins");if(!box)return;
-  box.innerHTML=`<div class="admpinbox"><b>New logins · shown only now</b> <span class="psub">· each student chooses their own password at the first login</span><div class="lxtblwrap"><table class="lxtbl"><thead><tr><th>Name</th><th>Class</th><th>Username</th><th>Temporary password</th></tr></thead><tbody>${ADM.pins.map(p=>`<tr><td dir="auto">${esc(p.n)}</td><td>${esc(p.g||"")}</td><td dir="ltr"><b>${esc(p.un||"")}</b></td><td dir="ltr"><b class="admpin">${esc(p.pw||"")}</b></td></tr>`).join("")}</tbody></table></div><div class="admbtns"><button class="sbtn on" id="admpsl">🖨 Print login slips</button><button class="sbtn" id="admpdl">⬇ Download (CSV)</button><button class="sbtn" id="admpcl">Clear</button></div></div>`;
-  $("admpsl").onclick=()=>loginSlips(ADM.pins);
-  $("admpdl").onclick=()=>admDownload("new-logins.csv",[["Name","Class","Username","Temporary password","Website"],...ADM.pins.map(p=>[p.n,p.g||"",p.un||"",p.pw||"","https://sciencegate.pages.dev"])]);$("admpcl").onclick=()=>{ADM.pins=[];box.innerHTML="";};}
-function loginSlips(L){const w=window.open("","_blank");if(!w){lxToast("Allow pop-ups to print the slips",true);return;}
-  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Science Gate login slips</title><style>@page{size:A4;margin:10mm}body{font:13px/1.35 Arial,Tahoma,sans-serif;margin:0;color:#111}.g{display:grid;grid-template-columns:1fr 1fr;gap:6mm}.s{border:1.5px dashed #888;border-radius:8px;padding:4mm 5mm;break-inside:avoid}.h{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ccc;padding-bottom:2mm;margin-bottom:2mm}.h b{font-size:15px;color:#0b3a2a}.n{font-weight:700;font-size:14px}.k{display:grid;grid-template-columns:auto 1fr;gap:1mm 3mm;margin:2mm 0}.k span{color:#555}.k b{font:700 15px Consolas,monospace;letter-spacing:.5px}.f{font-size:11px;color:#444}.ar{direction:rtl;text-align:right;font-size:11.5px;color:#444}</style></head><body><div class="g">${L.map(p=>`<div class="s"><div class="h"><b>Science Gate · بوابة العلوم</b><span>${esc(p.g||"")}</span></div><div class="n" dir="auto">${esc(p.n)}</div><div class="k"><span>Website</span><b>sciencegate.pages.dev</b><span>Username</span><b>${esc(p.un||"")}</b><span>Password</span><b>${esc(p.pw||"")}</b></div><div class="f">Log in, then choose your own password. Keep this slip private.</div><div class="ar">ادخل ثم اختر كلمة مرور خاصة بك. لا تشارك هذه الورقة.</div></div>`).join("")}</div><script>onload=()=>setTimeout(()=>print(),300)<\/script></body></html>`);w.document.close();}
-async function resetPw(s,after){if(!confirm(`Give ${s.n} a new temporary password? The old password stops working, and they choose a new one at the next login.`))return;
-  try{const r=await hrpc("portal_reset_password",{p_token:HS.token,p_id:s.id});if(r.password){s.locked=false;after&&after({n:s.n,g:s.g,un:r.username||r.email||"",pw:r.password});}else lxToast("Could not reset: "+(r.error||""),true);}catch(_){lxToast("Could not reset the password.",true);}}
+  B.querySelectorAll("[data-pin]").forEach(b=>b.onclick=async()=>{const u=U.find(x=>x.id===b.dataset.pin);if(!confirm(`Give ${u.n} a new PIN? The old PIN stops working.`))return;try{const r=await admApi("admin_reset_pin",{p_id:u.id});if(r.pin){u.locked=false;admPinNote([{n:u.n,id:u.id,g:u.g,pin:r.pin}]);}}catch(_){lxToast("Could not reset.",true);}});
+  B.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{const u=U.find(x=>x.id===b.dataset.del);if(!confirm(`Delete ${u.n} (${u.id})? Their saved lessons, submissions and test attempts are deleted too. This cannot be undone.`))return;try{const r=await admApi("admin_user_delete",{p_id:u.id});if(r.ok){ADM.users=U.filter(x=>x.id!==u.id);admRosterDraw();admRefreshRoster();lxToast("Account deleted");}}catch(_){lxToast("Could not delete.",true);}});
+  $("admimp").onclick=()=>admImportDlg("student");const it=$("admimpt");if(it)it.onclick=()=>admImportDlg("teacher");$("admcsv").onclick=()=>admDownload("roster.csv",[["ID","Name","Role","Grade","Classes","Courses"],...U.map(u=>[u.id,u.n,u.role,u.g||"",(u.cls||[]).join(" "),(u.crs||[]).join(" ")])]);}
+function admPinNote(rows){ADM.pins=[...(ADM.pins||[]),...rows];const box=$("admpins");if(!box)return;
+  box.innerHTML=`<div class="admpinbox"><b>New PINs (shown only now)</b><table class="lxtbl">${ADM.pins.map(p=>`<tr><td dir="auto">${esc(p.n)}</td><td>${esc(p.id)}</td><td>${esc(p.g||"")}</td><td><b class="admpin">${p.pin}</b></td></tr>`).join("")}</table><div class="admbtns"><button class="sbtn" id="admpdl">⬇ Download PIN slips (CSV)</button><button class="sbtn" id="admpcl">Clear</button></div></div>`;
+  $("admpdl").onclick=()=>admDownload("new-pins.csv",[["ID","Name","Grade","PIN","Website"],...ADM.pins.map(p=>[p.id,p.n,p.g||"",p.pin,"https://sciencegate.pages.dev"])]);$("admpcl").onclick=()=>{ADM.pins=[];box.innerHTML="";};}
 function admDownload(name,rows){const csv="﻿"+rows.map(r=>r.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\r\n");HS_DLsave(name,new Blob([csv],{type:"text/csv"}));}
 function HS_DLsave(name,blob){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);}
 async function admRefreshRoster(){try{const ro=await hrpc("portal_roster",{p_token:HS.token});HS.roster=ro;const r={};ro.forEach(s=>(r[s.g]??=[]).push({n:s.n,i:s.id.slice(-4),s:{}}));}catch(_){}}
 function admDlg(html){let d=$("admdlg");if(!d){d=document.createElement("dialog");d.id="admdlg";d.className="admdlg";document.body.appendChild(d);}d.innerHTML=`<button class="admx" type="button" aria-label="Close">✕</button>${html}`;d.querySelector(".admx").onclick=()=>d.close();if(!d.open)d.showModal();return d;}
 function admUserDlg(u,role){const isNew=!u;u=u||{id:"",n:"",g:admGrades()[0],role:role||"student",crs:[],cls:[]};const keys=admCourseKeys();
   const d=admDlg(`<h3>${isNew?(u.role==="student"?"Add a student":"Add a teacher"):"Edit "+esc(u.n)}</h3>
-    <div class="admform">${isNew?"":`<label>Username<input value="${esc(u.un||u.email||"")}" disabled dir="ltr"></label>`}<label>Full name<input id="aun" dir="auto" value="${esc(u.n)}"></label>
+    <div class="admform"><label>National / Iqama ID (10 digits)<input id="auid" inputmode="numeric" maxlength="10" value="${esc(u.id)}" ${isNew?"":"disabled"}></label><label>Full name<input id="aun" dir="auto" value="${esc(u.n)}"></label>
     <label>Role<select id="aur"><option value="student" ${u.role==="student"?"selected":""}>Student</option><option value="teacher" ${u.role==="teacher"?"selected":""}>Teacher</option><option value="admin" ${u.role==="admin"?"selected":""}>Admin</option></select></label>
     <div id="austu"><label>Grade<input id="aug" list="augl" value="${esc(u.role==="student"?u.g||"":admGrades()[0])}"><datalist id="augl">${admGrades().map(g=>`<option>${g}</option>`).join("")}</datalist></label></div>
     <div id="autea"><fieldset><legend>Courses this teacher can see and edit (none ticked = all courses)</legend><label class="xtog"><input type="checkbox" value="*" ${u.crs.includes("*")?"checked":""}> All courses</label>${keys.map(k=>`<label class="xtog"><input type="checkbox" value="${esc(k)}" ${u.crs.includes(k)?"checked":""}> ${esc(COURSES[k]?.t||k)}</label>`).join("")}</fieldset>
       <fieldset><legend>Classes this teacher teaches (the teacher only sees these classes and their students)</legend>${admGrades().map(g=>`<label class="xtog"><input type="checkbox" class="aucls" value="${g}" ${u.cls.includes(g)?"checked":""}> ${g}</label>`).join("")}</fieldset></div>
     <p class="admmsg" id="aumsg"></p><div class="admbtns"><button class="sbtn on" id="ausave">${isNew?"Create account":"Save changes"}</button></div></div>`);
   const sw=()=>{const r=$("aur").value;$("austu").style.display=r==="student"?"":"none";$("autea").style.display=r==="student"?"none":"";};sw();$("aur").onchange=sw;
-  $("ausave").onclick=async()=>{const id=u.id,n=$("aun").value.trim(),r=$("aur").value,msg=$("aumsg");
-    if(!n){msg.textContent="Enter the name.";return;}
-    if(isNew){const crs0=[...d.querySelectorAll("#autea fieldset:first-of-type input:checked")].map(x=>x.value),cls0=[...d.querySelectorAll(".aucls:checked")].map(x=>x.value),g0=$("aug").value.trim();
-      if(r==="student"&&!g0){msg.textContent="Choose the class.";return;}msg.textContent="Creating…";
-      try{const o=(await admApi("admin_import",{p_rows:[{n,g:g0,role:r,crs:crs0,cls:cls0}]}))[0]||{};if(o.error){msg.textContent=o.error==="exists"?"This email already has an account.":"Check the name and class.";return;}
-        d.close();await admRoster();admPwNote([{n,g:o.g,un:o.username,pw:o.password}]);admRefreshRoster();lxToast("Account created");}catch(e){msg.textContent="Could not create: "+e.message;}return;}
+  $("ausave").onclick=async()=>{const id=$("auid").value.trim(),n=$("aun").value.trim(),r=$("aur").value,msg=$("aumsg");
+    if(!/^\d{10}$/.test(id)){msg.textContent="The ID must be 10 digits.";return;}if(!n){msg.textContent="Enter the name.";return;}
     const crs=[...d.querySelectorAll("#autea fieldset:first-of-type input:checked")].map(x=>x.value),cls=[...d.querySelectorAll(".aucls:checked")].map(x=>x.value);
     msg.textContent="Saving…";try{const res=await admApi("admin_user_save",{p_id:id,p_name:n,p_grade:$("aug").value.trim(),p_role:r,p_courses:crs,p_classes:cls,p_new:isNew});
       if(res.error){msg.textContent={exists:"An account with this ID already exists.",bad_id:"The ID must be 10 digits.",self_role:"You cannot remove your own admin role."}[res.error]||res.error;return;}
@@ -7387,9 +7362,9 @@ function admImportDlg(role0){if(typeof role0!=="string")role0="";const d=admDlg(
   const fromText=()=>{const t=$("aimp").value;rows=t.trim()?parse(t.split(/\r?\n/).map(l=>l.split(/\t/.test(l)?/\t/:/,/.test(l)?/,/:/;/))):[];prev();};
   $("aimp").oninput=fromText;$("aimr").onchange=()=>{if($("aimp").value.trim())fromText();else if(d._tab){rows=parse(d._tab);prev();}};$("aimpg").onchange=$("aimr").onchange;
   $("aimf").onchange=async()=>{const f=$("aimf").files[0];if(!f)return;$("aimsg").textContent="Reading "+f.name+"…";try{d._tab=await readTable(f);$("aimp").value="";rows=parse(d._tab);prev();$("aimsg").textContent=rows.length?"":"No rows with a name were found. Check the header row (Name, Email, Grade).";}catch(e){$("aimsg").textContent="Could not read the file: "+e.message;}};
-  $("aimtpl").onclick=()=>admDlFile($("aimr").value==="teacher"?"teachers-template.csv":"students-template.csv",$("aimr").value==="teacher"?"Name,Email,Role,Courses,Classes\nReda Elsayed,teacher@example.com,teacher,bio;saat,Grade 10;Grade 12\n":"Name,Email,Grade\nAhmed Ali Al-Qarni,,Grade 10A\nSara Salem,sara@example.com,Grade 10B\n");
+  $("aimtpl").onclick=()=>admDlFile($("aimr").value==="teacher"?"teachers-template.csv":"students-template.csv",$("aimr").value==="teacher"?"Name,Email,Role,Courses,Classes\nReda Elsayed,teacher@example.com,teacher,bio;saat,Grade 10;Grade 12\n":"Name,Email,Grade\nAhmed Ali,ahmed@example.com,Grade 10\n");
   $("aimgo").onclick=async()=>{if(!rows.length)fromText();if(!rows.length){$("aimsg").textContent="Choose a file or paste at least one row.";return;}$("aimsg").textContent=`Importing ${rows.length}…`;
-    try{const out=[];for(let i=0;i<rows.length;i+=200)out.push(...await admApi("admin_import",{p_rows:rows.slice(i,i+200)}));const ok=out.filter(o=>o.id),bad=out.filter(o=>o.error);d.close();await admRoster();admRefreshRoster();if(ok.length)admPwNote(ok.map(o=>({n:o.n,g:o.g,un:o.username,pw:o.password})));
+    try{const out=[];for(let i=0;i<rows.length;i+=200)out.push(...await admApi("admin_import",{p_rows:rows.slice(i,i+200)}));const ok=out.filter(o=>o.id),bad=out.filter(o=>o.error);d.close();await admRoster();admRefreshRoster();
       lxToast(`${ok.length} added${bad.length?` · ${bad.length} skipped (${[...new Set(bad.map(b=>b.error==="exists"?"email already used":"missing name or grade"))].join(", ")})`:""}`,!!bad.length);}catch(e){$("aimsg").textContent="Could not import: "+e.message;}};}
 function admTargets(course){if(course==="bio"||course==="sci8"){BIOX.prog=course;const out=[["","— choose a unit, module or lesson —"]];const walk=(l,dep)=>l.forEach(n=>{if(n.k==="program")return;out.push([n.id,"  ".repeat(dep)+n.t]);if(n.c&&n.k!=="lesson")walk(n.c,dep+1);});walk(PROGS[course].toc,0);return out;}
   const c=COURSES[course]?.custom?.data;const out=[["","Whole course"]];(c?.modules||[]).forEach(m=>{out.push([m.id,m.name]);(m.lessons||[]).forEach(l=>out.push([l.id,"  "+l.name]));});return out;}
@@ -7486,7 +7461,7 @@ function admLessons(){const B=$("admbody"),ids=Object.keys(LXBASE).length?[...ne
   $("alai").onclick=()=>{ADM.tab="ai";ADM.aiPre=`Make the lesson “${base.title}” (lesson id ${sel}) more interactive: propose 2 Learn cards, 4 Lesson Check questions and 1 embeddable simulation that fit it. Current parts: ${TABKEYS.map(t=>t[1]).join(", ")}.`;openAdmin();};}
 
 /* courses tab */
-function admStuCrsDef(g){if(g==="Grade 8")return ["sci8"];return ["bio","chem","phys"].concat(/^Grade 12[A-Z]?$/.test(g)?["saat"]:[]);}
+function admStuCrsDef(g){if(g==="Grade 8")return ["sci8"];return ["bio","chem","phys"].concat(g==="Grade 12"?["saat"]:[]);}
 function admStuCrsGrid(){const ks=admCourseKeys().filter(k=>COURSES[k]&&!COURSES[k].parent),G=admGrades(),m=SITE.scrs||{};
   return `<div class="panel"><h3>Assign courses to students <span class="ar">تعيين المقررات للطلاب</span></h3><p class="psub">Tick the courses each grade sees in My Courses. A grade you have not saved yet uses the default (Grade 8: Science; Grades 9–12: Biology, Chemistry, Physics; Grade 12 also SAAT). Teachers see the courses ticked in their own account (Roster → Edit teacher).</p>
   <div class="lxtblwrap"><table class="lxtbl admtbl scrs"><thead><tr><th>Grade</th>${ks.map(k=>`<th>${esc(COURSES[k].t)}</th>`).join("")}</tr></thead><tbody>${G.map(g=>{const on=Array.isArray(m[g])?m[g]:admStuCrsDef(g);return `<tr data-g="${esc(g)}"><td><b>${esc(g)}</b>${Array.isArray(m[g])?"":' <small class="psub">default</small>'}</td>${ks.map(k=>`<td style="text-align:center"><input type="checkbox" value="${esc(k)}" ${on.includes(k)?"checked":""} aria-label="${esc(COURSES[k].t)} for ${esc(g)}"></td>`).join("")}</tr>`;}).join("")}</tbody></table></div>
@@ -7700,16 +7675,17 @@ let ADM_MHROSTER=null;
     if(r){if(r[1]!=="#roster"){ADM_MHROSTER=r[1]||null;r[1]="#roster";}r[0]="My Tools";}else if(window.HOSTED)st.l.push(["My Tools","#roster"]);}
   return st0.apply(this,arguments);};}
 {const rt2=renderTiles;renderTiles=function(box,links){rt2.apply(this,arguments);box.querySelectorAll('a[href="#roster"]').forEach(a=>{if(a._ro)return;a._ro=1;a.addEventListener("click",e=>{e.preventDefault();e.stopImmediatePropagation();openRoster();},true);
-  const g=a.querySelector(".go");if(g)g.textContent=isAdmin()?"Add students & teachers · courses →":"My classes · passwords →";});};}
+  const g=a.querySelector(".go");if(g)g.textContent=isAdmin()?"Add students & teachers · courses →":"My classes · PINs →";});};}
 {const ng2=navGo;navGo=function(url){if(url==="#roster"){openRoster();return;}return ng2.apply(this,arguments);};}
 function openRoster(){if(!window.HOSTED){if(ADM_MHROSTER)window.open(ADM_MHROSTER,"_blank","noopener");return;}
   if(isAdmin()){ADM.tab="roster";openAdmin();return;}
   const v=admView();hideAllViews();["teach","home"].forEach(id=>{const e=$(id);if(e)e.style.display="none";});v.style.display="block";scrollTo(0,0);
   const R=(HS.roster||[]).slice().sort((a,b)=>(a.g+a.n).localeCompare(b.g+b.n,"ar")),G=[...new Set(R.map(s=>s.g))];
   v.innerHTML=`<div class="card tbar fade"><div><h2>My Classes <span style="font-family:Tajawal;font-size:.7em;color:var(--muted)">· طلابي</span></h2><div class="cls">${R.length} students in ${G.map(esc).join(", ")||"your classes"} · to add students or change classes, ask the admin</div></div><div class="arow">${ADM_MHROSTER?`<a class="out" href="${esc(ADM_MHROSTER)}" target="_blank" rel="noopener" style="margin-top:0;text-decoration:none">McGraw Hill roster ↗</a>`:""}<button class="out" id="admback" style="margin-top:0">← Dashboard</button></div></div>
-    <div class="admbody"><div id="admpins"></div>${G.map(g=>`<div class="panel"><h3>${esc(g)} <span class="psub">· ${R.filter(s=>s.g===g).length} students</span></h3><table class="lxtbl admtbl">${R.filter(s=>s.g===g).map(s=>`<tr><td dir="auto">${esc(s.n)}${s.locked?' <span class="admlv warn">locked</span>':""}</td><td dir="ltr">${esc(s.un||s.email||"–")}</td><td class="admact"><button class="sbtn" data-rp="${esc(s.id)}">${s.locked?"Unlock & new password":"🔑 New password"}</button></td></tr>`).join("")}</table></div>`).join("")}</div>`;
+    <div class="admbody"><div id="admpins"></div>${G.map(g=>`<div class="panel"><h3>${esc(g)} <span class="psub">· ${R.filter(s=>s.g===g).length} students</span></h3><table class="lxtbl admtbl">${R.filter(s=>s.g===g).map(s=>`<tr><td dir="auto">${esc(s.n)}${s.locked?' <span class="admlv warn">locked</span>':""}</td><td>…${esc(s.id.slice(-4))}</td><td class="admact"><button class="sbtn" data-rp="${esc(s.id)}">${s.locked?"Unlock & reset PIN":"Reset PIN"}</button></td></tr>`).join("")}</table></div>`).join("")}</div>`;
   $("admback").onclick=goHome;
-  v.querySelectorAll("[data-rp]").forEach(b=>b.onclick=()=>{const s=R.find(x=>x.id===b.dataset.rp);resetPw(s,x=>admPwNote([x]));});}
+  v.querySelectorAll("[data-rp]").forEach(b=>b.onclick=async()=>{const s=R.find(x=>x.id===b.dataset.rp);if(!confirm(`Give ${s.n} a new PIN? The old PIN stops working.`))return;
+    try{const r=await hrpc("portal_reset_pin",{p_token:HS.token,p_id:s.id});if(r.pin){s.locked=false;admPinNote([{n:s.n,id:s.id,g:s.g,pin:r.pin}]);}}catch(_){lxToast("Could not reset the PIN.",true);}});}
 
 /* grades / classes */
 document.addEventListener("click",e=>{const b=e.target.closest("[data-admgo]");if(!b)return;ADM.tab=b.dataset.admgo;openAdmin();});
@@ -7746,236 +7722,65 @@ function admCourseAllowed(k){if(!admRestricted())return true;const c=admCrs();if
 
 /* ===== Accounts: sign in with email + password, register (English only, approved by a teacher), staff first-time ID + PIN,
    pending sign-ups for teachers/admin, set a student's login. Students have no national ID anywhere. ===== */
-const AC={mode:"home"};
+const AC={mode:"login"};
 const AC_RX={name:/^[A-Za-z][A-Za-z' \-]{0,39}$/,email:/^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$/,pw:/^[\x21-\x7E]{8,64}$/};
 const acPwOk=p=>AC_RX.pw.test(p)&&/[A-Za-z]/.test(p)&&/[0-9]/.test(p);
-const acGrades=()=>{let g=null;try{g=(CAL.user?.site||SITE||{}).grades;}catch(_){}return (g&&g.length?g:["Grade 8","Grade 9B","Grade 10A","Grade 10B","Grade 11","Grade 12"]);};
+const acGrades=()=>{let g=null;try{g=(CAL.user?.site||SITE||{}).grades;}catch(_){}return (g&&g.length?g:["Grade 8","Grade 9B","Grade 10","Grade 11","Grade 12"]);};
 const ACI={mail:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8fe3b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
   lock:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8fe3b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>',
   user:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8fe3b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
   id:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8fe3b8" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6.5 16c.6-1.4 1.5-2 2.5-2s1.9.6 2.5 2M14 10h4M14 13h3"/></svg>'};
 const acField=(id,label,ar,icon,type,ph,extra="")=>`<label for="${id}"><span>${label}</span><span class="ar">${ar}</span></label><div class="field">${icon}<input id="${id}" type="${type}" placeholder="${ph}" dir="ltr" lang="en" spellcheck="false" ${extra}></div>`;
 
-/* ===== Sign-in page: three ways in (Al-Anjal student, new student, teacher) plus password recovery ===== */
-const LG_IC={
-  school:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/><path d="M22 9v6"/></svg>',
-  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M19 8v6M16 11h6"/></svg>',
-  board:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',
-  go:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>',
-  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>',
-  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
-  key:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8fe3b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.2-8.2M17 6l2 2M15 8l2 2"/></svg>',
-  eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>',
-  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>'};
-const LG_ERR={net:"Can't reach the server. Check your internet and try again · تعذر الاتصال",bad_login:"Wrong password · كلمة المرور غير صحيحة",locked:"Too many wrong tries. Try again in 15 minutes · حاول بعد 15 دقيقة",
-  pending:"Your account is waiting for your teacher's approval · حسابك بانتظار موافقة المعلم",code:"That class code is not right. Ask your teacher · رمز الصف غير صحيح",email:"Check your email address · تحقق من البريد الإلكتروني",
-  email_taken:"This email is already used by another account · هذا البريد مستخدم",password:"At least 8 characters with letters and numbers · 8 خانات على الأقل بحروف وأرقام",busy:"Too many requests. Try again later · حاول لاحقًا",
-  expired:"This code has expired. Ask for a new one · انتهت صلاحية الرمز"};
-const lgMe=()=>{try{return JSON.parse(localStorage.getItem("sg_me")||"null")}catch(_){return null}};
-const lgClassLabel=g=>{const m=/^Grade (\d+)([A-Z]?)$/.exec(g||"");return m?m[1]+(m[2]||""):g;};
-function lgPw(id,label,ar,ph,ac){return `<label for="${id}"><span>${label}</span><span class="ar">${ar}</span></label><div class="field lgpw">${ACI.lock}<input id="${id}" type="password" placeholder="${ph}" dir="ltr" lang="en" spellcheck="false" autocomplete="${ac}" maxlength="64"><button type="button" class="lgeye" data-eye="${id}" aria-label="Show password" aria-pressed="false">${LG_IC.eye}</button></div>`;}
-function lgSteps(n,labels){return `<ol class="lgsteps" aria-label="Step ${n} of ${labels.length}">${labels.map((l,i)=>`<li class="${i<n-1?"done":i===n-1?"on":""}"><span>${i+1}</span>${l}</li>`).join("")}</ol>`;}
-function lgHead(title,ar,back){return `<div class="lghead">${back?`<button type="button" class="lgback" data-back="${back}" aria-label="Back">${LG_IC.back}</button>`:""}<div><h2>${title}</h2><p class="ar">${ar}</p></div></div>`;}
-const lgBtn=(t,id="btn")=>`<button class="main" id="${id}" type="submit"><span class="spin" id="spin"></span><span id="bt">${t}</span></button><div class="err" id="err" role="alert" aria-live="polite"></div>`;
-
-async function lgLoadClasses(){if(AC.classes)return AC.classes;const r=await hrpc("portal_school_classes",{});AC.classes=Array.isArray(r)?r:[];return AC.classes;}
-
-function acDraw(){const f=$("f");if(!f)return;let M=AC.mode;if(M==="login"||M==="reg")M=AC.mode=M==="reg"?"new":"home";
-  let h="";const me=lgMe();
-  if(M==="home"){
-    h=lgHead("Sign in","تسجيل الدخول")+
-    (me?`<div class="lgme"><button type="button" class="lgopt lgcont" data-me="1"><span class="lgav">${esc((me.n||"?").slice(0,1))}</span><span class="lgtx"><b>Continue as ${esc(me.n)}</b><small>Class ${esc(lgClassLabel(me.g))} · المتابعة باسمك</small></span><span class="lggo">${LG_IC.go}</span></button><button type="button" class="lgforget" data-forget="1" aria-label="Not me, remove from this device">${LG_IC.x}</button></div><p class="lgor"><span>or · أو</span></p>`:"")+
-    `<div class="lgopts" role="list">
-      <button type="button" role="listitem" class="lgopt" data-to="school"><span class="lgic a">${LG_IC.school}</span><span class="lgtx"><b>Al-Anjal student <span class="ar">طالب المدرسة</span></b><small>Choose your class and your name</small></span><span class="lggo">${LG_IC.go}</span></button>
-      <button type="button" role="listitem" class="lgopt" data-to="staff"><span class="lgic c">${LG_IC.board}</span><span class="lgtx"><b>Email or username <span class="ar">البريد أو اسم المستخدم</span></b><small>Teachers, staff and course students</small></span><span class="lggo">${LG_IC.go}</span></button>
-      <button type="button" role="listitem" class="lgopt" data-to="new"><span class="lgic b">${LG_IC.plus}</span><span class="lgtx"><b>Create account <span class="ar">إنشاء حساب</span></b><small>School students and new students</small></span><span class="lggo">${LG_IC.go}</span></button>
-    </div><button type="button" class="aclink" data-to="forgot">Forgot your password or username? · نسيت كلمة المرور؟</button>`;}
-  else if(M==="school"){const st=AC.st||"grade",labs=["Grade","Class","Name","Password"];
-    if(st==="grade"){h=lgHead("Your grade","اختر صفك","home")+lgSteps(1,labs)+`<div class="lggrid" id="lgg"><p class="psub">Loading… · جارٍ التحميل</p></div><div class="err" id="err" role="alert" aria-live="polite"></div>`;}
-    else if(st==="class"){const cs=(AC.classes||[]).filter(c=>lgClassLabel(c.g).replace(/[A-Z]$/,"")===AC.num);
-      h=lgHead(`Grade ${esc(AC.num)} · your class`,"اختر شعبتك","grade")+lgSteps(2,labs)+`<div class="lggrid">${cs.map(c=>`<button type="button" class="lgchip big" data-cls="${esc(c.g)}"><b>${esc(lgClassLabel(c.g))}</b><small>${c.n} students</small></button>`).join("")}</div>`;}
-    else if(st==="name"){h=lgHead(`Class ${esc(lgClassLabel(AC.g))} · find your name`,"ابحث عن اسمك",AC.single?"grade":"class")+lgSteps(3,labs)+
-      `<div class="field lgsearch">${LG_IC.search}<input id="lgq" type="search" placeholder="Type your first name · اكتب اسمك" autocomplete="off" spellcheck="false" aria-label="Search your name"></div><div class="lgnames" id="lgn" role="list"><p class="psub">Loading… · جارٍ التحميل</p></div><div class="err" id="err" role="alert" aria-live="polite"></div>`;}
-    else if(st==="pw"){const s=AC.sel;h=lgHead("Enter your password","أدخل كلمة المرور","name")+lgSteps(4,labs)+
-      `<div class="lgwho"><span class="lgav">${esc(s.n.slice(0,1))}</span><div><b>${esc(s.n)}</b><small>Class ${esc(lgClassLabel(AC.g))}</small></div><button type="button" class="aclink sm" data-back="name">Not you? · لست أنت؟</button></div>`+
-      lgPw("lgpw","Password","كلمة المرور","Your password","current-password")+lgBtn("Sign in · دخول")+`<button type="button" class="aclink" data-to="forgot">Forgot your password? · نسيت كلمة المرور؟</button>`;}
-    else if(st==="setup"){const s=AC.sel;h=lgHead("First sign-in: set up your account","أول دخول: أنشئ حسابك","name")+lgSteps(4,labs)+
-      `<div class="lgwho"><span class="lgav">${esc(s.n.slice(0,1))}</span><div><b>${esc(s.n)}</b><small>Class ${esc(lgClassLabel(AC.g))}</small></div><button type="button" class="aclink sm" data-back="name">Not you? · لست أنت؟</button></div>`+
-      acField("lgcode","Class code from your teacher","رمز الصف من معلمك",LG_IC.key,"text","From your teacher",'autocomplete="off" autocapitalize="characters" maxlength="12" class="lgcodein"')+`<div style="height:12px"></div>`+
-      acField("lgem","Your email","بريدك الإلكتروني",ACI.mail,"email","name@example.com",'autocomplete="email" maxlength="120"')+`<p class="acrule" style="margin:4px 0 12px">Used only to recover your password · للاستعادة فقط</p>`+
-      lgPw("lgnp","New password","كلمة المرور الجديدة","8+ letters and numbers","new-password")+`<div style="height:12px"></div>`+lgPw("lgnp2","Confirm password","تأكيد كلمة المرور","Type it again","new-password")+
-      lgBtn("Create my account · إنشاء حسابي");}}
-  else if(M==="new"){h=lgHead("Create account","إنشاء حساب","home")+
-      `<label class="lgtoggle${AC.newSchool?" on":""}"><input type="checkbox" id="lgsch" ${AC.newSchool?"checked":""}><span class="lgtgbox" aria-hidden="true"></span><span class="lgtx"><b>School student <span class="ar">طالب في المدرسة</span></b><small>Tick if you are on an Al-Anjal class list · ضع علامة إذا كنت من طلاب المدرسة</small></span></label>`+
-      (AC.newSchool?`<div class="acrow3"><div><label for="lgsg"><span>Grade</span><span class="ar">الصف</span></label><div class="field"><select id="lgsg" class="acsel"><option value="">…</option></select></div></div>
-        <div><label for="lgsc"><span>Class</span><span class="ar">الشعبة</span></label><div class="field"><select id="lgsc" class="acsel" disabled><option value="">…</option></select></div></div></div>
-        <div style="height:12px"></div><label for="lgsn"><span>Your name</span><span class="ar">اسمك</span></label><div class="field"><select id="lgsn" class="acsel" disabled><option value="">Choose your grade and class first · اختر الصف والشعبة أولاً</option></select></div>
-        <div id="lgsx"></div>`:
-      `<p class="acrule" style="margin:-4px 0 14px">For students who are not on the Al-Anjal class lists, for example a Mawhiba, SAAT or Olympiad course. Al-Anjal students: tick <b>School student</b> above.</p>`+
-      `<div class="acrow2"><div>${acField("acfn","First name","الاسم الأول",ACI.user,"text","e.g. Ahmed",'autocomplete="given-name" maxlength="40"')}</div><div>${acField("acln","Last name","اسم العائلة",ACI.user,"text","e.g. Alsaleh",'autocomplete="family-name" maxlength="40"')}</div></div>
+function acDraw(){const f=$("f");if(!f)return;const M=AC.mode;
+  const tabs=`<div class="actabs" role="tablist"><button type="button" role="tab" data-am="login" aria-selected="${M==="login"}">Log in · دخول</button><button type="button" role="tab" data-am="reg" aria-selected="${M==="reg"}">Create account · حساب جديد</button></div>`;
+  let body="";
+  if(M==="login")body=acField("acem","Email or username","البريد أو اسم المستخدم",ACI.mail,"text","name@example.com",'autocomplete="username" maxlength="120" autocapitalize="off"')+`<div style="height:12px"></div>`+acField("acpw","Password","كلمة المرور",ACI.lock,"password","Your password",'autocomplete="current-password" maxlength="64"')
+    +`<button class="main" id="btn" type="submit"><span class="spin" id="spin"></span><span id="bt">Log in · دخول</span></button><div class="err" id="err" role="alert"></div>
+      <div class="hint">New student? Choose <b>Create account</b>. Forgot your password? Ask your teacher for a new one.</div><button type="button" class="aclink" data-am="staff">Teacher first-time sign-in with ID &amp; PIN</button>`;
+  else if(M==="reg")body=`<div class="acrow2"><div>${acField("acfn","First name","الاسم الأول",ACI.user,"text","e.g. Ahmed",'autocomplete="given-name" maxlength="40"')}</div><div>${acField("acln","Last name","اسم العائلة",ACI.user,"text","e.g. Alsaleh",'autocomplete="family-name" maxlength="40"')}</div></div>
       <div style="height:12px"></div>${acField("acem","Email","البريد الإلكتروني",ACI.mail,"email","name@example.com",'autocomplete="email" maxlength="120"')}
-      <div style="height:12px"></div><div class="acrow2"><div>${lgPw("acpw","Password","كلمة المرور","8+ letters and numbers","new-password")}</div><div>${lgPw("acpw2","Confirm password","تأكيد كلمة المرور","Type it again","new-password")}</div></div>
-      <div style="height:12px"></div><label for="acgr"><span>Course or group</span><span class="ar">الدورة أو المجموعة</span></label><div class="field"><select id="acgr" class="acsel"><option value="">Choose · اختر</option><option value="Mawhiba">Mawhiba course · دورة موهبة</option><option value="SAAT">SAAT · التحصيلي</option><option value="Olympiad">Olympiad · الأولمبياد</option><option value="Other">Other course · دورة أخرى</option></select></div>
-      <p class="acrule">English letters only · بالحروف الإنجليزية. Your teacher approves new accounts, then you can sign in with your email.</p>`+lgBtn("Create my account · إنشاء الحساب"));}
-  else if(M==="staff"){h=lgHead("Sign in with email or username","الدخول بالبريد أو اسم المستخدم","home")+
-      acField("acem","Email or username","البريد أو اسم المستخدم",ACI.user,"text","name@school.sa or username",'autocomplete="username" maxlength="120" autocapitalize="off"')+`<div style="height:12px"></div>`+
-      lgPw("acpw","Password","كلمة المرور","Your password","current-password")+lgBtn("Sign in · دخول")+`<button type="button" class="aclink" data-to="forgot">Forgot your password or username? · نسيت كلمة المرور؟</button>`;}
-  else if(M==="forgot"){const st=AC.fst||"email";
-    if(st==="email")h=lgHead("Recover your account","استعادة الحساب",AC.from||"home")+`<p class="acrule" style="margin:-4px 0 14px">Enter the email of your account. We send you a 6-digit code and your username. · أدخل بريدك وسنرسل لك رمزًا من 6 أرقام واسم المستخدم.</p>`+
-      acField("lgfe","Email","البريد الإلكتروني",ACI.mail,"email","name@example.com",'autocomplete="email" maxlength="120"')+lgBtn("Send me a code · أرسل الرمز")+
-      `<p class="acrule lgcenter">No email on your account? Ask your teacher to reset it. · لا يوجد بريد؟ اطلب من معلمك إعادة التعيين.</p>`;
-    else if(st==="code")h=lgHead("Check your email","تحقق من بريدك","forgot")+`<p class="acrule" style="margin:-4px 0 14px">If <b dir="ltr">${esc(AC.femail)}</b> has an account, a code is on its way. It works for 15 minutes; look in Junk too. · صالح لمدة 15 دقيقة.</p>`+
-      acField("lgfc","6-digit code","الرمز المكوّن من 6 أرقام",LG_IC.key,"text","123456",'inputmode="numeric" autocomplete="one-time-code" maxlength="6" class="lgcodein"')+`<div style="height:12px"></div>`+
-      lgPw("lgfp","New password","كلمة المرور الجديدة","8+ letters and numbers","new-password")+`<div style="height:12px"></div>`+lgPw("lgfp2","Confirm password","تأكيد كلمة المرور","Type it again","new-password")+lgBtn("Save new password · حفظ")+
-      `<button type="button" class="aclink" data-resend="1">Send a new code · إرسال رمز جديد</button>`;
-    else h=`<div class="acdone"><div class="acok">✓</div><h3>Password changed · تم تغيير كلمة المرور</h3><p>${AC.fun?`Your username is <b dir="ltr">${esc(AC.fun)}</b>.`:""} Sign in with your new password.</p><button type="button" class="main" data-to="home">Back to sign in · العودة</button></div>`;}
-  f.innerHTML=h;f.setAttribute("autocomplete","on");f.dataset.lg=M;
-  lgWire(f,M);}
+      <div style="height:12px"></div><div class="acrow2"><div>${acField("acpw","Password","كلمة المرور",ACI.lock,"password","8+ letters and numbers",'autocomplete="new-password" maxlength="64"')}</div><div>${acField("acpw2","Confirm password","تأكيد كلمة المرور",ACI.lock,"password","Type it again",'autocomplete="new-password" maxlength="64"')}</div></div>
+      <div style="height:12px"></div><label for="acgr"><span>My grade</span><span class="ar">صفي</span></label><div class="field"><select id="acgr" class="acsel"><option value="">Choose your grade</option>${acGrades().map(g=>`<option>${esc(g)}</option>`).join("")}</select></div>
+      <p class="acrule">English letters only · الحروف الإنجليزية فقط. The password needs at least 8 characters with letters and numbers.</p>
+      <button class="main" id="btn" type="submit"><span class="spin" id="spin"></span><span id="bt">Create my account · إنشاء الحساب</span></button><div class="err" id="err" role="alert"></div>
+      <div class="hint">Your teacher checks and approves new accounts before you can log in.</div>`;
+  else body=`<p class="acrule" style="margin-top:0">For teachers and the admin who have not set an email and password yet. After you sign in, open <b>My Profile</b> to set them.</p>`+acField("acsid","National / Iqama ID","رقم الهوية",ACI.id,"text","10-digit ID",'inputmode="numeric" maxlength="10" autocomplete="off"')+`<div style="height:12px"></div>`+acField("acpin","PIN","الرقم السري",ACI.lock,"password","6-digit PIN",'inputmode="numeric" maxlength="6" autocomplete="off"')
+    +`<button class="main" id="btn" type="submit"><span class="spin" id="spin"></span><span id="bt">Staff sign-in · دخول المعلمين</span></button><div class="err" id="err" role="alert"></div><button type="button" class="aclink" data-am="login">← Back to email login</button>`;
+  f.innerHTML=(M==="staff"?"":tabs)+body;f.setAttribute("autocomplete","on");
+  f.querySelectorAll("[data-am]").forEach(b=>b.onclick=()=>{AC.mode=b.dataset.am;acDraw();});
+  /* English-only typing: anything else is removed with a short note */
+  f.querySelectorAll("input").forEach(i=>i.addEventListener("input",()=>{const before=i.value;let v=before;
+    if(i.id==="acfn"||i.id==="acln")v=v.replace(/[^A-Za-z' \-]/g,"");else if(i.id==="acsid"||i.id==="acpin")v=v.replace(/\D/g,"");else v=v.replace(/[^\x21-\x7E]/g,"");
+    if(v!==before){i.value=v;$("err").textContent="Please type in English only · الرجاء الكتابة بالإنجليزية فقط";}else $("err").textContent="";}));
+  const first=f.querySelector("input");if(first&&document.activeElement?.tagName!=="INPUT")setTimeout(()=>first.focus({preventScroll:true}),50);}
 
-function lgWire(f,M){
-  f.querySelectorAll("[data-to]").forEach(b=>b.onclick=()=>{const t=b.dataset.to;if(t==="forgot"){AC.from=M==="school"?"school":M==="staff"?"staff":"home";AC.fst="email";}if(t==="school")AC.st="grade";AC.mode=t;acDraw();});
-  f.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>{const t=b.dataset.back;if(t==="home"){AC.mode="home";}else if(t==="forgot"){AC.fst="email";}else if(M==="forgot"){AC.mode=t;}else AC.st=t;acDraw();});
-  f.querySelectorAll("[data-eye]").forEach(b=>b.onclick=()=>{const i=$(b.dataset.eye),on=i.type==="password";i.type=on?"text":"password";b.setAttribute("aria-pressed",String(on));b.setAttribute("aria-label",on?"Hide password":"Show password");});
-  const me=f.querySelector("[data-me]");if(me)me.onclick=()=>{const m=lgMe();AC.mode="school";AC.g=m.g;AC.num=lgClassLabel(m.g).replace(/[A-Z]$/,"");AC.sel={id:m.id,n:m.n,a:true};AC.st="pw";acDraw();};
-  const fg=f.querySelector("[data-forget]");if(fg)fg.onclick=()=>{try{localStorage.removeItem("sg_me")}catch(_){}acDraw();};
-  const rs=f.querySelector("[data-resend]");if(rs)rs.onclick=()=>lgSendCode(AC.femail,true);
-  /* English-only typing in the name, email, code and password boxes */
-  f.querySelectorAll("input").forEach(i=>{if(i.id==="lgq")return;i.addEventListener("input",()=>{const b=i.value;let v=b;
-    if(i.id==="acfn"||i.id==="acln")v=v.replace(/[^A-Za-z' \-]/g,"");else if(i.id==="lgcode")v=v.toUpperCase().replace(/[^A-Z0-9]/g,"");else if(i.id==="lgfc")v=v.replace(/\D/g,"");else v=v.replace(/[^\x21-\x7E]/g,"");
-    if(v!==b){i.value=v;const e=$("err");if(e&&!(i.id==="lgcode"&&b.toUpperCase()===v))e.textContent="Please type in English only · الرجاء الكتابة بالإنجليزية فقط";}else{const e=$("err");if(e)e.textContent="";}});});
-  const sch=f.querySelector("#lgsch");if(sch)sch.onchange=()=>{AC.newSchool=sch.checked;acDraw();};
-  if(M==="new"&&AC.newSchool)lgSchoolSelects();
-  if(M==="school"&&AC.st==="grade")lgGrades();
-  if(M==="school"&&AC.st==="name")lgNames();
-  if(M==="school"&&AC.st==="class")f.querySelectorAll("[data-cls]").forEach(b=>b.onclick=()=>{AC.g=b.dataset.cls;AC.single=false;AC.st="name";acDraw();});
-  const first=f.querySelector("input:not([type=search])")||f.querySelector("#lgq");if(first&&!("ontouchstart" in window))setTimeout(()=>first.focus({preventScroll:true}),60);
-  else{const h=f.querySelector(".lghead h2");if(h){h.tabIndex=-1;}}}
-
-
-/* "Create account" → School student: Grade, Class and Name lists, then email and password */
-async function lgSchoolSelects(){const sg=$("lgsg"),sc=$("lgsc"),sn=$("lgsn");lgSchoolFields();let cs;
-  try{cs=await lgLoadClasses();}catch(_){$("lgsx").innerHTML=`<div class="err" id="err" role="alert">${LG_ERR.net}</div>`;return;}
-  const num=g=>lgClassLabel(g).replace(/[A-Z]$/,""),nums=[...new Set(cs.map(c=>num(c.g)))].sort((a,b)=>a-b);
-  sg.innerHTML=`<option value="">Choose · اختر</option>`+nums.map(n=>`<option value="${esc(n)}" ${AC.num===n?"selected":""}>${esc(n)}</option>`).join("");
-  const fillClass=()=>{const L=cs.filter(c=>num(c.g)===AC.num);if(!AC.num){sc.disabled=true;sc.innerHTML=`<option value="">…</option>`;return;}
-    sc.disabled=false;sc.innerHTML=(L.length>1?`<option value="">Choose · اختر</option>`:"")+L.map(c=>{const l=lgClassLabel(c.g),x=l.replace(/^\d+/,"");return `<option value="${esc(c.g)}" ${AC.g===c.g?"selected":""}>${x?esc(x):esc(l)}</option>`;}).join("");
-    if(L.length===1)AC.g=L[0].g;else if(!L.some(c=>c.g===AC.g))AC.g="";};
-  const fillNames=async()=>{AC.sel=AC.sel&&AC.names&&AC.names.g===AC.g?AC.sel:null;if(!AC.g){sn.disabled=true;sn.innerHTML=`<option value="">Choose your grade and class first · اختر الصف والشعبة أولاً</option>`;lgSchoolFields();return;}
-    sn.disabled=true;sn.innerHTML=`<option>Loading… · جارٍ التحميل</option>`;let L;
-    try{L=AC.names&&AC.names.g===AC.g?AC.names.l:await hrpc("portal_class_names",{p_grade:AC.g});AC.names={g:AC.g,l:L};}catch(_){sn.innerHTML=`<option value="">${LG_ERR.net}</option>`;return;}
-    sn.disabled=false;sn.innerHTML=`<option value="">Choose your name · اختر اسمك</option>`+L.map(s=>`<option value="${esc(s.id)}" ${AC.sel&&AC.sel.id===s.id?"selected":""}>${esc(s.n)}${s.a?" ✓":""}</option>`).join("");lgSchoolFields();};
-  sg.onchange=()=>{AC.num=sg.value;AC.g="";AC.sel=null;fillClass();fillNames();};
-  sc.onchange=()=>{AC.g=sc.value;AC.sel=null;fillNames();};
-  sn.onchange=()=>{const L=(AC.names&&AC.names.l)||[];AC.sel=L.find(s=>s.id===sn.value)||null;lgSchoolFields();const i=$("lgsx").querySelector("input");if(i)i.focus();};
-  fillClass();fillNames();}
-function lgSchoolFields(){const x=$("lgsx");if(!x)return;const s=AC.sel;
-  if(!s){x.innerHTML=`<p class="acrule">Then choose your name to add your email and password. · ثم اختر اسمك لإضافة البريد وكلمة المرور.</p><div class="err" id="err" role="alert" aria-live="polite"></div>`;return;}
-  if(s.a){x.innerHTML=`<div class="lgnote">✓ <b>${esc(s.n)}</b> already has an account. Enter the password to sign in. · لديك حساب بالفعل، أدخل كلمة المرور.</div>`+lgPw("lgpw","Password","كلمة المرور","Your password","current-password")+lgBtn("Sign in · دخول")+`<button type="button" class="aclink" id="lgsforgot">Forgot your password? · نسيت كلمة المرور؟</button>`;
-    const fb=$("lgsforgot");fb.onclick=()=>{AC.from="new";AC.mode="forgot";AC.fst="email";acDraw();};}
-  else x.innerHTML=`<div style="height:14px"></div>`+acField("lgem","Your email","بريدك الإلكتروني",ACI.mail,"email","name@example.com",'autocomplete="email" maxlength="120"')+`<p class="acrule" style="margin:4px 0 12px">We use it to confirm your account and to recover your password · للتأكيد والاستعادة</p>`+
-      `<div class="acrow2"><div>${lgPw("lgnp","Password","كلمة المرور","8+ letters and numbers","new-password")}</div><div>${lgPw("lgnp2","Confirm password","تأكيد كلمة المرور","Type it again","new-password")}</div></div><div style="height:12px"></div>`+
-      acField("lgcode","Class code from your teacher","رمز الصف من معلمك",LG_IC.key,"text","From your teacher",'autocomplete="off" autocapitalize="characters" maxlength="12" class="lgcodein"')+lgBtn("Create my account · إنشاء حسابي");
-  x.querySelectorAll("[data-eye]").forEach(b=>b.onclick=()=>{const i=$(b.dataset.eye),on=i.type==="password";i.type=on?"text":"password";b.setAttribute("aria-pressed",String(on));});
-  x.querySelectorAll("input").forEach(i=>i.addEventListener("input",()=>{const v0=i.value,v=i.id==="lgcode"?v0.toUpperCase().replace(/[^A-Z0-9]/g,""):v0.replace(/[^\x21-\x7E]/g,"");if(v!==v0)i.value=v;const e=$("err");if(e)e.textContent="";}));}
-async function lgGrades(){const box=$("lgg");let cs;try{cs=await lgLoadClasses();}catch(_){box.innerHTML="";$("err").textContent=LG_ERR.net;return;}
-  const nums=[...new Set(cs.map(c=>lgClassLabel(c.g).replace(/[A-Z]$/,"")))].sort((a,b)=>a-b);
-  if(!nums.length){box.innerHTML=`<p class="psub">No classes yet. Ask your teacher. · لا توجد صفوف بعد</p>`;return;}
-  box.innerHTML=nums.map(n=>`<button type="button" class="lgchip big" data-num="${esc(n)}"><b>${esc(n)}</b><small>Grade · الصف</small></button>`).join("");
-  box.querySelectorAll("[data-num]").forEach(b=>b.onclick=()=>{AC.num=b.dataset.num;const c=cs.filter(x=>lgClassLabel(x.g).replace(/[A-Z]$/,"")===AC.num);
-    if(c.length===1){AC.g=c[0].g;AC.single=true;AC.st="name";}else AC.st="class";acDraw();});}
-
-async function lgNames(){const box=$("lgn");let L;try{L=AC.names&&AC.names.g===AC.g?AC.names.l:await hrpc("portal_class_names",{p_grade:AC.g});AC.names={g:AC.g,l:L};}catch(_){box.innerHTML="";$("err").textContent=LG_ERR.net;return;}
-  const draw=q=>{const k=(q||"").trim().toLowerCase(),l=L.filter(s=>!k||s.n.toLowerCase().split(/\s+/).some(w=>w.startsWith(k))||s.n.toLowerCase().includes(k));
-    box.innerHTML=l.length?l.map(s=>`<button type="button" role="listitem" class="lgname" data-id="${esc(s.id)}"><span class="lgav">${esc(s.n.slice(0,1))}</span><span>${esc(s.n)}</span>${s.a?"":`<em>First time · أول مرة</em>`}<span class="lggo">${LG_IC.go}</span></button>`).join(""):`<p class="psub">No name found. Check your class, or ask your teacher. · لم يُعثر على الاسم</p>`;
-    box.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{AC.sel=L.find(s=>s.id===b.dataset.id);AC.st=AC.sel.a?"pw":"setup";acDraw();});};
-  draw("");const q=$("lgq");q.oninput=()=>draw(q.value);}
-
-async function lgSendCode(email,again){const err=$("err");try{
-    const r=await fetch(`${HS.url}/functions/v1/reset-mail`,{method:"POST",headers:{apikey:HS.key,Authorization:`Bearer ${HS.key}`,"Content-Type":"application/json"},body:JSON.stringify({email})});
-    const j=await r.json().catch(()=>({}));
-    if(j.error==="not_configured"){err.textContent="Email recovery is not switched on yet. Ask your teacher to reset your password. · الاستعادة بالبريد غير مفعلة بعد، اطلب من معلمك";return false;}
-    if(j.error){err.textContent=LG_ERR[j.error]||"Could not send the code. Try again later.";return false;}
-    if(again){err.className="err ok";err.textContent="✓ A new code is on its way · تم إرسال رمز جديد";}return true;
-  }catch(_){err.textContent=LG_ERR.net;return false;}}
-
-async function acSubmit(e){e.preventDefault();e.stopImmediatePropagation();const err=$("err"),btn=$("btn"),M=AC.mode;if(!err||!btn)return;
-  const busy=on=>{btn.disabled=on;const s=$("spin");if(s)s.style.display=on?"block":"none";};err.className="err";
-  if(M==="new"&&AC.newSchool&&!AC.sel){err.textContent="Choose your grade, class and name · اختر الصف والشعبة والاسم";return;}
-  const NS=M==="new"&&AC.newSchool&&AC.sel;
-  if((M==="school"&&AC.st==="pw")||(NS&&AC.sel.a)){const pw=$("lgpw").value;if(!pw){err.textContent="Enter your password · أدخل كلمة المرور";return;}
-    busy(true);let r;try{r=await hrpc("portal_student_signin",{p_id:AC.sel.id,p_password:pw});}catch(_){busy(false);err.textContent=LG_ERR.net;return;}
-    if(r.error==="setup"){busy(false);AC.sel.a=false;AC.st="setup";if(M==="new")lgSchoolFields();else acDraw();return;}
-    if(r.error){busy(false);err.textContent=LG_ERR[r.error]||"Could not sign in";return;}
-    try{localStorage.setItem("sg_me",JSON.stringify({id:AC.sel.id,n:AC.sel.n,g:AC.g}))}catch(_){}
+async function acSubmit(e){e.preventDefault();e.stopImmediatePropagation();const err=$("err"),btn=$("btn"),M=AC.mode,busy=on=>{btn.disabled=on;$("spin").style.display=on?"block":"none";};err.className="err";
+  if(M==="login"){const em=$("acem").value.trim(),pw=$("acpw").value;if(!AC_RX.email.test(em)&&!/^\d{10}$/.test(em)){err.textContent="Enter your email or username · أدخل البريد أو اسم المستخدم";return;}if(!pw){err.textContent="Enter your password · أدخل كلمة المرور";return;}
+    busy(true);let r;try{r=await hrpc("portal_login_email",{p_email:em,p_password:pw});}catch(_){busy(false);err.textContent="Can't reach the server. Check your internet and try again · تعذر الاتصال";return;}
+    if(r.error){busy(false);err.textContent={bad_login:"Wrong email or password · البريد أو كلمة المرور غير صحيحة",pending:"Your account is waiting for your teacher's approval · حسابك بانتظار موافقة المعلم",locked:"Too many wrong tries. Try again in 10 minutes · حاول بعد 10 دقائق",no_password:"This account has no password yet. Teachers: use the ID & PIN sign-in below · لا توجد كلمة مرور بعد"}[r.error]||"Could not log in.";return;}
     await acEnter(r);busy(false);return;}
-  if((M==="school"&&AC.st==="setup")||(NS&&!AC.sel.a)){const c=$("lgcode").value.trim(),em=$("lgem").value.trim(),a=$("lgnp").value,b=$("lgnp2").value;
-    if(c.length<4){err.textContent="Enter the class code from your teacher · أدخل رمز الصف";$("lgcode").focus();return;}
-    if(!AC_RX.email.test(em)){err.textContent=LG_ERR.email;$("lgem").focus();return;}
-    if(!acPwOk(a)){err.textContent=LG_ERR.password;$("lgnp").focus();return;}
-    if(a!==b){err.textContent="The two passwords are different · كلمتا المرور غير متطابقتين";$("lgnp2").focus();return;}
-    busy(true);let r;try{r=await hrpc("portal_student_setup",{p_id:AC.sel.id,p_code:c,p_email:em,p_password:a});}catch(_){busy(false);err.textContent=LG_ERR.net;return;}
-    if(r.error==="done"){busy(false);AC.sel.a=true;AC.st="pw";if(M==="new")lgSchoolFields();else acDraw();return;}
-    if(r.error){busy(false);err.textContent=LG_ERR[r.error]||"Could not create the account";return;}
-    try{localStorage.setItem("sg_me",JSON.stringify({id:AC.sel.id,n:AC.sel.n,g:AC.g}))}catch(_){}AC.names=null;
-    await acEnter(r);busy(false);return;}
-  if(M==="staff"){const em=$("acem").value.trim(),pw=$("acpw").value;if(!AC_RX.email.test(em)&&!/^[A-Za-z0-9][A-Za-z0-9._-]{2,40}$/.test(em)){err.textContent="Enter your email or username · أدخل البريد أو اسم المستخدم";return;}if(!pw){err.textContent="Enter your password · أدخل كلمة المرور";return;}
-    busy(true);let r;try{r=await hrpc("portal_login_email",{p_email:em,p_password:pw});}catch(_){busy(false);err.textContent=LG_ERR.net;return;}
-    if(r.error){busy(false);err.textContent=r.error==="bad_login"?"Wrong email, username or password · بيانات الدخول غير صحيحة":LG_ERR[r.error]||"Could not sign in";return;}
-    if(r.user&&r.user.mc){busy(false);const ok=await acMustChange(r,pw);if(!ok)return;}
-    await acEnter(r);busy(false);return;}
-  if(M==="new"&&!AC.newSchool){const fn=$("acfn").value.trim(),ln=$("acln").value.trim(),em=$("acem").value.trim(),pw=$("acpw").value,pw2=$("acpw2").value,g=$("acgr").value;
+  if(M==="reg"){const fn=$("acfn").value.trim(),ln=$("acln").value.trim(),em=$("acem").value.trim(),pw=$("acpw").value,pw2=$("acpw2").value,g=$("acgr").value;
     if(!AC_RX.name.test(fn)){err.textContent="Write your first name in English letters · اكتب الاسم الأول بالإنجليزية";$("acfn").focus();return;}
     if(!AC_RX.name.test(ln)){err.textContent="Write your last name in English letters · اكتب اسم العائلة بالإنجليزية";$("acln").focus();return;}
-    if(!AC_RX.email.test(em)){err.textContent=LG_ERR.email;$("acem").focus();return;}
-    if(!acPwOk(pw)){err.textContent=LG_ERR.password;$("acpw").focus();return;}
+    if(!AC_RX.email.test(em)){err.textContent="Check your email address · تحقق من البريد الإلكتروني";$("acem").focus();return;}
+    if(!acPwOk(pw)){err.textContent="The password needs at least 8 characters with letters and numbers · 8 خانات على الأقل بحروف وأرقام";$("acpw").focus();return;}
     if(pw!==pw2){err.textContent="The two passwords are different · كلمتا المرور غير متطابقتين";$("acpw2").focus();return;}
-    if(!g){err.textContent="Choose your course or group · اختر الدورة";return;}
-    busy(true);let r;try{r=await hrpc("portal_register",{p_first:fn,p_last:ln,p_email:em,p_password:pw,p_grade:g});}catch(_){busy(false);err.textContent=LG_ERR.net;return;}busy(false);
-    if(r.error){err.textContent={email_taken:"This email already has an account. Go back and sign in · هذا البريد مسجل مسبقاً",first:"Write your first name in English letters",last:"Write your last name in English letters",email:LG_ERR.email,password:LG_ERR.password,busy:LG_ERR.busy}[r.error]||"Could not create the account";return;}
-    $("f").innerHTML=`<div class="acdone"><div class="acok">✓</div><h3>Account created · تم إنشاء الحساب</h3><p>Thank you, <b>${esc(fn)}</b>. Your teacher will approve your account soon. Then sign in with <b dir="ltr">${esc(em.toLowerCase())}</b> and your password.</p><p class="ar">سيوافق معلمك على حسابك قريبًا، ثم ادخل ببريدك وكلمة المرور.</p><button type="button" class="main" id="acback">Sign in with my email · الدخول ببريدي</button></div>`;
-    $("acback").onclick=()=>{AC.mode="staff";acDraw();$("acem").value=em.toLowerCase();$("acpw").focus();};return;}
-  if(M==="forgot"&&(AC.fst||"email")==="email"){const em=$("lgfe").value.trim();if(!AC_RX.email.test(em)){err.textContent=LG_ERR.email;return;}
-    busy(true);const ok=await lgSendCode(em);busy(false);if(ok){AC.femail=em.toLowerCase();AC.fst="code";acDraw();}return;}
-  if(M==="forgot"&&AC.fst==="code"){const c=$("lgfc").value.trim(),a=$("lgfp").value,b=$("lgfp2").value;
-    if(!/^\d{6}$/.test(c)){err.textContent="Enter the 6-digit code from the email · أدخل الرمز";return;}
-    if(!acPwOk(a)){err.textContent=LG_ERR.password;return;}if(a!==b){err.textContent="The two passwords are different · كلمتا المرور غير متطابقتين";return;}
-    busy(true);let r;try{r=await hrpc("portal_reset_finish",{p_email:AC.femail,p_code:c,p_new:a});}catch(_){busy(false);err.textContent=LG_ERR.net;return;}busy(false);
-    if(r.error){err.textContent=LG_ERR[r.error]||"Could not change the password";return;}
-    AC.fun=r.un||"";AC.fst="done";acDraw();return;}}
-
-/* first login with a temporary password: choose a new one before entering */
-function acMustChange(r,cur){return new Promise(res=>{const f=$("f");f.innerHTML=`<div class="acmust"><h3>Choose your own password <span class="ar">اختر كلمة مرور جديدة</span></h3>
-  <p class="acrule" style="margin-top:4px">Welcome, <b>${esc(r.user.n||"")}</b>. Your username is <b dir="ltr">${esc(r.user.un||"")}</b>. Make a new password that only you know: at least 8 characters with letters and numbers.</p>
-  ${acField("acnp","New password","كلمة المرور الجديدة",ACI.lock,"password","8+ letters and numbers",'autocomplete="new-password" maxlength="64"')}<div style="height:12px"></div>
-  ${acField("acnp2","Confirm new password","تأكيد كلمة المرور",ACI.lock,"password","Type it again",'autocomplete="new-password" maxlength="64"')}
-  <button class="main" id="btn" type="button"><span class="spin" id="spin"></span><span id="bt">Save and continue · حفظ ومتابعة</span></button><div class="err" id="err" role="alert"></div>
-  <button type="button" class="aclink" id="acmback">← Back</button></div>`;
-  const err=$("err"),go=async()=>{const a=$("acnp").value,b=$("acnp2").value;
-    if(!acPwOk(a)){err.textContent="At least 8 characters with letters and numbers · 8 خانات على الأقل بحروف وأرقام";return;}
-    if(a!==b){err.textContent="The two passwords are different · كلمتا المرور غير متطابقتين";return;}
-    if(a===cur){err.textContent="Choose a password different from the temporary one · اختر كلمة مختلفة";return;}
-    $("btn").disabled=true;$("spin").style.display="block";let x;try{x=await hrpc("portal_change_password",{p_token:r.token,p_current:cur,p_new:a});}catch(_){x={error:"net"};}
-    $("btn").disabled=false;$("spin").style.display="none";
-    if(x&&x.ok){r.user.mc=false;res(true);return;}err.textContent=x&&x.error==="net"?"Can't reach the server. Try again · تعذر الاتصال":"Could not save the password. Try another one · تعذر الحفظ";};
-  $("btn").onclick=go;f.querySelectorAll("input").forEach(i=>i.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();go();}}));
-  $("acmback").onclick=()=>{AC.mode="login";acDraw();res(false);};setTimeout(()=>$("acnp").focus(),50);});}
-async function acEnter(r){HS.token=r.token;try{sessionStorage.setItem("bio_tok",r.token)}catch(_){}const st=await hsPrepare(r.user,r.id);show(st,r.id);AC.mode="home";AC.st="grade";acDraw();}
+    if(!g){err.textContent="Choose your grade · اختر صفك";return;}
+    busy(true);let r;try{r=await hrpc("portal_register",{p_first:fn,p_last:ln,p_email:em,p_password:pw,p_grade:g});}catch(_){busy(false);err.textContent="Can't reach the server. Check your internet and try again · تعذر الاتصال";return;}busy(false);
+    if(r.error){err.textContent={email_taken:"This email already has an account. Choose Log in · هذا البريد مسجل مسبقاً",first:"Write your first name in English letters",last:"Write your last name in English letters",email:"Check your email address",password:"The password needs at least 8 characters with letters and numbers",busy:"Too many sign-ups right now. Try again in a few minutes."}[r.error]||"Could not create the account.";return;}
+    $("f").innerHTML=`<div class="acdone"><div class="acok">✓</div><h3>Account created · تم إنشاء الحساب</h3><p>Thank you, <b>${esc(fn)}</b>. Your teacher will approve your account soon. Then log in with <b dir="ltr">${esc(em.toLowerCase())}</b> and your password.</p><p class="ar">سيوافق معلمك على حسابك قريباً، ثم سجّل الدخول ببريدك وكلمة المرور.</p><button type="button" class="main" id="acback">Go to log in · تسجيل الدخول</button></div>`;
+    $("acback").onclick=()=>{AC.mode="login";acDraw();$("acem").value=em.toLowerCase();$("acpw").focus();};return;}
+  const id=$("acsid").value.trim(),pin=$("acpin").value.trim();if(!/^\d{10}$/.test(id)){err.textContent="Enter your 10-digit ID";return;}if(!/^\d{6}$/.test(pin)){err.textContent="Enter your 6-digit PIN";return;}
+  busy(true);let r;try{r=await hrpc("portal_login",{p_id:id,p_pin:pin});}catch(_){busy(false);err.textContent="Can't reach the server.";return;}
+  if(r.error){busy(false);err.textContent=r.error==="locked"?"Too many wrong tries. Try again in 10 minutes":"This sign-in is for teachers only, or the ID / PIN is wrong.";return;}
+  await acEnter(r);busy(false);}
+async function acEnter(r){HS.token=r.token;try{sessionStorage.setItem("bio_tok",r.token)}catch(_){}const st=await hsPrepare(r.user,r.id);show(st,r.id);AC.mode="login";acDraw();}
 
 if(!window.HOSTED){const f=$("f");if(f)f.innerHTML=`<p class="acrule" style="font-size:14px;text-align:center">Log in on the school website · سجّل الدخول من موقع المدرسة</p><a class="main" style="display:block;text-align:center;text-decoration:none" href="https://sciencegate.pages.dev" target="_blank" rel="noopener">Open sciencegate.pages.dev ↗</a>`;document.querySelector("#login .grades")?.remove();}
 if(window.HOSTED){acDraw();$("f").addEventListener("submit",acSubmit,true);document.querySelector("#login .grades")?.remove();
-  {const lo=logout;logout=function(){const r=lo.apply(this,arguments);AC.mode="home";AC.st="grade";acDraw();return r;};}}
+  {const lo=logout;logout=function(){const r=lo.apply(this,arguments);AC.mode="login";acDraw();return r;};}}
 
-/* ---------- My Profile: username and password change ---------- */
-{const pr0=pfRender;pfRender=function(){const r=pr0.apply(this,arguments);if(!window.HOSTED)return r;const u=CAL.user||{},form=document.getElementById("pfform");if(!form||form.querySelector(".pfpwc"))return r;
-  const sec=document.createElement("div");sec.className="pfsec pfpwc";sec.innerHTML=`<h3>Username &amp; password · اسم المستخدم وكلمة المرور</h3>
-    <p class="pfhint">${u.un?`Your username is <b dir="ltr">${esc(u.un)}</b>. `:""}Change your password here: at least 8 characters with letters and numbers.</p>
-    <div class="pfpin acpf"><input id="pfcur" type="password" placeholder="Current password" maxlength="64" autocomplete="current-password"><input id="pfnew" type="password" placeholder="New password" maxlength="64" autocomplete="new-password"><input id="pfnew2" type="password" placeholder="New password again" maxlength="64" autocomplete="new-password"><button class="sbtn on" type="button" id="pfpwb">Change password</button></div><span class="pfmsg" id="pfpwm"></span>`;
-  const del=form.querySelector(".pfdel");form.insertBefore(sec,del||null);
-  $("pfpwb").onclick=async()=>{const m=$("pfpwm"),c=$("pfcur").value,a=$("pfnew").value,b=$("pfnew2").value;m.className="pfmsg bad";
-    if(!acPwOk(a)){m.textContent="At least 8 characters with letters and numbers.";return;}if(a!==b){m.textContent="The two new passwords are different.";return;}
-    m.className="pfmsg";m.textContent="Saving…";try{const x=await hrpc("portal_change_password",{p_token:HS.token,p_current:c,p_new:a});
-      if(x.ok){m.textContent="✓ Password changed";["pfcur","pfnew","pfnew2"].forEach(i=>$(i).value="");}else{m.className="pfmsg bad";m.textContent={current:"The current password is wrong.",password:"At least 8 characters with letters and numbers.",same:"Choose a different password."}[x.error]||"Could not change it.";}}catch(_){m.className="pfmsg bad";m.textContent="Can't reach the server.";}};
-  return r;};}
 /* ---------- My Profile: no national ID for students; login email + password for everyone ---------- */
 {const pr=pfRender;pfRender=function(){const r=pr.apply(this,arguments);if(!window.HOSTED)return r;const u=CAL.user,d=PF.data||{};
   const ro=[...document.querySelectorAll("#pfform .pfro")];const idRow=ro.find(x=>/National ID/.test(x.textContent));
@@ -8013,8 +7818,14 @@ function acPwNote(rows){AC.pw=[...(AC.pw||[]),...rows];let box=$("acpws");if(!bo
 
 /* admin roster: pending panel on top, Email column instead of ID for students, "Login" instead of PIN for students */
 if(typeof admRosterDraw==="function"){const rd=admRosterDraw;admRosterDraw=function(){const r=rd.apply(this,arguments);const B=$("admbody"),U=ADM.users||[];
+  B.querySelectorAll(".admtbl thead th").forEach(th=>{if(th.textContent==="ID")th.textContent="Email / ID";});
+  B.querySelectorAll(".admtbl tbody tr").forEach(tr=>{const ed=tr.querySelector("[data-ed]");if(!ed)return;const u=U.find(x=>x.id===ed.dataset.ed);if(!u)return;const c=tr.children[1];
+    if(u.role==="student"){c.innerHTML=u.email?`<span dir="ltr">${esc(u.email)}</span>`:'<span class="psub">no login yet</span>';const pb=tr.querySelector("[data-pin]");if(pb){pb.textContent=u.email?"New password":"Set login";pb.removeAttribute("data-pin");pb.onclick=()=>acSetLogin(u,()=>{});}}
+    else c.innerHTML=`${esc(u.id)}${u.email?`<br><span class="psub" dir="ltr">${esc(u.email)}</span>`:""}`;});
+  const q=$("admq");if(q)q.placeholder="Search name or email";
   let pend=$("acpendhost");if(!pend){pend=document.createElement("div");pend.id="acpendhost";B.querySelector(".admbar")?.after(pend);}acPending(pend,()=>admRoster());
   const imp=$("admimp");
+  const csv=$("admcsv");if(csv)csv.onclick=()=>admDownload("roster.csv",[["Name","Role","Grade","Email","Classes","Courses"],...U.map(u=>[u.n,u.role,u.g||"",u.email||"",(u.cls||[]).join(" "),(u.crs||[]).join(" ")])]);
   return r;};}
 /* add student: no ID field */
 if(typeof admUserDlg==="function"){const ud=admUserDlg;admUserDlg=function(u,role){const r=ud.apply(this,arguments);const id=$("auid"),rl=$("aur");if(!id)return r;const lab=id.closest("label");
@@ -8028,55 +7839,11 @@ if(typeof admUserDlg==="function"){const ud=admUserDlg;admUserDlg=function(u,rol
 /* teacher "My Classes": pending panel + email + set login */
 if(typeof openRoster==="function"){const orr=openRoster;openRoster=function(){const r=orr.apply(this,arguments);if(!window.HOSTED||(typeof isAdmin==="function"&&isAdmin()))return r;const v=$("adminview");if(!v)return r;
   const body=v.querySelector(".admbody");let pend=document.createElement("div");pend.id="acpendhost";body?.prepend(pend);acPending(pend,()=>{admRefreshRoster().then(()=>openRoster());});
-
+  v.querySelectorAll("[data-rp]").forEach(b=>{const s=(HS.roster||[]).find(x=>x.id===b.dataset.rp);if(!s)return;const tr=b.closest("tr");tr.children[1].innerHTML=s.email?`<span dir="ltr">${esc(s.email)}</span>`:'<span class="psub">no login yet</span>';
+    b.textContent=s.email?"New password":"Set login";b.removeAttribute("data-rp");b.onclick=()=>acSetLogin(s,()=>{});});
   return r;};}
 
 document.head.insertAdjacentHTML("beforeend",`<style data-own>
-#login{max-width:460px;margin-left:auto;margin-right:auto}
-#f[data-lg]{--lgln:color-mix(in srgb,var(--ink) 14%,transparent);--lgbg:color-mix(in srgb,var(--ink) 4%,transparent);--lgac:color-mix(in srgb,var(--mint) 14%,transparent)}
-.lghead{display:flex;align-items:center;gap:10px;margin:0 0 16px}.lghead h2{margin:0;font-size:20px;line-height:1.25;font-weight:700;color:var(--ink)}.lghead .ar{margin:2px 0 0;font-size:14px;color:var(--muted);font-family:Tajawal,sans-serif}
-.lgback{flex:none;width:38px;height:38px;border-radius:12px;border:1px solid var(--lgln);background:var(--lgbg);color:var(--ink);display:grid;place-items:center;cursor:pointer}.lgback svg{width:20px;height:20px}
-.lgback:hover{border-color:var(--mint);color:var(--mint)}
-.lgopts{display:grid;gap:10px}
-.lgopt{width:100%;display:flex;align-items:center;gap:14px;padding:14px;border-radius:16px;border:1px solid var(--lgln);background:var(--lgbg);color:var(--ink);text-align:start;cursor:pointer;font:inherit;transition:border-color .15s,background .15s,transform .15s}
-.lgopt:hover{border-color:var(--mint);background:var(--lgac)}.lgopt:active{transform:scale(.99)}
-.lgopt:focus-visible,.lgname:focus-visible,.lgchip:focus-visible,.lgback:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
-.lgic{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center}.lgic svg{width:24px;height:24px}
-.lgic.a{background:rgba(47,158,106,.16);color:#2f9e6a}.lgic.b{background:rgba(124,77,255,.14);color:#7c4dff}.lgic.c{background:rgba(11,92,171,.13);color:#3b82c4}
-.lgtx{flex:1;min-width:0;display:grid;gap:2px}.lgtx b{font-size:15.5px;font-weight:700;line-height:1.3}.lgtx b .ar{font-weight:600;font-size:14px;color:var(--muted);margin-inline-start:4px;font-family:Tajawal,sans-serif}
-.lgtx small{font-size:13px;color:var(--muted)}
-.lggo{flex:none;color:var(--muted);display:grid}.lggo svg{width:20px;height:20px}.lgopt:hover .lggo{color:var(--mint)}
-.lgme{position:relative}.lgcont{border-color:var(--mint);background:var(--lgac)}
-.lgforget{position:absolute;top:-8px;inset-inline-end:-8px;width:26px;height:26px;border-radius:50%;border:1px solid var(--lgln);background:var(--glass,#fff);color:var(--muted);display:grid;place-items:center;cursor:pointer;padding:0}.lgforget svg{width:13px;height:13px}
-.lgav{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:var(--deep);font-weight:700;font-size:16px}
-html[data-skin=campus] .lgav{color:#fff}
-.lgor{display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--muted);font-size:12px}.lgor::before,.lgor::after{content:"";flex:1;height:1px;background:var(--lgln)}
-.lgsteps{list-style:none;display:flex;gap:6px;margin:0 0 16px;padding:0;font-size:12px;color:var(--muted)}
-.lgsteps li{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}.lgsteps li span{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--lgln);font-weight:700;font-size:12px}
-.lgsteps li.on{color:var(--ink);font-weight:700}.lgsteps li.on span{background:var(--mint);border-color:var(--mint);color:var(--deep)}html[data-skin=campus] .lgsteps li.on span{color:#fff}
-.lgsteps li.done span{background:var(--lgac);border-color:var(--mint);color:var(--mint)}
-.lggrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.lgchip{border:1px solid var(--lgln);background:var(--lgbg);color:var(--ink);border-radius:16px;cursor:pointer;font:inherit;padding:16px 10px;display:grid;gap:2px;justify-items:center;transition:border-color .15s,background .15s}
-.lgchip b{font-size:26px;line-height:1.1}.lgchip small{font-size:12px;color:var(--muted)}.lgchip:hover{border-color:var(--mint);background:var(--lgac)}
-.lgsearch{margin-bottom:10px}.lgsearch svg{width:20px;height:20px;color:var(--muted)}
-.lgnames{display:grid;gap:6px;max-height:min(52vh,420px);overflow:auto;padding:2px;margin:0 -2px;scrollbar-width:thin}
-.lgname{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:14px;border:1px solid var(--lgln);background:var(--lgbg);color:var(--ink);font:inherit;font-size:15px;font-weight:600;text-align:start;cursor:pointer}
-.lgname:hover{border-color:var(--mint);background:var(--lgac)}.lgname .lgav{width:32px;height:32px;font-size:14px}.lgname>span:nth-child(2){flex:1}
-.lgname em{font-style:normal;font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:rgba(255,184,0,.16);color:#b7791f;white-space:nowrap}
-.lgwho{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:var(--lgac);border:1px solid var(--mint);margin:0 0 16px}
-.lgwho>div{flex:1;min-width:0;display:grid}.lgwho b{font-size:15px}.lgwho small{color:var(--muted);font-size:12.5px}.aclink.sm{margin:0;font-size:12px}
-.lgpw{position:relative}.lgpw input{padding-inline-end:48px!important}.lgeye{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:none;color:var(--muted);cursor:pointer;display:grid;place-items:center;border-radius:10px}
-.lgeye svg{width:20px;height:20px}.lgeye[aria-pressed=true]{color:var(--mint)}
-.lgcodein{letter-spacing:.18em;font-weight:700;text-transform:uppercase}
-.lgtoggle{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;border:1px solid var(--lgln);background:var(--lgbg);cursor:pointer;margin:0 0 16px}
-.lgtoggle.on{border-color:var(--mint);background:var(--lgac)}.lgtoggle input{position:absolute;opacity:0;width:1px;height:1px}
-.lgtgbox{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--lgln);display:grid;place-items:center}.lgtoggle.on .lgtgbox{background:var(--mint);border-color:var(--mint)}
-.lgtoggle.on .lgtgbox::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
-.lgtoggle:focus-within{outline:3px solid var(--mint);outline-offset:2px}
-.acrow3{display:grid;grid-template-columns:1fr 1fr;gap:12px}.lgnote{margin:14px 0 12px;padding:10px 12px;border-radius:12px;background:var(--lgac);font-size:14px}
-.lgcenter{text-align:center}#f .err.ok{color:#1d8656}
-@media(max-width:420px){.lgopt{padding:12px;gap:12px}.lgic{width:42px;height:42px}.lgtx b{font-size:15px}}
-
 .actabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;margin-bottom:16px;border-radius:14px;background:rgba(143,227,184,.08);border:1px solid rgba(143,227,184,.18)}
 .actabs button{border:0;background:none;color:inherit;padding:10px 6px;border-radius:10px;font:600 13.5px Inter,Tajawal,sans-serif;cursor:pointer}.actabs button[aria-selected=true]{background:var(--mint);color:#04170f}
 html[data-theme=light] .actabs{background:#eef6f1;border-color:rgba(16,35,47,.1)}html[data-theme=light] .actabs button[aria-selected=true]{color:#fff}
