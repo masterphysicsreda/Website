@@ -25,6 +25,16 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px soli
 sub,sup{line-height:0;font-size:.7em}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+.prepparts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:14px 0 22px}
+.prepparts button{display:grid;gap:2px;text-align:start;padding:12px 14px;background:var(--soft);border-color:var(--rule)}.prepparts b{font:400 22px/1.1 Hand,cursive}.prepparts span{font-size:14px;color:var(--mute)}
+.prepsec h3{font:400 28px/1.2 Hand,cursive;margin:28px 0 12px;scroll-margin-top:130px}.prepsec h3 small{font:15px "Atkinson Hyperlegible",sans-serif;color:var(--mute)}
+.prepg{display:block;width:100%;padding:0;margin:0 0 16px;border-radius:12px;overflow:hidden;background:#fff;border:1.5px solid var(--rule);position:relative;scroll-margin-top:130px}
+.prepg img{display:block;width:100%;height:auto}.prepg span{position:absolute;right:10px;bottom:8px;background:rgba(29,28,26,.75);color:#fff;font-size:13px;padding:2px 10px;border-radius:99px}
+.prepbig{padding:0;border:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#222}.prepbig::backdrop{background:rgba(0,0,0,.7)}
+.prepbar{position:sticky;top:0;display:flex;gap:8px;align-items:center;padding:8px 12px;background:#1d1c1a;color:#fff}.prepbar span{flex:1;font-weight:700}.prepbar button{background:#fff;color:#1d1c1a;border:0}
+.prepsc{overflow:auto;height:calc(100dvh - 60px);-webkit-overflow-scrolling:touch}.prepsc img{display:block;width:100%;margin:auto;background:#fff}
+</style>
 </head>
 <body>
 <style>
@@ -164,7 +174,7 @@ h2{font:400 30px/1.15 Hand,cursive;margin:0}
 const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const CH={4:"Randomized blocks and Latin squares",5:"Factorial designs",6:"2<sup>k</sup> factorial designs",7:"Sensors",8:"Vacuum and thin films"};
-const TABS={mcq:"MCQs",num:"Numericals",open:"Open-ended",xnum:"Extra",evaluate:"Evaluate",progress:"Progress",formulas:"Formulas"};
+const TABS={prep:"Prepare to test",mcq:"MCQs",num:"Numericals",open:"Open-ended",xnum:"Extra",evaluate:"Evaluate",progress:"Progress",formulas:"Formulas"};
 const KIND={mcq:"MCQs",num:"Numericals",open:"Open-ended",xnum:"Extra numericals",xopen:"Extra open-ended"};
 const ONE={mcq:"MCQ",num:"numerical",open:"open-ended",xnum:"extra numerical",xopen:"extra open-ended"};
 const Q=[];for(const k in KIND)DATA[k].forEach(q=>{q.kind=k;q.of=q.o?1:5;Q.push(q)});
@@ -189,13 +199,13 @@ const soon={}, later=id=>{const t=inTest,k=(t?"t ":"p ")+id;clearTimeout(soon[k]
 addEventListener("pagehide",()=>Object.values(soon).forEach(x=>x.f()));
 
 /* ---------- navigation */
-let sec="mcq", ch=4, tid=null;
+let sec="prep", ch=4, tid=null;
 const base=()=>sec==="xopen"?"xnum":sec, isQ=s=>s in KIND;
 const chapters=s=>[...new Set((s==="formulas"?DATA.form:DATA[s]).map(q=>q.ch))];
 const readHash=()=>{const m=/^#(mcq|num|open|xnum|xopen|formulas)-(\d)$/.exec(location.hash);
-  if(m){sec=m[1];ch=+m[2]}else if(/^#(evaluate|progress)$/.test(location.hash))sec=location.hash.slice(1);
+  if(m){sec=m[1];ch=+m[2]}else if(/^#(evaluate|progress|prep)$/.test(location.hash))sec=location.hash.slice(1);
   if((isQ(sec)||sec==="formulas")&&!chapters(sec).includes(ch))ch=chapters(sec)[0]};
-const go=(s,c)=>{const tab=s==="evaluate"||s==="progress";if(!tab&&!chapters(s).includes(c))c=chapters(s)[0];const h=tab?"#"+s:`#${s}-${c}`;
+const go=(s,c)=>{const tab=s==="evaluate"||s==="progress"||s==="prep";if(!tab&&!chapters(s).includes(c))c=chapters(s)[0];const h=tab?"#"+s:`#${s}-${c}`;
   if(location.hash===h){readHash();draw()}else location.hash=h};
 const toTop=()=>scrollTo(0,Math.min(scrollY,$("header").offsetHeight));
 addEventListener("hashchange",()=>{readHash();draw();toTop()});
@@ -213,12 +223,13 @@ function draw(){
   pads.forEach(p=>p.off());pads.clear();document.body.style.overflow="";clearInterval(tick);
   const x=base();inTest=sec==="evaluate"&&!!test;
   $("#tabs").innerHTML=Object.entries(TABS).map(([k,v])=>`<button data-s="${k}" aria-pressed="${k===x}">${v}</button>`).join("");
-  $("#chips").hidden=x==="evaluate"||x==="progress";
+  $("#chips").hidden=x==="evaluate"||x==="progress"||x==="prep";
   $("#chips").innerHTML=$("#chips").hidden?"":(x==="xnum"?`<button data-s="xnum" aria-pressed="${sec==="xnum"}">Numericals</button><button data-s="xopen" aria-pressed="${sec==="xopen"}">Open-ended</button><i></i>`:"")+
     chapters(sec).map(c=>`<button data-c="${c}" aria-pressed="${c===ch}">Chapter ${c}</button>`).join("");
   $$("nav [aria-pressed=true]").forEach(b=>{const r=b.parentNode;r.scrollLeft=b.offsetLeft-r.offsetLeft-r.clientWidth/2+b.offsetWidth/2});
   const M=$("#main");
   if(sec==="formulas")M.innerHTML=`<div class="top"><h2>Chapter ${ch}: ${CH[ch]}</h2></div><div class="paper sheet"><table><tr><th>Quantity</th><th>Formula</th></tr>${DATA.form.find(f=>f.ch===ch).rows.map((r,i)=>`<tr class="c${i%4}"><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table></div>`;
+  else if(sec==="prep")prep(M);
   else if(sec==="progress")progress(M);
   else if(sec==="evaluate"&&!test)setup(M);
   else if(sec==="evaluate"&&test.end&&!tid)result(M);
@@ -227,6 +238,21 @@ function draw(){
 }
 $("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b){if(b.dataset.s==="evaluate"&&test?.end)tid=null;go(b.dataset.s||sec,+b.dataset.c||ch)}});
 
+
+/* ---------- Prepare to test: the handwritten study guide, pages 1 to 21 (up to the extra part) */
+const PREP=[{t:"Formula sheet",a:"for all chapters",p:[1,2,3,4,5]},{t:"Part A: MCQs",a:"with answers",p:[5,6,7,8,9,10]},
+  {t:"Part B: Numericals",a:"worked solutions",p:[11,12,13,14]},{t:"Part C: Open-ended questions",a:"model answers",p:[14,15,16,17,18,19,20,21]}];
+function prep(M){const pg=n=>`img/guide/p${String(n).padStart(2,"0")}.webp`;let shown=new Set();
+  M.innerHTML=`<div class="top"><h2>Prepare to test</h2></div><p class="count">Study guide, chapters 4 to 8: read the formulas and the worked answers, then practise in MCQs, Numericals and Open-ended. Tap a page to enlarge it.</p>
+  <div class="prepparts">${PREP.map((x,i)=>`<button data-pp="${i}"><b>${x.t}</b><span>${x.a} · pages ${x.p[0]}–${x.p.at(-1)}</span></button>`).join("")}</div>`+
+  PREP.map((x,i)=>`<section class="prepsec" id="pp${i}"><h3>${x.t} <small>${x.a}</small></h3>${x.p.filter(n=>{if(shown.has(n))return false;shown.add(n);return true}).map(n=>`<button class="prepg" data-big="${n}" aria-label="Enlarge study guide page ${n}"><img src="${pg(n)}" alt="Study guide page ${n}" loading="lazy" decoding="async" width="1240" height="${n===21?437:1755}"><span>Page ${n}</span></button>`).join("")||`<p class="count">This part starts on page ${x.p[0]}, above.</p>`}</section>`).join("")+
+  `<div class="step"><button class="go" data-start>Start practising: MCQs →</button></div>`;
+  M.querySelectorAll("[data-pp]").forEach(b=>b.onclick=()=>{const i=+b.dataset.pp,first=PREP[i].p[0],el=M.querySelector(`[data-big="${first}"]`)||$("#pp"+i);el.scrollIntoView({behavior:"smooth",block:"start"})});
+  M.querySelector("[data-start]").onclick=()=>go("mcq",4);
+  M.querySelectorAll("[data-big]").forEach(b=>b.onclick=()=>{const n=+b.dataset.big,d=document.createElement("dialog");d.className="prepbig";
+    d.innerHTML=`<div class="prepbar"><span>Page ${n}</span><button data-z>Zoom +</button><button data-x autofocus>Close ✕</button></div><div class="prepsc"><img src="${pg(n)}" alt="Study guide page ${n}"></div>`;
+    document.body.appendChild(d);d.showModal();d.addEventListener("close",()=>d.remove());d.querySelector("[data-x]").onclick=()=>d.close();
+    let z=1;d.querySelector("[data-z]").onclick=e=>{z=z>=2.5?1:z+.75;d.querySelector("img").style.width=(z*100)+"%";e.target.textContent=z>=2.5?"Zoom −":"Zoom +"};});}
 /* ---------- one question at a time */
 const dot=(q,m,on,i)=>`<button data-go="${i}" aria-current="${on}" class="${m?(m.g>=m.of*.8?"g":m.g>=m.of*.4?"h":"b"):""}" aria-label="Question ${i+1}${m?`, ${fmt(m.g)} of ${m.of}`:""}">${i+1}</button>`;
 function one(M){
