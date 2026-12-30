@@ -1,0 +1,1 @@
+window.SAATFIGS={"s11":{"37":"s11/fig/q37.jpg"},"s02":{"25":"s02/fig/q25.jpg","93":"s02/fig/q93.jpg","74":"s02/fig/q74.jpg"},"s10":{"58":"s10/fig/q58.jpg","13":"s10/fig/q13.jpg","100":"s10/fig/q100.jpg","74":"s10/fig/q74.jpg","99":"s10/fig/q99.jpg"},"s09":{"64":"s09/fig/q64.jpg","18":"s09/fig/q18.jpg","63":"s09/fig/q63.jpg","60":"s09/fig/q60.jpg"}};

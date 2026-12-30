@@ -1,0 +1,1 @@
+window.SAATFIGS={"s10":{"5":"s10/fig/q5.jpg","7":"s10/fig/q7.jpg","97":"s10/fig/q97.jpg","39":"s10/fig/q39.jpg","6":"s10/fig/q6.jpg"},"s05":{"7":"s05/fig/q7.jpg","14":"s05/fig/q14.jpg"},"s06":{"41":"s06/fig/q41.jpg"}};
