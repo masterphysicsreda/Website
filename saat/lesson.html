@@ -68,7 +68,7 @@ details{border-top:1px solid var(--line);padding-top:8px}summary{cursor:pointer;
 .qwrap.one{grid-template-columns:1fr}.qwork{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}.qwh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-bottom:6px}.qwh small{color:var(--mut,#667)}
 .hsol{margin-top:12px}.hsol h4{margin:0 0 2px;font-size:1rem}.qwimg{display:block;max-width:100%;border:1px solid #e6dcb5;border-radius:10px;background:#fffef8;margin:6px 0}
 .paper{color-scheme:light;background:#fffef8 linear-gradient(#cfe0f5 1px,transparent 1px) 0 11px/100% 34px;border:1.5px solid #d8cfae;border-radius:10px;padding:11px clamp(12px,3vw,26px) 16px;color:#18308f;font:400 21px/34px Hand,"Patrick Hand",cursive;margin-top:8px;text-align:left}
-.paper ol{margin:0;padding-left:1.6em}.paper li::marker{color:#d9202b}.paper li.pc{color:#b3122a}.paper .w{position:relative;display:inline-block}.paper sup,.paper sub{font-size:.7em}
+.paper ol{margin:0;padding-left:1.6em}.paper[dir=rtl]{text-align:right;font-family:Hand,"Patrick Hand","Segoe UI","Noto Naskh Arabic",Tahoma,sans-serif;font-size:19px}.paper[dir=rtl] ol{padding-left:0;padding-right:1.6em}.paper bdi{unicode-bidi:isolate}.paper li::marker{color:#d9202b}.paper li.pc{color:#b3122a}.paper .w{position:relative;display:inline-block}.paper sup,.paper sub{font-size:.7em}
 .paper b{font-weight:400;-webkit-text-stroke:.4px;padding:0 .15em;margin:0 -.15em;background:url(/courses/experimental-physics/img/hl-y.webp) 0 60%/100% 80% no-repeat}
 .paper .c2 b{background-image:url(/courses/experimental-physics/img/hl-g.webp)}.paper .c3 b{background-image:url(/courses/experimental-physics/img/hl-p.webp)}.paper .c0 b{background-image:url(/courses/experimental-physics/img/hl-b.webp)}
 .paper.u b{background:url(/courses/experimental-physics/img/ul-r.webp) 0 96%/100% 7px no-repeat}.paper .c1{color:#5b1f90}.paper .c2{color:#0b6068}.paper .c3{color:#1b6a2c}
@@ -399,7 +399,7 @@ function qwIndex(q,has){if(TEACH&&!UID)return;try{const ik="saatinkidx:"+(TEACH?
 function wobble(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),A=[];while(w.nextNode())A.push(w.currentNode);
   A.forEach(n=>{if(!n.data.trim()||n.parentNode.closest("sup,sub"))return;const f=document.createDocumentFragment();n.data.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const e=document.createElement("span");e.className="w";e.style.top=((Math.random()-.5)*2.4).toFixed(1)+"px";e.style.transform=`rotate(${((Math.random()-.5)*1.6).toFixed(2)}deg)`;e.textContent=t;f.append(e)});n.replaceWith(f)});}
 function handSol(q){const S=STEPS(q.id);if(!S)return "";const k=q.id%4;
-  return `<div class="hsol"><h4>✍️ ${L.ar?"الحل خطوة بخطوة":"Worked solution by hand"}</h4><div class="paper ${k%2?"u":""}"><div class="c${k}"><ol>${S.map((x,i)=>`<li class="${i===S.length-1?"pc":""}">${x}</li>`).join("")}</ol></div></div></div>`;}
+  return `<div class="hsol"><h4>✍️ ${L.ar?"الحل خطوة بخطوة":"Worked solution by hand"}</h4><div class="paper ${k%2?"u":""}"${L.ar?' dir="rtl"':""}><div class="c${k}"><ol>${S.map((x,i)=>`<li class="${i===S.length-1?"pc":""}">${x}</li>`).join("")}</ol></div></div></div>`;}
 function handWire(root){root.querySelectorAll(".hsol .paper").forEach(p=>{if(!p.dataset.w){p.dataset.w=1;wobble(p)}});}
 /* ================= PRESENTATION (slides viewer) ================= */
 function slides(){const S=L.slides;if(!S){app.innerHTML=`<p class="sub">No presentation for this section yet.</p>`;return}
