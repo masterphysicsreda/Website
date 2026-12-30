@@ -63,7 +63,9 @@ main>*{animation:rise .3s ease backwards}
 dialog{border:0;border-radius:14px;padding:18px;max-width:640px;width:calc(100% - 24px);background:var(--card);color:var(--fg)}dialog::backdrop{background:rgba(0,0,0,.5)}
 @media print{.noprint,#cfab,#calc,.tbar{display:none!important}body{background:#fff;padding:0}.panel{border:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body>
+</style><script src="/sgpad.js?v=1"></script>
+<style>.inkimg{display:block;max-width:100%;border:1px solid #e6dcb5;border-radius:10px;margin:8px 0;background:#fffef8}.mine{white-space:pre-wrap}</style>
+</head><body>
 <header class="tbar noprint"><div><span class="eyebrow">Prepare for Exam · الاستعداد للاختبار</span><br><b id="who">—</b></div>
 <div class="row"><button class="chip" id="gbtn">📖 Glossary</button><button class="chip" id="fbtn">🃏 Flashcards</button><button class="chip" id="theme">☾ Dark mode</button></div></header>
 <main id="app"><p class="sub">Loading…</p></main>
@@ -125,7 +127,8 @@ function inputHtml(q,order){
   if(q.k==="fill")return `<p class="sub">Type the missing word${q.blanks.length>1?"s":""}:</p>`+q.blanks.map((b,i)=>`<div class="field"><label>Blank ${i+1}</label><input type="text" data-f="${i}" autocomplete="off" dir="auto"></div>`).join("");
   if(q.k==="open")return `<textarea id="ans" dir="auto" placeholder="Write your answer"></textarea>`;
   return "";}
-function readVal(box,q,pick){if(q.k==="mcq")return pick;if(q.k==="tf")return pick==null?null:pick===1;if(q.k==="open")return box.querySelector("#ans").value;return [...box.querySelectorAll("[data-f]")].map(x=>x.value);}
+const QNK=q=>"prepqn:"+(USER.id||"guest")+":"+K+":"+ID+":"+q.id;const qnInk=q=>{const v=window.SGPad&&SGPad.stored(QNK(q));return v&&v.ink?v:null;};
+function readVal(box,q,pick){if(q.k==="mcq")return pick;if(q.k==="tf")return pick==null?null:pick===1;if(q.k==="open"){const t=box.querySelector("#ans").value;return t.trim()?t:(qnInk(q)?"✏️ Handwritten answer":"");}return [...box.querySelectorAll("[data-f]")].map(x=>x.value);}
 function emptyVal(q,v){if(q.k==="mcq"||q.k==="tf")return v==null;if(q.k==="open")return !String(v).trim();return v.some(x=>!String(x).trim());}
 function mineText(q,v){if(q.k==="mcq")return q.o[v]||"";if(q.k==="tf")return v?"True":"False";if(q.k==="open")return v;if(q.k==="match")return q.pairs.map((p,i)=>p[0]+" → "+(q.opts[+v[i]]||"?")).join(" · ");return v.join(" · ");}
 function zoomWire(){app.querySelectorAll("[data-zoom]").forEach(im=>im.onclick=()=>{const d=document.createElement("dialog");d.style.maxWidth="95vw";d.innerHTML=`<img src="${im.src}" style="max-width:100%;max-height:80vh;display:block;margin:auto"><div class="row" style="margin-top:10px"><button class="btn">Close</button></div>`;document.body.appendChild(d);d.querySelector("button").onclick=()=>d.close();d.addEventListener("close",()=>d.remove());d.showModal();});}
@@ -162,11 +165,12 @@ function setup(p,pi){const list=TEACH?p.qs.slice():p.qs.filter(q=>stat(q)=="new"
   if($("#go"))$("#go").onclick=()=>{let secs=0;if($("#tmode").value=="1"){const n=parseFloat($("#tmin").value);if(!(n>0&&n<=600))return alert("Type the minutes, from 1 to 600.");secs=Math.round(n*60)}run(list,p.h,secs,{part:p})};scrollTo(0,0);}
 
 /* ---------- one question at a time ---------- */
-function run(list,title,secs,o={}){list=list.slice();let i=0,got=0,left=secs||0,iv=null,streak=0;const missed=[],xs={},xa={};
+function run(list,title,secs,o={}){list=list.slice();let i=0,got=0,left=secs||0,iv=null,streak=0;const missed=[],pend=[],xs={},xa={};
   halt();const stop=()=>{if(iv)clearInterval(iv);iv=null};halt=stop;
   if(left)iv=setInterval(()=>{left--;const e=document.getElementById("tm");if(e){e.textContent=fmt(Math.max(left,0));e.classList.toggle("low",left<=30)}if(left<=0){stop();end(true)}},1000);
   const scoreTxt=()=>o.part?o.part.qs.filter(x=>stat(x)=="correct").length+" / "+o.part.qs.length:got+" / "+list.length;
   function end(timeUp){stop();
+    if(o.exam&&pend.length){const P=pend.splice(0);return selfMark(P,xa,(q,ok)=>{xs[q.id]=ok?"correct":"wrong";if(ok)got++;else missed.push(q);},()=>end(timeUp));}
     app.innerHTML=`<section class="panel"><p class="eyebrow">${esc(title)}</p><h2>${timeUp?"Time is up · ":""}${o.exam?"Exam score: "+got+" of "+list.length+" ("+Math.round(got/list.length*100)+"%)":got+" correct in this round"}</h2>
       ${o.part?`<p>Module score: <b>${scoreTxt()}</b>.</p>`:""}<p class="sub">${got==list.length?"Well done. Nothing to revise from this set.":"Your wrong questions are listed on the start page, with a button to solve them again."}</p>
       <div class="row"><button class="btn" id="h">Back to all modules</button><button class="btn ghost" id="rv">Review my answers</button>${missed.length&&o.exam?`<button class="btn ghost" id="rx">Solve the ${missed.length} wrong again</button>`:""}</div></section>`;
@@ -177,15 +181,18 @@ function run(list,title,secs,o={}){list=list.slice();let i=0,got=0,left=secs||0,
       <span class="tag">${TAG[q.k]||""}</span><p class="prompt" dir="auto">${safe(q.q)}</p>${media(q)}${inputHtml(q,order)}
       ${TEACH?`<details><summary>Teacher: show the answer</summary><p><b dir="auto">${esc(answerText(q))}</b></p>${q.exp?`<p dir="auto">${safe(q.exp)}</p>`:""}</details>`:""}
       <div id="fb"></div><div class="row"><button class="btn" id="chk">Check</button>${list.length-i>1?`<button class="btn ghost" id="skip">Skip · mark for review</button>`:""}</div></section>`;
-    zoomWire();const fb=app.querySelector("#fb"),chk=app.querySelector("#chk");app.querySelector("#back").onclick=()=>{stop();home()};
+    zoomWire();if(q.k==="open"&&window.SGPad){const ta=app.querySelector("#ans");if(ta)SGPad.enhance(ta,QNK(q),{keepText:true});}
+    const fb=app.querySelector("#fb"),chk=app.querySelector("#chk");app.querySelector("#back").onclick=()=>{stop();home()};
     app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{pick=+b.dataset.j;app.querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel",x==b))});
-    const lock=()=>{app.querySelectorAll(".opt,select,input,textarea").forEach(x=>{if(!x.disabled)x.classList.add("done");x.disabled=true});const s=app.querySelector("#skip");if(s)s.remove()};
+    const lock=()=>{app.querySelectorAll(".opt,select,input,textarea").forEach(x=>{if(!x.disabled)x.classList.add("done");x.disabled=true});app.querySelectorAll(".sgp").forEach(x=>x.dataset.ro="1");const s=app.querySelector("#skip");if(s)s.remove()};
     const sk=app.querySelector("#skip");if(sk)sk.onclick=()=>{if(!o.exam&&!TEACH){st.m[q.id]=1;save()}list.splice(i,1);list.push(q);show(list[i])};
     const keep=ok=>{if(o.exam){xs[q.id]=ok?"correct":"wrong";xa[q.id]=mineTxt}else{st.s[q.id]=ok?"correct":"wrong";st.a[q.id]=mineTxt;delete st.m[q.id];if(streak>(st.best||0))st.best=streak;save()}};
     let mineTxt="";
     chk.onclick=()=>{if(chk.dataset.next){i++;return i>=list.length?end():show(list[i])}
       const v=readVal(app,q,pick);if(emptyVal(q,v)){fb.innerHTML=`<div class="fb hint"><span>Answer every part of the question first.</span></div>`;return}
-      mineTxt=mineText(q,v);let right=check(q,v);tries++;
+      mineTxt=mineText(q,v);
+      if(o.exam&&q.k==="open"){lock();xs[q.id]="pending";xa[q.id]=mineTxt;pend.push(q);fb.innerHTML=`<div class="fb hint"><b>✓ Answer saved</b><span>You will see the model answer and mark yourself when you finish the exam.</span></div>`;chk.dataset.next=1;chk.textContent=i+1<list.length?"Next question":"Finish the exam";return;}
+      let right=check(q,v);tries++;
       if(right===null){lock();fb.innerHTML=`<div class="fb hint"><b>Compare with the model answer</b><span dir="auto">${safe(q.model||q.exp||"")}</span><div class="row"><button class="btn" id="sy">I got it right</button><button class="btn ghost" id="sn">Not yet</button></div></div>`;
         const fin=ok=>{if(ok){got++;streak++}else{streak=0;missed.push(q)}keep(ok);fb.querySelector(".row").remove();fb.insertAdjacentHTML("beforeend",`<span>${ok?"✓ Saved as correct.":"Saved. Try it again later."}</span>`);chk.dataset.next=1;chk.textContent=i+1<list.length?"Next question":"Finish";chk.hidden=false;};
         chk.hidden=true;fb.querySelector("#sy").onclick=()=>fin(true);fb.querySelector("#sn").onclick=()=>fin(false);return;}
@@ -199,9 +206,14 @@ function run(list,title,secs,o={}){list=list.slice();let i=0,got=0,left=secs||0,
       chk.dataset.next=1;chk.textContent=i+1<list.length?"Next question":"Finish";};
     scrollTo(0,0);}
   list.length?show(list[0]):home();}
+function selfMark(P,xa,mark,done){let n=0;const one=()=>{if(n>=P.length)return done();const q=P[n],ink=qnInk(q);
+    app.innerHTML=`<section class="panel"><p class="eyebrow">Exam finished · mark your written answers · ${n+1} of ${P.length}</p><p class="prompt" dir="auto">${safe(q.q)}</p>${media(q)}
+     <p><b>Your answer:</b></p>${xa[q.id]&&xa[q.id]!=="✏️ Handwritten answer"?`<p dir="auto" class="mine">${esc(xa[q.id])}</p>`:""}${ink?`<img class="inkimg" alt="Your handwritten answer" src="${SGPad.png(ink.ink,ink.h,900)}">`:""}
+     <div class="fb hint"><b>Model answer</b><span dir="auto">${safe(q.model||q.exp||"")}</span></div><div class="row"><button class="btn" id="sy">I got it right</button><button class="btn ghost" id="sn">Not yet</button></div></section>`;
+    const fin=ok=>{mark(q,ok);n++;one();};app.querySelector("#sy").onclick=()=>fin(true);app.querySelector("#sn").onclick=()=>fin(false);zoomWire();scrollTo(0,0);};one();}
 function review(items,title,A,S){halt();
   app.innerHTML=`<p><button class="link" id="back">← All modules</button></p><section class="panel"><p class="eyebrow">${esc(title)}</p><h2>Review my answers</h2><p class="sub">${items.filter(q=>S(q)=="correct").length} correct of ${items.length} answered.</p><div class="rv">${items.map((q,n)=>{const ok=S(q)=="correct";
-    return `<div class="rvi"><p class="eyebrow">${n+1} · ${TAG[q.k]} · <span class="${ok?"okc":"noc"}">${ok?"Correct":"Wrong"}</span></p><p class="prompt" dir="auto">${safe(q.q)}</p>${media(q)}<p><b>Your answer:</b> <span dir="auto">${esc((A||{})[q.id]||"(not recorded)")}</span></p><p><b>Answer:</b> <span dir="auto">${esc(answerText(q))}</span></p>${q.exp?`<p class="sub" dir="auto">${safe(q.exp)}</p>`:""}</div>`}).join("")||`<p class="sub">No answered questions yet.</p>`}</div></section>`;
+    return `<div class="rvi"><p class="eyebrow">${n+1} · ${TAG[q.k]} · <span class="${ok?"okc":"noc"}">${ok?"Correct":"Wrong"}</span></p><p class="prompt" dir="auto">${safe(q.q)}</p>${media(q)}<p><b>Your answer:</b> <span dir="auto">${esc((A||{})[q.id]||"(not recorded)")}</span></p>${q.k==="open"&&qnInk(q)?`<img class="inkimg" alt="Your handwritten answer" src="${SGPad.png(qnInk(q).ink,qnInk(q).h,900)}">`:""}<p><b>Answer:</b> <span dir="auto">${esc(answerText(q))}</span></p>${q.exp?`<p class="sub" dir="auto">${safe(q.exp)}</p>`:""}</div>`}).join("")||`<p class="sub">No answered questions yet.</p>`}</div></section>`;
   zoomWire();app.querySelector("#back").onclick=home;scrollTo(0,0);}
 
 /* ---------- glossary, flashcards, report, exam ---------- */

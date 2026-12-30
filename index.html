@@ -860,6 +860,10 @@ html[data-theme=light] .gbsel select{background:#fff;border-color:rgba(16,35,47,
 .tbqh{display:flex;gap:10px;align-items:flex-start}.tbn{flex:none;width:26px;height:26px;border-radius:50%;background:#13285c;color:#fff;display:grid;place-items:center;font:800 13px Inter}.tbstem{flex:1;font:16px/1.45 Inter,Tajawal}.tbqh em{font:600 12px Inter;font-style:normal;color:#8a99a8;white-space:nowrap}
 .tbfig{margin:0;max-width:560px}.tbopts{display:grid;gap:6px}.tbopts.tfrow{grid-template-columns:1fr 1fr;max-width:360px}.tbopts button{display:flex;gap:10px;align-items:center;text-align:left;border:1.5px solid #d6dee5;background:#f8fafb;border-radius:10px;padding:9px 12px;font:15px Inter,Tajawal;color:#10232f;cursor:pointer}.tbopts button b{width:24px;height:24px;border-radius:50%;background:#e3ecfb;color:#1f3864;display:grid;place-items:center;flex:none;font-size:13px}
 .tbopts button.on{border-color:#4472c4;background:#eef4ff}.tbopts button.on b{background:#4472c4;color:#fff}.tbq.no .tbopts button.on:not(.key),.tbq.half .tbopts button.on:not(.key){border-color:#c03c2c;background:#fdf0ee}.tbq.no .tbopts button.on:not(.key) b{background:#c03c2c;color:#fff}.tbopts button.key{border-color:#1d8656;box-shadow:inset 0 0 0 1px #1d8656}.tbopts button.key b{background:#1d8656;color:#fff}
+.tpadbox{flex:1;min-width:0}.tbin.haspad{display:block}.tpenbtn{position:absolute;right:4px;bottom:4px;font:700 12px Inter,Tajawal;border:1px solid #13294b;background:#fff;color:#13294b;border-radius:999px;padding:3px 9px;cursor:pointer;z-index:2}
+.tfld.open{position:relative}.tpendlg{width:min(920px,96vw);max-width:none;padding:0;border:0;border-radius:16px;margin:auto}.tpendlg::backdrop{background:rgba(10,20,40,.55)}
+.tpendh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid #e6dcb5;background:#fff8dc;position:sticky;top:0;z-index:2}.tpendb{padding:6px;max-height:calc(100dvh - 140px);overflow:auto}
+.tinkimg{display:block;max-width:100%;border:1px solid #e6dcb5;border-radius:10px;margin:8px 0;background:#fffef8}.tinkall{margin:18px 0;padding:12px;border:1px solid #e6dcb5;border-radius:14px;background:#fffdf5}.tinkall h4{margin:0 0 8px}
 .tbin{display:flex;gap:8px;align-items:center}.tbin input,.tbin textarea{flex:1;border:1.5px solid #d6dee5;border-radius:10px;padding:9px 12px;font:15px Inter,Tajawal;color:#10232f;max-width:520px}.tbin textarea{max-width:none;resize:vertical}
 .tbmatch{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px}.tbmatch label{display:flex;gap:8px;align-items:center;margin:0 0 6px;font:14px Inter,Tajawal;color:#10232f}.tbmatch label span{flex:1}.tbmatch select{height:32px;border:1.5px solid #d6dee5;border-radius:8px;font:700 14px Inter}.tbmatch ol{margin:0;padding-left:22px;font:14px Inter,Tajawal;display:grid;gap:6px}
 @media(max-width:700px){.tbmatch{grid-template-columns:1fr}}
@@ -2969,13 +2973,14 @@ function lxKeyWrite(q,ans){
 }
 function lxWireW(q,id,store,onDone){
   const el=$("lxq-"+id),s=store[id]||(store[id]={tries:0,ok:null,done:false,picks:[],sc:[],tx:[],fb:[],fx:[],by:[]}),ta=el.querySelector("[data-w]"),btn=el.querySelector("[data-wsub]"),stt=el.querySelector("[data-wst]");
-  const paint=()=>{el.classList.toggle("ok",s.done&&s.ok);el.classList.toggle("no",s.done&&!s.ok);ta.disabled=btn.disabled=s.done;btn.textContent=s.done?"Marked":s.tries?"Submit improved answer":"Submit answer";
+  const pk="lxpen:"+(CAL.uid||"anon")+":"+(LX.L?.key||"")+":"+id;if(window.SGPad&&!ta._sgp){if(s.tx.length&&!ta.value)ta.value=s.tx[s.tx.length-1];SGPad.enhance(ta,pk,{});}
+  const paint=()=>{el.classList.toggle("ok",s.done&&s.ok);el.classList.toggle("no",s.done&&!s.ok);ta.disabled=btn.disabled=s.done;if(ta._sgp)ta._sgp.el.toggleAttribute("data-ro",!!s.done);btn.textContent=s.done?"Marked":s.tries?"Submit improved answer":"Submit answer";
     if(s.tx.length&&!ta.value)ta.value=s.tx[s.tx.length-1];stt.textContent=s.done?"":`${s.tries}/2 tries used`;
     const fb=el.querySelector(".lxfb");if(!s.tries){fb.className="lxfb";fb.innerHTML="";return;}
     const k=s.tries-1,sc=s.sc[k],lab=sc===1?"Full mark":sc===0.5?"Partly correct":"Not correct yet",by=s.by[k]==="ai"?"Marked by AI":"Marked by the answer key";
     fb.className="lxfb "+(sc===1?"ok":"no");
     fb.innerHTML=`<b>${lab} · ${sc}/1 <small style="font-weight:500;opacity:.7">· ${by}</small></b><span dir="auto">${esc(s.fb[k])}</span>${s.fx[k]?`<span dir="auto"><b>Correct idea:</b> ${esc(s.fx[k])}</span>`:""}${!s.done?`<span>One more try: improve your answer and submit again.</span>`:sc<1?`<span><b>Model answer:</b> ${esc(q.model)}</span>`:""}`;};
-  btn.onclick=async()=>{const a=ta.value.trim();if(s.done)return;if(a.length<5){stt.textContent="Write your answer first.";return;}
+  btn.onclick=async()=>{const a=ta.value.trim();if(s.done)return;if(a.length<5){stt.textContent=window.SGPad&&SGPad.stored(pk)?"Type a short answer too (Type tab) so it can be marked. Your handwriting is kept as your working.":"Write your answer first.";return;}
     btn.disabled=ta.disabled=true;stt.textContent="Marking…";
     const r=await lxAiWrite(q,a);
     s.tries++;s.sc.push(r.score);s.tx.push(a);s.fb.push(r.fb);s.fx.push(r.fix);s.by.push(r.by);s.picks.push(a);if(s.tries===1)s.ok=r.score===1;if(r.score===1||s.tries>=2)s.done=true;
@@ -6723,6 +6728,7 @@ async function tTake(id){const d=tDlg("ttdlg","take");d.innerHTML='<div class="s
     try{const r=await tApi("test_answer",{p_id:id,p_answers:A,p_final:!!fin});if(r?.submitted){done=true;clearInterval(TS.timer);const T2=await tApi("test_get",{p_id:id});tShowResult(d,T2,A,r.result||T2.attempt?.result,r.key||T2.key,close);return;}
       if(r?.error)throw new Error(r.error);$("ttsave").textContent="Saved ✓";}catch(_){$("ttsave").textContent="⚠ Not saved – check the internet";}};
   tWireTake(sheet,()=>{clearTimeout(t0);$("ttsave").textContent="…";t0=setTimeout(()=>save(false),1200);});
+  sheet.addEventListener("tpadchange",()=>{clearTimeout(t0);$("ttsave").textContent="…";t0=setTimeout(()=>save(false),1500);});
   $("ttsub").onclick=async()=>{const A=tCollect(sheet,T),left=T.q.filter(q=>q.t!=="info"&&A[q.id]==null).length;if(!window.confirm(left?`${left} question${left===1?" is":"s are"} not answered. Submit anyway?`:"Submit your answers now? You cannot change them after submitting."))return;if(busy)return;busy=true;await save(true);busy=false;};
   d.oncancel=e=>{e.preventDefault();};
   const tick=()=>{if(!end){$("tttime").textContent="";return;}const left=end-(Date.now()+skew);if(left<=0){$("tttime").textContent="Time is up";if(!done){done=false;save(true);}clearInterval(TS.timer);return;}
@@ -6733,6 +6739,25 @@ function tShowResult(d,T,A,R,K,close){const pct=R?Math.round(R.score/(R.max||1)*
     <div class="ttbody">${R?`<div class="ttsum"><div class="ttbig">${pct}%</div><div><b>${+R.score} of ${R.max} marks</b>${R.pending?`<span>${R.pending} answer${R.pending===1?"":"s"} will be marked by your teacher.</span>`:""}${K?"<span>Correct answers are shown in green.</span>":""}</div></div>`:`<div class="ttsum"><div><b>Your answers were submitted.</b><span>${T.show==="due"?"Results appear after the due date.":"Your teacher will share the results."}</span></div></div>`}<div class="ttsheet" id="ttsheet"></div></div>`;
   d.querySelector(".sdx").onclick=close;d.oncancel=null;tSheet($("ttsheet"),T,"view",A||{},R,K);}
 
+
+/* ---------- open and essay questions: answer by typing or by hand (same pad as the Experimental Physics course) ---------- */
+function tPadMount(host,T,mode,A){if(!window.SGPad)return;const inks=[];
+  const scan=()=>host.querySelectorAll("[data-q]").forEach(el=>{if(el._sgdone||el.classList.contains("tpos"))return;const q=T.q.find(x=>x.id===el.dataset.q);if(!q||q.t!=="open")return;const ta=el.querySelector("textarea");if(!ta)return;el._sgdone=1;
+    const ink=(A&&A[q.id+"~ink"])||"",h=(A&&+A[q.id+"~h"])||0;
+    if(mode==="take"){
+      if(el.classList.contains("tbin")){const box=document.createElement("div");box.className="tpadbox";ta.after(box);ta.hidden=true;el.classList.add("haspad");
+        el._pad=SGPad.create(box,{value:{t:ta.value,ink,h},onChange:v=>{ta.value=v.t;host.dispatchEvent(new CustomEvent("tpadchange"));}});}
+      else{const b=document.createElement("button");b.type="button";b.className="tpenbtn";b.textContent=ink?"✏️ Edit":"✏️ Pen";b.title="Answer by hand";el.appendChild(b);el._ink={ink,h};
+        el._pad={get:()=>({t:ta.value,ink:el._ink.ink,h:el._ink.h})};
+        b.onclick=()=>{const dlg=document.createElement("dialog");dlg.className="tpendlg";dlg.innerHTML=`<div class="tpendh"><b>Question ${esc(String(q.n||""))} · your answer</b><button type="button" class="lxbtn pri">✓ Done</button></div><div class="tpendb"></div>`;document.body.appendChild(dlg);dlg.showModal();
+          SGPad.create(dlg.querySelector(".tpendb"),{value:{t:ta.value,ink:el._ink.ink,h:el._ink.h,m:"pen"},onChange:v=>{el._ink={ink:v.ink,h:v.h};ta.value=v.t;host.dispatchEvent(new CustomEvent("tpadchange"));}});
+          const done=()=>{dlg.close();dlg.remove();b.textContent=el._ink.ink?"✏️ Edit":"✏️ Pen";};dlg.querySelector(".tpendh button").onclick=done;dlg.addEventListener("cancel",e=>{e.preventDefault();done();});};}}
+    else if(ink){if(el.classList.contains("tbin")){const im=document.createElement("img");im.className="tinkimg";im.alt="Handwritten answer";im.src=SGPad.png(ink,h,900);el.appendChild(im);}else inks.push([q,ink,h]);}});
+  scan();if(mode==="take")new MutationObserver(scan).observe(host,{childList:true,subtree:true});
+  else setTimeout(()=>{scan();if(inks.length){const box=document.createElement("div");box.className="tinkall";box.innerHTML=`<h4>✏️ Handwritten answers</h4>`+inks.map(([q,ink,h])=>`<p><b>Question ${esc(String(q.n||""))}</b></p><img class="tinkimg" alt="Handwritten answer" src="${SGPad.png(ink,h,900)}">`).join("");host.appendChild(box);}},1500);}
+{const ts0=tSheet;tSheet=async function(host,T,mode,A){const r=await ts0.apply(this,arguments);if(mode==="take"||mode==="view")tPadMount(host,T,mode,A||{});return r;};}
+{const tc0=tCollect;tCollect=function(host,T){const A=tc0.apply(this,arguments);host.querySelectorAll("[data-q]").forEach(el=>{if(!el._pad)return;const id=el.dataset.q,v=el._pad.get();
+  if(v.t&&v.t.trim())A[id]=v.t.trim();else delete A[id];if(v.ink){A[id+"~ink"]=v.ink;A[id+"~h"]=v.h;if(!A[id])A[id]="✏️ Handwritten answer";}});return A;};}
 /* ---------- teacher: results ---------- */
 async function tResults(id){const d=tDlg("trdlg");d.innerHTML='<div class="sdh"><b>Loading…</b></div>';if(!d.open)d.showModal();
   const [T,A]=await Promise.all([tApi("test_get",{p_id:id}),tApi("test_results",{p_id:id})]);
@@ -6753,7 +6778,7 @@ async function tResults(id){const d=tDlg("trdlg");d.innerHTML='<div class="sdh">
 async function tAttempt(T,r,back){const d=$("trdlg"),a=r.a,o={...(a.overrides||{})};
   d.innerHTML=`<div class="sdh"><div><b>${esc(r.s.n)}</b><span>${esc(T.title)} · ${a.submitted?"submitted "+esc(tFmt(a.submitted)):"in progress"}</span></div><div class="sdnav"><span class="ttscore" id="tascore">${a.result?`${+a.result.score} / ${a.result.max}`:""}</span>${a.submitted?"":`<button class="lxbtn" id="taforce">Submit for the student</button>`}<button class="lxbtn" id="taback">‹ All students</button></div><button class="sdx" aria-label="Close">✕</button></div>
     <div class="ttbody tawrap"><div class="ttsheet" id="tasheet"></div><aside class="tamark"><div class="sdtl">Marks · ${T.q.length} questions</div>${T.q.filter(q=>q.t!=="info").map((q,i)=>{const it=a.result?.items?.[q.id],k=T.key[q.id];
-      return `<div class="tami ${it?(it.p==null?"pend":it.ok?"ok":it.p>0?"half":"no"):""}"><div><b>${q.n||i+1}</b> ${TQT[q.t][0]}</div><div class="tamk">Answer: <span dir="auto">${esc(Array.isArray(a.answers?.[q.id])?a.answers[q.id].map((x,j)=>`${j+1}→${x||"–"}`).join(" "):a.answers?.[q.id]??"–")}</span></div><div class="tamk">${q.t==="open"?"Model":"Key"}: <span dir="auto">${esc(tKeyText(q,k))}</span></div><label>Points <input type="number" min="0" max="${q.p}" step="0.5" data-o="${q.id}" value="${o[q.id]??(it?.p??"")}" placeholder="${it?.p??"–"}"> / ${q.p}</label></div>`;}).join("")}
+      return `<div class="tami ${it?(it.p==null?"pend":it.ok?"ok":it.p>0?"half":"no"):""}"><div><b>${q.n||i+1}</b> ${TQT[q.t][0]}</div><div class="tamk">Answer: <span dir="auto">${esc(Array.isArray(a.answers?.[q.id])?a.answers[q.id].map((x,j)=>`${j+1}→${x||"–"}`).join(" "):a.answers?.[q.id]??"–")}</span></div>${a.answers?.[q.id+"~ink"]&&window.SGPad?`<img class="tinkimg" src="${SGPad.png(a.answers[q.id+"~ink"],+a.answers[q.id+"~h"]||0,760)}" alt="Handwritten answer">`:""}<div class="tamk">${q.t==="open"?"Model":"Key"}: <span dir="auto">${esc(tKeyText(q,k))}</span></div><label>Points <input type="number" min="0" max="${q.p}" step="0.5" data-o="${q.id}" value="${o[q.id]??(it?.p??"")}" placeholder="${it?.p??"–"}"> / ${q.p}</label></div>`;}).join("")}
       <button class="lxbtn pri" id="tasave">Save marks</button><small>Points you type here replace the automatic mark for that question.</small><span id="tamsg"></span></aside></div>`;
   d.querySelector(".sdx").onclick=()=>d.close();$("taback").onclick=back;
   tSheet($("tasheet"),T,"view",a.answers||{},a.result,T.key);
@@ -7668,7 +7693,7 @@ VIEWS.adminview="#admin";
 const admAIon=()=>window.HOSTED&&SITE.aimark!==false&&(isAdmin()||SITE.tai!==false);
 function admOpenQs(T){return T.q.filter(q=>q.t==="open");}
 function admQText(T,q,i){const s=q.stem?subTxt(q.stem):"";return s||`Question ${q.n||i+1} (on the uploaded test page)`;}
-async function admAIMarkAttempt(T,a){const qs=admOpenQs(T).filter(q=>String(a.answers?.[q.id]??"").trim());if(!qs.length)return [];
+async function admAIMarkAttempt(T,a){const qs=admOpenQs(T).filter(q=>String(a.answers?.[q.id]??"").trim()&&!/^✏️ Handwritten answer$/.test(String(a.answers?.[q.id])));if(!qs.length)return [];
   const prompt=`Mark these open answers from the test "${T.title}" (${T.grade}). For EACH ref return one mark action.\n`+qs.map((q,i)=>`---\nref: ${q.id}\nmax: ${q.p}\nquestion: ${admQText(T,q,i)}\nmodel answer: ${String(T.key?.[q.id]??"(none given: use biology knowledge)")}\n${q.rubric?"rubric: "+q.rubric+"\n":""}student answer: ${String(a.answers[q.id]).slice(0,2500)}`).join("\n")+`\n---\nReturn {"reply":"one line","actions":[{"type":"mark","ref":..,"score":..,"max":..,"feedback":"1-2 sentences"}]}`;
   const r=await admFn({action:"ai",prompt:prompt.slice(0,29000),context:"(marking only)"});const t=String(r.text||""),j=JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1));
   return (j.actions||[]).filter(x=>x.type==="mark"&&qs.some(q=>q.id===String(x.ref))).map(x=>{const q=qs.find(q=>q.id===String(x.ref));return {id:q.id,p:Math.max(0,Math.min(q.p,Math.round(+x.score*2)/2||0)),max:q.p,fb:x.feedback||""};});}
@@ -9094,6 +9119,7 @@ body.mwfull #mwview{max-width:none}body.mwfull #sidenav,body.mwfull #navhist,bod
 <script src="/app.js?v=1"></script>
 <script src="/saat/ink.js?v=2"></script>
 <script src="/gdrive.js?v=2"></script>
+<script src="/sgpad.js?v=1"></script>
 <script src="/assign.js?v=1"></script>
 <script src="/ai.js?v=1"></script>
 <script src="/prep.js?v=4"></script>
