@@ -375,6 +375,7 @@ export default {
       return new Response(MOVE_PAGE, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
     // Science Gate pages are served untouched; only /mawhiba/ is the Mawhiba Courses app.
     if (/^\/(mobile|\.github)(\/|$)/.test(pathname)) return new Response('Not found', { status: 404 });
+    if (/^\/(experimental-physics|xphys)\/?$/i.test(pathname)) return Response.redirect(new URL('/courses/experimental-physics/', req.url).toString(), 301);
     if (pathname === '/sw.js') { const a = await env.ASSETS.fetch(req), r = new Response(a.body, a); r.headers.set('Cache-Control', 'no-cache'); r.headers.set('Service-Worker-Allowed', '/'); return r; }
     if (!pathname.startsWith('/mawhiba')) return env.ASSETS.fetch(req);
     if (pathname.startsWith('/mawhiba/api/')) {
