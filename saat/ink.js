@@ -42,6 +42,28 @@
 .inksm .inkbar .sz{display:none}.inksm .inkpen{height:38px;padding:0 12px;font-size:13px;right:6px;bottom:6px}.inksm.inkon .inkpen .lbl{display:none}
 @media (prefers-reduced-motion:reduce){.inkhint{transition:none}}`;
   let styled = false;
+  function drawStroke(c, s, W, H) {
+      const p = s.p; if (!p.length) return;
+      const k = W / 1000;
+      c.save(); c.lineCap = "round"; c.lineJoin = "round";
+      if (s.t === "hl") { c.globalAlpha = .35; c.globalCompositeOperation = "multiply"; }
+      c.strokeStyle = s.c; c.fillStyle = s.c;
+      if (p.length === 1) { c.beginPath(); c.arc(p[0][0] * W, p[0][1] * H, Math.max(1, s.w * k * (s.t === "hl" ? 3 : 1) * (p[0][2] || .5) * 1.1), 0, 7); c.fill(); c.restore(); return; }
+      if (s.t === "hl") {                                     /* one path, one colour: no dots where segments overlap */
+        c.lineWidth = Math.max(2, s.w * k * 3.2); c.beginPath(); c.moveTo(p[0][0] * W, p[0][1] * H);
+        for (let i = 1; i < p.length; i++) { const a = p[i - 1], b = p[i]; c.quadraticCurveTo(a[0] * W, a[1] * H, (a[0] + b[0]) / 2 * W, (a[1] + b[1]) / 2 * H); }
+        const z = p[p.length - 1]; c.lineTo(z[0] * W, z[1] * H); c.stroke(); c.restore(); return;
+      }
+      for (let i = 1; i < p.length; i++) {
+        const a = p[i - 1], b = p[i], m0 = i > 1 ? [(p[i - 2][0] + a[0]) / 2, (p[i - 2][1] + a[1]) / 2] : a, m1 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+        const pr = s.t === "hl" ? 1 : .45 + ((a[2] ?? .5) + (b[2] ?? .5)) / 2 * 1.1;
+        c.lineWidth = Math.max(.8, s.w * k * pr * (s.t === "hl" ? 3.2 : 1));
+        c.beginPath(); c.moveTo(m0[0] * W, m0[1] * H); c.quadraticCurveTo(a[0] * W, a[1] * H, m1[0] * W, m1[1] * H);
+        if (i === p.length - 1) c.lineTo(b[0] * W, b[1] * H);
+        c.stroke();
+      }
+      c.restore();
+    }
 
   function attach(stage, img, key, opts) {
     opts = opts || {};
@@ -67,28 +89,6 @@
       const dpr = Math.min(3, window.devicePixelRatio || 1);
       Object.assign(cv.style, { left: x + "px", top: y + "px", width: box.w + "px", height: box.h + "px" });
       cv.width = Math.round(box.w * dpr); cv.height = Math.round(box.h * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); paint();
-    }
-    function drawStroke(c, s, W, H) {
-      const p = s.p; if (!p.length) return;
-      const k = W / 1000;
-      c.save(); c.lineCap = "round"; c.lineJoin = "round";
-      if (s.t === "hl") { c.globalAlpha = .35; c.globalCompositeOperation = "multiply"; }
-      c.strokeStyle = s.c; c.fillStyle = s.c;
-      if (p.length === 1) { c.beginPath(); c.arc(p[0][0] * W, p[0][1] * H, Math.max(1, s.w * k * (s.t === "hl" ? 3 : 1) * (p[0][2] || .5) * 1.1), 0, 7); c.fill(); c.restore(); return; }
-      if (s.t === "hl") {                                     /* one path, one colour: no dots where segments overlap */
-        c.lineWidth = Math.max(2, s.w * k * 3.2); c.beginPath(); c.moveTo(p[0][0] * W, p[0][1] * H);
-        for (let i = 1; i < p.length; i++) { const a = p[i - 1], b = p[i]; c.quadraticCurveTo(a[0] * W, a[1] * H, (a[0] + b[0]) / 2 * W, (a[1] + b[1]) / 2 * H); }
-        const z = p[p.length - 1]; c.lineTo(z[0] * W, z[1] * H); c.stroke(); c.restore(); return;
-      }
-      for (let i = 1; i < p.length; i++) {
-        const a = p[i - 1], b = p[i], m0 = i > 1 ? [(p[i - 2][0] + a[0]) / 2, (p[i - 2][1] + a[1]) / 2] : a, m1 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-        const pr = s.t === "hl" ? 1 : .45 + ((a[2] ?? .5) + (b[2] ?? .5)) / 2 * 1.1;
-        c.lineWidth = Math.max(.8, s.w * k * pr * (s.t === "hl" ? 3.2 : 1));
-        c.beginPath(); c.moveTo(m0[0] * W, m0[1] * H); c.quadraticCurveTo(a[0] * W, a[1] * H, m1[0] * W, m1[1] * H);
-        if (i === p.length - 1) c.lineTo(b[0] * W, b[1] * H);
-        c.stroke();
-      }
-      c.restore();
     }
     function paint() { ctx.clearRect(0, 0, box.w, box.h); if (hidden) return; for (const s of strokes) drawStroke(ctx, s, box.w, box.h); if (cur) drawStroke(ctx, cur, box.w, box.h); }
     const pt = e => { const r = cv.getBoundingClientRect(); return [Math.round((e.clientX - r.left) / r.width * 1e4) / 1e4, Math.round((e.clientY - r.top) / r.height * 1e4) / 1e4, e.pointerType === "pen" ? Math.round((e.pressure || .5) * 100) / 100 : .5]; };
@@ -163,5 +163,7 @@
     drawBar();
     return { destroy() { ro.disconnect(); document.removeEventListener("keydown", onKey); cv.remove(); bar.remove(); pen.remove(); hn.remove(); stage.classList.remove("inkon"); }, state: () => ({ on, tool, color, size }), count: () => strokes.length };
   }
-  window.SGInk = { attach };
+  /* draw saved strokes onto any canvas (used to save slides with writing to Google Drive) */
+  function render(c, strokes, W, H) { (strokes || []).forEach(st => drawStroke(c, st, W, H)); }
+  window.SGInk = { attach, render };
 })();

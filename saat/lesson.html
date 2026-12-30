@@ -154,7 +154,7 @@ body.fsfit .qimg{max-height:30vh}body.fsfit .oimg{max-height:12vh}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
 @keyframes flipin{from{transform:rotateX(70deg);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style><script src="ink.js?v=1"></script>
+</style><script src="ink.js?v=2"></script>
 </head><body><div id="a11y" role="toolbar" aria-label="Reading tools"><button type="button" data-z="-1" title="Smaller text" aria-label="Smaller text">A−</button><button type="button" data-z="1" title="Bigger text" aria-label="Bigger text">A+</button><button type="button" id="tts" aria-pressed="false" title="Read aloud">🔊 Read aloud</button><button type="button" id="hc" aria-pressed="false" title="High contrast">◐ Contrast</button><button type="button" id="dys" aria-pressed="false" title="Easy-to-read font">Aa Easy font</button></div>
 <main id="app" tabindex="-1"><p class="sub">Loading…</p></main>
 <script>
@@ -364,7 +364,9 @@ function slides(){const S=L.slides;if(!S){app.innerHTML=`<p class="sub">No prese
       const t=app.querySelector("#th img.on");if(t)t.scrollIntoView({block:"nearest",inline:"center"});
       if(k<S.n){const pre=new Image();pre.src=src(k+1)}
       if(window.SGInk){const sg=app.querySelector("#stage");ink=SGInk.attach(sg,sg.querySelector("img"),inkKey(k),{...inkSt,ar:!!L.ar,name:(L.key||"slide").replace(/[^a-z0-9]+/gi,"-")+"-"+k,onChange:v=>{inkSt=v;st.ink=v;LS(st)}});
-        sg.addEventListener("pointerup",()=>setTimeout(()=>{const t=app.querySelector(`#th img[data-k="${k}"]`);if(t)t.parentNode.classList.toggle("hasink",inkHas(k))},50));}}};
+        sg.addEventListener("pointerup",()=>setTimeout(()=>{const has=inkHas(k),t=app.querySelector(`#th img[data-k="${k}"]`);if(t)t.parentNode.classList.toggle("hasink",has);inkIndex(k,has)},50));}}};
+  const inkIndex=(n,has)=>{if(TEACH&&!UID)return;try{const ik="saatinkidx:"+(TEACH?"teacher":UID),m=JSON.parse(localStorage.getItem(ik)||"{}"),key=inkKey(n);
+    if(has)m[key]={img:new URL(src(n),location.href).href,t:L.title,e:L.eyebrow||"",n,u:Date.now()};else delete m[key];localStorage.setItem(ik,JSON.stringify(m));}catch(_){}};
   const inkKey=n=>KEY+":ink:"+n,inkHas=n=>{try{return !!localStorage.getItem(inkKey(n))}catch(_){return false}};
   document.onkeydown=e=>{if(view!="img")return;if(e.key=="ArrowRight"&&k<L.slides.n){k++;draw()}if(e.key=="ArrowLeft"&&k>1){k--;draw()}};
   draw();if(!TEACH)post({prog:{ppt:1}});}

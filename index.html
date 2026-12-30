@@ -5190,21 +5190,24 @@ function nbWire(){
   $("nbpaper").value=NB.paper;$("nbpencil").checked=NB.pencilOnly;cv.style.touchAction=NB.pencilOnly?"pan-y":"none";
 }
 /* export the note (title, text, drawing) as a PDF */
-async function nbExport(){
-  if(!NB.cur)return;const W=1240,H=1754,M=90,pages=[];let cv,x,y;
-  const np=()=>{cv=document.createElement("canvas");cv.width=W;cv.height=H;x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);y=M;pages.push(cv);x.fillStyle="#7a8b99";x.font="20px Inter, Arial";x.fillText(`${NB.title} · ${CAL.user?.n||""}`,M,H-40);};
-  np();x.fillStyle="#10232f";x.font="700 44px Georgia, serif";x.fillText(NB.cur.title||"Untitled",M,y+40);y+=70;
-  x.font="22px Inter, Arial";x.fillStyle="#53687a";x.fillText(new Date(NB.cur.u).toLocaleString("en-GB"),M,y);y+=40;
-  x.font="26px Inter, Arial";x.fillStyle="#10232f";(NB.cur.text||"").split("\n").forEach(par=>{let line="";const words=par.split(" ");const flush=()=>{if(y>H-120){np();}x.fillText(line,M,y+26);y+=36;line="";};
+function nbPdfBytes(N,LT){
+  const W=1240,H=1754,M=90,pages=[];let cv,x,y;
+  const np=()=>{cv=document.createElement("canvas");cv.width=W;cv.height=H;x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);y=M;pages.push(cv);x.fillStyle="#7a8b99";x.font="20px Inter, Arial";x.fillText(`${LT} · ${CAL.user?.n||""}`,M,H-40);};
+  np();x.fillStyle="#10232f";x.font="700 44px Georgia, serif";x.fillText(N.title||"Untitled",M,y+40);y+=70;
+  x.font="22px Inter, Arial";x.fillStyle="#53687a";x.fillText(new Date(N.u).toLocaleString("en-GB"),M,y);y+=40;
+  x.font="26px Inter, Arial";x.fillStyle="#10232f";(N.text||"").split("\n").forEach(par=>{let line="";const words=par.split(" ");const flush=()=>{if(y>H-120){np();}x.fillText(line,M,y+26);y+=36;line="";};
     words.forEach(w=>{const t=line?line+" "+w:w;if(x.measureText(t).width>W-2*M&&line){flush();line=w;}else line=t;});flush();});
-  if(NB.cur.strokes.length){const sc=(W-2*M)/NBW;let top=0;const total=NB.cur.h;
+  if(N.strokes.length){const sc=(W-2*M)/NBW;let top=0;const total=N.h;
     while(top<total){const room=(H-M-y-60)/sc;if(room<200){np();continue;}const seg=Math.min(room,total-top);
-      x.save();x.beginPath();x.rect(M,y,W-2*M,seg*sc);x.clip();x.translate(M,y-top*sc);NB.cur.strokes.forEach(st=>nbStroke(x,st,sc));x.restore();
+      x.save();x.beginPath();x.rect(M,y,W-2*M,seg*sc);x.clip();x.translate(M,y-top*sc);N.strokes.forEach(st=>nbStroke(x,st,sc));x.restore();
       x.strokeStyle="#e6ebf1";x.strokeRect(M,y,W-2*M,seg*sc);y+=seg*sc+20;top+=seg;if(top<total)np();}}
-  const bytes=lxPdfBytes(brandPages(pages,{title:NB.cur.title||"My notes",sub:"My notebook",name:CAL.user?.n||""})),dl=await capUse("downloads");NB.lastPdf=bytes;
-  if(!dl){nbMsg("Downloads aren't available in this view.",true);return;}
-  try{await dl.save({filename:`${(NB.cur.title||"note").replace(/[^\w؀-ۿ -]/g,"").replace(/\s+/g,"_")}.pdf`,data:new Blob([bytes],{type:"application/pdf"})});nbMsg("Exported as PDF");}catch(_){nbMsg("Export cancelled");}
+  return lxPdfBytes(brandPages(pages,{title:N.title||"My notes",sub:"My notebook",name:CAL.user?.n||""}));}
+async function nbExport(){
+  if(!NB.cur)return;const bytes=nbPdfBytes(NB.cur,NB.title),dl=await capUse("downloads");NB.lastPdf=bytes;const fn=`${(NB.cur.title||"note").replace(/[^\w؀-ۿ -]/g,"").replace(/\s+/g,"_")}.pdf`;
+  if(!dl){try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([bytes],{type:"application/pdf"}));a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);nbMsg("Exported as PDF");}catch(_){nbMsg("Downloads aren't available in this view.",true);}return;}
+  try{await dl.save({filename:fn,data:new Blob([bytes],{type:"application/pdf"})});nbMsg("Exported as PDF");}catch(_){nbMsg("Export cancelled");}
 }
+
 function nbBadges(){document.querySelectorAll("[data-notes]").forEach(b=>{const n=nbCount(b.dataset.notes),c=b.querySelector(".nbc");if(c)c.textContent=n?n:"";});}
 nbWire();
 
@@ -7574,9 +7577,10 @@ function admSettings(){const B=$("admbody"),S={title:"Science Gate",announcement
     <label>Default light-mode colours<select id="aspal">${(typeof PALS!=="undefined"?PALS:[["mint","Mint"]]).map(([k,n])=>`<option value="${k}" ${(S.pal||"mint")===k?"selected":""}>${n}</option>`).join("")}</select></label>
     <fieldset class="wide"><legend>Features</legend><label class="xtog"><input type="checkbox" id="asai" ${S.ai!==false?"checked":""}> AI marking of students' written answers</label><label class="xtog"><input type="checkbox" id="assa" ${S.saat!==false?"checked":""}> SAAT course visible to Grade 12 students</label><label class="xtog"><input type="checkbox" id="aspc" ${S.pinchange!==false?"checked":""}> Students can change their own PIN</label></fieldset>
     <fieldset class="wide"><legend>AI tools · أدوات الذكاء الاصطناعي</legend><label class="xtog"><input type="checkbox" id="astai" ${S.tai!==false?"checked":""}> AI assistant for teachers (admins always have it)</label><label class="xtog"><input type="checkbox" id="asaim" ${S.aimark!==false?"checked":""}> ✨ AI suggest buttons for marking in Assignments and Assessments</label><label class="xtog"><input type="checkbox" id="asauto" ${S.autocheck!==false?"checked":""}> Run the self-check automatically when the admin logs in</label></fieldset>
+    <fieldset class="wide"><legend>☁️ Google Drive for students and teachers</legend><label class="wide">Google OAuth client ID (Web application) · users then save their work to their own Drive from their profile menu<input id="asgd" dir="ltr" placeholder="1234567890-abc123.apps.googleusercontent.com" value="${esc(S.gdrive||"")}"></label></fieldset>
     <p class="admmsg" id="asmsg"></p><div class="admbtns"><button class="sbtn on" id="asgo">Save settings</button></div></div></div>
     <div class="panel"><h3>Accounts and limits</h3><table class="lxtbl"><tr><td>Login</td><td>ID + 6-digit PIN · 5 wrong PINs lock an account for 10 minutes</td></tr><tr><td>Sessions</td><td>end after 14 hours</td></tr><tr><td>AI uses per day</td><td>120 per student · 400 per teacher or admin</td></tr><tr><td>AI changes</td><td>always suggested first; nothing is applied until an admin or teacher approves it</td></tr><tr><td>Uploads</td><td>up to 50 MB per file</td></tr></table></div>`;
-  $("asgo").onclick=async()=>{const site={...SITE,title:$("ast").value.trim(),announcement:$("asa").value.trim(),theme:$("asth").value,pal:$("aspal").value,ai:$("asai").checked,saat:$("assa").checked,pinchange:$("aspc").checked,tai:$("astai").checked,aimark:$("asaim").checked,autocheck:$("asauto").checked};
+  $("asgo").onclick=async()=>{const site={...SITE,title:$("ast").value.trim(),announcement:$("asa").value.trim(),theme:$("asth").value,pal:$("aspal").value,ai:$("asai").checked,saat:$("assa").checked,pinchange:$("aspc").checked,tai:$("astai").checked,aimark:$("asaim").checked,autocheck:$("asauto").checked,gdrive:($("asgd").value.trim().match(/^[0-9]+-[a-z0-9]+\.apps\.googleusercontent\.com$/i)||[""])[0]};if($("asgd").value.trim()&&!site.gdrive){$("asmsg").textContent="That does not look like a Google client ID (it ends with .apps.googleusercontent.com).";return;}
     try{await admApi("site_save",{p_site:site});SITE=site;if(CAL.user)CAL.user.site=site;admApplySite();$("asmsg").textContent="✓ Saved · students see the changes when they next log in.";}catch(e){$("asmsg").textContent="Could not save: "+e.message;}};}
 
 /* AI assistant */
@@ -9088,6 +9092,8 @@ body.mwfull #mwview{max-width:none}body.mwfull #sidenav,body.mwfull #navhist,bod
 })();
 </script>
 <script src="/app.js?v=1"></script>
+<script src="/saat/ink.js?v=2"></script>
+<script src="/gdrive.js?v=1"></script>
 <script src="/assign.js?v=1"></script>
 <script src="/ai.js?v=1"></script>
 <script src="/prep.js?v=4"></script>
