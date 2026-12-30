@@ -65,6 +65,13 @@ details{border-top:1px solid var(--line);padding-top:8px}summary{cursor:pointer;
 .nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(19,41,75,.75);color:#fff;font-size:20px;cursor:pointer}.nav:disabled{opacity:.25}.nav.l{left:10px}.nav.r{right:10px}
 .thumbs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.qwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,380px);gap:14px;align-items:start}
 @media(max-width:860px){.qwrap{grid-template-columns:1fr}}
+.qwrap.one{grid-template-columns:1fr}.qwork{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}.qwh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-bottom:6px}.qwh small{color:var(--mut,#667)}
+.hsol{margin-top:12px}.hsol h4{margin:0 0 2px;font-size:1rem}.qwimg{display:block;max-width:100%;border:1px solid #e6dcb5;border-radius:10px;background:#fffef8;margin:6px 0}
+.paper{color-scheme:light;background:#fffef8 linear-gradient(#cfe0f5 1px,transparent 1px) 0 11px/100% 34px;border:1.5px solid #d8cfae;border-radius:10px;padding:11px clamp(12px,3vw,26px) 16px;color:#18308f;font:400 21px/34px Hand,"Patrick Hand",cursive;margin-top:8px;text-align:left}
+.paper ol{margin:0;padding-left:1.6em}.paper li::marker{color:#d9202b}.paper li.pc{color:#b3122a}.paper .w{position:relative;display:inline-block}.paper sup,.paper sub{font-size:.7em}
+.paper b{font-weight:400;-webkit-text-stroke:.4px;padding:0 .15em;margin:0 -.15em;background:url(/courses/experimental-physics/img/hl-y.webp) 0 60%/100% 80% no-repeat}
+.paper .c2 b{background-image:url(/courses/experimental-physics/img/hl-g.webp)}.paper .c3 b{background-image:url(/courses/experimental-physics/img/hl-p.webp)}.paper .c0 b{background-image:url(/courses/experimental-physics/img/hl-b.webp)}
+.paper.u b{background:url(/courses/experimental-physics/img/ul-r.webp) 0 96%/100% 7px no-repeat}.paper .c1{color:#5b1f90}.paper .c2{color:#0b6068}.paper .c3{color:#1b6a2c}
 .qnote{background:#fffdf5;border:1px solid #eadfb8;border-radius:16px;padding:10px;position:sticky;top:10px}
 .qnhead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 2px 8px}.qnhead b{font-size:15px;color:#13294b}.qnhead small{color:#7a6c3f;font-size:12px;flex:1}
 .qnfold{font:inherit;font-size:12px;font-weight:700;border:1px solid #eadfb8;background:#fff;border-radius:999px;padding:3px 10px;cursor:pointer;color:#13294b}
@@ -166,7 +173,7 @@ body.fsfit .qimg{max-height:30vh}body.fsfit .oimg{max-height:12vh}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
 @keyframes flipin{from{transform:rotateX(70deg);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style><script src="ink.js?v=2"></script>
+</style><script src="/sgpad.js?v=1"></script><link rel="stylesheet" href="/courses/experimental-physics/hand.css"><script src="ink.js?v=2"></script>
 </head><body><div id="a11y" role="toolbar" aria-label="Reading tools"><button type="button" data-z="-1" title="Smaller text" aria-label="Smaller text">A−</button><button type="button" data-z="1" title="Bigger text" aria-label="Bigger text">A+</button><button type="button" id="tts" aria-pressed="false" title="Read aloud">🔊 Read aloud</button><button type="button" id="hc" aria-pressed="false" title="High contrast">◐ Contrast</button><button type="button" id="dys" aria-pressed="false" title="Easy-to-read font">Aa Easy font</button></div>
 <main id="app" tabindex="-1"><p class="sub">Loading…</p></main>
 <script>
@@ -200,7 +207,7 @@ tts.onclick=()=>{if(!("speechSynthesis" in window)){alert("Read aloud is not ava
   let t=(el.innerText||"").replace(/\s+/g," ").replace(/[▶✓✕🔊📌💡🔍🧩]/g,"").trim().slice(0,4000);if(!t)return;
   const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.95;u.onend=stopSpeak;speakEl=el;el.classList.add("speaking");tts.setAttribute("aria-pressed","true");tts.textContent="⏹ Stop reading";speechSynthesis.speak(u)};
 a11yApply();
-const s=document.createElement("script");s.src=D+".js";s.onload=boot;s.onerror=()=>{app.innerHTML=`<p class="sub">This section is not ready yet.</p>`};document.head.appendChild(s);
+const s=document.createElement("script");s.src=D+".js";s.onload=()=>{const t=document.createElement("script");t.src="steps/"+D.split("/")[0]+".js?v=1";t.onload=t.onerror=boot;document.head.appendChild(t)};s.onerror=()=>{app.innerHTML=`<p class="sub">This section is not ready yet.</p>`};document.head.appendChild(s);
 const base=D.replace(/[^\/]+$/,"");
 
 /* full screen for the whole section (questions, explanation, presentation) and fit-to-screen */
@@ -374,6 +381,26 @@ function qnWire(q){if(qnInk){qnInk.destroy();qnInk=null}const box=app.querySelec
   ta.oninput=()=>{clearTimeout(tt);tt=setTimeout(()=>{try{ta.value.trim()?localStorage.setItem(QN(q.id)+":t",ta.value):localStorage.removeItem(QN(q.id)+":t")}catch(_){}sv.textContent=L.ar?"✓ حُفظت":"✓ Saved";qnIndex(q,qnHas(q.id));setTimeout(()=>sv.textContent="",1500)},400)};
   if(window.SGInk){const pp=box.querySelector("#qnp");qnInk=SGInk.attach(pp,pp.querySelector(".qnbg"),QN(q.id),{on:qnSt.on!==false,tool:qnSt.tool,color:qnSt.color||"#1b4fc4",size:qnSt.size||2,ar:!!L.ar,name:"question-notes",onChange:v=>{qnSt=v;try{localStorage.setItem("saatqnpref",JSON.stringify(v))}catch(_){}}});
     pp.addEventListener("pointerup",()=>setTimeout(()=>qnIndex(q,qnHas(q.id)),60));}}
+/* ================= questions with calculation steps: "My working" pad (Type | Pen) under the question, kept for good,
+   and after answering, the worked solution written by hand, step by step (same style as the Experimental Physics course) ================= */
+const STEPS=id=>{const S=window.SAATSTEPS||{},sec=D.split("/").pop();return (S[sec]||{})[id]||null;};
+const QW=id=>QN(id)+":w";let qwPad=null;
+function qwGet(id){try{const v=JSON.parse(localStorage.getItem(QW(id))||"null");if(v)return v}catch(_){}
+  /* bring over notes written before with the old notes pad */
+  let t="",ink="",h=0;try{t=localStorage.getItem(QN(id)+":t")||"";const o=JSON.parse(localStorage.getItem(QN(id))||"[]");
+    if(o.length&&window.SGPad){ink=SGPad.enc(o.map(z=>({t:z.t==="hl"?"hl":"pen",c:z.c,w:Math.max(1.5,(+z.w||2)*1.2),p:(z.p||[]).map(a=>[a[0]*1000,a[1]*1250,a[2]??.5])})));h=1250;}}catch(_){}
+  return (t||ink)?{t,ink,h,m:ink?"pen":"text"}:null;}
+function qwHtml(q){return `<div class="qwork"><div class="qwh"><b>✍️ ${L.ar?"خطوات حلّي":"My working"}</b><small>${L.ar?"اكتب خطوات الحل بالقلم أو بلوحة المفاتيح. تبقى محفوظة لهذا السؤال.":"Write your steps with your pen or keyboard. They are kept with this question."}</small></div><div class="qwpad"></div><p class="qnsaved" aria-live="polite"></p></div>`;}
+function qwWire(q){if(qwPad){qwPad.destroy&&qwPad.destroy();qwPad=null}const host=app.querySelector(".qwpad");if(!host||!window.SGPad)return;const sv=app.querySelector(".qwork .qnsaved");let tt=null;
+  qwPad=SGPad.create(host,{ar:!!L.ar,value:qwGet(q.id)||{m:"pen"},onChange:v=>{clearTimeout(tt);tt=setTimeout(()=>{try{(v.t.trim()||v.ink)?localStorage.setItem(QW(q.id),JSON.stringify({t:v.t,ink:v.ink,h:v.h,m:v.m,u:Date.now()})):localStorage.removeItem(QW(q.id))}catch(_){}
+    qwIndex(q,!!(v.t.trim()||v.ink));sv.textContent=L.ar?"✓ حُفظت":"✓ Saved";setTimeout(()=>sv.textContent="",1500)},400)}});}
+function qwIndex(q,has){if(TEACH&&!UID)return;try{const ik="saatinkidx:"+(TEACH?"teacher":UID),m=JSON.parse(localStorage.getItem(ik)||"{}"),k=QW(q.id);delete m[QN(q.id)];
+  if(has)m[k]={img:"",paper:1,pad:1,t:L.title,e:(L.eyebrow||"")+" · Test question working",n:"Q "+(q.id+1),q:String(q.q||"").replace(/<[^>]+>/g,"").slice(0,140),u:Date.now()};else delete m[k];localStorage.setItem(ik,JSON.stringify(m));}catch(_){}}
+function wobble(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),A=[];while(w.nextNode())A.push(w.currentNode);
+  A.forEach(n=>{if(!n.data.trim()||n.parentNode.closest("sup,sub"))return;const f=document.createDocumentFragment();n.data.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const e=document.createElement("span");e.className="w";e.style.top=((Math.random()-.5)*2.4).toFixed(1)+"px";e.style.transform=`rotate(${((Math.random()-.5)*1.6).toFixed(2)}deg)`;e.textContent=t;f.append(e)});n.replaceWith(f)});}
+function handSol(q){const S=STEPS(q.id);if(!S)return "";const k=q.id%4;
+  return `<div class="hsol"><h4>✍️ ${L.ar?"الحل خطوة بخطوة":"Worked solution by hand"}</h4><div class="paper ${k%2?"u":""}"><div class="c${k}"><ol>${S.map((x,i)=>`<li class="${i===S.length-1?"pc":""}">${x}</li>`).join("")}</ol></div></div></div>`;}
+function handWire(root){root.querySelectorAll(".hsol .paper").forEach(p=>{if(!p.dataset.w){p.dataset.w=1;wobble(p)}});}
 /* ================= PRESENTATION (slides viewer) ================= */
 function slides(){const S=L.slides;if(!S){app.innerHTML=`<p class="sub">No presentation for this section yet.</p>`;return}
   let k=+((st.slide)||1),view=S.pptx?(st.pview2||"img"):"img",ink=null,inkSt=st.ink||{};const url=location.origin+"/saat/"+base+S.pptx;
@@ -528,8 +555,8 @@ function run(list,title,secs,mod,exam,second,unit){
      <span class="tag">Part ${q.pi+1} · Choose the correct answer</span><p class="prompt">${q.q}</p>${q.img?img(q.img):""}${q.table?tbl(q.table):""}${q.note?`<p class="note">${q.note}</p>`:""}
      <div class="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${L.ar&&/class="(oimg|spr)/.test(o)?"":"ABCD"[j]+") "}${o}</button>`).join("")}</div>
      ${TEACH?`<details><summary>Teacher: show the answer</summary><p class="okc">${"ABCD"[q.a]}) ${q.o[q.a]}</p><p>${q.w}</p></details>`:""}
-     <div id="fb" role="status" aria-live="polite"></div><div class="row"><button class="btn" id="chk">${unit?"Save answer":"Check"}</button>${list.length-i>1&&!unit?`<button class="btn ghost" id="skip">Skip · mark for review</button>`:""}</div></section>${qnPad(q)}</div>`;
-    qnWire(q);
+     <div id="fb" role="status" aria-live="polite"></div><div class="row"><button class="btn" id="chk">${unit?"Save answer":"Check"}</button>${list.length-i>1&&!unit?`<button class="btn ghost" id="skip">Skip · mark for review</button>`:""}</div>${STEPS(q.id)?qwHtml(q):""}</section>${STEPS(q.id)?"":qnPad(q)}</div>`;
+    if(STEPS(q.id)){if(qnInk){qnInk.destroy();qnInk=null}app.querySelector(".qwrap").classList.add("one");qwWire(q)}else qnWire(q);
     const fb=app.querySelector("#fb"),chk=app.querySelector("#chk");
     app.querySelector("#back").onclick=()=>{stop();if(unit&&!TEACH)end(false);else HOME()};
     app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{pick=+b.dataset.j;app.querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel",x==b))});
@@ -540,21 +567,21 @@ function run(list,title,secs,mod,exam,second,unit){
       tries++;const right=pick===q.a,mine=q.o[pick];if(st.m&&st.m[q.id]){delete st.m[q.id]}
       if(unit){xa[q.id]=mine;xs[q.id]=right?"correct":"wrong";if(right)got++;lock();fb.innerHTML=`<div class="fb hint"><span>Answer saved.</span></div>`;chk.dataset.next=1;chk.textContent=i+1<list.length?"Next question →":"Finish the test";return}
       const keep=ok=>{if(exam){xa[q.id]=mine;xs[q.id]=ok?"correct":"wrong"}else{st.a=st.a||{};st.a[q.id]=mine;st[q.id]=ok?"correct":"wrong";if(streak>(st.best||0))st.best=streak;save()}};
-      const expl=`${q.w?`<span><b>Why?</b> ${q.w}</span>`:""}${q.x?`<span><b>Not the others:</b> ${q.x}</span>`:""}${q.r?`<span><b>Remember</b> <span class="rem">${q.r}</span></span>`:""}${q.as_&&SD?`<details${L.calc?" open":""}><summary>📽 Show the explanation slide</summary><img class="ansl" loading="lazy" src="${slideSrc(q.as_)}" alt="Explanation slide"></details>`:""}`;
+      const hs=handSol(q),expl=`${hs?"":q.w?`<span><b>Why?</b> ${q.w}</span>`:""}${q.x?`<span><b>Not the others:</b> ${q.x}</span>`:""}${q.r?`<span><b>Remember</b> <span class="rem">${q.r}</span></span>`:""}${q.as_&&SD?`<details${L.calc&&!hs?" open":""}><summary>📽 Show the explanation slide</summary><img class="ansl" loading="lazy" src="${slideSrc(q.as_)}" alt="Explanation slide"></details>`:""}`;
       if(right){streak++;got++;keep(true);lock();app.querySelector(`.opt[data-j="${q.a}"]`).classList.add("right");
-        fb.innerHTML=`<div class="fb good"><b>Correct. +1 point${streak>=3?` · ${streak} in a row 🔥`:""}</b>${expl}</div>`}
+        fb.innerHTML=`<div class="fb good"><b>Correct. +1 point${streak>=3?` · ${streak} in a row 🔥`:""}</b>${expl}</div>${hs}`;handWire(fb)}
       else if(tries==1){const b=app.querySelector(`.opt[data-j="${pick}"]`);b.disabled=true;b.classList.add("off");b.classList.remove("sel");pick=null;
         fb.innerHTML=`<div class="fb bad"><b>Wrong.</b></div><div class="fb hint"><b>💡 Hint</b><span>${q.h}</span><span>You have one more chance.</span></div>`;return}
       else{streak=0;if(exam)missed.push(q);keep(false);lock();
-        fb.innerHTML=`<div class="fb bad"><b>Wrong.</b><span>Revise <b>Part ${q.pi+1}: ${esc(P.n)}</b> in the Explanation. ${second||exam?"":"You can solve this question again from the Test page."}</span>${second?`<span><b>The answer:</b> ${"ABCD"[q.a]}) ${q.o[q.a]}. ${q.w}</span>`:""}<details><summary>Show the summary of this part</summary>${summary(P)}</details></div>`}
+        fb.innerHTML=`<div class="fb bad"><b>Wrong.</b><span>Revise <b>Part ${q.pi+1}: ${esc(P.n)}</b> in the Explanation. ${second||exam?"":"You can solve this question again from the Test page."}</span>${second?`<span><b>The answer:</b> ${"ABCD"[q.a]}) ${q.o[q.a]}.${hs?"":" "+q.w}</span>`:""}<details><summary>Show the summary of this part</summary>${summary(P)}</details></div>${second?hs:""}`;handWire(fb)}
       chk.dataset.next=1;chk.textContent=i+1<list.length?"Next question →":"Finish"};
     top();}
   next();}
 function partTable(list,xs){return `<div class="tw"><table><tr><th>Part</th><th>Correct</th><th>Mastery</th></tr>${PARTS.map((p,k)=>{const a=list.filter(q=>q.pi==k);if(!a.length)return "";const ok=a.filter(q=>xs[q.id]=="correct").length,pc=Math.round(ok/a.length*100);return `<tr><td>${k+1}. ${esc(p.n)}</td><td>${ok} / ${a.length}</td><td class="${pc>=70?"okc":"noc"}">${pc}%</td></tr>`}).join("")}</table></div>`}
 function review(items,title,A,S,showAll){
   app.innerHTML=`<p><button class="link" id="back">← Back</button></p><section class="panel"><p class="eyebrow">${esc(title)}</p><h2>Review my answers</h2><p class="sub">${items.filter(q=>S(q)=="correct").length} correct of ${items.length}.</p>
-   ${items.map((q,n)=>{const ok=S(q)=="correct",sh=ok||showAll||TEACH;return `<div style="border-top:1px solid var(--line);padding-top:10px"><p class="eyebrow">${n+1} · Part ${q.pi+1} · <span class="${ok?"okc":"noc"}">${ok?"Correct":"Wrong"}</span></p><p class="prompt" style="font-size:1rem">${q.q}</p><p><b>Your answer:</b> ${(A&&A[q.id])||"(not recorded)"}</p>${sh?`<p><b>Answer:</b> ${q.o[q.a]}. ${q.w}</p>`:`<p class="sub">The answer stays hidden until you solve this question again. Revise Part ${q.pi+1}.</p>`}</div>`}).join("")||`<p class="sub">No answered questions yet.</p>`}</section>`;
-  app.querySelector("#back").onclick=HOME;top();}
+   ${items.map((q,n)=>{const ok=S(q)=="correct",sh=ok||showAll||TEACH;return `<div style="border-top:1px solid var(--line);padding-top:10px"><p class="eyebrow">${n+1} · Part ${q.pi+1} · <span class="${ok?"okc":"noc"}">${ok?"Correct":"Wrong"}</span></p><p class="prompt" style="font-size:1rem">${q.q}</p><p><b>Your answer:</b> ${(A&&A[q.id])||"(not recorded)"}</p>${sh?`<p><b>Answer:</b> ${q.o[q.a]}.${STEPS(q.id)?"":" "+q.w}</p>${handSol(q)}${(()=>{const v=qwGet(q.id);return v&&v.ink&&window.SGPad?`<p class="eyebrow">My working</p><img class="qwimg" alt="My working" src="${SGPad.png(v.ink,v.h,900)}">`:""})()}`:`<p class="sub">The answer stays hidden until you solve this question again. Revise Part ${q.pi+1}.</p>`}</div>`}).join("")||`<p class="sub">No answered questions yet.</p>`}</section>`;
+  handWire(app);app.querySelector("#back").onclick=HOME;top();}
 function report(){
   const ans=QS.filter(q=>stat(q)!="new");
   app.innerHTML=`<p><button class="link" id="back">← All modules</button></p><section class="panel"><p class="eyebrow">My report · ${new Date().toLocaleDateString("en-GB")}</p><h2>My report</h2>

@@ -91,6 +91,7 @@
   }
   function loadImg(src) { return new Promise((ok, no) => { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => ok(i); i.onerror = no; i.src = src; }); }
   async function slidePng(x) {
+    if (x.v.pad && window.SGPad) { const d = JSON.parse(x.raw || "{}"), u = SGPad.png(d.ink || "", d.h, 1200); return (await fetch(u)).blob(); }
     let img = null; if (x.v.img) img = await loadImg(x.v.img);
     const W = img ? (img.naturalWidth || 1600) : 1200, H = img ? (img.naturalHeight || 900) : 1500, c = document.createElement("canvas"); c.width = W; c.height = H;
     const g = c.getContext("2d");
@@ -108,7 +109,7 @@
       if (k.startsWith("lx_") && k.endsWith("_" + uid())) { try { const j = JSON.parse(localStorage.getItem(k)); const q = Object.values(j.q || {}); rows.push(["Lessons", placeName(k.slice(3, -(uid().length + 1))), `${q.filter(x => x && (x.ok || x.c)).length} of ${q.length} questions right`, Object.keys(j.ch || {}).length ? `checks: ${Object.keys(j.ch).length}` : "", ""]); } catch (_) {} }
     }
     notes().forEach(({ place, n }) => rows.push(["My notes", placeName(place), safe(n.title), `${(n.text || "").length} letters · ${(n.strokes || []).length} pen strokes`, new Date(n.u || n.c || Date.now()).toLocaleString("en-GB")]));
-    slideInk().forEach(x => rows.push([x.v.paper ? "Test question notes" : "Slide writing", `${x.v.e ? x.v.e + " · " : ""}${x.v.t}`, x.v.paper ? `${x.v.n}: ${x.v.q || ""}` : `slide ${x.v.n}`, x.v.paper ? (localStorage.getItem(x.k + ":t") || "") : "", new Date(x.v.u || Date.now()).toLocaleString("en-GB")]));
+    slideInk().forEach(x => rows.push([x.v.paper ? "Test question notes" : "Slide writing", `${x.v.e ? x.v.e + " · " : ""}${x.v.t}`, x.v.paper ? `${x.v.n}: ${x.v.q || ""}` : `slide ${x.v.n}`, x.v.pad ? ((()=>{ try { return JSON.parse(x.raw).t || ""; } catch (_) { return ""; } })()) : x.v.paper ? (localStorage.getItem(x.k + ":t") || "") : "", new Date(x.v.u || Date.now()).toLocaleString("en-GB")]));
     rows.splice(1, 0, ["Account", u.n || "", u.g || "", "Saved from Science Gate", ""]);
     return rows.map(r => r.map(c => `"${String(c == null ? "" : c).replace(/"/g, '""')}"`).join(",")).join("\r\n");
   }
