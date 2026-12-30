@@ -63,7 +63,19 @@ details{border-top:1px solid var(--line);padding-top:8px}summary{cursor:pointer;
 .pv{display:flex;flex-direction:column;gap:10px}.pvtabs{display:flex;gap:6px;flex-wrap:wrap}.pvtabs button{font:inherit;font-weight:700;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;color:var(--navy)}.pvtabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .stage{position:relative;background:#0f1d33;border-radius:12px;overflow:hidden;aspect-ratio:16/9}.stage img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
 .nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(19,41,75,.75);color:#fff;font-size:20px;cursor:pointer}.nav:disabled{opacity:.25}.nav.l{left:10px}.nav.r{right:10px}
-.thumbs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.stage .nav{z-index:5}.thw{position:relative;flex:none;display:inline-block}.thw.hasink::after{content:"✏️";position:absolute;right:2px;bottom:4px;font-size:11px;background:#fff;border-radius:6px;padding:0 2px}
+.thumbs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.qwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,380px);gap:14px;align-items:start}
+@media(max-width:860px){.qwrap{grid-template-columns:1fr}}
+.qnote{background:#fffdf5;border:1px solid #eadfb8;border-radius:16px;padding:10px;position:sticky;top:10px}
+.qnhead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 2px 8px}.qnhead b{font-size:15px;color:#13294b}.qnhead small{color:#7a6c3f;font-size:12px;flex:1}
+.qnfold{font:inherit;font-size:12px;font-weight:700;border:1px solid #eadfb8;background:#fff;border-radius:999px;padding:3px 10px;cursor:pointer;color:#13294b}
+.qnote.folded .qnbody{display:none}
+.qnpaper{position:relative;aspect-ratio:4/5;border-radius:12px;overflow:hidden;border:1px solid #eadfb8;background:#fff}
+.qnbg{position:absolute;inset:0;background:#fffef8 repeating-linear-gradient(180deg,transparent 0 31px,#cfe0f3 31px 32px);background-position:0 18px}
+.qnbg::before{content:"";position:absolute;top:0;bottom:0;left:38px;width:1.5px;background:#f2b8b8}
+.qnlab{display:block;font-size:12px;font-weight:700;color:#7a6c3f;margin:8px 2px 4px}
+.qntext{width:100%;box-sizing:border-box;font:inherit;font-size:15px;border:1px solid #eadfb8;border-radius:10px;padding:8px 10px;background:#fff;resize:vertical;min-height:64px}
+.qntext:focus-visible{outline:3px solid #2f9e6a;outline-offset:1px}.qnsaved{margin:4px 2px 0;font-size:12px;color:#1d8656;min-height:16px}
+.stage .nav{z-index:5}.thw{position:relative;flex:none;display:inline-block}.thw.hasink::after{content:"✏️";position:absolute;right:2px;bottom:4px;font-size:11px;background:#fff;border-radius:6px;padding:0 2px}
 .thumbs img{height:58px;border:2px solid transparent;border-radius:6px;cursor:pointer;flex:none}.thumbs img.on{border-color:var(--accent)}
 .stage:fullscreen{border-radius:0}
 
@@ -345,6 +357,23 @@ function cards(){halt();let deck=shuf(L.glossary),known=0,fl=false;
     if(fl){app.querySelector("#y").onclick=()=>{deck.shift();known++;fl=false;draw()};app.querySelector("#n").onclick=()=>{deck.push(deck.shift());fl=false;draw()}}};draw();top();}
 
 
+
+/* ================= my notes beside each test question (pen + typing); kept for good, also when the question is solved again ================= */
+const QN=id=>"saatqn:"+L.key+":"+(TEACH?"teacher":UID)+":"+id;
+const qnHas=id=>{try{return !!(localStorage.getItem(QN(id))||localStorage.getItem(QN(id)+":t"))}catch(_){return false}};
+let qnInk=null,qnSt=(()=>{try{return JSON.parse(localStorage.getItem("saatqnpref")||"{}")}catch(_){return {}}})();
+function qnPad(q){let t="";try{t=localStorage.getItem(QN(q.id)+":t")||""}catch(_){}
+  return `<aside class="qnote" aria-label="${L.ar?"ملاحظاتي على هذا السؤال":"My notes for this question"}"><div class="qnhead"><b>✍️ ${L.ar?"ملاحظاتي":"My notes"}</b><small>${L.ar?"تبقى محفوظة لهذا السؤال":"Kept with this question for next time"}</small><button class="qnfold" type="button" aria-expanded="true">${L.ar?"إخفاء":"Hide"}</button></div>
+   <div class="qnbody"><div class="qnpaper" id="qnp"><div class="qnbg"></div></div><label class="qnlab" for="qnt">${L.ar?"ملاحظة مكتوبة":"Typed note"}</label><textarea id="qnt" class="qntext" rows="3" dir="auto" placeholder="${L.ar?"اكتب ملاحظة…":"Type a note…"}">${esc(t)}</textarea><p class="qnsaved" aria-live="polite"></p></div></aside>`;}
+function qnIndex(q,has){if(TEACH&&!UID)return;try{const ik="saatinkidx:"+(TEACH?"teacher":UID),m=JSON.parse(localStorage.getItem(ik)||"{}"),k=QN(q.id);
+  if(has)m[k]={img:"",paper:1,t:L.title,e:(L.eyebrow||"")+" · Test question notes",n:"Q "+(q.n||(typeof q.id==="number"?q.id+1:q.id)),q:String(q.q||"").replace(/<[^>]+>/g,"").slice(0,140),u:Date.now()};else delete m[k];localStorage.setItem(ik,JSON.stringify(m));}catch(_){}}
+function qnWire(q){if(qnInk){qnInk.destroy();qnInk=null}const box=app.querySelector(".qnote");if(!box)return;
+  const fold=box.querySelector(".qnfold"),hid=localStorage.getItem("saatqnfold")==="1";const setF=h=>{box.classList.toggle("folded",h);fold.setAttribute("aria-expanded",String(!h));fold.textContent=h?(L.ar?"إظهار":"Show"):(L.ar?"إخفاء":"Hide");try{localStorage.setItem("saatqnfold",h?"1":"0")}catch(_){}};
+  setF(hid&&!qnHas(q.id));fold.onclick=()=>setF(!box.classList.contains("folded"));
+  const ta=box.querySelector("#qnt"),sv=box.querySelector(".qnsaved");let tt=null;
+  ta.oninput=()=>{clearTimeout(tt);tt=setTimeout(()=>{try{ta.value.trim()?localStorage.setItem(QN(q.id)+":t",ta.value):localStorage.removeItem(QN(q.id)+":t")}catch(_){}sv.textContent=L.ar?"✓ حُفظت":"✓ Saved";qnIndex(q,qnHas(q.id));setTimeout(()=>sv.textContent="",1500)},400)};
+  if(window.SGInk){const pp=box.querySelector("#qnp");qnInk=SGInk.attach(pp,pp.querySelector(".qnbg"),QN(q.id),{on:qnSt.on!==false,tool:qnSt.tool,color:qnSt.color||"#1b4fc4",size:qnSt.size||2,ar:!!L.ar,name:"question-notes",onChange:v=>{qnSt=v;try{localStorage.setItem("saatqnpref",JSON.stringify(v))}catch(_){}}});
+    pp.addEventListener("pointerup",()=>setTimeout(()=>qnIndex(q,qnHas(q.id)),60));}}
 /* ================= PRESENTATION (slides viewer) ================= */
 function slides(){const S=L.slides;if(!S){app.innerHTML=`<p class="sub">No presentation for this section yet.</p>`;return}
   let k=+((st.slide)||1),view=S.pptx?(st.pview2||"img"):"img",ink=null,inkSt=st.ink||{};const url=location.origin+"/saat/"+base+S.pptx;
@@ -494,12 +523,13 @@ function run(list,title,secs,mod,exam,second,unit){
     const nx=app.querySelector("#nx");if(nx)nx.onclick=()=>setup(MODS[mod.p.i+1]);top();}
   function show(q){let tries=0,pick=null;const P=PARTS[q.pi];
     app.innerHTML=`<p><button class="link" id="back">${unit&&!TEACH?"← Finish the test now":"← All modules"}</button></p>
-     <section class="panel"><div class="top"><p class="eyebrow">${esc(title)} · Question ${i+1} of ${list.length}</p><p class="live">${unit?"Section test":"Score "+(mod?mod.qs.filter(x=>stat(x)=="correct").length+" / "+mod.qs.length:got+" / "+list.length)}${secs?` · <span id="tmr" class="${left<=30?"low":""}">${fmt(Math.max(left,0))}</span>`:""}</p></div>
+     <div class="qwrap"><section class="panel"><div class="top"><p class="eyebrow">${esc(title)} · Question ${i+1} of ${list.length}</p><p class="live">${unit?"Section test":"Score "+(mod?mod.qs.filter(x=>stat(x)=="correct").length+" / "+mod.qs.length:got+" / "+list.length)}${secs?` · <span id="tmr" class="${left<=30?"low":""}">${fmt(Math.max(left,0))}</span>`:""}</p></div>
      <div class="bar"><i style="width:${i/list.length*100}%"></i></div>
      <span class="tag">Part ${q.pi+1} · Choose the correct answer</span><p class="prompt">${q.q}</p>${q.img?img(q.img):""}${q.table?tbl(q.table):""}${q.note?`<p class="note">${q.note}</p>`:""}
      <div class="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${L.ar&&/class="(oimg|spr)/.test(o)?"":"ABCD"[j]+") "}${o}</button>`).join("")}</div>
      ${TEACH?`<details><summary>Teacher: show the answer</summary><p class="okc">${"ABCD"[q.a]}) ${q.o[q.a]}</p><p>${q.w}</p></details>`:""}
-     <div id="fb" role="status" aria-live="polite"></div><div class="row"><button class="btn" id="chk">${unit?"Save answer":"Check"}</button>${list.length-i>1&&!unit?`<button class="btn ghost" id="skip">Skip · mark for review</button>`:""}</div></section>`;
+     <div id="fb" role="status" aria-live="polite"></div><div class="row"><button class="btn" id="chk">${unit?"Save answer":"Check"}</button>${list.length-i>1&&!unit?`<button class="btn ghost" id="skip">Skip · mark for review</button>`:""}</div></section>${qnPad(q)}</div>`;
+    qnWire(q);
     const fb=app.querySelector("#fb"),chk=app.querySelector("#chk");
     app.querySelector("#back").onclick=()=>{stop();if(unit&&!TEACH)end(false);else HOME()};
     app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{pick=+b.dataset.j;app.querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel",x==b))});

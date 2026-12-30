@@ -86,13 +86,17 @@
   function slideInk() {
     const id = (me().t ? "teacher" : uid().replace(/[^A-Za-z0-9-]/g, "")), out = [];
     let idx = {}; try { idx = JSON.parse(localStorage.getItem("saatinkidx:" + id) || "{}"); } catch (_) {}
-    Object.entries(idx).forEach(([k, v]) => { const raw = localStorage.getItem(k); if (raw) out.push({ k, v, raw }); });
+    Object.entries(idx).forEach(([k, v]) => { const raw = localStorage.getItem(k) || (v.paper && localStorage.getItem(k + ":t") ? "[]" : ""); if (raw) out.push({ k, v, raw }); });
     return out;
   }
   function loadImg(src) { return new Promise((ok, no) => { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => ok(i); i.onerror = no; i.src = src; }); }
   async function slidePng(x) {
-    const img = await loadImg(x.v.img), W = img.naturalWidth || 1600, H = img.naturalHeight || 900, c = document.createElement("canvas"); c.width = W; c.height = H;
-    const g = c.getContext("2d"); g.drawImage(img, 0, 0, W, H); if (window.SGInk && SGInk.render) SGInk.render(g, JSON.parse(x.raw), W, H);
+    let img = null; if (x.v.img) img = await loadImg(x.v.img);
+    const W = img ? (img.naturalWidth || 1600) : 1200, H = img ? (img.naturalHeight || 900) : 1500, c = document.createElement("canvas"); c.width = W; c.height = H;
+    const g = c.getContext("2d");
+    if (img) g.drawImage(img, 0, 0, W, H);
+    else { g.fillStyle = "#fffef8"; g.fillRect(0, 0, W, H); g.fillStyle = "#cfe0f3"; for (let y = 18 * W / 380 + 31 * W / 380; y < H; y += 32 * W / 380) g.fillRect(0, y, W, Math.max(1, W / 380)); }
+    if (window.SGInk && SGInk.render) SGInk.render(g, JSON.parse(x.raw), W, H);
     return new Promise(ok => c.toBlob(b => ok(b), "image/png"));
   }
   async function records() {
@@ -104,7 +108,7 @@
       if (k.startsWith("lx_") && k.endsWith("_" + uid())) { try { const j = JSON.parse(localStorage.getItem(k)); const q = Object.values(j.q || {}); rows.push(["Lessons", placeName(k.slice(3, -(uid().length + 1))), `${q.filter(x => x && (x.ok || x.c)).length} of ${q.length} questions right`, Object.keys(j.ch || {}).length ? `checks: ${Object.keys(j.ch).length}` : "", ""]); } catch (_) {} }
     }
     notes().forEach(({ place, n }) => rows.push(["My notes", placeName(place), safe(n.title), `${(n.text || "").length} letters · ${(n.strokes || []).length} pen strokes`, new Date(n.u || n.c || Date.now()).toLocaleString("en-GB")]));
-    slideInk().forEach(x => rows.push(["Slide writing", `${x.v.e ? x.v.e + " · " : ""}${x.v.t}`, `slide ${x.v.n}`, "", new Date(x.v.u || Date.now()).toLocaleString("en-GB")]));
+    slideInk().forEach(x => rows.push([x.v.paper ? "Test question notes" : "Slide writing", `${x.v.e ? x.v.e + " · " : ""}${x.v.t}`, x.v.paper ? `${x.v.n}: ${x.v.q || ""}` : `slide ${x.v.n}`, x.v.paper ? (localStorage.getItem(x.k + ":t") || "") : "", new Date(x.v.u || Date.now()).toLocaleString("en-GB")]));
     rows.splice(1, 0, ["Account", u.n || "", u.g || "", "Saved from Science Gate", ""]);
     return rows.map(r => r.map(c => `"${String(c == null ? "" : c).replace(/"/g, '""')}"`).join(",")).join("\r\n");
   }
@@ -122,8 +126,8 @@
         for (const { place, n: note } of N) { try { const bytes = nbPdfBytes(note, placeName(place)), r = await put("note:" + place + ":" + note.id, `${safe(placeName(place))} – ${safe(note.title)}.pdf`, new Blob([bytes], { type: "application/pdf" }), f, null, hash(JSON.stringify(note))); r === "same" ? same++ : n++; } catch (e) { bad++; console.warn("note", e); } } }
       say("Slide writing…");
       const S = slideInk();
-      if (S.length) { const f = await folder("Slide writing", root);
-        for (const x of S) { try { const h = hash(x.raw); if ((lget("files", {})["ink:" + x.k] || {}).h === h) { same++; continue; } const b = await slidePng(x); const r = await put("ink:" + x.k, `${safe((x.v.e ? x.v.e + " - " : "") + x.v.t)} – slide ${x.v.n}.png`, b, f, null, h); r === "same" ? same++ : n++; } catch (e) { bad++; console.warn("ink", e); } } }
+      if (S.length) { const fs = {}, fold = async n => fs[n] || (fs[n] = await folder(n, root));
+        for (const x of S) { const f = await fold(x.v.paper ? "Test question notes" : "Slide writing"); try { const h = hash(x.raw + (x.v.paper ? localStorage.getItem(x.k + ":t") || "" : "")); if ((lget("files", {})["ink:" + x.k] || {}).h === h) { same++; continue; } const b = await slidePng(x); const r = await put("ink:" + x.k, x.v.paper ? `${safe(x.v.t)} – ${safe(x.v.n)} notes.png` : `${safe((x.v.e ? x.v.e + " - " : "") + x.v.t)} – slide ${x.v.n}.png`, b, f, null, h); r === "same" ? same++ : n++; } catch (e) { bad++; console.warn("ink", e); } } }
       say("Records…");
       const csv = await records(), r = await put("records", "My records", new Blob(["\ufeff" + csv], { type: "text/csv" }), root, "application/vnd.google-apps.spreadsheet", hash(csv));
       r === "same" ? same++ : n++;
@@ -166,7 +170,7 @@
     const ai = m.querySelector("#pfai"); ai ? ai.after(b) : m.insertBefore(b, m.querySelector("#pfml") || null); }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
 
   /* save automatically after notes or slide writing change (also from the SAAT frames, which share this site's storage) */
-  addEventListener("storage", e => { if (e.key && (e.key.startsWith("notes_") || e.key.includes(":ink:") || e.key.startsWith("prepq:"))) soon(); });
+  addEventListener("storage", e => { if (e.key && (e.key.startsWith("notes_") || e.key.includes(":ink:") || e.key.startsWith("saatqn:") || e.key.startsWith("prepq:"))) soon(); });
   { const s0 = window.nbStore; if (typeof s0 === "function") window.nbStore = function () { const r = s0.apply(this, arguments); soon(); return r; }; }
   setInterval(() => soon(), 10 * 60e3);
   document.head.insertAdjacentHTML("beforeend", `<style>.gddlg{margin:auto;max-width:min(580px,94vw)}.gddlg .xtog{display:flex!important;align-items:center;gap:10px;justify-content:flex-start}
