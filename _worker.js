@@ -96,15 +96,14 @@ async function api(req, env, path) {
     await db.prepare('DELETE FROM tries WHERE k=?').bind('l:' + n).run();
     return out(await state(db, x), 200, { 'set-cookie': await session(db, x.id) });
   }
-  // Students: class code -> choose name -> PIN
   // Students: list of classes to choose from (no codes are sent)
   if (path === 'classes') {
     const r = (await db.prepare('SELECT id,name,cid FROM sections ORDER BY cid,name').all()).results;
     return out({ classes: r });
   }
   if (path === 'section' || path === 'enter') {
-    const code = String(b.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12), sid = typeof b.sid === 'string' && /^[0-9a-f]{8,40}$/.test(b.sid) ? b.sid : '';
-    const sec = sid ? await db.prepare('SELECT * FROM sections WHERE id=?').bind(sid).first() : await db.prepare('SELECT * FROM sections WHERE code=?').bind(code).first();
+    const sid = typeof b.sid === 'string' && /^[0-9a-f]{8,40}$/.test(b.sid) ? b.sid : '';
+    const sec = sid ? await db.prepare('SELECT * FROM sections WHERE id=?').bind(sid).first() : null;
     if (!sec) { await limit(db, 'c:' + ip, 60, 15 * 60e3); throw new Bad('wrong_class', 404); }
     if (path === 'section') {
       const r = (await db.prepare(`SELECT id,name,hash FROM users WHERE section=? AND role='student' ORDER BY name`).bind(sec.id).all()).results;
@@ -300,7 +299,6 @@ async function api(req, env, path) {
       const x = await one('sections', b.id);
       if (b.act === 'edit') await db.prepare('UPDATE sections SET name=?,cid=? WHERE id=?').bind(str(b.name, 40, 1), cid(b.cid), x.id).run();
       else if (b.act === 'pin') await db.prepare('UPDATE sections SET pin=? WHERE id=?').bind(b.on ? 1 : 0, x.id).run();
-      else if (b.act === 'code') await db.prepare('UPDATE sections SET code=? WHERE id=?').bind(newCode(), x.id).run();
       else if (b.act === 'remove') await db.batch([...wipe('section=?').map(q => db.prepare(q).bind(x.id)), db.prepare('DELETE FROM groups WHERE section=?').bind(x.id), db.prepare('DELETE FROM sections WHERE id=?').bind(x.id)]);
       else throw new Bad('bad_input'); return out({ ok: true });
     }
