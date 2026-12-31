@@ -28,10 +28,35 @@ function outline(c){
   const out=[];(function walk(L){L.forEach(n=>{const kids=n.c||[];if(kids.length&&kids.every(x=>!x.c?.length))out.push({t:n.t,l:kids.map(x=>({k:"lesson",id:x.id,t:x.t}))});else if(kids.length)walk(kids);});})(prepCurric(c));return out;}
 const live=c=>outline(c).flatMap(m=>m.l).filter(l=>LXLESSONS[l.id]);
 
+/* ---------- sessions (sessions.js) and uploaded HTML pages ---------- */
+const sess=id=>CONTENT.find(x=>x.id==id&&x.kind==="plan"&&x.section==="session");
+/* what a student ticks in a session: every item, or the step itself when it has none */
+const units=D=>(D?.parts||[]).flatMap(p=>p.items?.length?p.items:[{u:p.u,k:"text",t:p.n}]);
+const planItems=D=>[...(D?.days||[]).flatMap(d=>[...(d.l||[]),...(d.a||[]),...(d.h||[])]),...(D?.parts||[]).flatMap(p=>p.items||[])];
+/* uploaded pages run in a locked frame: no access to the website, the login or saved work */
+const HTMLKIT=`<script>(()=>{const M=()=>{const m={};return{getItem:k=>k in m?m[k]:null,setItem(k,v){m[k]=String(v)},removeItem(k){delete m[k]},clear(){for(const k in m)delete m[k]},key:i=>Object.keys(m)[i]??null,get length(){return Object.keys(m).length}}};for(const n of["localStorage","sessionStorage"])try{window[n].length}catch(_){Object.defineProperty(window,n,{value:M()})}
+const s=()=>parent.postMessage({wph:document.documentElement.scrollHeight},"*");addEventListener("load",()=>{s();setTimeout(s,1500)});
+addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented)return;const h=a.getAttribute("href");if(h[0]==="#"){e.preventDefault();const x=h.length>1&&document.getElementById(decodeURIComponent(h.slice(1)));x?x.scrollIntoView({behavior:"smooth"}):scrollTo(0,0)}else if(/^https?:/i.test(h))a.target="_blank"})})()</script>`;
+async function fillFrame(f,it){f.setAttribute("sandbox","allow-scripts allow-forms allow-popups allow-modals");
+  try{const r=await fetch(it.url);if(!r.ok)throw 0;const h=await r.text(),m=h.match(/<head[^>]*>/i)||h.match(/<!doctype[^>]*>/i),i=m?m.index+m[0].length:0;f.srcdoc=h.slice(0,i)+HTMLKIT+h.slice(i);}
+  catch(_){f.srcdoc='<p style="font:16px sans-serif;padding:20px">This page could not be loaded. Check the internet and try again.</p>';}}
+addEventListener("message",e=>{const h=+e.data?.wph;if(!h)return;for(const f of document.querySelectorAll("iframe[data-grow]"))if(f.contentWindow===e.source){f.style.height=Math.min(1600,Math.max(320,h+4))+"px";break;}});
+function openHtml(it){let d=$("wphtml");if(!d){d=document.createElement("dialog");d.id="wphtml";d.className="sfdlg";document.body.appendChild(d);d.addEventListener("close",()=>{d.innerHTML="";});}
+  d.innerHTML=`<div class="sfh"><b dir="auto">${esc(it.t)}</b><button type="button" aria-label="Close">✕</button></div><iframe class="sfv" title="${esc(it.t)}"></iframe>`;d.querySelector("button").onclick=()=>d.close();d.showModal();fillFrame(d.querySelector("iframe"),it);}
+/* old Arabic pages are often saved as Windows-1256: store every page as UTF-8 */
+async function readHtml(f){const b=await f.arrayBuffer();try{return new TextDecoder("utf-8",{fatal:true}).decode(b);}catch(_){return new TextDecoder("windows-1256").decode(b);}}
+const missing=h=>[...new DOMParser().parseFromString(h,"text/html").querySelectorAll("img[src],script[src],link[rel=stylesheet][href],audio[src],video[src],source[src]")].map(e=>e.getAttribute("src")||e.getAttribute("href")).filter(u=>u&&!/^(https?:|\/\/|data:|blob:|#)/i.test(u));
+async function uploadHtml(course,f,onp){const h=await readHtml(f),n=f.name.replace(/\.html?$/i,"")+".html";
+  const u=await admFn({action:"upload_url",course,name:n});await admPut(u.upload,new File([h.replace(/(<meta[^>]+charset=["']?)[\w-]+/i,"$1utf-8")],n,{type:"text/html"}),onp);return {url:u.public,path:u.path};}
+/* after a save: remove uploaded pages that no plan or session uses any more */
+async function tidy(course,before){const used=new Set(CONTENT.filter(x=>x.kind==="plan").flatMap(x=>planItems(x.data)).map(i=>i.path).filter(Boolean));
+  for(const p of new Set(planItems(before).map(i=>i.path).filter(p=>p&&!used.has(p))))try{await admFn({action:"delete_file",course,path:p});}catch(_){}}
+
 /* ---------- ticks ---------- */
 function auto(it){ /* true / false when the website knows, null when the student ticks it */
   if(it.k==="part"||(it.k==="lesson"&&LXLESSONS[it.id])){const L=LXLESSONS[it.id];if(!L)return null;return !!subFind(L.key,it.k==="part"?it.p:"check");}
   if(it.k==="test"){const t=WP.tests.find(x=>x.id==it.id);return !!t?.submitted;}
+  if(it.k==="session"){const s=sess(it.id);if(!s)return null;const U=units(s.data);return U.length?U.every(isDone):null;}
   return null;}
 const isDone=it=>{const a=auto(it);return a===null?!!WP.done[it.u]:a;};
 async function saveDone(){try{localStorage.setItem("wp_done_"+CAL.uid,JSON.stringify(WP.done));}catch(_){}
@@ -48,12 +73,14 @@ function open(it,c){
   if(it.k==="link"){if(okUrl(it.url))window.open(it.url,"_blank","noopener");return;}
   if(it.k==="saat"){window.open(`/saat/lesson.html?d=${encodeURIComponent(it.id)}&m=${it.p||"slides"}&t=${T()?1:0}&u=${encodeURIComponent(String(CAL.uid||"guest"))}`,"_blank","noopener");return;}
   if(it.k==="item"){cxOpen(it.id);return;}
+  if(it.k==="html"){openHtml(it);return;}
+  if(it.k==="session"){if(sess(it.id))openSessions(it.id);else lxToast("This session is not available.",true);return;}
   if(it.k==="part"){hideAllViews();openLesson(it.id,it.p);return;}
   if(it.k==="test"){openTests().then(()=>{const h=[...document.querySelectorAll("#tlist .tcard h3")].find(x=>x.textContent===it.t);if(h){const k=h.closest(".tcard");k.scrollIntoView({block:"center"});k.classList.add("wpfocus");}});return;}
   if(it.k==="lesson"){hideAllViews();if(LXLESSONS[it.id])openLesson(it.id);else{openCourses(c);if(BIOX.byId[it.id])openBio(it.id);}}}
 
 /* ---------- drawing ---------- */
-const ICON={lesson:"📘",saat:"🎓",part:"🧪",item:"📎",link:"🔗",test:"📝",text:"✏️"};
+const ICON={lesson:"📘",saat:"🎓",part:"🧪",item:"📎",link:"🔗",test:"📝",text:"✏️",html:"🧩",session:"🧑‍🏫"};
 function chip(it,c,ed){
   const link=it.k!=="text",name=link?`<a href="#" data-open="${esc(it.u)}">${esc(it.t)}</a>`:`<span>${esc(it.t)}</span>`;
   let tick="";
@@ -97,34 +124,45 @@ function drawTeacher(v){
   wire(v);const mark=()=>{WP.dirty=true;$("wpmsg").textContent="Not saved yet";};
   const sw=(id,k)=>$(id).onchange=e=>{if(!leave()){e.target.value=WP[k];return;}WP.dirty=false;WP[k]=e.target.value;WP.ed=null;draw();};sw("wpc","c");sw("wpg","g");
   v.querySelectorAll("[data-ch]").forEach(i=>i.oninput=()=>{WP.ed.days[+i.dataset.ch].ch=i.value;mark();});$("wpshow").onchange=mark;
-  v.querySelectorAll("[data-open]").forEach(a=>a.onclick=e=>{e.preventDefault();if(leave()){const it=find(WP.ed,a.dataset.open);if(!["link","saat","item"].includes(it.k)){WP.dirty=false;WP.ed=null;}open(it,WP.c);}});
+  v.querySelectorAll("[data-open]").forEach(a=>a.onclick=e=>{e.preventDefault();if(leave()){const it=find(WP.ed,a.dataset.open);if(!["link","saat","item","html"].includes(it.k)){WP.dirty=false;WP.ed=null;}open(it,WP.c);}});
   v.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{WP.ed.days.forEach(d=>["l","a","h"].forEach(k=>d[k]=d[k].filter(x=>x.u!==b.dataset.del)));keep();});
   v.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{const [i,k]=b.dataset.add.split("|");addDlg(+i,k);});
   $("wpsave").onclick=async()=>{const b=$("wpsave"),m=$("wpmsg"),hidden=!$("wpshow").checked;b.disabled=true;m.textContent="Saving…";
     try{const r=await admApi("content_save",{p_item:{id:R?.id??null,kind:"plan",course:WP.c,target:WP.g,section:WP.week,title:`Weekly plan · ${WP.g} · ${WP.week}`,data:WP.ed,hidden}});if(r?.error)throw new Error(r.error);
-      await admReloadContent();WP.dirty=false;WP.ed=null;draw();lxToast(hidden?"Plan saved · hidden from students":"Plan saved · students can see it");}catch(e){m.textContent="Could not save: "+e.message;b.disabled=false;}};}
+      await admReloadContent();tidy(WP.c,R?.data);WP.dirty=false;WP.ed=null;draw();lxToast(hidden?"Plan saved · hidden from students":"Plan saved · students can see it");}catch(e){m.textContent="Could not save: "+e.message;b.disabled=false;}};}
 function keep(){const s=$("wpshow")?.checked;WP.dirty=true;draw();if($("wpshow")&&s!=null)$("wpshow").checked=s;}
 
 /* ---------- adding work to a day ---------- */
-function addDlg(i,k){
-  const D=WP.ed.days[i],O=outline(WP.c),Lv=live(WP.c),pre=D.l.find(x=>x.k==="lesson"||x.k==="saat")?.id;
+function addDlg(i,k){const D=WP.ed.days[i];pick({c:WP.c,g:WP.g,k,title:`${DAYS[i][0]} · ${COLS.find(c=>c[0]===k)[1]}`,pre:D.l.find(x=>x.k==="lesson"||x.k==="saat")?.id,
+  onAdd:(o,ch)=>{if(ch&&!D.ch)D.ch=ch;D[k].push(o);keep();}});}
+/* k: l = lessons, a = activities, h = homework, s = a step of a session (everything) */
+function pick({c,g,k,title,pre,onAdd}){
+  const O=outline(c),Lv=live(c);
   const opts=(L,s)=>L.map(l=>`<option value="${esc(l.id)}" ${l.id===s?"selected":""}>${esc(l.t)}</option>`).join("");
   const S=[],sec=(id,t,b)=>S.push(`<fieldset class="wide wpsec"><legend>${t}</legend>${b}<button type="button" class="sbtn on" data-do="${id}">＋ Add</button></fieldset>`);
   const group=O.filter(m=>m.l.length).map(m=>`<optgroup label="${esc(m.t)}">${opts(m.l,pre)}</optgroup>`).join("");
-  if(k==="l"&&group)sec("lesson","Lesson from the course",`<select id="wa_l" aria-label="Lesson">${group}</select>`);
-  if(k!=="l"&&Lv.length){const P=PARTS.filter(p=>k==="a"?p[0]!=="check":["check","practice","flash"].includes(p[0])).sort((a,b)=>k==="h"?(b[0]==="check")-(a[0]==="check"):0);
+  if((k==="l"||k==="s")&&group)sec("lesson","Lesson from the course",`<select id="wa_l" aria-label="Lesson">${group}</select>`);
+  if(k!=="l"&&Lv.length){const P=PARTS.filter(p=>k==="s"?true:k==="a"?p[0]!=="check":["check","practice","flash"].includes(p[0])).sort((a,b)=>k==="h"?(b[0]==="check")-(a[0]==="check"):0);
     sec("part","Part of an interactive lesson · ticks by itself",`<select id="wa_pl" aria-label="Lesson">${opts(Lv,pre)}</select><select id="wa_pp" aria-label="Part">${P.map(p=>`<option value="${p[0]}">${p[1]}</option>`).join("")}</select>`);}
-  if(k!=="l"&&WP.c==="saat"&&group)sec("saat","SAAT section",`<select id="wa_s" aria-label="Section">${group}</select><select id="wa_sm" aria-label="Part">${k==="h"?'<option value="test">Test</option>':'<option value="slides">Presentation</option><option value="explain">Explanation</option><option value="test">Test</option>'}</select>`);
-  const ts=WP.tests.filter(t=>t.status!=="draft"&&(!t.grade||WP.g===t.grade||WP.g.startsWith(t.grade)));
-  if(k==="h"&&ts.length)sec("test","Quiz or test from Assessments · ticks by itself",`<select id="wa_t" aria-label="Assessment">${ts.map(t=>`<option value="${esc(t.id)}">${esc(t.title)}</option>`).join("")}</select>`);
-  const fs=CONTENT.filter(x=>["file","link","tool"].includes(x.kind)&&x.course===WP.c&&!x.hidden&&!x.teacher);
+  if(k!=="l"&&c==="saat"&&group)sec("saat","SAAT section",`<select id="wa_s" aria-label="Section">${group}</select><select id="wa_sm" aria-label="Part">${k==="h"?'<option value="test">Test</option>':'<option value="slides">Presentation</option><option value="explain">Explanation</option><option value="test">Test</option>'}</select>`);
+  const ts=WP.tests.filter(t=>t.status!=="draft"&&(!t.grade||g===t.grade||g.startsWith(t.grade)));
+  if((k==="h"||k==="s")&&ts.length)sec("test","Quiz or test from Assessments · ticks by itself",`<select id="wa_t" aria-label="Assessment">${ts.map(t=>`<option value="${esc(t.id)}">${esc(t.title)}</option>`).join("")}</select>`);
+  const fs=CONTENT.filter(x=>["file","link","tool"].includes(x.kind)&&x.course===c&&!x.hidden&&!x.teacher);
+  const ss=k==="s"?[]:CONTENT.filter(x=>x.kind==="plan"&&x.section==="session"&&x.course===c&&x.target===g&&!x.hidden);
+  if(ss.length)sec("session","Session you built · ticks when all its steps are done",`<select id="wa_n" aria-label="Session">${ss.map(x=>`<option value="${esc(x.id)}">${esc(x.title)}</option>`).join("")}</select>`);
   if(fs.length)sec("item","File or tool already on the website",`<select id="wa_i" aria-label="File or tool">${fs.map(x=>`<option value="${esc(x.id)}">${esc(x.title)}</option>`).join("")}</select>`);
+  sec("html","Upload an HTML page (activity, game or simulation)",`<input id="wa_hf" type="file" accept=".html,.htm,text/html" aria-label="HTML file"><input id="wa_ht" dir="auto" maxlength="120" placeholder="Name students will see" aria-label="Name"><small id="wa_hw" class="psub"></small>`);
   sec("link","Web link",`<input id="wa_lt" dir="auto" maxlength="120" placeholder="Name, for example PhET simulation" aria-label="Name"><input id="wa_lu" type="url" dir="ltr" placeholder="https://…" aria-label="Link">`);
-  sec("text",k==="h"?"Written homework (no link)":"Text only (no link)",`<input id="wa_x" dir="auto" maxlength="200" placeholder="${k==="h"?"For example: page 24, questions 1 to 5":"For example: microscope practical in the lab"}" aria-label="Text">`);
-  const d=admDlg(`<h3>${DAYS[i][0]} · ${COLS.find(c=>c[0]===k)[1]}</h3><div class="admform">${S.join("")}</div><p class="admmsg" id="wa_m" role="alert"></p>`);
-  const txt=id=>$(id).selectedOptions[0]?.textContent||"",add=o=>{D[k].push({u:uid(),...o});d.close();keep();},bad=m=>{$("wa_m").textContent=m;};
-  d.querySelectorAll("[data-do]").forEach(b=>b.onclick=()=>{const w=b.dataset.do;
-    if(w==="lesson"){const id=$("wa_l").value,m=O.find(x=>x.l.some(l=>l.id===id)),l=m.l.find(x=>x.id===id);if(!D.ch)D.ch=m.t;add({k:l.k,id,t:l.t});}
+  if(k!=="s")sec("text",k==="h"?"Written homework (no link)":"Text only (no link)",`<input id="wa_x" dir="auto" maxlength="200" placeholder="${k==="h"?"For example: page 24, questions 1 to 5":"For example: microscope practical in the lab"}" aria-label="Text">`);
+  const d=admDlg(`<h3 dir="auto">${esc(title)}</h3><div class="admform">${S.join("")}</div><p class="admmsg" id="wa_m" role="alert"></p>`);
+  const txt=id=>$(id).selectedOptions[0]?.textContent||"",add=(o,ch)=>{d.close();onAdd({u:uid(),...o},ch);},bad=m=>{$("wa_m").textContent=m;};
+  $("wa_hf").onchange=async()=>{const f=$("wa_hf").files[0];if(!f)return;if(!$("wa_ht").value)$("wa_ht").value=f.name.replace(/\.[^.]+$/,"").replace(/[-_]+/g," ");
+    const x=missing(await readHtml(f));$("wa_hw").textContent=x.length?`⚠ This page needs ${x.length} separate file${x.length===1?"":"s"} (${x.slice(0,3).join(", ")}). They will be missing. Save the page as one single HTML file.`:"";};
+  d.querySelectorAll("[data-do]").forEach(b=>b.onclick=async()=>{const w=b.dataset.do;
+    if(w==="html"){const f=$("wa_hf").files[0],t=$("wa_ht").value.trim();if(!f||!/\.html?$/i.test(f.name))return bad("Choose a file that ends in .html");if(!t)return bad("Write a name for the page.");if(f.size>20*1048576)return bad("The page is larger than 20 MB.");
+      b.disabled=true;try{const r=await uploadHtml(c,f,p=>{$("wa_m").textContent=`Uploading… ${p}%`;});if(d.open)add({k:"html",...r,t});}catch(e){b.disabled=false;bad("Could not upload: "+e.message);}return;}
+    if(w==="session"){add({k:"session",id:+$("wa_n").value,t:txt("wa_n")});return;}
+    if(w==="lesson"){const id=$("wa_l").value,m=O.find(x=>x.l.some(l=>l.id===id)),l=m.l.find(x=>x.id===id);add({k:l.k,id,t:l.t},m.t);}
     else if(w==="part")add({k:"part",id:$("wa_pl").value,p:$("wa_pp").value,t:`${txt("wa_pp")} · ${txt("wa_pl")}`});
     else if(w==="saat")add({k:"saat",id:$("wa_s").value,p:$("wa_sm").value,t:`${txt("wa_sm")} · ${txt("wa_s")}`});
     else if(w==="test")add({k:"test",id:+$("wa_t").value,t:txt("wa_t")});
@@ -138,6 +176,8 @@ window.openPlan=async function(){if(!CAL.user)return;hideAllViews();const v=view
   if(window.HOSTED&&HS.token)await admReloadContent();
   if(T())await tApi("tests").then(r=>{WP.tests=Array.isArray(r)?r:[];}).catch(()=>{WP.tests=[];});else await loadStudent();
   if(CAL.user&&CAL.uid===who)draw();};
+
+window.PLANKIT={WP,T,uid,iso,fmt,okUrl,courses,grades,units,planItems,auto,isDone,saveDone,loadStudent,open,chip,pick,fillFrame,tidy};
 
 /* ---------- entry points ---------- */
 VIEWS.planview="#plan";
@@ -154,10 +194,10 @@ if(typeof SK_KEY!=="undefined"&&!SK_KEY["Weekly Plan"])SK_KEY["Weekly Plan"]="ca
   const r=rt.call(this,box,links);box.querySelectorAll('a[href="#plan"]').forEach(a=>{if(a._wp)return;a._wp=1;a.addEventListener("click",e=>{e.preventDefault();e.stopImmediatePropagation();openPlan();},true);const g=a.querySelector(".go");if(g)g.textContent=T()?"Plan the week for a class →":"This week's lessons & homework →";});return r;};}
 
 document.head.insertAdjacentHTML("beforeend",`<style>
-#planview{max-width:1180px;margin:0 auto}
+#planview,#sessview{width:100%;max-width:1180px;margin:0 auto}
 .wptop,.wpweek,.wpsave{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}.wpweek b{min-width:210px;text-align:center}
 .wpdd{display:grid;gap:4px;font-size:13px;font-weight:600}.wpdd select{min-height:44px;min-width:190px}
-#planview select,#admdlg .wpsec select,#planview .wpch,#admdlg .wpsec input{font:inherit;padding:9px 11px;border-radius:10px;border:1px solid color-mix(in srgb,currentColor 28%,transparent);background:#fff;color:#16202c;max-width:100%}#planview .wpch::placeholder,#admdlg .wpsec input::placeholder{color:#5b6875;opacity:1}#admdlg{margin:auto}
+#planview select,#sessview select,#sessview input:not([type=checkbox]),#sessview textarea,#admdlg .wpsec select,#planview .wpch,#admdlg .wpsec input{font:inherit;padding:9px 11px;border-radius:10px;border:1px solid color-mix(in srgb,currentColor 28%,transparent);background:#fff;color:#16202c;max-width:100%}#planview .wpch::placeholder,#sessview input::placeholder,#sessview textarea::placeholder,#admdlg .wpsec input::placeholder{color:#5b6875;opacity:1}#admdlg{margin:auto}
 #admdlg .wpsec{display:grid;gap:8px;border:1px solid color-mix(in srgb,currentColor 20%,transparent);border-radius:12px;padding:10px 12px;margin:0}#admdlg .wpsec select,#admdlg .wpsec input{width:100%}#admdlg .wpsec .sbtn{justify-self:start}
 .wptab{border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:14px;overflow:hidden}
 .wprow{display:grid;grid-template-columns:150px 1.15fr 1fr 1fr}.wprow+.wprow{border-top:1px solid color-mix(in srgb,currentColor 16%,transparent)}
@@ -166,7 +206,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>
 .wpday b,.wpday .ar,.wpday small{display:block}.wpday small{margin-top:4px;font-size:13px}.wpday em{display:inline-block;margin-top:6px;font-style:normal;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;background:#0b5cad;color:#fff}.wpday em.ok{background:#1b7a4b}
 .wprow.today{box-shadow:inset 4px 0 0 #0b5cad}.wprow.full{background:color-mix(in srgb,#2f9e6a 9%,transparent)}
 .wpcht{font-weight:700;margin:0 0 8px}.wpch{width:100%;margin-bottom:8px;font-weight:600}.wplab{display:none}.wpno{opacity:.6}
-.wpit{display:flex;align-items:center;gap:8px;padding:5px 0}.wpn{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.35}.wpn a{color:#0b5cad;font-weight:600}html[data-theme=dark] .wpn a{color:#8cc4ff}
+.wpit{display:flex;align-items:center;gap:8px;padding:5px 0}.wpn{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.35}.wpn a{color:#0b5cad;font-weight:600}html[data-theme=dark]:not([data-skin=campus]) .wpn a{color:#8cc4ff}
 .wptick{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid #7d8b9a;background:transparent;color:transparent;font-weight:800;font-size:16px;line-height:1;display:grid;place-items:center;padding:0}button.wptick{cursor:pointer}button.wptick:hover{color:#7d8b9a}.wptick.wait{border-style:dashed}.wptick.on,button.wptick.on:hover{background:#1b7a4b;border-color:#1b7a4b;color:#fff}
 .wpx{flex:none;width:30px;height:30px;border:0;border-radius:8px;background:transparent;color:inherit;opacity:.65;cursor:pointer}.wpx:hover{opacity:1;background:color-mix(in srgb,#c0392b 16%,transparent)}
 .wpadd{margin-top:6px;border:1px dashed color-mix(in srgb,currentColor 40%,transparent);background:transparent;color:inherit;font:inherit;font-size:14px;border-radius:10px;padding:7px 12px;cursor:pointer}.wpadd:hover{border-style:solid}
