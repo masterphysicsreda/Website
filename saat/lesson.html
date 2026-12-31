@@ -35,7 +35,7 @@ h2,h3{margin:0;line-height:1.2}h2{font-size:1.35rem}h3{font-size:1.05rem}p{margi
 .rem{display:inline-block;background:var(--key);border-radius:6px;padding:1px 8px;font-weight:700;color:var(--fg)}
 .fig{max-width:min(100%,520px);border:1px solid var(--line);border-radius:10px;background:#fff;padding:6px;display:block}
 .note{border:1px dashed var(--muted);border-radius:8px;padding:6px 10px;font-size:.9rem;color:var(--muted);align-self:flex-start}
-table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{border:1px solid var(--line);padding:6px 9px;text-align:left}th{background:#dbe9f6}.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{border:1px solid var(--line);padding:6px 9px;text-align:left}th{background:#dbe9f6}.tw{overflow-x:auto}.qwrap>*{min-width:0}
 .okc{color:var(--good);font-weight:700}.noc{color:var(--bad);font-weight:700}
 details{border-top:1px solid var(--line);padding-top:8px}summary{cursor:pointer;font-weight:700}
 .live{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}.low{color:var(--bad)}
@@ -222,7 +222,7 @@ tts.onclick=()=>{if(!("speechSynthesis" in window)){alert("Read aloud is not ava
   let t=(el.innerText||"").replace(/\s+/g," ").replace(/[▶✓✕🔊📌💡🔍🧩]/g,"").trim().slice(0,4000);if(!t)return;
   const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.95;u.onend=stopSpeak;speakEl=el;el.classList.add("speaking");tts.setAttribute("aria-pressed","true");tts.textContent="⏹ Stop reading";speechSynthesis.speak(u)};
 a11yApply();
-const s=document.createElement("script");s.src=D+".js";s.onload=()=>{const t=document.createElement("script");t.src="steps/"+D.split("/")[0]+".js?v=1";t.onload=t.onerror=()=>{const f=document.createElement("script");f.src="figs/"+D.split("/")[0]+".js?v=1";f.onload=f.onerror=()=>{try{const F=(window.SAATFIGS||{})[D.split("/").pop()]||{};(window.SAATL.qs||[]).forEach((q,i)=>{if(F[i]&&!q.img&&!q.table)q.img=F[i]})}catch(_){}boot()};document.head.appendChild(f)};document.head.appendChild(t)};s.onerror=()=>{app.innerHTML=`<p class="sub">This section is not ready yet.</p>`};document.head.appendChild(s);
+const s=document.createElement("script");s.src=D+".js?v=2";s.onload=()=>{const t=document.createElement("script");t.src="steps/"+D.split("/")[0]+".js?v=1";t.onload=t.onerror=()=>{const f=document.createElement("script");f.src="figs/"+D.split("/")[0]+".js?v=2";f.onload=f.onerror=()=>{try{const F=(window.SAATFIGS||{})[D.split("/").pop()]||{};(window.SAATL.qs||[]).forEach((q,i)=>{if(F[i]&&!q.img&&!q.table){if(Array.isArray(F[i]))q.table=F[i];else q.img=F[i]}})}catch(_){}boot()};document.head.appendChild(f)};document.head.appendChild(t)};s.onerror=()=>{app.innerHTML=`<p class="sub">This section is not ready yet.</p>`};document.head.appendChild(s);
 const base=D.replace(/[^\/]+$/,"");
 
 /* full screen for the whole section (questions, explanation, presentation) and fit-to-screen */
@@ -241,6 +241,11 @@ function boot(){post({ready:1});
 if(window.SAATL&&window.SAATL.ar){const a=document.createElement("script");a.src="ar-ui.js";a.onload=()=>{try{window.saatArUI()}catch(e){}};document.head.appendChild(a);const f=document.createElement("link");f.rel="stylesheet";f.href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap";document.head.appendChild(f);}
 fsInit();
 if(window.SAATL&&window.SAATL.ar){const sc=im=>{if(im.dataset.sc)return;const f=()=>{im.dataset.sc=1;im.style.width=Math.round(im.naturalWidth*(im.classList.contains("qimg")?.46:.42))+"px";im.style.maxWidth="100%";im.style.maxHeight="none";};im.complete&&im.naturalWidth?f():im.addEventListener("load",f,{once:true});};new MutationObserver(()=>document.querySelectorAll("img.qimg,img.oimg").forEach(sc)).observe(document.getElementById("app"),{childList:true,subtree:true});}
+/* Arabic question strips: shrink the whole strip when the screen is narrower than it */
+if(window.SAATL&&window.SAATL.ar){const fit=()=>document.querySelectorAll("#app .spr").forEach(e=>{const s=e.style;if(!e.dataset.w){e.dataset.w=parseFloat(s.width);e.dataset.h=parseFloat(s.height);e.dataset.b=parseFloat(s.backgroundSize);e.dataset.y=parseFloat(s.backgroundPositionY)||0}
+ const p=e.parentElement,c=getComputedStyle(p),room=p.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);if(room<60)return;const k=Math.min(1,room/e.dataset.w),v=k.toFixed(4);if(e.dataset.k===v)return;e.dataset.k=v;
+ s.width=e.dataset.w*k+"px";s.height=e.dataset.h*k+"px";s.backgroundSize=e.dataset.b*k+"px auto";s.backgroundPosition="0 "+e.dataset.y*k+"px"});
+ new MutationObserver(fit).observe(document.getElementById("app"),{childList:true,subtree:true});addEventListener("resize",fit);fit()}
 /* calculator removed from SAAT on request */
 const L=window.SAATL, KEY="saatl:"+L.key+":"+(TEACH?"teacher":UID);
 const PARTS=L.parts; PARTS.forEach((p,i)=>p.i=i);
@@ -250,7 +255,7 @@ PARTS.forEach(p=>{const terms=p.cards.flatMap(c=>c.terms||[]);
   if(!p.obj&&L.ar)p.obj=[`أشرح الأفكار الرئيسة في «${p.n}».`,`أجيب عن أسئلة التحصيلي في «${p.n}».`];
   if(!p.obj)p.obj=[`Explain the key ideas of “${p.n}”.`].concat(terms.length?[`Use the key terms correctly: ${terms.slice(0,4).map(t=>String(t[0]).replace(/<[^>]+>/g,"")).join(", ")}.`]:[],[`Answer the SAAT questions about ${p.n}.`]);
   if(L.auto&&terms.length>=3&&!p.cards.some(c=>c.act)){const T4=shuf(terms).slice(0,Math.min(4,terms.length));p.cards.push({h:"Activity: match the terms",act:{type:"sort",q:"Match each description with its term.",cats:T4.map(t=>t[0]),items:T4.map((t,i)=>[short(t[1]),i])}})}});
-const BOOKS={"bio-ar/s01":"book/bio-ar-s01/"};
+const BOOKS={"bio-ar/s01":"book/bio-ar-s01/","bio-ar/s02":"book/bio-ar-s02/"};
 const HOME=()=>MODE=="test"?tHome():exHome();let QC=null;
 const QS=L.qs.map((q,i)=>{q.id=i;q.pi=PARTS.findIndex(p=>p.id===q.p);
   if(!q.fix&&!L.auto){const o=shuf(q.o.map((_,k)=>k));q.o=o.map(k=>q.o[k]);q.a=o.indexOf(q.a)}return q});
@@ -399,7 +404,7 @@ function qnWire(q){if(qnInk){qnInk.destroy();qnInk=null}const box=app.querySelec
     pp.addEventListener("pointerup",()=>setTimeout(()=>qnIndex(q,qnHas(q.id)),60));}}
 /* ================= questions with calculation steps: "My working" pad (Type | Pen) under the question, kept for good,
    and after answering, the worked solution written by hand, step by step (same style as the Experimental Physics course) ================= */
-const STEPS=id=>{const S=window.SAATSTEPS||{},sec=D.split("/").pop();return (S[sec]||{})[id]||null;};
+const STEPS=id=>{if(((window.SAATL.qs||[])[id]||{}).ns)return null;const S=window.SAATSTEPS||{},sec=D.split("/").pop();return (S[sec]||{})[id]||null;};
 const QW=id=>QN(id)+":w";let qwPad=null;
 function qwGet(id){try{const v=JSON.parse(localStorage.getItem(QW(id))||"null");if(v)return v}catch(_){}
   /* bring over notes written before with the old notes pad */
