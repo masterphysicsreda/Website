@@ -1799,7 +1799,9 @@ const stuCrs0=g=>{const m=siteNow().scrs;return m&&Array.isArray(m[g])?m[g]:null
 const stuCrs=g=>{const u=(typeof CAL!=="undefined"&&CAL.user)||CRS.user;const own=u&&!u.t&&(u.g===g||!g)&&Array.isArray(u.crs)?u.crs.filter(x=>x&&x!=="*"):[];return own.length?own:stuCrs0(g);};
 function teaCrsOk(k){if(typeof isAdmin==="function"&&isAdmin())return true;const c=(typeof CAL!=="undefined"&&CAL.user?.crs)||CRS.user?.crs||[];if(!c.length||c.includes("*"))return true;
   if(c.includes(k))return true;if(k==="saat")return c.some(x=>isSaat(x));if(isSaat(k))return c.includes("saat");return false;}
-function crsVisible(k){if(COURSES[k]?.open)return true;const u=CRS.user;if(!u)return true;if(u.t)return teaCrsOk(k);
+/* a class (or student) whose only course is SAAT sees nothing else, not even the open courses */
+const onlySaat=()=>{const u=CRS.user;if(!u||u.t)return false;const c=stuCrs(u.g);return !!c&&c.length>0&&c.every(isSaat);};
+function crsVisible(k){if(COURSES[k]?.open)return !onlySaat();const u=CRS.user;if(!u)return true;if(u.t)return teaCrsOk(k);
   const sc=stuCrs(u.g);if(sc){if(COURSES[k]?.staff&&!sc.includes(k))return false;return sc.includes(k)||(isSaat(k)&&sc.includes("saat"));}if(COURSES[k]?.staff)return false;const g8=u.g==="Grade 8";if(k==="sci8")return g8;if(g8)return false;return true;}
 const canSAAT=()=>!!CRS.user&&(CRS.user.t?teaCrsOk("saat"):stuCrs(CRS.user.g)?stuCrs(CRS.user.g).includes("saat"):(/^Grade 12[A-Z]?$/.test(CRS.user.g||"")&&(typeof SITE==="undefined"||SITE.saat!==false)));
 
@@ -2080,7 +2082,7 @@ function closeCourses(){
   $(CRS.user.t?"teach":"home").style.display="block";scrollTo(0,0);
 }
 $("crsback").onclick=closeCourses;
-function crsOnLogin(st){CRS.user=st;CRS.grade=null;if(st.t){CRS.mhcourse=(st.l.find(x=>x[0]==="_mhcourse")||[])[1];CRS.mhfolder=(st.l.find(x=>x[0]==="_mhfolder")||[])[1];}else CRS.mhfolder=null;BIOX.node=null;BIOX.q="";}
+function crsOnLogin(st){CRS.user=st;CRS.grade=null;if(st.t){CRS.mhcourse=(st.l.find(x=>x[0]==="_mhcourse")||[])[1];CRS.mhfolder=(st.l.find(x=>x[0]==="_mhfolder")||[])[1];}else CRS.mhfolder=null;BIOX.node=null;BIOX.q="";setTimeout(()=>{if(NAVLINKS&&onlySaat())renderTiles($("stiles"),NAVLINKS);},0);}
 function crsOnLogout(){CRS.user=null;CRS.mhcourse=null;$("coursesview").style.display="none";}
 
 /* ===== My Progress hub (divided like My Courses, linked to curriculum) ===== */
@@ -2111,7 +2113,7 @@ function openProgress(key){
   if(key==="bio"){hub.innerHTML="";hub.style.display="none";renderStudentProgress(PROG_ST);}
   else{
     $("progwrap").style.display="none";hub.style.display="block";
-    if(!C)hub.innerHTML=`<div class="tiles ctiles">${TOP.filter(k=>(k!=="saat"||canSAAT())&&!COURSES[k].staff).map(progTile).join("")}</div>`;
+    if(!C)hub.innerHTML=`<div class="tiles ctiles">${TOP.filter(k=>(k!=="saat"||canSAAT())&&!COURSES[k].staff&&(k==="saat"||!onlySaat())).map(progTile).join("")}</div>`;
     else if(C.hub)hub.innerHTML=`<div class="panel crshero" style="--c:${C.c}"><span class="ti big">${ICO[C.ico]}</span><div><h3>${C.t} · ${C.ta}</h3><p class="psub">${C.sub} · choose a subject</p></div></div><div class="tiles ctiles">${C.hub.map(progTile).join("")}</div>`;
     else hub.innerHTML=`<div class="panel empty"><div class="ei" style="--c:${C.c}">${ICO[C.ico]}</div><h3 style="justify-content:center">No marks yet</h3><p class="ar" style="font-family:Tajawal;font-size:17px;color:var(--muted);margin-top:4px">لا توجد درجات بعد</p><p class="psub" style="margin-top:10px">Your progress in ${C.t} will appear here once your teacher adds the curriculum and marks.</p><div class="eva" style="justify-content:center;margin-top:16px"><button class="sbtn" data-crs="${key}">Open ${C.t} curriculum →</button></div></div>`;
   }
@@ -8905,8 +8907,8 @@ async function mwOpen(c){if(c.sso){try{const r=await fetch("/mawhiba/api/sg",{me
   const v=mwView();document.body.classList.add("mwfull");
   v.innerHTML=`<div class="mwframe"><div class="mwbar"><button type="button" class="out" id="mwb2">${CAL.user&&!CAL.user.t?"← Dashboard":"← Mawhiba"}</button><b>${c.t} · <span style="font-family:Tajawal">${c.a}</span></b><a class="out" href="${c.u}" target="_blank" rel="noopener">Open in a new tab ↗</a></div><iframe src="${c.u}" title="${c.t}" allow="fullscreen"></iframe></div>`;
   document.getElementById("mwb2").onclick=()=>{document.body.classList.remove("mwfull");if(CAL.user&&!CAL.user.t)goHome();else openMawhiba();};}
-{const rt=renderTiles;renderTiles=function(box,links){if(window.HOSTED&&box.id==="stiles"&&Array.isArray(links)&&!links.some(x=>x[1]==="#mawhiba"))links=[...links,["Mawhiba","#mawhiba"]];
-  const r=rt.call(this,box,links);box.querySelectorAll('a[href="#mawhiba"]').forEach(a=>{if(a._mw)return;a._mw=1;a.addEventListener("click",e=>{e.preventDefault();e.stopImmediatePropagation();openMawhiba();},true);const g=a.querySelector(".go");if(g)g.textContent="Mawhiba Courses →";});
+{const rt=renderTiles;renderTiles=function(box,links){const so=box.id==="stiles"&&onlySaat();if(so&&Array.isArray(links))links=links.filter(x=>x[1]!=="#mawhiba");else if(window.HOSTED&&box.id==="stiles"&&Array.isArray(links)&&!links.some(x=>x[1]==="#mawhiba"))links=[...links,["Mawhiba","#mawhiba"]];
+  const r=rt.call(this,box,links);if(so){const g=box.querySelector('a[href="#courses"] .go');if(g)g.textContent="SAAT · English · Arabic →";}box.querySelectorAll('a[href="#mawhiba"]').forEach(a=>{if(a._mw)return;a._mw=1;a.addEventListener("click",e=>{e.preventDefault();e.stopImmediatePropagation();openMawhiba();},true);const g=a.querySelector(".go");if(g)g.textContent="Mawhiba Courses →";});
   try{typeof skPaint==="function"&&skPaint();}catch(_){}return r;};}
 try{if(window.HOSTED&&CAL.user){const box=document.getElementById(CAL.user.t?"tiles":"stiles");if(box&&!box.querySelector('a[href="#mawhiba"]')&&typeof buildNav==="function"){}}}catch(_){}
 
