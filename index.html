@@ -5783,20 +5783,24 @@ $("pfback").onclick=()=>goHome();
 /* ===== Switch view (عرض كـ): admins can view the site as Admin, Teacher or Student; teachers as Teacher or Student ===== */
 const VA={real:null,id:null,mode:null,grade:null};
 const VAG=()=>["Grade 8",...Object.keys(CURR.grades)];
+/* "*" = every course on the site, so the admin can check all of them as a student */
+const vaOpts=sel=>`<option value="*"${sel==="*"?" selected":""}>All courses · كل المقررات</option>`+VAG().map(g=>`<option${sel===g?" selected":""}>${g}</option>`).join("");
+const vaAllCrs=()=>Object.keys(COURSES).filter(k=>!COURSES[k].parent);
 function vaRoles(){const r=VA.real;if(!r||!r.t)return [];return r.role==="admin"?["admin","teacher","student"]:["teacher","student"];}
 function vaMenu(){const R=vaRoles();if(!R.length)return "";const cur=VA.mode||R[0],L={admin:["🛡️","Admin","مدير"],teacher:["🧑‍🏫","Teacher","معلم"],student:["🎒","Student","طالب"]};
   return `<div class="vasw"><small>Switch view · تبديل العرض</small><div class="vabtns">${R.map(k=>`<button type="button" class="vab${cur===k?" on":""}" data-va="${k}"><span>${L[k][0]}</span>${L[k][1]}<i>${L[k][2]}</i></button>`).join("")}</div>
-   <label class="vag">Student grade · صف الطالب <select id="vagr">${VAG().map(g=>`<option${(VA.grade||"Grade 10")===g?" selected":""}>${g}</option>`).join("")}</select></label></div>`;}
+   <label class="vag">Student grade · صف الطالب <select id="vagr">${vaOpts(VA.grade||"*")}</select></label></div>`;}
 function vaWire(m){m.querySelectorAll("[data-va]").forEach(b=>b.onclick=e=>{e.stopPropagation();m.hidden=true;viewAs(b.dataset.va,$("vagr")?.value);});
   const g=$("vagr");if(g){g.onclick=e=>e.stopPropagation();g.onchange=e=>{e.stopPropagation();if(VA.mode==="student"){m.hidden=true;viewAs("student",g.value);}else VA.grade=g.value;};}}
 {const s1=show;show=function(st,id){if(!VA.busy){if(st&&st.t){VA.real=st;VA.id=id;VA.mode=st.role==="admin"?"admin":"teacher";}else{VA.real=null;VA.mode=null;}}const r=s1.apply(this,arguments);vaBar();return r;};}
 {const lo2=logout;logout=function(){VA.real=null;VA.mode=null;VA.grade=null;vaBar();return lo2.apply(this,arguments);};}
 async function viewAs(mode,grade){const R=VA.real;if(!R)return;VA.busy=1;
   try{if(typeof hideAllViews==="function")hideAllViews();["admview","pfview","schedview","ttview"].forEach(x=>{const e=$(x);if(e)e.style.display="none";});
-    if(mode==="student"){let st=window.HOSTED&&HS.token?await hrpc("portal_preview",{p_token:HS.token,p_grade:grade||"Grade 10"}):{n:R.n,g:grade||"Grade 10",role:"student",crs:R.crs||[],cls:[]};
-      if(st?.error)throw new Error(st.error);st.n=R.n;st.preview=true;if(CURR.grades[st.g]&&typeof hsDemoSc==="function"){st.sc=hsDemoSc(VA.id,st.g);st.ga=hsDemoGa(st.g);}
-      VA.mode="student";VA.grade=st.g;$("teach").style.display="none";show(st,VA.id);}
-    else if(mode==="teacher"){VA.mode="teacher";show({...R,role:"teacher"},VA.id);}
+    if(mode==="student"){const all=grade==="*"||(!grade&&R.role==="admin"),g0=all?"Grade 10":(grade||"Grade 10");
+      let st=window.HOSTED&&HS.token?await hrpc("portal_preview",{p_token:HS.token,p_grade:g0}):{n:R.n,g:g0,role:"student",crs:R.crs||[],cls:[]};
+      if(st?.error)throw new Error(st.error);st.n=R.n;st.preview=true;if(all){st.crs=vaAllCrs();st.all=1;}if(CURR.grades[st.g]&&typeof hsDemoSc==="function"){st.sc=hsDemoSc(VA.id,st.g);st.ga=hsDemoGa(st.g);}
+      VA.mode="student";VA.grade=st.all?"*":st.g;$("teach").style.display="none";show(st,VA.id);}
+    else if(mode==="teacher"){VA.mode="teacher";show({...R,role:"teacher",...(R.role==="admin"?{crs:["*"]}:{})},VA.id);}
     else{VA.mode="admin";show(R,VA.id);}
     if(typeof navSync==="function")try{navSync();}catch(_){}
     scrollTo(0,0);}catch(e){alert("Could not switch view: "+e.message);}finally{VA.busy=0;vaBar();}}
@@ -5804,7 +5808,7 @@ function vaBar(){let b=$("vabar");const on=VA.real&&VA.mode&&VA.mode!==(VA.real.
   if(!on){if(b)b.remove();document.body.classList.remove("vaon");return;}
   if(!b){b=document.createElement("div");b.id="vabar";document.body.appendChild(b);}
   const back=VA.real.role==="admin"?"admin":"teacher";
-  b.innerHTML=`<span>👁️ ${VA.mode==="student"?`Viewing as a <b>student</b> in <b>${esc(VA.grade||"")}</b> · عرض كطالب`:`Viewing as a <b>teacher</b> · عرض كمعلم`}</span>${VA.mode==="student"?`<select id="vabg">${VAG().map(g=>`<option${VA.grade===g?" selected":""}>${g}</option>`).join("")}</select>`:""}<small>${VA.mode==="student"?"Anything you submit here is saved as test data on your own account.":"Admin tools are hidden in this view."}</small><button type="button" id="vabk">↩ Back to ${back==="admin"?"Admin":"Teacher"} · رجوع</button>`;
+  b.innerHTML=`<span>👁️ ${VA.mode==="student"?`Viewing as a <b>student</b> ${VA.grade==="*"?"with <b>all courses</b>":`in <b>${esc(VA.grade||"")}</b>`} · عرض كطالب`:`Viewing as a <b>teacher</b>${VA.real.role==="admin"?" with <b>all courses</b>":""} · عرض كمعلم`}</span>${VA.mode==="student"?`<select id="vabg">${vaOpts(VA.grade)}</select>`:""}<small>${VA.mode==="student"?"Anything you submit here is saved as test data on your own account.":"Admin tools are hidden in this view."}</small><button type="button" id="vabk">↩ Back to ${back==="admin"?"Admin":"Teacher"} · رجوع</button>`;
   document.body.classList.add("vaon");$("vabk").onclick=()=>viewAs(back);const g=$("vabg");if(g)g.onchange=()=>viewAs("student",g.value);}
 document.head.insertAdjacentHTML("beforeend",`<style>.vasw{padding:8px 6px 10px;border-bottom:1px solid #eef2f6;margin-bottom:4px}.vasw>small{display:block;font:600 11px Inter;color:#53687a;text-transform:uppercase;letter-spacing:.04em;margin:0 4px 6px}
 .vabtns{display:flex;gap:4px}.pfmenu .vab{flex:1;flex-direction:column;gap:2px;padding:8px 4px;border:1px solid #d5dde7;border-radius:8px;font:600 12px Inter;justify-content:center;text-align:center}.pfmenu .vab span{font-size:18px}.pfmenu .vab i{font-style:normal;font:11px Tajawal,Inter;color:#53687a}.pfmenu .vab.on{background:#13294b;color:#fff;border-color:#13294b}.pfmenu .vab.on i{color:#cfe0f5}
