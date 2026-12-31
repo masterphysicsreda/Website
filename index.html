@@ -1778,7 +1778,7 @@ const COURSES={
  chem:{t:"Chemistry",ta:"الكيمياء",c:"#c6a6ff",ico:"chem"},
  phys:{t:"Physics",ta:"الفيزياء",c:"#7fb2ff",ico:"phys"},
  mawh:{t:"Mawhiba",ta:"موهبة",c:"#c58cff",ico:"mawh",staff:1},
- xphys:{t:"Experimental Physics",ta:"الفيزياء التجريبية",c:"#ffd43b",ico:"phys",url:"/courses/experimental-physics/",open:1,sub:"Design of experiments, sensors, vacuum and thin films · chapters 4 to 8 practice · open to everyone"},
+ xphys:{t:"Experimental Physics",ta:"الفيزياء التجريبية",c:"#ffd43b",ico:"phys",url:"/courses/experimental-physics/",sub:"Design of experiments, sensors, vacuum and thin films · chapters 4 to 8 practice"},
  saat:{t:"SAAT",ta:"التحصيلي",c:"#ffcf6b",ico:"saat",hub:["saat-en","saat-ar"],sub:"Achievement Test preparation · English and Arabic"},
  "saat-en":{t:"English SAAT",ta:"التحصيلي بالإنجليزي",c:"#ffcf6b",ico:"en",parent:"saat",hub:["saat-en-bio","saat-en-phys","saat-en-chem","saat-en-math"],sub:"Achievement Test in English",lang:"en"},
  "saat-en-bio":{t:"SAAT Biology",ta:"تحصيلي أحياء",c:"#46c48a",ico:"bio",parent:"saat-en",lang:"en",saat:1},
@@ -1828,7 +1828,7 @@ function openCourses(key){
   }else if(C.hub){
     body.innerHTML=`<div class="panel crshero" style="--c:${C.c}"><span class="ti big">${ICO[C.ico]}</span><div><h3>${C.t} · ${C.ta}</h3><p class="psub">${C.sub} · choose a subject</p></div></div><div class="tiles ctiles">${C.hub.map(courseTile).join("")}</div>`;
   }else if(C.url){
-    body.innerHTML=`<div class="panel crshero" style="--c:${C.c}"><span class="ti big">${ICO[C.ico]}</span><div><h3>${C.t} · ${C.ta}</h3><p class="psub">${esc(C.sub||"")}</p></div><a class="sbtn on" href="${C.url}" target="_blank" rel="noopener" style="margin-inline-start:auto">Open full page ↗</a></div><iframe class="xpfr" src="${C.url}" title="${esc(C.t)}" allow="fullscreen" loading="lazy"></iframe>`;
+    body.innerHTML=`<div class="panel crshero" style="--c:${C.c}"><span class="ti big">${ICO[C.ico]}</span><div><h3>${C.t} · ${C.ta}</h3><p class="psub">${esc(C.sub||"")}</p></div><a class="sbtn on" href="${C.url}" style="margin-inline-start:auto">Open full page ↗</a></div><iframe class="xpfr" src="${C.url}" title="${esc(C.t)}" allow="fullscreen" loading="lazy"></iframe>`;
   }else if(key==="mawh"){
     body.innerHTML=mawhCourse();mawhWire(body);
   }else if(C.saat){
@@ -7902,7 +7902,6 @@ function acCoursesDlg(id,name,grade){return new Promise(res=>{const keys=(typeof
   const def=stuCrs0(grade)||(typeof admStuCrsDef==="function"?admStuCrsDef(grade):[]);
   const d=document.createElement("dialog");d.className="admdlg accdlg";d.innerHTML=`<h3 style="margin:0 0 4px">📚 Courses for ${esc(name)}</h3><p class="psub" style="margin:0 0 12px">${esc(grade||"")} · Tick the courses this student can open. The ticks start with the courses of the grade. · اختر المقررات للطالب</p>
     <div class="acc">${keys.map(k=>`<label class="xtog"><input type="checkbox" value="${esc(k)}" ${def.includes(k)?"checked":""}> ${esc(COURSES[k].t)} <span class="psub">${esc(COURSES[k].ta||"")}</span></label>`).join("")}</div>
-    <p class="psub" style="margin:10px 0 0">Open courses such as Experimental Physics are always available to everyone.</p>
     <div class="admbtns"><button class="sbtn on" id="accsave">✓ Save courses</button><button class="sbtn" id="accgrade">Use the grade's courses</button><span class="admmsg" id="accmsg"></span></div>`;
   document.body.appendChild(d);d.showModal();const done=v=>{d.close();d.remove();res(v);};d.addEventListener("cancel",e=>{e.preventDefault();done(false);});
   const save=async crs=>{const m=d.querySelector("#accmsg");m.textContent="Saving…";try{const r=await admApi("admin_user_save",{p_id:id,p_name:name,p_grade:grade,p_role:"student",p_courses:crs,p_classes:[],p_new:false});
@@ -9080,12 +9079,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>
  .mwfx{position:absolute;top:6px;right:8px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:18px;cursor:pointer;line-height:1}
  @media (max-width:900px){#mwfloat{top:auto;bottom:14px;right:14px;transform:none;width:auto;min-width:0;animation:none}#mwfloat a{flex-direction:row;padding:10px 14px;gap:10px;text-align:start}#mwfloat .mwfic{width:44px;height:44px;margin:0}#mwfloat small,#mwfloat .mwfar{display:none}#mwfloat em{margin:0;padding:6px 12px}.mwfx{display:none}}</style>`);})();
 
-/* open course card on the sign-in page: anyone can use it without an account */
-(function(){const add=()=>{const L=document.getElementById("login");if(!L||document.getElementById("xpcard"))return;const a=document.createElement("a");a.id="xpcard";a.className="acmw xpcard";a.href="/courses/experimental-physics/";
-  a.innerHTML=`<span class="acmwic" style="background:#f2b705;color:#1d1c1a"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/></svg></span><span><b>Experimental Physics · الفيزياء التجريبية</b><small>Open course for everyone, no account needed · متاح للجميع بدون حساب</small></span><em>→</em>`;
-  const f=document.getElementById("f");(f&&f.parentNode===L?f.parentNode:L).appendChild(a);};
- document.readyState==="loading"?document.addEventListener("DOMContentLoaded",add):add();
- document.head.insertAdjacentHTML("beforeend",`<style>.xpcard{border-color:rgba(242,183,5,.6)!important;background:linear-gradient(145deg,rgba(255,212,59,.28),rgba(255,212,59,.06))!important}.xpfr{width:100%;height:calc(100vh - 220px);min-height:560px;border:0;border-radius:16px;margin-top:14px;background:#fff8dc;display:block}</style>`);})();
+document.head.insertAdjacentHTML("beforeend",`<style>.xpfr{width:100%;height:calc(100vh - 220px);min-height:560px;border:0;border-radius:16px;margin-top:14px;background:#fff8dc;display:block}</style>`);
 document.head.insertAdjacentHTML("beforeend",`<style>
 .acmw{display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px 14px;border-radius:14px;border:1px solid rgba(197,140,255,.5);background:linear-gradient(145deg,rgba(124,58,237,.30),rgba(124,58,237,.08));color:inherit;text-decoration:none}.acmw b{display:block}.acmw small{opacity:.8}.acmw em{margin-left:auto;font-style:normal;font-size:20px}.acmwic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#7c3aed;color:#fff;flex:none}
 #mwview{width:100%;max-width:1150px}.mwgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:14px}
