@@ -39,7 +39,7 @@ nav a.on{border-color:var(--blue);color:var(--blue);font-weight:700}
 .cat img{width:104px;display:block;margin:auto}.cat i{font-weight:700;font-size:19px}
 @media(max-width:760px){#home .w{grid-template-columns:1fr;gap:26px;padding-block:26px 34px}#home .lead{font-size:17px;margin:10px 0 16px}}
 </style>
-<section id="home"><div class="w"><div>
+<section id="home" hidden><div class="w"><div>
 <img class="logo" src="i/logo.png" alt="شعار بوابة العلوم Science Gate"><h1>كتاب الأحياء الحي</h1>
 <p class="lead">القسم 01 من التحصيلي: اقرأ الفكرة، جرّبها بيدك، ثم تدرّب على 35 سؤالًا مع شرح كل إجابة.</p>
 <button class="go" id="start">ابدأ القراءة</button>
@@ -238,7 +238,7 @@ const done=n=>{const a=S.a[n];return !!a&&(a.includes(Q(n).a)||a.length>1)},firs
 const stat=c=>{let d=0,r=0;c.q.forEach((_,k)=>{if(done(c.b+k)){d++;if(first(c.b+k))r++}});return{d,r,n:c.q.length}};
 
 /* ===== الصفحات ===== */
-const P=['home'];CH.forEach((_,k)=>P.push(`c${k+1}-learn`,`c${k+1}-try`,`c${k+1}-quiz`));P.push('result','teacher');
+const P=[];CH.forEach((_,k)=>P.push(`c${k+1}-learn`,`c${k+1}-try`,`c${k+1}-quiz`));P.push('result');
 const app=document.getElementById('app'),home=document.getElementById('home'),nav=document.getElementById('nav'),$=(s,e=app)=>e.querySelector(s),$$=(s,e=app)=>[...e.querySelectorAll(s)];
 const go=p=>{location.hash=p};
 const shuf=a=>{const b=a.map((_,k)=>k);do{for(let k=b.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[b[k],b[j]]=[b[j],b[k]]}}while(b.length>2&&b.every((v,k)=>v===k));return b};
@@ -316,26 +316,16 @@ function result(){const st=CH.map(stat),d=st.reduce((s,x)=>s+x.d,0),r=st.reduce(
   try{await navigator.clipboard.writeText(t);say($('#ms'),'نُسخت النتيجة. ألصقها في رسالة إلى معلمك.',1)}catch(e){const m=$('#man');m.hidden=false;m.value=t;m.select();say($('#ms'),'حدّد النص أدناه وانسخه.',1)}};
  $('#rs').onclick=()=>$('#cf').hidden=false;$('#rn').onclick=()=>$('#cf').hidden=true;$('#ry').onclick=()=>{S={a:{},cur:{},t:{}};save();result();foot('result')}}
 let tm=null,left=0;
-function teacher(){const plan=[['الحصة الأولى: علم الأحياء وخصائص الحياة',[['تهيئة','الغلاف: لماذا يجلس القط داخل ثمانية صناديق؟',5],['استكشاف','«جرّب» في الفصلين 1 و2، ومختبر الاتزان الداخلي في مجموعات',12],['شرح','صفحتا «تعلّم» مع التركيز على الاستجابة والتكيّف',10],['توسّع','الأسئلة 1 إلى 12',13],['تقويم','بطاقة الخروج',5]]],['الحصة الثانية: الطرائق العلمية',[['تهيئة','توقّع نتيجة تجربة الملح والبذور',5],['استكشاف','تجربة الملح وتحديد المتغيرات',12],['شرح','صفحة «تعلّم» في الفصل 3',8],['توسّع','الأسئلة 13 إلى 24',15],['تقويم','بطاقة الخروج',5]]],['الحصة الثالثة: التصنيف والتسمية',[['تهيئة','أيهما أقرب إلى الثعلب: القط أم الذئب؟',5],['استكشاف','«أين ينفصلان؟» وترتيب المستويات',12],['شرح','صفحة «تعلّم» وقواعد كتابة الاسم',10],['توسّع','الأسئلة 25 إلى 35',13],['تقويم','بطاقة الخروج',5]]]];
- app.innerHTML=`<div class="band"><div class="w" style="padding-bottom:20px">${I('62_4')}<h1>صفحة المعلم</h1></div></div><main class="w">
- <div class="act"><h3>مؤقت النشاط</h3><div class="row" style="margin-top:10px"><b id="tl" class="hand" style="font-size:44px;min-width:130px" dir="ltr"></b>${[5,10,15].map(m=>`<button data-m="${m}">${m} دقائق</button>`.replace('15 دقائق','15 دقيقة')).join('')}<button id="ts">إيقاف</button></div></div>
- ${plan.map(p=>`<div><h2>${p[0]}</h2><table style="background:#fff"><thead><tr><th>المرحلة</th><th>ماذا نفعل</th><th>دقيقة</th></tr></thead>${p[1].map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table></div>`).join('')}
- <div><h2>مفتاح الإجابة</h2><p>يستطيع الطلاب فتح هذه الصفحة أيضًا.</p><button id="kb" style="margin-top:10px">أظهر المفتاح</button><div id="key" hidden>${CH.map(c=>`<h3 style="margin-top:16px">${c.t}</h3><p dir="ltr" style="text-align:right">${c.q.map((q,k)=>`<bdi style="display:inline-block;min-width:68px">${c.b+k+1}: <b>${'ABCD'[q.a]}</b></bdi>`).join('')}</p>`).join('')}</div></div><p style="font-size:14px">مصادر النماذج ثلاثية الأبعاد (معدّلة، رخصة CC BY 4.0): التشريح من BodyParts3D © DBCLS عبر open-anatomy-3d، والرئتان من Human Reference Atlas (HuBMAP)، والحيوانات والأشخاص من Polyfork. بقية النماذج رُسمت لهذا الكتاب.</p></main>`;
- const T=()=>{const e=document.getElementById('tl');if(e)e.textContent=left<=0&&tm===0?'انتهى':`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`};T();
- $$('[data-m]').forEach(b=>b.onclick=()=>{clearInterval(tm);const end=Date.now()+b.dataset.m*6e4;left=b.dataset.m*60;tm=setInterval(()=>{left=Math.max(0,Math.round((end-Date.now())/1e3));if(!left){clearInterval(tm);tm=0}T()},500);T()});
- $('#ts').onclick=()=>{clearInterval(tm);tm=null;left=0;T()};
- $('#kb').onclick=e=>{const k=$('#key');k.hidden=!k.hidden;e.target.textContent=k.hidden?'أظهر المفتاح':'أخفِ المفتاح'}}
-
-function foot(p){const k=P.indexOf(p);app.insertAdjacentHTML('beforeend',`<div class="w foot"><button data-p="${P[k-1]}">السابق</button>${P[k+1]?`<button class="go" data-p="${P[k+1]}">التالي</button>`:''}</div>`);$$('[data-p]').forEach(b=>b.onclick=()=>go(b.dataset.p))}
-function show(){let p=location.hash.slice(1);if(!P.includes(p))p='home';const m=p.match(/^c(\d)-(\w+)/),cn=m?m[1]:p==='home'?1:5;
- document.body.dataset.c=cn;home.hidden=p!=='home';app.hidden=p==='home';app.innerHTML='';
- nav.innerHTML=[['home','الغلاف'],...CH.map((c,k)=>[`c${k+1}-learn`,c.s]),['result','نتيجتي'],['teacher','المعلم']].map(([h,t])=>{const on=h===p||(m&&h.startsWith('c'+cn+'-'));return`<a href="#${h}" ${on?'class="on" aria-current="page"':''}>${t}</a>`}).join('');
+function foot(p){const k=P.indexOf(p);app.insertAdjacentHTML('beforeend',`<div class="w foot">${k>0?`<button data-p="${P[k-1]}">السابق</button>`:'<span></span>'}${P[k+1]?`<button class="go" data-p="${P[k+1]}">التالي</button>`:''}</div>`);$$('[data-p]').forEach(b=>b.onclick=()=>go(b.dataset.p))}
+function show(){let p=location.hash.slice(1);if(!P.includes(p))p='c1-learn';const m=p.match(/^c(\d)-(\w+)/),cn=m?m[1]:p==='home'?1:5;
+ document.body.dataset.c=cn;home.hidden=true;app.hidden=false;app.innerHTML='';
+ nav.innerHTML=[...CH.map((c,k)=>[`c${k+1}-learn`,c.s]),['result','نتيجتي']].map(([h,t])=>{const on=h===p||(m&&h.startsWith('c'+cn+'-'));return`<a href="#${h}" ${on?'class="on" aria-current="page"':''}>${t}</a>`}).join('');
  const on=nav.querySelector('.on');if(on)nav.scrollLeft+=on.getBoundingClientRect().left-nav.getBoundingClientRect().left-nav.clientWidth/2+on.offsetWidth/2;
  if(m){const ci=cn-1,c=CH[ci],v=m[2];app.innerHTML=`<div class="band"><div class="w">${I(c.i)}<h1>${c.t}</h1><div class="tabs">${[['learn','تعلّم'],['try','جرّب'],['quiz','تدرّب']].map(([k,t])=>`<button data-p="c${cn}-${k}" ${k===v?'aria-current="page"':''}>${t}</button>`).join('')}</div></div></div><main class="w"></main>`;const M=$('main');
   if(v==='learn')M.innerHTML=SEC[ci].map(x=>`<section class="sec"><h2>${x[0]}</h2>${x[1]}</section>`).join('');
   if(v==='try')TRY[ci]().forEach(([t,s,f])=>{const d=document.createElement('section');d.className='act';d.innerHTML=`<h3>${t}</h3><p>${s}</p><div></div>`;M.append(d);f(d.lastElementChild)});
   if(v==='quiz'){const d=document.createElement('div');M.append(d);quiz(d,c,ci)}}
- else if(p==='result')result();else if(p==='teacher')teacher();
+ else if(p==='result')result();
  if(p!=='home')foot(p);scrollTo(0,0)}
 document.getElementById('start').onclick=()=>go('c1-learn');addEventListener('hashchange',show);
 const boot=d=>{load(d);show()};
