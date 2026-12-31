@@ -173,6 +173,21 @@ body.fsfit .qimg{max-height:30vh}body.fsfit .oimg{max-height:12vh}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
 @keyframes flipin{from{transform:rotateX(70deg);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Living-book style for SAAT Biology Arabic presentation */
+body.bkst{--navy:#12294b;--accent:#0a58a8;--line:#ccd6e4;background:#f5f6fa;font-family:"Readex Pro","Tajawal",system-ui,sans-serif}
+body.bkst .bkband{background:#12294b;color:#fff;border-radius:16px;padding:16px 20px;border-bottom:5px solid #c5282f;align-items:center}
+body.bkst .bkband h2{color:#fff;font-family:"Playpen Sans Arabic","Readex Pro",sans-serif;margin:2px 0 0}
+body.bkst .bkband .eyebrow{color:#9cc3ec}
+body.bkst .bkband .chip{background:#fff;color:#12294b;border-color:#fff}
+body.bkst .pvtabs button{border-color:#ccd6e4;color:#12294b}
+body.bkst .pvtabs button.on{background:#0a58a8;border-color:#0a58a8;color:#fff}
+body.bkst .stage{background:#e1ecf8;border:2px solid #12294b;border-radius:16px;box-shadow:0 6px 0 #12294b22}
+body.bkst .thumbs img.on{border-color:#c5282f}
+body.bkst .thw.hasink img{outline:2px solid #0a58a8}
+.bkstage{position:relative;border:2px solid #12294b;border-radius:16px;overflow:hidden;background:#f5f6fa;height:calc(100vh - 170px);min-height:560px}
+.bkstage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.bkstage:fullscreen{border-radius:0;height:100vh}
 </style><script src="/sgpad.js?v=1"></script><link rel="stylesheet" href="/courses/experimental-physics/hand.css"><script src="ink.js?v=2"></script>
 </head><body><div id="a11y" role="toolbar" aria-label="Reading tools"><button type="button" data-z="-1" title="Smaller text" aria-label="Smaller text">A−</button><button type="button" data-z="1" title="Bigger text" aria-label="Bigger text">A+</button><button type="button" id="tts" aria-pressed="false" title="Read aloud">🔊 Read aloud</button><button type="button" id="hc" aria-pressed="false" title="High contrast">◐ Contrast</button><button type="button" id="dys" aria-pressed="false" title="Easy-to-read font">Aa Easy font</button></div>
 <main id="app" tabindex="-1"><p class="sub">Loading…</p></main>
@@ -235,6 +250,7 @@ PARTS.forEach(p=>{const terms=p.cards.flatMap(c=>c.terms||[]);
   if(!p.obj&&L.ar)p.obj=[`أشرح الأفكار الرئيسة في «${p.n}».`,`أجيب عن أسئلة التحصيلي في «${p.n}».`];
   if(!p.obj)p.obj=[`Explain the key ideas of “${p.n}”.`].concat(terms.length?[`Use the key terms correctly: ${terms.slice(0,4).map(t=>String(t[0]).replace(/<[^>]+>/g,"")).join(", ")}.`]:[],[`Answer the SAAT questions about ${p.n}.`]);
   if(L.auto&&terms.length>=3&&!p.cards.some(c=>c.act)){const T4=shuf(terms).slice(0,Math.min(4,terms.length));p.cards.push({h:"Activity: match the terms",act:{type:"sort",q:"Match each description with its term.",cats:T4.map(t=>t[0]),items:T4.map((t,i)=>[short(t[1]),i])}})}});
+const BOOKS={"bio-ar/s01":"book/bio-ar-s01/"};
 const HOME=()=>MODE=="test"?tHome():exHome();let QC=null;
 const QS=L.qs.map((q,i)=>{q.id=i;q.pi=PARTS.findIndex(p=>p.id===q.p);
   if(!q.fix&&!L.auto){const o=shuf(q.o.map((_,k)=>k));q.o=o.map(k=>q.o[k]);q.a=o.indexOf(q.a)}return q});
@@ -402,12 +418,17 @@ function handSol(q){const S=STEPS(q.id);if(!S)return "";const k=q.id%4;
   return `<div class="hsol"><h4>✍️ ${L.ar?"الحل خطوة بخطوة":"Worked solution by hand"}</h4><div class="paper ${k%2?"u":""}"${L.ar?' dir="rtl"':""}><div class="c${k}"><ol>${S.map((x,i)=>`<li class="${i===S.length-1?"pc":""}">${x}</li>`).join("")}</ol></div></div></div>`;}
 function handWire(root){root.querySelectorAll(".hsol .paper").forEach(p=>{if(!p.dataset.w){p.dataset.w=1;wobble(p)}});}
 /* ================= PRESENTATION (slides viewer) ================= */
-function slides(){const S=L.slides;if(!S){app.innerHTML=`<p class="sub">No presentation for this section yet.</p>`;return}
-  let k=+((st.slide)||1),view=S.pptx?(st.pview2||"img"):"img",ink=null,inkSt=st.ink||{};const url=location.origin+"/saat/"+base+S.pptx;
+function slides(){const S=L.slides,BOOK=L.book||BOOKS[D];if(/^bio-ar\//.test(D)){document.body.classList.add("bkst");const f=document.createElement("link");f.rel="stylesheet";f.href="https://fonts.googleapis.com/css2?family=Playpen+Sans+Arabic:wght@500;700;800&family=Readex+Pro:wght@400;500;700&display=swap";document.head.appendChild(f)}if(!S&&!BOOK){app.innerHTML=`<p class="sub">No presentation for this section yet.</p>`;return}
+  let k=+((st.slide)||1),view=BOOK?(st.pview3||"book"):S.pptx?(st.pview2||"img"):"img",ink=null,inkSt=st.ink||{};if(!S)view="book";const url=location.origin+"/saat/"+base+S.pptx;
   const src=n=>base+S.dir+String(n).padStart(2,"0")+".jpg";
-  const draw=()=>{st.slide=k;st.pview2=view;st.ink=inkSt;LS(st);if(ink){ink.destroy();ink=null}
-    app.innerHTML=`<div class="pv"><div class="top"><div><p class="eyebrow">${esc(L.eyebrow)} · Presentation</p><h2>${esc(L.title)}</h2></div><div class="row">${S.pptx?`<a class="chip" href="${base+S.pptx}" download="${esc(S.name||"presentation.pptx")}">⬇ Download</a>`:""}<button class="chip" id="fs">⛶ Full screen</button></div></div>
-     <div class="pvtabs">${S.pptx?`<button data-v="ppt" class="${view=="ppt"?"on":""}">PowerPoint view</button>`:""}<button data-v="img" class="${view=="img"?"on":""}">✏️ Slides view (${S.n})</button></div>
+  const draw=()=>{st.slide=k;if(view!="book")st.pview2=view;if(BOOK)st.pview3=view;st.ink=inkSt;LS(st);if(ink){ink.destroy();ink=null}
+    if(view=="book"){app.innerHTML=`<div class="pv"><div class="top bkband"><div><p class="eyebrow">${esc(L.eyebrow)} · Presentation</p><h2>${esc(L.title)}</h2></div><div class="row"><a class="chip" href="${BOOK}" target="_blank" rel="noopener">${L.ar?"↗ افتح في صفحة مستقلة":"↗ Open on its own page"}</a><button class="chip" id="fs">⛶ Full screen</button></div></div>
+     <div class="pvtabs"><button data-v="book" class="on">📖 ${L.ar?"الكتاب الحي":"Living book"}</button>${S?`<button data-v="img">✏️ Slides view (${S.n})</button>`:""}</div>
+     <div class="bkstage" id="stage"><iframe src="${BOOK}" title="${L.ar?"الكتاب الحي":"Living book"}" allowfullscreen></iframe></div></div>`;
+     app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{view=b.dataset.v;draw()});
+     app.querySelector("#fs").onclick=()=>{const e=app.querySelector("#stage");if(e.requestFullscreen)e.requestFullscreen();else if(e.webkitRequestFullscreen)e.webkitRequestFullscreen()};return}
+    app.innerHTML=`<div class="pv"><div class="top bkband"><div><p class="eyebrow">${esc(L.eyebrow)} · Presentation</p><h2>${esc(L.title)}</h2></div><div class="row">${S.pptx?`<a class="chip" href="${base+S.pptx}" download="${esc(S.name||"presentation.pptx")}">⬇ Download</a>`:""}<button class="chip" id="fs">⛶ Full screen</button></div></div>
+     <div class="pvtabs">${BOOK?`<button data-v="book">📖 ${L.ar?"الكتاب الحي":"Living book"}</button>`:""}${S.pptx?`<button data-v="ppt" class="${view=="ppt"?"on":""}">PowerPoint view</button>`:""}<button data-v="img" class="${view=="img"?"on":""}">✏️ Slides view (${S.n})</button></div>
      ${view=="ppt"?`<div class="stage" id="stage"><iframe src="https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(url)}" allowfullscreen title="Presentation"></iframe></div><p class="sub">The PowerPoint view plays the slides with their animations. To write on the slides with a pen, use <button class="link" data-v="img">Slides view ✏️</button>.</p>`
       :`<div class="stage" id="stage"><img src="${src(k)}" alt="Slide ${k}"><button class="nav l" id="pv" ${k>1?"":"disabled"}>‹</button><button class="nav r" id="nx" ${k<S.n?"":"disabled"}>›</button></div>
        <div class="row"><span class="live">Slide ${k} of ${S.n}</span><input type="range" id="rg" min="1" max="${S.n}" value="${k}" style="flex:1"></div>
