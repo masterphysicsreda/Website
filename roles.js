@@ -28,18 +28,18 @@ const view=(id="rlview")=>{let v=$(id);if(v)return v;v=document.createElement("s
 const fail="Not saved. Check the internet and try again.";
 
 /* ---------- the page (admin) ---------- */
-function draw(){const v=view(),tabs=[["roles","Roles","الأدوار"],["people","People","الأشخاص"]];
+function draw(){const v=view(),tabs=[["roles","Roles","الأدوار"],["people","People","الأشخاص"],...(window.PAR?[["parents","Parents","أولياء الأمور"]]:[])];
   v.innerHTML=`<div class="card tbar fade"><div><h2>School roles ${ar("أدوار المدرسة")}</h2><div class="cls">What each role can open, and who has it</div></div><button class="out" id="rlout" style="margin-top:0">← Dashboard</button></div>
    <div class="rltabs" role="tablist">${tabs.map(t=>`<button type="button" role="tab" class="sbtn${t[0]===S.tab?" on":""}" aria-selected="${t[0]===S.tab}" data-rl="${t[0]}">${t[1]} ${ar(t[2])}</button>`).join("")}</div><div id="rlbody"></div>`;
   $("rlout").onclick=()=>goHome();v.querySelectorAll("[data-rl]").forEach(b=>b.onclick=()=>{S.tab=b.dataset.rl;draw();});
-  S.tab==="people"?people():roles();}
+  S.tab==="people"?people():S.tab==="parents"?PAR.admin($("rlbody")):roles();}
 const see=(p,b,t)=>`<button type="button" class="sbtn" data-see="${p}|${b||""}">${t}</button>`;
 function roles(){const D=S.draft||(S.draft=fresh()),P=pages(),W=$("rlbody"),never=!SITE.roles;
   W.innerHTML=`${never?`<div class="panel"><p><b>These ticks are suggestions.</b> Nothing is open to these roles until you press Save.</p></div>`:""}
    ${RO.map(r=>`<section class="panel rlc"><h3>${r[1]} ${ar(r[2])}</h3><p>${r[3]}</p>
     <fieldset><legend>Can open</legend>${P.map(p=>`<label><input type="checkbox" data-k="${r[0]}|${p[0]}"${D[r[0]][p[0]]?" checked":""}> <span>${p[1]} ${ar(p[2])}</span></label>`).join("")}</fieldset>
     <div class="rlsee">${r[5]?BR.map(b=>see(r[0],b[0],`See as ${b[1]}`)).join(""):see(r[0],"",`See as ${r[1].toLowerCase()}`)}</div></section>`).join("")}
-   <section class="panel rlc"><h3>Teacher, student and parent ${ar("المعلم والطالب وولي الأمر")}</h3><p>Choose what teachers and students open on the Administration page. A parent sees their own child only: attendance and the answer to each excuse. Parents cannot log in yet.</p>
+   <section class="panel rlc"><h3>Teacher, student and parent ${ar("المعلم والطالب وولي الأمر")}</h3><p>Choose what teachers and students open on the Administration page. A parent sees their own children only: attendance and the answer to each excuse. Open their login and make codes in the Parents tab.</p>
     <div class="rlsee">${see("teacher","","See as teacher")}${see("student","","See as student")}${see("parent","","See as parent")}</div></section>
    <div class="panel rlsave"><button type="button" class="pbtn" id="rlsv">Save what each role can open</button><p id="rlerr" role="alert"></p></div>`;
   const ok=()=>{$("rlsv").disabled=!never&&JSON.stringify(D)===JSON.stringify(fresh());};ok();
@@ -93,22 +93,16 @@ const NONE={portal_req_list:[],portal_req_count:0,portal_self_count:0,portal_tra
   h.innerHTML=t?`${t[0]} ${ar(t[1])}`:H;if(t)$("tn").textContent=st.n;document.body.classList.toggle("rlhead",["owner","board","principal"].includes(p));return r;};}
 
 /* ---------- what a parent sees ---------- */
-const ST={none:["No excuse yet","لا يوجد عذر"],waiting:["Excuse sent","تم إرسال العذر"],accepted:["Excused","عذر مقبول"],refused:["Excuse not accepted","عذر غير مقبول"]};
-const day=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});};
 async function parent(){const v=view("rlparent");v.style.display="block";v.innerHTML=`<div class="panel">Loading… جارٍ التحميل</div>`;const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`,f=new Date();f.setDate(f.getDate()-400);
   try{[S.kids,S.abs]=await Promise.all([admApi("abs_students"),admApi("abs_list",{p_from:iso(f),p_to:iso(new Date())})]);}
   catch(_){if(VA.mode!=="parent")return;v.innerHTML=`<div class="panel"><p>Could not load. Check the internet and try again.</p><button type="button" class="sbtn" id="rlpr">Try again</button></div>`;$("rlpr").onclick=parent;return;}
   if(VA.mode==="parent")child();}
 function child(){const v=view("rlparent"),K=S.kids||[],k=K.find(x=>x.id===S.kid)||K[0];if(!k){v.innerHTML=`<div class="panel"><p>There are no students yet.</p></div>`;return;}
-  const L=(S.abs||[]).filter(a=>a.s===k.id),n=f=>L.filter(f).length,ab=a=>a.kind!=="late";
-  v.innerHTML=`<div class="card tbar fade"><div><h2>My child ${ar("ابني / ابنتي")}</h2><div class="cls">Attendance and excuses</div></div></div><div class="panel rlpick"><label>Child to check (only you see this box)<select id="rlkid">${K.map((x,i)=>`<option value="${i}"${x===k?" selected":""}>${esc(x.n)} · ${esc(x.g)}</option>`).join("")}</select></label></div>
-   <div class="panel"><h2 dir="auto">${esc(k.n)}</h2><p>${esc(k.g)}</p><dl class="rlnum">${[[n(ab),"Days absent","أيام الغياب"],[n(a=>ab(a)&&a.status==="accepted"),"Excused","بعذر"],[n(a=>ab(a)&&a.status!=="accepted"),"Not excused","بدون عذر"],[n(a=>!ab(a)),"Days late","أيام التأخر"]].map(x=>`<div><dt>${x[1]} ${ar(x[2])}</dt><dd>${x[0]}</dd></div>`).join("")}</dl>
-   <h3>Attendance record ${ar("سجل الحضور")}</h3>${L.length?`<ul class="rlab">${L.map(a=>`<li><b>${day(a.day)}</b><span>${ab(a)?`Absent ${ar("غائب")}`:`Late ${ar("متأخر")}`}</span><span>${ST[a.status][0]} ${ar(ST[a.status][1])}</span>${a.reply?`<small dir="auto">${esc(a.reply)}</small>`:""}</li>`).join("")}</ul>`:`<p>No absence is recorded for this child.</p>`}
-   <p>To send an excuse, open the private link in the school's message. ${ar("لإرسال عذر افتح الرابط الخاص في رسالة المدرسة.")}</p></div>`;
+  v.innerHTML=`<div class="card tbar fade"><div><h2>My children ${ar("أبنائي")}</h2><div class="cls">Attendance and excuses</div></div></div><div class="panel rlpick"><label>Child to check (only you see this box)<select id="rlkid">${K.map((x,i)=>`<option value="${i}"${x===k?" selected":""}>${esc(x.n)} · ${esc(x.g)}</option>`).join("")}</select></label></div>${PAR.kid({n:k.n,g:k.g,abs:(S.abs||[]).filter(a=>a.s===k.id).map(a=>({...a,link:""}))})}`;
   $("rlkid").onchange=e=>{S.kid=K[+e.target.value].id;child();};}
 
 /* ---------- entry points ---------- */
-function openRoles(){if(!can())return;hideAllViews();S.L=null;view().style.display="block";scrollTo(0,0);draw();}
+function openRoles(){if(!can())return;hideAllViews();S.L=null;window.PAR?.reset();view().style.display="block";scrollTo(0,0);draw();}
 window.openRoles=openRoles;VIEWS.rlview="#roles";
 const off=()=>{["rlview","rlparent"].forEach(i=>{const v=$(i);if(v){v.style.display="none";v.innerHTML="";}});};
 {const hv=hideAllViews;hideAllViews=function(){const r=hv.apply(this,arguments);off();return r;};}
