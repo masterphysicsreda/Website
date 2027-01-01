@@ -1288,8 +1288,9 @@ sid.addEventListener("input",()=>{sid.value=sid.value.replace(/\D/g,"").slice(0,
 
 const META={"Weekly Assessment":{"c":"#7fc8ff","svg":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M8 8h8M8 12h3M8 16h3\"/><path d=\"M14 13.5l1.5 1.5 3-3.5\"/></svg>","ar":"التقييم الأسبوعي"},"My Progress":{"c":"#f7a8d0","svg":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21V11\"/><path d=\"M12 13c0-3 2-5 5-5 0 3-2 5-5 5z\"/><path d=\"M12 16c0-2.5-1.8-4.3-4.3-4.3 0 2.5 1.8 4.3 4.3 4.3z\"/><path d=\"M6 21h12\"/><path d=\"M17 3l2 2-2 2\"/><path d=\"M19 5h-4\"/></svg>","ar":"تقدّمي"},"My Programs": {"c": "#46c48a", "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 11 12 4l9 7\"/><path d=\"M5 10v10h14V10\"/><path d=\"M12 20v-5c0-2 1.5-3.5 3.5-3.5-.3 2-1.6 3.4-3.5 3.5M12 17c0-1.6-1.2-2.8-2.8-2.8.2 1.6 1.2 2.6 2.8 2.8\"/></svg>", "ar": "برامجي"}, "Dashboard": {"c": "#46c4c4", "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"7.5\" height=\"7.5\" rx=\"2\"/><rect x=\"13.5\" y=\"3\" width=\"7.5\" height=\"7.5\" rx=\"2\"/><rect x=\"3\" y=\"13.5\" width=\"7.5\" height=\"7.5\" rx=\"2\"/><circle cx=\"17.25\" cy=\"17.25\" r=\"3.75\"/><circle cx=\"17.25\" cy=\"17.25\" r=\"1.2\"/></svg>", "ar": "لوحة التحكم"}, "Course": {"c": "#8fe3b8", "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 5c3-1 6-1 10 1.5C16 4 19 4 22 5v14c-3-1-6-1-10 1.5C8 18 5 18 2 19z\"/><path d=\"M12 6.5v14\"/><path d=\"M6 9.5c1.2-.3 2.4-.2 3.5.3M14.5 9.8c1.1-.5 2.3-.6 3.5-.3\"/></svg>", "ar": "المقرر"}, "Gradebook": {"c": "#ffcf6b", "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M8 8h8M8 12h8M8 16h4\"/><path d=\"m14.5 16.5 1.3 1.3 2.7-2.8\"/></svg>", "ar": "سجل الدرجات"}, "Calendar": {"c": "#7fb2ff", "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/><path d=\"M12 13.5c1.5 0 2.5 1 2.5 2.5S13.5 18.5 12 18.5 9.5 17.5 9.5 16\"/></svg>", "ar": "التقويم"}, "Assignments": {"c": "#ff9c8a", "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 3h6l1 2h3v16H5V5h3z\"/><path d=\"M9 3v3h6V3\"/><path d=\"m8.5 13 2 2 4.5-4.5\"/></svg>", "ar": "الواجبات"}, "Roster": {"c": "#c6a6ff", "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3 20c.6-3.4 3-5.3 6-5.3s5.4 1.9 6 5.3\"/><circle cx=\"17\" cy=\"9\" r=\"2.4\"/><path d=\"M16.5 14.2c2.4.2 4 1.8 4.5 4.3\"/></svg>", "ar": "قائمة الطلاب"}, "Reports": {"c": "#5fd3a0", "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 3v18h18\"/><path d=\"M7 15l3.5-4 3 3L20 7\"/><circle cx=\"20\" cy=\"7\" r=\"1.3\"/></svg>", "ar": "التقارير"}, "Assessments": {"c": "#ffb86b", "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3\"/><path d=\"M7.5 15h9\"/><circle cx=\"10.5\" cy=\"17.7\" r=\".6\"/><circle cx=\"13.5\" cy=\"17\" r=\".6\"/></svg>", "ar": "الاختبارات"}, "My Tools": {"c": "#9ee0ff", "svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"11\" cy=\"11\" r=\"3\"/><path d=\"M14 14l6 6\"/><path d=\"M8 3h6M11 3v5\"/><path d=\"M4 21h9\"/><path d=\"M6 21v-3a5 5 0 0 1 2-4\"/></svg>", "ar": "أدواتي"}};
 META["My Courses"]={...META.Course,ar:"مقرراتي"};
+const isMH=u=>/mheducation\.com|mcgraw/i.test(String(u||""));
 function renderTiles(box,links){
-  links=(links||[]).filter(x=>x[0]!=="My Programs").map(x=>x[0]==="Course"?["My Courses",...x.slice(1)]:x);
+  links=(links||[]).filter(x=>x[0]!=="My Programs"&&(x[0][0]==="_"||!isMH(x[1]))).map(x=>x[0]==="Course"?["My Courses",...x.slice(1)]:x);
   box.innerHTML="";
   if(box.id==="tiles"||box.id==="stiles")NAVLINKS=links;
   links.filter(x=>x[0][0]!=="_").forEach(([lb,url],i)=>{const m=META[lb]||{c:"#8fe3b8",svg:"",ar:""};
@@ -1299,7 +1300,7 @@ function renderTiles(box,links){
     a.style.setProperty("--c",m.c);a.style.animationDelay=(i*0.05)+"s";
     a.innerHTML=`<span class="ti">${m.svg}</span><span class="tl"></span><span class="ta"></span><span class="go"></span>`;
     a.querySelector(".tl").textContent=lb;a.querySelector(".ta").textContent=m.ar;
-    a.querySelector(".go").textContent=!url?"Link coming soon":url[0]==="#"?(url==="#analytics"?"Progress analytics →":url==="#gradebook"?"Quizzes, tests & marks →":url==="#gbhub"?"Weekly Assessment · McGraw Hill →":url==="#tests"?(box.id==="tiles"?"Assign, mark & analyse tests →":"Your tests & results →"):url==="#ashub"?(box.id==="tiles"?"Student submissions · McGraw Hill →":"My work & feedback · McGraw Hill →"):url==="#calendar"?"Quizzes, tests & tasks →":url==="#courses"?"Biology · Chemistry · Physics · SAAT →":"My charts & skills →"):"McGraw Hill ↗";box.appendChild(a);});
+    a.querySelector(".go").textContent=!url?"Link coming soon":url[0]==="#"?(url==="#analytics"?"Progress analytics →":url==="#gradebook"?"Quizzes, tests & marks →":url==="#gbhub"?"Weekly Assessment →":url==="#tests"?(box.id==="tiles"?"Assign, mark & analyse tests →":"Your tests & results →"):url==="#ashub"?(box.id==="tiles"?"Student submissions →":"My work & feedback →"):url==="#calendar"?"Quizzes, tests & tasks →":url==="#courses"?"Biology · Chemistry · Physics · SAAT →":"My charts & skills →"):"McGraw Hill ↗";box.appendChild(a);});
 }
 function showTeacher(st){
   $("login").style.display="none";$("home").style.display="none";$("teach").style.display="block";
@@ -1475,7 +1476,7 @@ let TEACH=null;
 function openAnalytics(){
   if(!TEACH)return;
   $("teach").style.display="none";$("analytics").style.display="block";scrollTo(0,0);
-  if(TEACH.mr)$("mhrep").href=TEACH.mr;
+  $("mhrep").style.display="none";
   const fg=$("fg"),fs=$("fs"),fm=$("fm");
   if(!fg.options.length){const GG=Object.keys(CURR.grades).filter(g=>typeof admGradeAllowed!=="function"||admGradeAllowed(g));GG.forEach(g=>fg.add(new Option(`${g} (${(TEACH.r[g]||[]).length})`,g)));fg.value=GG.includes("Grade 11")?"Grade 11":GG[0]||"";}
   const fillStudents=()=>{fs.innerHTML="";fs.add(new Option("Whole grade · all students","-1"));(TEACH.r[fg.value]||[]).map((s,i)=>({s,i})).sort((a,b)=>a.s.n.localeCompare(b.s.n,"ar")).forEach(({s,i})=>fs.add(new Option(`${s.n} (…${s.i})`,i)));
@@ -1650,7 +1651,7 @@ function openCalendar(){
   try{sessionStorage.setItem("bio_view","cal")}catch(_){}
   $("calsub").textContent=t?"Add quizzes, chapter tests and tasks. Students see the ones for their grade.":`${CAL.user.g} · set by your teacher`;
   $("caladd").style.display=t?"inline-flex":"none";
-  if(CAL.mhcal){$("calmh").href=CAL.mhcal;$("calmh").style.display="inline";}else $("calmh").style.display="none";
+  $("calmh").style.display="none";
   if(!CAL.ym){const d=new Date();CAL.ym=[d.getFullYear(),d.getMonth()];CAL.sel=todayStr();}
   drawCalendar();
 }
@@ -1852,7 +1853,7 @@ function curriculumPage(key){
   const C=COURSES[key],u=CRS.user;
   let extra="",mods="";
   if(key==="bio"){
-    if(CRS.mhcourse)extra=`<a class="pbtn" href="${CRS.mhcourse}" target="_blank" rel="noopener" style="text-decoration:none">Open McGraw Hill course ↗</a>`;
+    
     const grades=Object.keys(CURR.grades).filter(x=>typeof admGradeAllowed!=="function"||admGradeAllowed(x));
     const g=u.t?(CRS.grade&&grades.includes(CRS.grade)?CRS.grade:grades.includes("Grade 11")?"Grade 11":grades[0]||"Grade 11"):u.g;
     const tabs=u.t?`<div class="seg" style="margin:6px 0 4px">${grades.map(x=>`<button class="sbtn${x===g?" on":""}" data-grade="${x}">${x}</button>`).join("")}</div>`:"";
@@ -5710,7 +5711,7 @@ $("gbsem").onchange=async e=>{await gbSaveNow();GB.sem=e.target.value;$("gbsheet
 {const lo=logout;logout=function(){const g=$("gbview");if(g)g.style.display="none";GB.data=null;GB.grade=null;return lo.apply(this,arguments);};if(!window.HOSTED)["out","out2"].forEach(x=>{const e=$(x);if(e){e.removeEventListener("click",lo);e.addEventListener("click",()=>logout());}});}
 /* Weekly Assessment lives inside the Gradebook tile: the tile opens a chooser (Weekly Assessment · McGraw Hill Gradebook) */
 let GB_MH=null;
-{const st0=showTeacher;showTeacher=function(st){if(Array.isArray(st.l)){st.l=st.l.filter(x=>x[1]!=="#gradebook");const g=st.l.find(x=>x[0]==="Gradebook");if(g){if(g[1]!=="#gbhub"){GB_MH=g[1]||null;g[1]="#gbhub";}}else st.l.push(["Gradebook","#gbhub"]);}return st0.apply(this,arguments);};}
+{const st0=showTeacher;showTeacher=function(st){if(Array.isArray(st.l)){st.l=st.l.filter(x=>x[1]!=="#gradebook");const g=st.l.find(x=>x[0]==="Gradebook");if(g){if(g[1]!=="#gbhub"){GB_MH=null;g[1]="#gbhub";}}else st.l.push(["Gradebook","#gbhub"]);}return st0.apply(this,arguments);};}
 function gbHub(tile){let m=$("gbhub");if(!m){m=document.createElement("div");m.id="gbhub";m.className="gbhub";m.setAttribute("role","menu");document.body.appendChild(m);
     document.addEventListener("click",e=>{if(!m.hidden&&!m.contains(e.target)&&!e.target.closest('a[href="#gbhub"],[data-nav="#gbhub"]'))m.hidden=true;});document.addEventListener("keydown",e=>{if(e.key==="Escape")m.hidden=true;});addEventListener("scroll",()=>{if(!m.hidden&&Math.abs(scrollY-(m._sy??scrollY))>60)m.hidden=true;},{passive:true});}
   m.innerHTML=`<button type="button" data-g="wa" role="menuitem"><b>Weekly Assessment <span class="ar">التقييم الأسبوعي</span></b><small>Quizzes, chapter tests &amp; term marks · statistics · Excel/PDF reports</small></button>${GB_MH?`<a href="${esc(GB_MH)}" target="_blank" rel="noopener" role="menuitem"><b>McGraw Hill Gradebook ↗ <span class="ar">سجل درجات ماكجروهيل</span></b><small>Online assignment scores on my.mheducation.com</small></a>`:""}`;
@@ -6162,7 +6163,7 @@ function subDecorate(){if(subT()||!BIOX?.node)return;const L=LXLESSONS[BIOX.node
 
 /* ---------- Assignments tile: chooser ---------- */
 {const rt=renderTiles;renderTiles=function(box,links){if(links&&(box.id==="tiles"||box.id==="stiles")){links=links.map(x=>x.slice());const i=links.findIndex(x=>x[0]==="Assignments");
-    if(i>=0){if(links[i][1]!=="#ashub"){AS_MH=links[i][1]||null;links[i][1]="#ashub";}}else links.push(["Assignments","#ashub"]);}return rt.call(this,box,links);};}
+    if(i>=0){if(links[i][1]!=="#ashub"){AS_MH=null;links[i][1]="#ashub";}}else links.push(["Assignments","#ashub"]);}return rt.call(this,box,links);};}
 async function asHub(tile){let m=$("ashub");if(!m){m=document.createElement("div");m.id="ashub";m.className="gbhub";m.setAttribute("role","menu");document.body.appendChild(m);
     document.addEventListener("click",e=>{if(!m.hidden&&!m.contains(e.target)&&!e.target.closest('a[href="#ashub"],[data-nav="#ashub"]'))m.hidden=true;});document.addEventListener("keydown",e=>{if(e.key==="Escape")m.hidden=true;});addEventListener("scroll",()=>{if(!m.hidden&&Math.abs(scrollY-(m._sy??scrollY))>60)m.hidden=true;},{passive:true});}
   const T=subT();
@@ -7716,7 +7717,7 @@ let ADM_MHROSTER=null;
 {const st0=showTeacher;showTeacher=function(st){if(Array.isArray(st.l)){
     st.l=st.l.filter(x=>!(x[0]==="My Tools"&&x[1]!=="#roster"));/* old McGraw Hill "My Tools" tile removed */
     let r=st.l.find(x=>x[0]==="Roster"||(x[0]==="My Tools"&&x[1]==="#roster"));
-    if(r){if(r[1]!=="#roster"){ADM_MHROSTER=r[1]||null;r[1]="#roster";}r[0]="My Tools";}else if(window.HOSTED)st.l.push(["My Tools","#roster"]);}
+    if(r){if(r[1]!=="#roster"){ADM_MHROSTER=null;r[1]="#roster";}r[0]="My Tools";}else if(window.HOSTED)st.l.push(["My Tools","#roster"]);}
   return st0.apply(this,arguments);};}
 {const rt2=renderTiles;renderTiles=function(box,links){rt2.apply(this,arguments);box.querySelectorAll('a[href="#roster"]').forEach(a=>{if(a._ro)return;a._ro=1;a.addEventListener("click",e=>{e.preventDefault();e.stopImmediatePropagation();openRoster();},true);
   const g=a.querySelector(".go");if(g)g.textContent=isAdmin()?"Add students & teachers · courses →":"My classes · PINs →";});};}
