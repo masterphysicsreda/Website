@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>عذر الغياب · Absence excuse</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Cairo:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:17px/1.7 Cairo,'DM Sans',sans-serif;color:#fff;background:radial-gradient(900px 600px at 90% -5%,rgba(71,126,112,.62),transparent 62%),#000510;min-height:100vh;padding:28px 16px}
+main{max-width:560px;margin:auto}
+header{text-align:center;margin-bottom:20px}header img{width:104px}h1{font-size:27px;font-weight:700;line-height:1.4}
+.en{font-family:'DM Sans',sans-serif;direction:ltr;unicode-bidi:isolate;color:#c3cacd;font-size:.88em;font-weight:400}
+h1 .en{display:block}
+.card{background:#181d26;border:1px solid rgba(216,219,219,.18);border-radius:12px;padding:20px;margin-bottom:16px}
+.who b{font-size:20px;display:block}
+label,legend{display:block;font-weight:600;margin:16px 0 6px;padding:0}fieldset{border:0;padding:0}
+input,textarea{width:100%;font:inherit;padding:11px 13px;border-radius:8px;border:1px solid #8fa0ae;background:#fff;color:#10232f}
+textarea{resize:vertical;min-height:120px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.opts label{margin:0;font-weight:400;display:flex;gap:9px;align-items:center;border:1px solid rgba(216,219,219,.3);border-radius:8px;padding:9px 12px;cursor:pointer;line-height:1.35}.opts label:has(:checked){border-color:#99e39e;background:rgba(153,227,158,.14)}.opts input{width:19px;height:19px;flex:none;accent-color:#99e39e}.opts .en{display:block}
+.file{display:block;border:1.5px dashed #99e39e;border-radius:8px;padding:14px;text-align:center;cursor:pointer;margin:0}.file input{position:absolute;opacity:0;width:1px;height:1px}.file:focus-within,:focus-visible{outline:3px solid #99e39e;outline-offset:2px}
+#fn{overflow-wrap:anywhere;margin-top:8px}#fn button{font:inherit;background:none;border:0;color:#99e39e;text-decoration:underline;cursor:pointer}
+.go{width:100%;font:inherit;font-weight:700;background:#99e39e;color:#000510;border:0;border-radius:8px;padding:13px;margin-top:20px;cursor:pointer}.go:disabled{opacity:.55}
+#err{color:#ffb4a8;font-weight:600;margin-top:12px}
+.note{font-size:15px;color:#c3cacd}.big{font-size:21px;font-weight:700}
+@media(max-width:420px){.opts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header><img src="/img/sg-logo-sm.png" alt=""><h1>عذر الغياب <span class="en">Absence excuse</span></h1></header>
+<div id="app" aria-live="polite"><div class="card">جارٍ التحميل… <span class="en">Loading…</span></div></div>
+</main>
+<script>
+const URL0="https://piziqkrlaopypolsmine.supabase.co",KEY="sb_publishable_DJU5fmWheTX_xts6tn3c9g_uAXDljEs",$=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LINK=()=>location.hash.slice(1).replace(/[^a-f0-9]/g,"");
+async function rpc(f,a){const r=await fetch(`${URL0}/rest/v1/rpc/${f}`,{method:"POST",headers:{apikey:KEY,Authorization:`Bearer ${KEY}`,"Content-Type":"application/json"},body:JSON.stringify(a)});const t=await r.text();let j=null;try{j=JSON.parse(t)}catch(_){}if(!r.ok)throw new Error(j?.message||"net");return j;}
+const two=(a,e)=>`${a} <span class="en">${e}</span>`;
+const box=(a,e,more)=>{$("app").innerHTML=`<div class="card"><p class="big">${a}</p><p class="en">${e}</p>${more||""}</div>`;};
+let X=null,F=null;
+const when=()=>{const [y,m,d]=X.day.split("-").map(Number),t=new Date(y,m-1,d),o={weekday:"long",day:"numeric",month:"long",year:"numeric"};return [t.toLocaleDateString("ar-SA-u-ca-gregory-nu-latn",o),t.toLocaleDateString("en-GB",o)];};
+const who=()=>{const [a,e]=when(),l=X.kind==="late";return `<div class="card who"><b dir="auto">${esc(X.n)}</b><span dir="ltr">${esc(X.g||"")}</span><p>${l?"متأخر":"غائب"} يوم ${a}</p><p class="en">${l?"Late":"Absent"} on ${e}</p></div>`;};
+async function start(){
+  F=null;const k=LINK();
+  if(k.length!==32)return box("الرابط غير مكتمل","This link is not complete. Please open it again from the school's message.");
+  try{X=await rpc("portal_excuse_get",{p_link:k});}catch(_){box("تعذر الاتصال","Could not connect. Check the internet.",`<button class="go" onclick="start()">إعادة المحاولة · Try again</button>`);return;}
+  if(!X)return box("هذا الرابط لم يعد يعمل","This link no longer works. Please contact the school.");
+  const rep=X.reply?`<p class="note" style="margin-top:12px">${two("رد المدرسة:","School's reply:")}<br><span dir="auto">${esc(X.reply)}</span></p>`:"";
+  if(X.status==="waiting"||X.status==="accepted"){box(X.status==="waiting"?"تم إرسال العذر، وهو بانتظار مراجعة المدرسة":"قبلت المدرسة العذر، شكرًا لكم",X.status==="waiting"?"The excuse was sent. The school will review it.":"The school accepted the excuse. Thank you.",rep);$("app").insertAdjacentHTML("afterbegin",who());return;}
+  $("app").innerHTML=who()+(X.status==="refused"?`<div class="card"><p class="big">لم يُقبل العذر السابق</p><p class="en">The last excuse was not accepted. You can send another one.</p>${rep}</div>`:"")+
+  `<form class="card" id="f" novalidate>
+   <fieldset><legend style="margin-top:0">${two("سبب الغياب أو التأخر","Reason")}</legend><div class="opts">${[["sick","مرض","Sick"],["appointment","موعد طبي","Medical appointment"],["family","ظرف عائلي","Family reason"],["travel","سفر","Travel"],["other","سبب آخر","Other"]].map(([v,a,e])=>`<label><input type="radio" name="r" value="${v}"><span>${a}<span class="en">${e}</span></span></label>`).join("")}</div></fieldset>
+   <label for="t">${two("اكتب العذر","Write the excuse")}</label><textarea id="t" maxlength="2000" dir="auto"></textarea>
+   <label for="file">${two("أو أرفق صورة أو ملف PDF","Or attach a photo or PDF")}</label><label class="file"><input type="file" id="file" accept="image/*,application/pdf">📎 اختر ملفًا <span class="en">Choose a file</span></label><div id="fn"></div>
+   <label for="by">${two("اسم ولي الأمر","Parent's name")}</label><input id="by" maxlength="80" dir="auto" autocomplete="name">
+   <div id="err" role="alert"></div><button class="go" id="go">إرسال العذر · Send</button>
+   <p class="note" style="margin-top:12px">${two("يصل العذر إلى إدارة المدرسة فقط.","Only the school's staff can read this.")}</p></form>`;
+  $("file").onchange=pick;$("f").onsubmit=send;}
+const err=(a,e)=>{$("err").innerHTML=a?two(a,e):"";};
+const b64=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(",")[1]);r.onerror=no;r.readAsDataURL(b);});
+/* photos are made smaller on the phone before sending */
+async function pick(){const f=$("file").files[0];$("file").value="";if(!f)return;err();F=null;$("fn").innerHTML=two("جارٍ التجهيز…","Preparing…");
+  try{let blob=f,type="application/pdf";
+    if(f.type==="application/pdf"||/\.pdf$/i.test(f.name)){if(await f.slice(0,5).text()!=="%PDF-")throw 0;}
+    else{const i=await createImageBitmap(f,{imageOrientation:"from-image"}),k=Math.min(1,1800/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);type="image/jpeg";blob=await new Promise(r=>c.toBlob(r,type,.82));}
+    if(blob.size>3e6){$("fn").innerHTML="";err("حجم الملف كبير. الحد الأقصى 3 ميجابايت.","The file is too big. The limit is 3 MB.");return;}
+    F={name:type==="image/jpeg"?f.name.replace(/\.[^.]+$/,"")+".jpg":f.name,type,data:await b64(blob)};$("fn").innerHTML=`✓ <span dir="auto">${esc(f.name)}</span> <button type="button" id="rm">إزالة · Remove</button>`;$("rm").onclick=()=>{F=null;$("fn").innerHTML="";};
+  }catch(_){$("fn").innerHTML="";err("تعذر فتح الملف. استخدم صورة أو ملف PDF.","This file could not be opened. Use a photo or a PDF.");}}
+async function send(e){e.preventDefault();const r=document.querySelector("[name=r]:checked")?.value,t=$("t").value.trim(),by=$("by").value.trim();
+  if(!r)return err("اختر السبب.","Choose a reason.");if(!t&&!F)return err("اكتب العذر أو أرفق ملفًا.","Write the excuse or attach a file.");if(by.length<2)return err("اكتب اسم ولي الأمر.","Write the parent's name.");
+  err();$("go").disabled=true;$("go").textContent="جارٍ الإرسال… · Sending…";
+  try{await rpc("portal_excuse_send",{p_link:LINK(),p_by:by,p_reason:r,p_text:t,p_fname:F?.name||null,p_ftype:F?.type||null,p_fdata:F?.data||null});await start();scrollTo(0,0);}
+  catch(x){if(/already_sent|no_link/.test(x.message))return start();$("go").disabled=false;$("go").textContent="إرسال العذر · Send";/bad_file/.test(x.message)?err("الملف غير مناسب. استخدم صورة أو ملف PDF.","This file is not accepted. Use a photo or a PDF."):err("لم يتم الإرسال. تحقق من الإنترنت وحاول مرة أخرى.","Not sent. Check the internet and try again.");}}
+addEventListener("hashchange",start);start();
+</script>
+</body>
+</html>
