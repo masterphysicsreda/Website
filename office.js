@@ -5,7 +5,7 @@
 (()=>{
 if(!window.HOSTED)return;
 /* address, setting for teachers, setting for students ("" = never) */
-const P=[["#requests","reqteach","reqstu"],["#absence","absteach",""],["#staff","staffteach","staffstu"],["#selfeval","selfteach",""],["#training","trainteach",""],["#frontedit","",""],["#profile"]];
+const P=[["#requests","reqteach","reqstu"],["#absence","absteach",""],["#staff","staffteach","staffstu"],["#roles","",""],["#selfeval","selfteach",""],["#training","trainteach",""],["#frontedit","",""],["#profile"]];
 const IN=new Set(P.map(p=>p[0])),KEY="#office",NAME="Administration";let L=[];
 const ar=s=>`<span class="ar">${s}</span>`;
 const on=()=>!!CAL.user&&!CAL.user.preview;
@@ -16,7 +16,7 @@ if(typeof SK_KEY!=="undefined"){SK_KEY[NAME]=SK_KEY[NAME]||"tools";SK_KEY["My pr
 
 /* ---------- the page ---------- */
 function draw(){const v=view(),A=isAdmin();
-  v.innerHTML=`<div class="card tbar fade"><div><h2>${NAME} ${ar("الإدارة")}</h2><div class="cls">${A?"All the administrative pages, and who can open them":"The administrative pages open to you"}</div></div><button class="out" id="ofout" style="margin-top:0">← Dashboard</button></div>
+  v.innerHTML=`<div class="card tbar fade"><div><h2>${NAME} ${ar("الإدارة")}</h2><div class="cls">${A?"All the administrative pages, and who can open them":(SITE.post&&window.SGROLE?`Your role: ${SGROLE(SITE.post,SITE.branch)[0]} ${ar(SGROLE(SITE.post,SITE.branch)[1])}`:"The administrative pages open to you")}</div></div><button class="out" id="ofout" style="margin-top:0">← Dashboard</button></div>
    <div class="tiles" id="oftiles"></div>${A?`<div class="panel" id="ofwho"></div>`:""}`;
   $("ofout").onclick=()=>goHome();
   const B=$("oftiles");L.forEach(([,k])=>{const t=document.querySelector(`.ofhome .tile[href="${k}"]`);if(!t)return;const c=t.cloneNode(true);c.onclick=e=>{e.preventDefault();navGo(k);};B.appendChild(c);});

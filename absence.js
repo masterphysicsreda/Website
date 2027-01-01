@@ -37,8 +37,8 @@ const reload=async()=>{try{await load();}catch(e){lxToast("Could not load. Check
 
 function draw(){
   const v=view(),wait=A.L.filter(a=>a.status==="waiting").length;
-  const tabs=[["day","Today's absence","الغياب اليومي"],["ex","Excuses"+(wait?` (${wait})`:""),"الأعذار"],["rec","Record","السجل"],["rep","Reports","التقارير"],["par","Parents","أولياء الأمور"],...(isAdmin()?[["set","Message","نص الرسالة"]]:[])];
-  v.innerHTML=`<div class="card tbar fade" style="max-width:none"><div><h2>Absence <span class="ar" style="font-size:.7em">· الغياب</span></h2><div class="psub">Mark who is absent, message the parent, and read the excuse</div></div><div class="arow"><button class="out" id="absback">← Dashboard</button></div></div>
+  const tabs=[["day","Today's absence","الغياب اليومي"],["ex","Excuses"+(wait?` (${wait})`:""),"الأعذار"],["rec","Record","السجل"],["rep","Reports","التقارير"],["par","Parents","أولياء الأمور"],...(isAdmin()?[["set","Message","نص الرسالة"]]:[])].filter(t=>SITE.absview!==true||t[0]==="rep");if(SITE.absview===true)A.tab="rep";
+  v.innerHTML=`<div class="card tbar fade" style="max-width:none"><div><h2>Absence <span class="ar" style="font-size:.7em">· الغياب</span></h2><div class="psub">${SITE.absview===true?"Attendance reports for the whole school":"Mark who is absent, message the parent, and read the excuse"}</div></div><div class="arow"><button class="out" id="absback">← Dashboard</button></div></div>
    <div class="abtabs" role="tablist">${tabs.map(([k,e,a])=>`<button type="button" class="sbtn${A.tab===k?" on":""}" role="tab" aria-selected="${A.tab===k}" data-abt="${k}">${e} ${ar(a)}</button>`).join("")}</div><div class="panel" id="absbody"></div>`;
   $("absback").onclick=()=>goHome();v.querySelectorAll("[data-abt]").forEach(b=>b.onclick=()=>{A.tab=b.dataset.abt;A.edit=null;A.imp=null;A.q="";P.one=null;if(A.tab==="rep")P.L=null;draw();});
   const B=$("absbody");if(!A.ok){B.innerHTML=`<p>Could not load the students. <button class="sbtn" id="absre">Try again</button></p>`;$("absre").onclick=reload;return;}
@@ -202,7 +202,7 @@ META["Absence"]={c:"#c2571a",ar:"الغياب",svg:'<svg viewBox="0 0 24 24" fil
 if(typeof SK_KEY!=="undefined"&&!SK_KEY["Absence"])SK_KEY["Absence"]="tools";
 {const rt=renderTiles;renderTiles=function(box,links){
   if(Array.isArray(links)){if(box.id==="stiles"||!can())links=links.filter(x=>x[1]!=="#absence");else if(box.id==="tiles"&&!links.some(x=>x[1]==="#absence"))links=[...links,["Absence","#absence"]];}
-  const r=rt.call(this,box,links);box.querySelectorAll('a[href="#absence"]').forEach(a=>{if(a._ab)return;a._ab=1;a.addEventListener("click",e=>{e.preventDefault();e.stopImmediatePropagation();openAbsence();},true);const g=a.querySelector(".go");if(g)g.textContent="Mark absence · message parents →";});return r;};}
+  const r=rt.call(this,box,links);box.querySelectorAll('a[href="#absence"]').forEach(a=>{if(a._ab)return;a._ab=1;a.addEventListener("click",e=>{e.preventDefault();e.stopImmediatePropagation();openAbsence();},true);const g=a.querySelector(".go");if(g)g.textContent=SITE.absview===true?"Attendance reports →":"Mark absence · message parents →";});return r;};}
 
 document.head.insertAdjacentHTML("beforeend",`<style>
 #absview{width:100%;max-width:1160px}#absbody a{color:inherit;font-weight:700;text-decoration:underline}#absview *{letter-spacing:0}
