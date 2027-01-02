@@ -5,7 +5,7 @@
 (()=>{
 if(!window.HOSTED)return;
 /* address, setting for teachers, setting for students ("" = never) */
-const P=[["#qms","",""],["#tserv","qmsteach",""],["#requests","reqteach","reqstu"],["#absence","absteach",""],["#staff","staffteach","staffstu"],["#roles","",""],["#selfeval","selfteach",""],["#training","trainteach",""],["#frontedit","",""],["#profile"]];
+const P=[["#qms","",""],["#tserv","qmsteach",""],["#requests","reqteach","reqstu"],["#absence","absteach",""],["#staff","staffteach","staffstu"],["#roles","",""],["#selfeval","selfteach",""],["#training","trainteach",""],["#mwfile","mawteach",""],["#frontedit","",""],["#profile"]];
 const IN=new Set(P.map(p=>p[0])),KEY="#office",NAME="Administration";let L=[];
 const ar=s=>`<span class="ar">${s}</span>`;
 const on=()=>!!CAL.user&&!CAL.user.preview;
