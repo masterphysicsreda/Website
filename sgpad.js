@@ -103,7 +103,7 @@
       tools.querySelector('[data-a="finger"]').onclick = () => { pref.finger = pref.finger === false; savePref(); toolsUI(); };
       root.classList.toggle("scroll", pref.finger === false);
     }
-    const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / k, (e.clientY - r.top) / k, e.pointerType === "pen" ? (e.pressure || .5) : .5]; };
+    const pt = e => { const r = cv.getBoundingClientRect(), z = r.width ? r.width / W : k; return [(e.clientX - r.left) / z, (e.clientY - r.top) / z, e.pointerType === "pen" ? (e.pressure || .5) : .5]; };
     let cur = null, pid = null, erasing = false, raf = 0;
     const sched = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); };
     function eraseAt(q) { const n = S.length; S = S.filter(s => !s.p.some(a => Math.hypot(a[0] - q[0], a[1] - q[1]) < 16 + s.w * (s.t === "hl" ? 3 : 1))); if (S.length !== n) sched(); }

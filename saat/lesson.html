@@ -87,7 +87,7 @@ details{border-top:1px solid var(--line);padding-top:8px}summary{cursor:pointer;
 .stage:fullscreen{border-radius:0}
 
 .deck{display:flex;flex-direction:column;gap:10px;background:transparent}
-.deck:fullscreen{background:#2b3440;justify-content:center;padding:2vh 3vw}
+.deck:fullscreen{background:#2b3440;justify-content:safe center;padding:2vh 3vw;overflow:auto}
 .slide{position:relative;container-type:inline-size;aspect-ratio:16/9;background:#e9e9e9;border-radius:12px;box-shadow:0 10px 30px -18px rgba(0,0,0,.5);display:grid;grid-template-columns:44% 1fr;grid-template-rows:auto 1fr;gap:1.6cqw 2cqw;padding:2.2cqw 2.4cqw;overflow:hidden;animation:rise .35s ease;font-size:1.55cqw}
 .deck:fullscreen .slide{width:min(94vw,calc(92vh*16/9));margin:0 auto}
 .slide.wide{grid-template-columns:1fr}.slide.isact{aspect-ratio:auto;min-height:56.25cqw}
@@ -162,9 +162,9 @@ body.rtl .opt{display:flex;align-items:center;justify-content:flex-start;padding
 .spr{display:block;background-repeat:no-repeat;max-width:100%;mix-blend-mode:multiply}.qspr{margin:4px 0 6px}.opt .spr{display:inline-block}
 .fsbtn{position:fixed;right:12px;bottom:12px;z-index:60;font:inherit;font-weight:800;font-size:.85rem;border:0;border-radius:999px;padding:9px 14px;background:#13294b;color:#fff;box-shadow:0 8px 20px -8px rgba(0,0,0,.5);cursor:pointer;opacity:.9}.fsbtn:hover{opacity:1}
 body.rtl .fsbtn{right:auto;left:12px}
-body.fsfit{background:var(--bg);overflow:hidden}body.fsfit main{padding:10px 16px 60px;max-width:1400px;margin:0 auto}
+html:has(body.fsfit){height:auto;overflow:auto}body.fsfit{background:var(--bg);height:auto;min-height:100vh;overflow:visible;-webkit-overflow-scrolling:touch}body.fsfit main{padding:10px 16px 60px;max-width:1400px;margin:0 auto}
 body.fsfit .slide.img>img,body.fsfit .stage img{max-height:calc(100vh - 150px);width:auto;max-width:100%;margin:0 auto}
-body.fsfit .qimg{max-height:30vh}body.fsfit .oimg{max-height:12vh}
+@media(min-height:700px){body.fsfit .qimg{max-height:34vh}body.fsfit .oimg{max-height:14vh}}body.fsfit #chk{scroll-margin-bottom:70px}
 .sright{scrollbar-width:none}.sright::-webkit-scrollbar{display:none}
 *{scrollbar-width:thin}
 .pnotes{font:inherit;font-weight:700;font-size:.9rem;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:6px 12px;cursor:pointer}
@@ -188,7 +188,7 @@ body.bkst .thw.hasink img{outline:2px solid #0a58a8}
 .bkstage{position:relative;border:2px solid #12294b;border-radius:16px;overflow:hidden;background:#f5f6fa;height:calc(100vh - 170px);min-height:560px}
 .bkstage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .bkstage:fullscreen{border-radius:0;height:100vh}
-</style><script src="/sgpad.js?v=1"></script><link rel="stylesheet" href="/courses/experimental-physics/hand.css"><script src="ink.js?v=2"></script>
+</style><script src="/sgpad.js?v=2"></script><link rel="stylesheet" href="/courses/experimental-physics/hand.css"><script src="ink.js?v=2"></script>
 </head><body><div id="a11y" role="toolbar" aria-label="Reading tools"><button type="button" data-z="-1" title="Smaller text" aria-label="Smaller text">A−</button><button type="button" data-z="1" title="Bigger text" aria-label="Bigger text">A+</button><button type="button" id="tts" aria-pressed="false" title="Read aloud">🔊 Read aloud</button><button type="button" id="hc" aria-pressed="false" title="High contrast">◐ Contrast</button><button type="button" id="dys" aria-pressed="false" title="Easy-to-read font">Aa Easy font</button></div>
 <main id="app" tabindex="-1"><p class="sub">Loading…</p></main>
 <script>
@@ -226,16 +226,28 @@ const s=document.createElement("script");s.src=D+".js?v=6";s.onload=()=>{const t
 const base=D.replace(/[^\/]+$/,"");
 
 /* full screen for the whole section (questions, explanation, presentation) and fit-to-screen */
+let fsSoft=false;
 function fsInit(){if(document.getElementById("fsbtn"))return;const b=document.createElement("button");b.id="fsbtn";b.type="button";b.className="fsbtn";b.textContent="⛶ Full screen";b.title="Show this section in full screen";
-  const D=document.documentElement;b.onclick=()=>{if(document.fullscreenElement||document.webkitFullscreenElement)(document.exitFullscreen||document.webkitExitFullscreen).call(document);else{const r=D.requestFullscreen||D.webkitRequestFullscreen;if(r)r.call(D).catch?.(()=>post({fs:1}));else post({fs:1});}};
-  document.body.appendChild(b);const ch=()=>{const on=!!(document.fullscreenElement||document.webkitFullscreenElement);document.body.classList.toggle("fsfit",on);b.textContent=on?"⛶ Exit full screen":"⛶ Full screen";fsFit();};
-  document.addEventListener("fullscreenchange",ch);document.addEventListener("webkitfullscreenchange",ch);addEventListener("resize",()=>{clearTimeout(fsFit.t);fsFit.t=setTimeout(fsFit,120)});
-  new MutationObserver(()=>{clearTimeout(fsFit.t);fsFit.t=setTimeout(fsFit,150)}).observe(document.getElementById("app"),{childList:true,subtree:true});}
-function fsFit(){const a=document.getElementById("app");if(!a)return;document.querySelectorAll(".sright").forEach(fitBox);
-  if(!document.body.classList.contains("fsfit")){a.style.transform="";a.style.transformOrigin="";a.style.width="";return;}
-  a.style.transform="";a.style.width="";const H=innerHeight-20,h=a.scrollHeight;let z=Math.min(1.35,H/h);if(z>0.98&&z<1.02)z=1;
-  if(z<1){z=Math.max(.55,z);a.style.transformOrigin="top center";a.style.width=(100/z)+"%";a.style.marginInline=((100-100/z)/2)+"%";a.style.transform=`scale(${z})`;}
-  else if(z>1){a.style.transformOrigin="top center";a.style.transform=`scale(${z})`;a.style.width=(100/z)+"%";a.style.marginInline=((100-100/z)/2)+"%";}else a.style.marginInline="";}
+  const D=document.documentElement,real=()=>document.fullscreenElement||document.webkitFullscreenElement;
+  const ch=()=>{const on=!!real()||fsSoft;document.body.classList.toggle("fsfit",on);b.textContent=on?"⛶ Exit full screen":"⛶ Full screen";fsView=null;fsFit();if(!on)resize();};
+  /* iPhone has no full screen for pages: the portal stretches this frame over the whole screen instead */
+  const soft=v=>{fsSoft=v;post({fs:v?1:0});ch();};
+  b.onclick=()=>{if(real())return (document.exitFullscreen||document.webkitExitFullscreen).call(document);if(fsSoft)return soft(false);
+    const r=D.requestFullscreen||D.webkitRequestFullscreen;if(!r)return soft(true);try{const x=r.call(D);if(x&&x.catch)x.catch(()=>soft(true));}catch(_){soft(true)}};
+  document.body.appendChild(b);document.addEventListener("fullscreenchange",ch);document.addEventListener("webkitfullscreenchange",ch);
+  addEventListener("resize",()=>{clearTimeout(fsFit.t);fsFit.t=setTimeout(()=>{fsView=null;fsFit()},120)});
+  new MutationObserver(()=>{clearTimeout(fsFit.t);fsFit.t=setTimeout(fsFit,150)}).observe(app,{childList:true,subtree:true});}
+/* Full screen always scrolls, so no choice or button can be cut off. Each new view is sized once:
+   a little bigger when there is room, a little smaller when that is enough to fit, otherwise normal size with scrolling. */
+let fsView=null,fsFb="";
+function fsFit(){document.querySelectorAll(".sright").forEach(fitBox);const base=1+(A11.z||0)*.12,set=k=>{const v=base*k;app.style.zoom=Math.abs(v-1)<.005?"":String(v)};
+  if(!document.body.classList.contains("fsfit")){if(fsView!==0){fsView=0;set(1)}return;}
+  const v=app.firstElementChild,fb=app.querySelector("#fb"),t=fb?fb.textContent:"";
+  if(fsView===v){if(t&&t!==fsFb){const c=app.querySelector("#chk");if(c)c.scrollIntoView({block:"nearest",behavior:"smooth"})}fsFb=t;return;}
+  fsView=v;fsFb=t;set(1);if(innerWidth<860||innerHeight<560)return;
+  const fits=()=>document.documentElement.scrollHeight<=innerHeight+1;
+  if(fits()){for(let k=1.25;k>1.01;k-=.05){set(k);if(fits())return}set(1);}
+  else{for(let k=.96;k>=.84;k-=.04){set(k);if(fits())return}set(1);}}
 function fitBox(el){if(el.dataset.fit)return;el.dataset.fit=1;let fs=parseFloat(getComputedStyle(el).fontSize),n=0;while(el.scrollHeight>el.clientHeight+2&&n<14){fs*=.93;el.style.fontSize=fs+"px";n++;}}
 function boot(){post({ready:1});
 if(window.SAATL&&window.SAATL.ar){const a=document.createElement("script");a.src="ar-ui.js";a.onload=()=>{try{window.saatArUI()}catch(e){}};document.head.appendChild(a);const f=document.createElement("link");f.rel="stylesheet";f.href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap";document.head.appendChild(f);}
