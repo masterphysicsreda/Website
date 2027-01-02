@@ -84,6 +84,8 @@ const NONE={portal_req_list:[],portal_req_count:0,portal_self_count:0,portal_tra
   const r=await h0.apply(this,arguments);
   if(fn==="portal_req_start"&&r)return {...r,me:{...r.me,title:"",titleAr:"",sign:null},people:(r.people||[]).map(p=>({...p,me:false}))};
   if(fn==="portal_self_start"&&r)return {...r,me:{...r.me,sign:null},list:[],staff:[]};
+  if(fn==="portal_train_start"&&r)return {...r,list:(r.list||[]).map(t=>({...t,mine:null})),own:[],staff:null,rows:null};
+  if(fn==="portal_train_get"&&r)return {...r,people:[],hasSign:false};
   if(fn==="portal_abs_students"&&ro)return r.map(s=>({...s,pn:"",pm:"",pe:""}));
   if(fn==="portal_abs_list"&&ro)return r.map(a=>({...a,link:"",by:"",text:"",fn:null,reply:""}));
   return r;};}
