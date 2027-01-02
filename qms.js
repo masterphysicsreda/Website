@@ -26,6 +26,7 @@ const G=[
  N("sections","Grades and classes","الصفوف والفصول",["grade*:g|Grade|الصف","n*|Class|الشعبة",STG,YEAR,"cap:n|Places|السعة","lead:p|Class teacher|رائد الفصل"],"act"),
  N("bells","Bell schedule","التوقيت الزمني للجدول",["n*|Period|الحصة",STG,"from*:h|Starts|من","to*:h|Ends|إلى"]),
  N("depts","Departments","الأقسام",["n*|Department|القسم","up:r.depts.n|Belongs to|يتبع إداريًا",SCH,"head:p|Head of department|رئيس القسم"],"act"),
+ {link:"#online",e:"Online school: emergency schedule, switch, monitoring",a:"المدرسة عن بُعد وجدول الطوارئ"},
  {rep:"org",e:"Organisation chart",a:"الهيكل التنظيمي",tag:"Chart"},
  N("authority","Who decides what","مصفوفة الصلاحيات",["n*|Decision or document|القرار أو الوثيقة","prep|Prepares|يُعِدّ","rev|Reviews|يراجع","ok*|Approves|يعتمد","days:n|Days allowed|المهلة بالأيام","esc|If late, goes to|التصعيد إلى"],"act"),
  N("lists","Qualifications, specialisations, nationalities, roles","المؤهلات والتخصصات والجنسيات والأدوار",["type*:s|List|القائمة|Qualification=مؤهل;Specialisation=تخصص;Nationality=جنسية;Role=دور","n*|Name|الاسم"]),

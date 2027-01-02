@@ -9089,7 +9089,7 @@ const tName=(D,id)=>(D.teachers||[]).find(t=>t.id===id)?.n||"";
 const colorOf=s=>SUBJ_C[s]||`hsl(${[...String(s)].reduce((a,c)=>a+c.charCodeAt(0),0)*37%360} 55% 45%)`;
 async function ttApi(op,b){const r=await fetch("/mawhiba/api/tt",{method:"POST",credentials:"same-origin",headers:{"content-type":"application/json"},body:JSON.stringify({token:HS.token,op,...(b||{})})});const j=await r.json().catch(()=>({}));if(r.status===409)return j;if(!r.ok)throw new Error(j.error||"http "+r.status);return j;}
 async function ttLoad(){const j=await ttApi("get");TT.doc=j.data||ttDefault();TT.at=j.at;TT.by=j.by;TT.role=j.role;return TT.doc;}
-window.ttLoad=ttLoad;window.TT=TT;
+window.ttLoad=ttLoad;window.readTable=readTable;window.TT=TT;
 function ttSave(){if(TT.role!==2)return;TT.dirty=true;clearTimeout(TT.t);const s=$("ttsay");if(s)s.textContent="Saving…";
   TT.t=setTimeout(async()=>{TT.saving=true;try{const j=await ttApi("save",{data:TT.doc,at:TT.at,by:CAL.user?.n||"Admin"});
       if(j.conflict){TT.doc=j.data;TT.at=j.at;TT.dirty=false;const s=$("ttsay");if(s)s.textContent=`Someone else (${j.by}) changed the timetable. It was reloaded; please repeat your last change.`;ttDraw();}
@@ -9281,7 +9281,7 @@ body.mwfull #mwview{max-width:none}body.mwfull #sidenav,body.mwfull #navhist,bod
 <script src="/ai.js?v=1"></script>
 <script src="/prep.js?v=4"></script>
 <script src="/resources.js?v=1"></script>
-<script src="/weekplan.js?v=2"></script>
+<script src="/weekplan.js?v=3"></script>
 <script src="/sessions.js?v=1"></script>
 <script src="/absence.js?v=3"></script>
 <script src="/front.js?v=1"></script>
@@ -9291,9 +9291,10 @@ body.mwfull #mwview{max-width:none}body.mwfull #sidenav,body.mwfull #navhist,bod
 <script src="/parents.js?v=2"></script>
 <script src="/training.js?v=1"></script>
 <script src="/mwfile.js?v=1"></script>
-<script src="/roles.js?v=5"></script>
+<script src="/roles.js?v=6"></script>
+<script src="/online.js?v=1"></script>
 <script src="/tserv.js?v=1"></script>
-<script src="/qms.js?v=5"></script>
+<script src="/qms.js?v=6"></script>
 <script src="/office.js?v=5"></script>
 </body>
 </html>

@@ -88,11 +88,11 @@ function chip(it,c,ed){
     tick=a===null?`<button type="button" class="wptick${d?" on":""}" data-tick="${esc(it.u)}" aria-pressed="${d}" title="${d?"Done · click to undo":"Mark as done"}" aria-label="${d?"Done":"Mark as done"}: ${esc(it.t)}">✓</button>`
       :`<span class="wptick${d?" on":" wait"}" role="img" aria-label="${d?"Submitted":"Not submitted yet"}" title="${d?"Submitted":"Ticks by itself after you submit"}">✓</span>`;}
   return `<div class="wpit${!T()&&isDone(it)?" done":""}"><span class="wpic" aria-hidden="true">${ICON[it.k]||"•"}</span><span class="wpn" dir="auto">${name}</span>${tick}${ed?`<button type="button" class="wpx" data-del="${esc(it.u)}" aria-label="Remove ${esc(it.t)}">✕</button>`:""}</div>`;}
-function table(D,c,ed){const today=iso(new Date());
-  return `<div class="wptab" role="table"><div class="wprow wphead" role="row"><div role="columnheader">Day <span class="ar">اليوم</span></div>${COLS.map(x=>`<div role="columnheader">${x[1]} <span class="ar">${x[2]}</span></div>`).join("")}</div>
+function table(D,c,ed){const today=iso(new Date()),on=window.ONLINE?.show();
+  return `<div class="wptab${on?" on5":""}" role="table"><div class="wprow wphead" role="row"><div role="columnheader">Day <span class="ar">اليوم</span></div>${COLS.map(x=>`<div role="columnheader">${x[1]} <span class="ar">${x[2]}</span></div>`).join("")}${on?`<div role="columnheader">Online class <span class="ar">رابط الحصة عن بُعد</span></div>`:""}</div>
   ${D.days.map((d,i)=>{const dt=day(WP.week,i),all=[...d.l,...d.a,...d.h],full=!T()&&all.length&&all.every(isDone);
     return `<div class="wprow${iso(dt)===today?" today":""}${full?" full":""}" role="row"><div class="wpday" role="rowheader"><b>${DAYS[i][0]}</b><span class="ar">${DAYS[i][1]}</span><small>${fmt(dt)}</small>${iso(dt)===today?'<em>Today · اليوم</em>':""}${full?'<em class="ok">✓ All done</em>':""}</div>
-    ${COLS.map(([k,en,ar])=>`<div role="cell"><span class="wplab">${en} · ${ar}</span>${k==="l"?(ed?`<input class="wpch" data-ch="${i}" dir="auto" maxlength="120" value="${esc(d.ch)}" placeholder="Chapter name · اسم الفصل" aria-label="Chapter name, ${DAYS[i][0]}">`:d.ch?`<p class="wpcht" dir="auto">${esc(d.ch)}</p>`:""):""}${d[k].map(it=>chip(it,c,ed)).join("")}${ed?`<button type="button" class="wpadd" data-add="${i}|${k}">＋ Add</button>`:!d[k].length&&!(k==="l"&&d.ch)?'<span class="wpno">–</span>':""}</div>`).join("")}</div>`;}).join("")}</div>`;}
+    ${COLS.map(([k,en,ar])=>`<div role="cell"><span class="wplab">${en} · ${ar}</span>${k==="l"?(ed?`<input class="wpch" data-ch="${i}" dir="auto" maxlength="120" value="${esc(d.ch)}" placeholder="Chapter name · اسم الفصل" aria-label="Chapter name, ${DAYS[i][0]}">`:d.ch?`<p class="wpcht" dir="auto">${esc(d.ch)}</p>`:""):""}${d[k].map(it=>chip(it,c,ed)).join("")}${ed?`<button type="button" class="wpadd" data-add="${i}|${k}">＋ Add</button>`:!d[k].length&&!(k==="l"&&d.ch)?'<span class="wpno">–</span>':""}</div>`).join("")}${on?`<div role="cell"><span class="wplab">Online class · رابط الحصة عن بُعد</span>${ONLINE.cell(iso(dt),c,WP.g,ed)}</div>`:""}</div>`;}).join("")}</div>`;}
 
 function view(){let v=$("planview");if(v)return v;v=document.createElement("section");v.id="planview";v.style.display="none";$("calview").after(v);try{window.NAVMO?.observe(v,{attributes:true,attributeFilter:["style"]});}catch(_){}return v;}
 const leave=()=>!WP.dirty||confirm("You have changes that are not saved. Leave without saving?");
@@ -108,7 +108,7 @@ function drawStudent(v){
   const all=L.flatMap(p=>p.D.days.flatMap(d=>[...d.l,...d.a,...d.h])),n=all.filter(isDone).length,pc=all.length?Math.round(100*n/all.length):0;
   v.innerHTML=head(esc(g||""))+weekBar()+(all.length?`<div class="wpprog"><div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}" aria-label="Done this week"><i style="width:${pc}%"></i></div><b>${n} of ${all.length} done</b></div>`:"")
     +(L.length?L.map((p,i)=>`<div class="panel" data-plan="${i}"><h3>${esc(COURSES[p.c].t)} <span class="ar">${esc(COURSES[p.c].ta||"")}</span></h3>${table(p.D,p.c,false)}</div>`).join(""):'<div class="panel"><p class="psub">Your teacher has not added a plan for this week yet. · لم يضف معلمك خطة لهذا الأسبوع بعد.</p></div>');
-  wire(v);
+  wire(v);window.ONLINE?.wire(v);
   L.forEach((p,i)=>{const B=v.querySelector(`[data-plan="${i}"]`);
     B.querySelectorAll("[data-open]").forEach(a=>a.onclick=e=>{e.preventDefault();open(find(p.D,a.dataset.open),p.c);});
     B.querySelectorAll("[data-tick]").forEach(b=>b.onclick=()=>{const u=b.dataset.tick;if(WP.done[u])delete WP.done[u];else WP.done[u]=Date.now();draw();view().querySelector(`[data-tick="${CSS.escape(u)}"]`)?.focus();saveDone();});});}
@@ -121,7 +121,7 @@ function drawTeacher(v){
   const dd=(id,cap,L,s)=>`<label class="wpdd"><span>${cap}</span><select id="${id}">${L.map(([k,t])=>`<option value="${esc(k)}" ${k===s?"selected":""}>${esc(t)}</option>`).join("")}</select></label>`;
   v.innerHTML=head("Choose the course, class and week, then add the work. Dates fill in by themselves.")+`<div class="wptop">${dd("wpc","Course · المقرر",C.map(k=>[k,COURSES[k].t]),WP.c)}${dd("wpg","Class · الصف",G.map(g=>[g,g]),WP.g)}</div>`+weekBar()
     +`<div class="panel">${table(WP.ed,WP.c,true)}<div class="wpsave"><button class="sbtn on" id="wpsave">💾 Save plan</button><label class="wpvis"><input type="checkbox" id="wpshow" ${R?.hidden?"":"checked"}> Show to students · إظهار للطلاب</label><span class="admmsg" id="wpmsg" role="status">${WP.dirty?"Not saved yet":R?(R.hidden?"Saved · hidden from students":"Saved · students can see it"):"No plan saved for this week"}</span></div></div>`;
-  wire(v);const mark=()=>{WP.dirty=true;$("wpmsg").textContent="Not saved yet";};
+  wire(v);window.ONLINE?.wire(v,WP.c,WP.g,again);const mark=()=>{WP.dirty=true;$("wpmsg").textContent="Not saved yet";};
   const sw=(id,k)=>$(id).onchange=e=>{if(!leave()){e.target.value=WP[k];return;}WP.dirty=false;WP[k]=e.target.value;WP.ed=null;draw();};sw("wpc","c");sw("wpg","g");
   v.querySelectorAll("[data-ch]").forEach(i=>i.oninput=()=>{WP.ed.days[+i.dataset.ch].ch=i.value;mark();});$("wpshow").onchange=mark;
   v.querySelectorAll("[data-open]").forEach(a=>a.onclick=e=>{e.preventDefault();if(leave()){const it=find(WP.ed,a.dataset.open);if(!["link","saat","item","html"].includes(it.k)){WP.dirty=false;WP.ed=null;}open(it,WP.c);}});
@@ -170,7 +170,9 @@ function pick({c,g,k,title,pre,onAdd}){
     else if(w==="link"){const t=$("wa_lt").value.trim(),u=$("wa_lu").value.trim();if(!t||!okUrl(u))return bad("Add a name and a full link that starts with https://");add({k:"link",url:u,t});}
     else{const t=$("wa_x").value.trim();if(!t)return bad("Write the text first.");add({k:"text",t});}});}
 
-function draw(){const v=view();T()?drawTeacher(v):drawStudent(v);}
+/* the online classes of the week arrive a moment later: draw again without losing what is being written */
+function again(){const v=$("planview");if(!v||v.style.display==="none")return;const s=$("wpshow")?.checked,a=document.activeElement?.dataset?.ch;draw();if($("wpshow")&&s!=null)$("wpshow").checked=s;if(a!=null)v.querySelector(`[data-ch="${a}"]`)?.focus();}
+function draw(){const v=view();T()?drawTeacher(v):drawStudent(v);window.ONLINE?.want(WP.week,again);}
 window.openPlan=async function(){if(!CAL.user)return;hideAllViews();const v=view();v.style.display="block";scrollTo(0,0);WP.week=WP.week||weekOf(new Date());
   if(!WP.dirty)WP.ed=null;v.innerHTML='<p class="psub">Loading…</p>';const who=CAL.uid;
   if(window.HOSTED&&HS.token)await admReloadContent();

@@ -7,13 +7,13 @@
 if(!window.HOSTED)return;
 const ar=s=>`<span class="ar">${s}</span>`;
 const BR=[["lang","Language Arts","فنون اللغة الإنجليزية"],["math","Math","الرياضيات"],["arabic","Arabic","اللغة العربية"],["islamic","Islamic Studies","الدراسات الإسلامية"],["science","Science","العلوم"],["arts","Arts","التربية الفنية"],["pe","Physical Education","التربية البدنية"],["music","Music","الموسيقى"]];
-const PG=[["reqteach","Requests","الطلبات","openRequests"],["absteach","Absence","الغياب","openAbsence"],["staffteach","School staff","منسوبو المدرسة","openStaff"],["selfteach","Self evaluation","التقييم الذاتي","openSelf"],["trainteach","Training","التدريب","openTraining"],["mawteach","Mawhiba follow-up","متابعة موهبة","openMwFile"]];
+const PG=[["reqteach","Requests","الطلبات","openRequests"],["absteach","Absence","الغياب","openAbsence"],["staffteach","School staff","منسوبو المدرسة","openStaff"],["selfteach","Self evaluation","التقييم الذاتي","openSelf"],["trainteach","Training","التدريب","openTraining"],["mawteach","Mawhiba follow-up","متابعة موهبة","openMwFile"],["onlctl","Online school: control","المدرسة عن بُعد: التحكم","openOnline"]];
 /* key, English, Arabic, what it sees, suggested pages, has a branch */
 const RO=[
- ["owner","Owner","المالك","The whole school. In Absence: the reports only, without parents' numbers or excuse letters.",["reqteach","absteach","staffteach"]],
- ["board","Board member","عضو مجلس الإدارة","The whole school. In Absence: the reports only, without parents' numbers or excuse letters.",["absteach","staffteach"]],
- ["principal","Principal","مدير المدرسة","Every class and every teacher. Marks absence, signs requests, and reads all self evaluations that were sent.",["reqteach","absteach","staffteach","selfteach","trainteach","mawteach"]],
- ["vice","Vice principal","وكيل المدرسة","The same as the principal.",["reqteach","absteach","staffteach","selfteach","trainteach","mawteach"]],
+ ["owner","Owner","المالك","The whole school. In Absence: the reports only, without parents' numbers or excuse letters.",["reqteach","absteach","staffteach","onlctl"]],
+ ["board","Board member","عضو مجلس الإدارة","The whole school. In Absence: the reports only, without parents' numbers or excuse letters.",["absteach","staffteach","onlctl"]],
+ ["principal","Principal","مدير المدرسة","Every class and every teacher. Marks absence, signs requests, and reads all self evaluations that were sent.",["reqteach","absteach","staffteach","selfteach","trainteach","mawteach","onlctl"]],
+ ["vice","Vice principal","وكيل المدرسة","The same as the principal.",["reqteach","absteach","staffteach","selfteach","trainteach","mawteach","onlctl"]],
  ["hod","Head of department","رئيس القسم","The supervisor and teachers of one branch. Signs requests, and reads self evaluations of that branch.",["reqteach","staffteach","selfteach","trainteach","mawteach"],1],
  ["super","Branch supervisor","مشرف المادة","The teachers of one branch. Signs requests, and reads self evaluations of those teachers.",["reqteach","staffteach","selfteach","trainteach","mawteach"],1]];
 const R=k=>RO.find(r=>r[0]===k),B=k=>BR.find(b=>b[0]===k);
@@ -74,7 +74,7 @@ const opts=()=>{const cur=look()?`${VA.post}|${VA.branch||""}`:`${VA.mode}|`,o=(
   if(look()){const t=VA.mode==="parent"?["Parent","ولي الأمر"]:title(VA.post,VA.branch);b.innerHTML=`<span>👁️ Viewing as <b>${t[0]}</b> ${ar(t[1])}</span><small>Nothing you do here is saved. Personal lists are empty.</small><button type="button" id="vabk">↩ Back to Admin · رجوع</button>`;$("vabk").onclick=()=>{VA.post=null;viewAs("admin").then(()=>openRoles());};}
   const s=document.createElement("select");s.id="varl";s.setAttribute("aria-label","Role to view");s.innerHTML=opts();s.onchange=()=>{const [p,x]=s.value.split("|");seeAs(p,x);};$("vabk").before(s);return r;};}
 /* reading is allowed, and shows only what the role would get; anything else is stopped here */
-const READ=/^portal_(me|logout|content|events|roster|subs|my_subs|sub_get|lessons|notes|tests|test_get|test_page|test_results|class_results|class_names|school_classes|profile_get|avatar_get|staff|staff_list|front|req_start|req_list|req_get|req_count|self_start|self_get|self_count|abs_students|par_marks|abs_list|abs_file|gb_list|gb_get|comp_list|comp_get|comp_state|pending|ai_allow|preview|mw_start|train_start|train_list|train_get|train_count)$/;
+const READ=/^portal_(onl_start|onl_people|me|logout|content|events|roster|subs|my_subs|sub_get|lessons|notes|tests|test_get|test_page|test_results|class_results|class_names|school_classes|profile_get|avatar_get|staff|staff_list|front|req_start|req_list|req_get|req_count|self_start|self_get|self_count|abs_students|par_marks|abs_list|abs_file|gb_list|gb_get|comp_list|comp_get|comp_state|pending|ai_allow|preview|mw_start|train_start|train_list|train_get|train_count)$/;
 const NONE={portal_req_list:[],portal_req_count:0,portal_self_count:0,portal_train_count:0,portal_subs:[],portal_roster:[],portal_pending:[]};
 {const h0=hrpc;hrpc=window.hrpc=async function(fn,args){if(!look())return h0.apply(this,arguments);
   if(!READ.test(fn)){setTimeout(()=>lxToast("This is only a view of the role. Nothing was saved.",true),80);throw new Error("view_only");}
@@ -119,7 +119,7 @@ if(typeof SK_KEY!=="undefined"&&!SK_KEY["School roles"])SK_KEY["School roles"]="
   if(Array.isArray(links)){links=links.filter(x=>x[1]!=="#roles");if(box.id==="tiles"&&can())links=[...links,["School roles","#roles"]];}
   const r=rt.call(this,box,links);
   /* owner, board and principal do not teach: no classroom tools. A parent has the child's page only. */
-  const keep=CAL.user?.parent?[]:["owner","board","principal"].includes(CAL.user?.site?.post)?["#plan","#sessions","#requests","#absence","#staff","#selfeval","#training","#mwfile","#profile"]:null;
+  const keep=CAL.user?.parent?[]:["owner","board","principal"].includes(CAL.user?.site?.post)?["#plan","#sessions","#requests","#absence","#staff","#selfeval","#training","#mwfile","#online","#profile"]:null;
   if(keep&&(box.id==="tiles"||box.id==="stiles")){if(NAVLINKS)NAVLINKS=NAVLINKS.filter(x=>keep.includes(x[1]));box.querySelectorAll("a.tile").forEach(a=>{if(!keep.includes(a.getAttribute("href")))a.remove();});}
   box.querySelectorAll('a[href="#roles"]').forEach(a=>{if(a._rl)return;a._rl=1;a.addEventListener("click",e=>{e.preventDefault();e.stopImmediatePropagation();openRoles();},true);const g=a.querySelector(".go");if(g)g.textContent="See and set each role →";});return r;};}
 
