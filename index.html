@@ -755,12 +755,20 @@ html[data-theme=light] .gbsel select{background:#fff;border-color:rgba(16,35,47,
 .gbtbl .gbname small{color:#8a99a8;font:11px Inter;margin-right:6px}
 .gbh{display:grid;gap:2px;justify-items:center}.gbhl{border:0;background:none;font:700 13px Inter;color:#13285c;cursor:pointer;padding:2px 4px;border-radius:6px;white-space:normal;line-height:1.2}.gbhl:hover{background:#e3ecfa}.gbhl i{font-style:normal;color:#8a99a8}
 .gbh small{font-size:11px;color:#8a99a8}.gbh .gbobj{color:#1d8656}.gbh .gbdate{color:#2b6fb8}
-.gbtbl th.calc{background:#e8f5ee!important}.gbtbl td.calc{background:#f3faf6;font-weight:700;color:#14563a}.gbtbl td.calc.mid{color:#a8650a;background:#fdf6e9}.gbtbl td.calc.low{color:#c03c2c;background:#fcefed}
+.gbtbl th.calc{background:#e8f5ee!important}.gbtbl td.calc{background:#f3faf6;font-weight:700;color:#14563a}.gbtbl td.calc.mid{color:#7d4800;background:#fdf6e9}.gbtbl td.calc.low{color:#a32a1c;background:#fcefed}
 .gbtbl th.t-total,.gbtbl td.t-total{background:#e3ecfa!important;color:#13285c;font-size:15px}
 .gbin{width:62px;padding:6px 4px;border:1px solid transparent;border-radius:6px;text-align:center;font:600 15px Inter;color:#10232f;background:transparent}
 .gbin:hover{border-color:#cad5dd}.gbin:focus{outline:none;border-color:#2b6fb8;background:#eef5ff}.gbin.bad{border-color:#c03c2c;background:#fbe5e2;animation:gbshake .3s}
 @keyframes gbshake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
 .gbfoot td{position:sticky;bottom:0;background:#f4f7fa!important;font-weight:700;color:#13285c;z-index:2}.gbfoot td:nth-child(2){position:sticky;left:34px;z-index:3;text-align:right}
+.gbtbl tr[hidden]{display:none}.gbtbl th .ar{display:block;font-family:Tajawal,sans-serif}.gbtbl th small,.gbtbl .gbname small,.gbtbl .gbno{color:#53687a!important}.gbtbl td.t-sofar,.gbfoot td[data-mean=sofar]{font-weight:700}.gbwrap.gaps td.gap{background:#ffe9b8!important}.gbwrap.gaps td.gap .gbin{border:1px dashed #8a5a00}
+#gbfind,#gbrs{min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid #8fa0ae;background:#fff;color:#10232f;font:16px Inter,Tajawal,sans-serif;flex:0 1 320px;min-width:0}.gbbar .sbtn{min-height:44px}.gbbar .sbtn:disabled{opacity:.5;cursor:default}.gbchk{min-height:44px}.gbchk input{width:20px;height:20px}
+dialog.gbdlg[open]{margin:auto;padding:18px 20px;width:min(560px,calc(100vw - 24px));box-sizing:border-box;border:0;border-radius:14px;background:#fff!important;color:#10232f!important}.gbdlg :is(h3,p,b,label,.ar){color:#10232f!important}dialog.gbdlg form{padding:0}.gbdlg label small{color:#53687a!important}.gbdlg input{min-height:44px}.gbdlg .sbtn.pri{background:#1b7a4b!important;color:#fff!important}.gbdlg .sbtn:not(.pri){background:#eef3fb!important;color:#13285c!important;border:1px solid #8fa0ae!important}.gbcl{list-style:none;margin:0 0 12px;padding:0;max-height:50vh;overflow:auto}.gbcl li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 2px;border-top:1px solid #e8edf2}.gbcl li span{display:grid}.gbcl .sbtn,.gbdlgb .sbtn{min-height:44px}.gbhl{min-height:44px}.gbhl i{color:#53687a!important}
+.gbsheet .gbnl,.gbsheet .gbnl .ar{color:#10232f!important}.gbnl{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;gap:5px;margin:0 0 12px;max-width:210mm;font-size:14px;font-weight:600}.gbnl textarea{width:100%;padding:9px 11px;border-radius:8px;border:1px solid #8fa0ae;background:#fff;color:#10232f;font:16px Inter,Tajawal,sans-serif}
+.rqa4.gbr{line-height:1.45}.rqa4.gbr h1{margin:4mm 0 3mm!important}.gbrw{display:flex;justify-content:space-between;gap:6mm}.gbr .rqink{height:11mm}.gbr .rqbd{margin:0}.gbr table{width:100%;border-collapse:collapse;margin:2mm 0 4mm;font-size:11.5pt}.gbr :is(th,td){border:.75pt solid #777;padding:.8mm 3mm;text-align:center}.gbr :is(th,td):first-child{text-align:right}.gbr th{background:#eee}.gbr tr.c td{font-weight:700;background:#f4f4f4}.gbr tr{break-inside:avoid}.gbr.many{line-height:1.3}.gbr.many table{font-size:10pt;margin:1mm 0 3mm}.gbr.many :is(th,td){padding:.25mm 3mm}.rqa4.gbr.many h1{margin:2mm 0!important;font-size:17pt!important}.gbr.many .gbrs>div{padding:1mm}.gbr.many .gbrs b{font-size:15pt}.gbr td small{font-size:9.5pt;font-weight:400;margin-right:2mm}.gbr th small{font-weight:400;font-size:9.5pt}
+.gbrs{display:grid;grid-template-columns:1fr 1fr;border:.75pt solid #777;break-inside:avoid}.gbrs>div{display:grid;justify-items:center;padding:2mm;line-height:1.4}.gbrs>div+div{border-right:.75pt solid #777}.gbrs b{font-size:19pt}.gbrs small{font-size:9.5pt}.gbrg{display:grid;grid-template-columns:1fr 1fr;gap:20mm;margin-top:auto;padding-top:5mm;break-inside:avoid}
+@media print{#rqprint .gbr+.gbr{break-before:page}}
+@media(max-width:640px){.gbtbl .gbname{min-width:118px!important;max-width:118px;white-space:normal;font-size:13px;line-height:1.35}.gbtbl .gbname small{display:none}.gbtbl .gbno{min-width:26px;width:26px}.gbtbl .gbname{left:26px}.gbin{font-size:16px}#gbfind,#gbrs{flex:1 1 100%}}
 .gbwrap.compact .gbtbl{font-size:12px}.gbwrap.compact .gbtbl thead th{min-width:64px}.gbwrap.compact .gbin{width:44px;padding:3px 2px;font-size:13px}.gbwrap.compact .gbtbl th,.gbwrap.compact .gbtbl td{padding:2px 3px}.gbwrap.compact .gbname{min-width:170px;font-size:13px}.gbwrap.compact .gbhl{font-size:11.5px}
 /* ===== Assignments board (Padlet-style) ===== */
 .tsub{margin:14px 0;border-radius:18px;padding:14px 16px;background:linear-gradient(135deg,#fde7d3,#f9c9d6 50%,#d9d4fb);color:#10232f;box-shadow:0 10px 30px rgba(0,0,0,.18)}.tsubh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.tsubh h3{margin:0;font:800 17px Inter}.tsubh h3 span{font:600 15px Tajawal;color:#53687a}.tsubh em{font:700 12px Inter;font-style:normal;background:#b8720c;color:#fff;border-radius:999px;padding:2px 10px}.tsubh button{margin-left:auto;border:0;background:#13285c;color:#fff;border-radius:10px;padding:8px 14px;font:700 13px Inter;cursor:pointer}
@@ -5357,7 +5365,7 @@ function hsPinUI(){const box=$("idm");if(!box||$("hspinbtn"))return;const b=docu
 }
 
 /* ===== Weekly Assessment: manual gradebook, statistics, Excel and PDF reports (teacher only) ===== */
-const GB={grade:null,sem:"Semester 1",data:null,saveT:null,tab:"overview",compact:false,status:""};
+const GB={grade:null,sem:"Semester 1",data:null,saveT:null,tab:"overview",compact:false,status:"",gen:0,undo:[],at:null,base:null,dirty:false,fail:false,busy:null,keep:null,find:"",gaps:false,rep:null};
 const GB_SEMS=["Semester 1","Semester 2","Semester 3"];
 const GB_PASS=0.5,GB_RISK=0.6;
 const GB_BANDS=[[0.9,"A","Excellent","ممتاز"],[0.8,"B","Very good","جيد جداً"],[0.7,"C","Good","جيد"],[0.6,"D","Satisfactory","مقبول"],[0.5,"E","Pass","ناجح"],[0,"F","Below pass","دون النجاح"]];
@@ -5374,18 +5382,47 @@ function gbRoster(g){
 function gbGrades(){const set=new Set();if(window.HOSTED&&window.HS?.roster)HS.roster.forEach(s=>set.add(s.g));else Object.keys(TEACH?.r||{}).forEach(g=>set.add(g));
   return [...set].sort((a,b)=>(gOrd(a)-gOrd(b)));}
 
-/* ---------- storage ---------- */
+/* ---------- storage ----------
+   GB.data = the marks on screen; GB.base = the marks as they were last read from or saved to the server; GB.at = the time of that copy.
+   Nothing is saved unless something changed, and never when the book could not be read. */
+const gbHosted=()=>!!(window.HOSTED&&window.HS?.token);
 async function gbLoad(){
-  GB.data=null;let d=null;
-  if(window.HOSTED&&window.HS?.token){try{const r=await hrpc("portal_gb_get",{p_token:HS.token,p_book:gbBook()});d=r?.data||null;}catch(_){gbStatus("Could not load from the server. Check the internet.",true);}}
-  else{try{d=JSON.parse(localStorage.getItem("gb_"+gbBook())||"null")}catch(_){}}
-  GB.data=d&&d.cols?d:gbDefault();
+  const gen=++GB.gen,book=gbBook();clearTimeout(GB.saveT);GB.saveT=null;
+  Object.assign(GB,{data:null,base:null,at:null,dirty:false,fail:false,undo:[],status:"",find:"",rep:null,uid:CAL.uid});let d=null;
+  if(gbHosted()){try{const r=await hrpc("portal_gb_get",{p_token:HS.token,p_book:book});if(gen!==GB.gen)return;d=r?.data||null;GB.at=r?.updated_at||null;}catch(_){if(gen===GB.gen)GB.fail=true;return;}}
+  else{try{d=JSON.parse(localStorage.getItem("gb_"+book)||"null")}catch(_){}}
+  GB.data=d&&d.cols?d:gbDefault();GB.data.marks??={};GB.base=JSON.stringify(GB.data);
+  const K=GB.keep;if(K&&K.uid===GB.uid&&K.book===book){GB.data=gbMerge(JSON.parse(K.base),K.data,GB.data);GB.keep=null;if(JSON.stringify(GB.data)!==GB.base){gbQueueSave();lxToast("Marks that were not saved before you logged out were put back.");}}
 }
-function gbQueueSave(){gbStatus("Saving…");clearTimeout(GB.saveT);GB.saveT=setTimeout(gbSaveNow,900);}
-async function gbSaveNow(){clearTimeout(GB.saveT);if(!GB.data)return;
-  if(window.HOSTED&&window.HS?.token){try{const r=await hrpc("portal_gb_save",{p_token:HS.token,p_book:gbBook(),p_data:GB.data});gbStatus(r?.ok?"✓ Saved":"Could not save: "+(r?.error||""),!r?.ok);}catch(_){gbStatus("Not saved yet · retrying",true);GB.saveT=setTimeout(gbSaveNow,6000);}}
-  else{try{localStorage.setItem("gb_"+gbBook(),JSON.stringify(GB.data));gbStatus("✓ Saved on this device");}catch(_){gbStatus("Could not save on this device",true);}}
-}
+/* before every change: keep the marks for Undo */
+function gbStep(){if(GB.hold)return;const t=JSON.stringify(GB.data);if(GB.undo[GB.undo.length-1]!==t)GB.undo.push(t);if(GB.undo.length>50)GB.undo.shift();const b=$("gbundo");if(b)b.disabled=false;}
+function gbUndo(){const t=GB.undo.pop();if(!t)return;GB.data=JSON.parse(t);gbQueueSave();gbRender();}
+function gbQueueSave(){GB.dirty=true;gbStatus("Saving…");clearTimeout(GB.saveT);GB.saveT=setTimeout(gbSaveNow,900);}
+async function gbSaveNow(){clearTimeout(GB.saveT);GB.saveT=null;if(GB.busy)await GB.busy;if(!GB.data||!GB.dirty)return true;
+  const p=GB.busy=gbPut(0);try{return await p;}finally{if(GB.busy===p)GB.busy=null;}}
+/* saves everything that is waiting; false = something is still not saved */
+async function gbFlush(){for(let i=0;i<3&&GB.data&&GB.dirty;i++)if(!await gbSaveNow())break;return !GB.data||!GB.dirty;}
+async function gbPut(tries){const gen=GB.gen,book=gbBook(),text=JSON.stringify(GB.data),mine=()=>gen===GB.gen;
+  if(!gbHosted()){try{localStorage.setItem("gb_"+book,text);GB.dirty=false;gbStatus("✓ Saved on this device");return true;}catch(_){gbStatus("Could not save on this device",true);return false;}}
+  try{const r=await hrpc("portal_gb_save",{p_token:HS.token,p_book:book,p_data:JSON.parse(text),p_at:GB.at||"1970-01-01T00:00:00Z"});
+    if(r?.ok&&GB.keep&&JSON.stringify(GB.keep.data)===text)GB.keep=null;
+    if(!mine())return true;
+    if(r?.ok){GB.at=r.at;GB.base=text;GB.dirty=JSON.stringify(GB.data)!==text;if(GB.dirty)gbQueueSave();else gbStatus("✓ Saved "+new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}));return true;}
+    if(r?.error==="changed"&&tries<3){const n=await hrpc("portal_gb_get",{p_token:HS.token,p_book:book});if(!mine())return true;
+      if(n?.data){GB.data=gbMerge(JSON.parse(GB.base),GB.data,n.data);GB.base=JSON.stringify(n.data);}GB.at=n?.updated_at||null;GB.undo=[];gbRender();
+      lxToast("This book was also changed on another device. Both sets of marks are kept.");return gbPut(tries+1);}
+    gbStatus("Not saved: "+({not_your_class:"this is not one of your classes",too_large:"the book is too large"}[r?.error]||"please try again"),true);return false;}
+  catch(_){if(mine()){gbStatus("Not saved yet. Trying again. Keep this page open.",true);clearTimeout(GB.saveT);GB.saveT=setTimeout(gbSaveNow,6000);}return false;}}
+/* b = where I started, m = mine now, l = the latest on the server. My changes are put on top of the latest. */
+function gbMerge(b,m,l){const o=JSON.parse(JSON.stringify(l)),by=(L,c)=>L.cols.find(x=>x.id===c.id);o.marks??={};
+  m.cols.forEach(c=>{const was=by(b,c),now=by(o,c);if(!was){if(!now)o.cols.splice(o.cols.map(x=>x.type).lastIndexOf(c.type)+1,0,{...c});}
+    else if(now)["label","date","obj","topics"].forEach(p=>{if((c[p]||"")!==(was[p]||""))now[p]=c[p];});});
+  b.cols.forEach(c=>{if(!by(m,c))o.cols=o.cols.filter(x=>x.id!==c.id);});
+  Object.keys(m.labels||{}).forEach(k=>{if(m.labels[k]!==b.labels?.[k])(o.labels??={})[k]=m.labels[k];});
+  const ids=new Set(o.cols.map(c=>c.id));
+  new Set([...Object.keys(b.marks||{}),...Object.keys(m.marks||{})]).forEach(k=>{const x=b.marks?.[k]||{},y=m.marks?.[k]||{};new Set([...Object.keys(x),...Object.keys(y)]).forEach(c=>{if(x[c]===y[c]||!ids.has(c))return;if(y[c]==null){if(o.marks[k])delete o.marks[k][c];}else (o.marks[k]??={})[c]=y[c];});});
+  new Set([...Object.keys(b.notes||{}),...Object.keys(m.notes||{})]).forEach(k=>{const y=m.notes?.[k]||"";if((b.notes?.[k]||"")!==y){if(y)(o.notes??={})[k]=y;else if(o.notes)delete o.notes[k];}});
+  return o;}
 function gbStatus(t,bad){GB.status=t;const e=$("gbstat");if(e){e.textContent=t;e.className="gbstat"+(bad?" bad":"");}}
 
 /* ---------- maths ---------- */
@@ -5397,6 +5434,11 @@ function gbVal(k,c){return gbNum(GB.data.marks[k]?.[c]);}
 function gbAvgOf(k,type){const v=GB.data.cols.filter(c=>c.type===type).map(c=>gbVal(k,c.id)).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null;}
 function gbTotal(k){const parts=[gbAvgOf(k,"quiz"),gbAvgOf(k,"test"),...["hw","proj","part","term"].map(t=>{const c=GB.data.cols.find(x=>x.type===t);return c?gbVal(k,c.id):null;})];
   return parts.some(x=>x!=null)?parts.reduce((a,b)=>a+(b||0),0):null;}
+/* the share earned of the marks entered so far (0–1): a part with no mark yet is left out instead of counting as zero */
+function gbSoFar(k){let m=0;const t=gbTotal(k);if(t==null)return null;if(gbAvgOf(k,"quiz")!=null)m+=5;if(gbAvgOf(k,"test")!=null)m+=10;
+  ["hw","proj","part","term"].forEach(y=>{const c=GB.data.cols.find(x=>x.type===y);if(c&&gbVal(k,c.id)!=null)m+=c.max;});return m?t/m:null;}
+const gbPct=x=>x==null?"–":Math.round(x*100)+"%";
+const gbCls=(c,k)=>{const v=c.get(k),p=v==null?null:c.type==="total"?gbSoFar(k):v/c.max;return `calc t-${c.type}${p!=null&&p<GB_PASS?" low":p!=null&&p<GB_RISK?" mid":""}`;};
 /* every displayed column, in order, with getters */
 function gbColumns(){const D=GB.data,C=D.cols,out=[];
   C.filter(c=>c.type==="quiz").forEach(c=>out.push({...c,get:k=>gbVal(k,c.id)}));
@@ -5430,14 +5472,15 @@ function gbStats(){
   if(aItems.length>=2&&full.length>=3){const k=aItems.length,iv=aItems.map(c=>S.sd(full.map(s=>c.get(s.k)/c.max))**2),tv=S.sd(full.map(s=>aItems.reduce((t,c)=>t+c.get(s.k)/c.max,0)))**2;alpha=tv?k/(k-1)*(1-iv.reduce((a,b)=>a+b,0)/tv):null;}
   const sdT=S.sd(tots),sem=alpha!=null&&sdT!=null?sdT*Math.sqrt(Math.max(0,1-alpha)):null;
   const mT=S.mean(tots);
-  const studs=R.map(s=>{const t=gbTotal(s.k),pct=t!=null?t/50:null,z=t!=null&&sdT?(t-mT)/sdT:null,pr=t!=null?tots.filter(x=>x<t).length/Math.max(1,tots.length)*100+50/Math.max(1,tots.length):null;
+  const studs=R.map(s=>{const t=gbTotal(s.k),pct=gbSoFar(s.k),z=t!=null&&sdT?(t-mT)/sdT:null,pr=t!=null?tots.filter(x=>x<t).length/Math.max(1,tots.length)*100+50/Math.max(1,tots.length):null;
     const qs=GB.data.cols.filter(c=>c.type==="quiz"||c.type==="test").map((c,i)=>[i,gbVal(s.k,c.id),c.max]).filter(x=>x[1]!=null);
     let slope=null;if(qs.length>=3){const xs=qs.map(x=>x[0]),ys=qs.map(x=>x[1]/x[2]*100),mx=S.mean(xs),my=S.mean(ys);const den=xs.reduce((a,x)=>a+(x-mx)**2,0);slope=den?xs.reduce((a,x,i)=>a+(x-mx)*(ys[i]-my),0)/den:null;}
     const miss=items.filter(c=>c.get(s.k)==null).length;
     return {s,t,pct,z,pr,slope,miss,band:pct!=null?gbBand(pct):null};});
   const ranked=studs.filter(x=>x.t!=null).sort((a,b)=>b.t-a.t);ranked.forEach((x,i)=>x.rank=i+1);
   const corr=items.map(a=>items.map(b=>{const pr=R.map(s=>[a.get(s.k),b.get(s.k)]).filter(([x,y])=>x!=null&&y!=null);return S.r(pr.map(p=>p[0]),pr.map(p=>p[1]));}));
-  return {R,cols,items,col,alpha,sem,tots,studs,ranked,corr,mT,sdT,medT:S.q(tots,0.5)};
+  const P=studs.map(x=>x.pct).filter(x=>x!=null);
+  return {R,cols,items,col,alpha,sem,tots,studs,ranked,corr,mT,sdT,medT:S.q(tots,0.5),mP:S.mean(P),pass:P.filter(x=>x>=GB_PASS).length,risk:P.filter(x=>x<GB_RISK).length};
 }
 
 /* ---------- charts (SVG, used on screen and in PDFs) ---------- */
@@ -5485,64 +5528,85 @@ function gbHeat(labels,M,{w=560}={}){const n=labels.length,L=150,T=110,cs=Math.m
 async function openGradebook(){
   if(!gbIsT())return;
   hideAllViews();$("gbview").style.display="block";scrollTo(0,0);
+  if(GB.data&&GB.dirty&&!await gbFlush()){gbRender();return;}
   const gs=gbGrades();if(!GB.grade||!gs.includes(GB.grade))GB.grade=gs.includes("Grade 11")?"Grade 11":gs[0];
   $("gbgrade").innerHTML=gs.map(g=>`<option ${g===GB.grade?"selected":""}>${esc(g)}</option>`).join("");
   $("gbsem").innerHTML=GB_SEMS.map(s=>`<option ${s===GB.sem?"selected":""}>${s}</option>`).join("");
   $("gbsheet").innerHTML='<p class="gbsub">Loading…</p>';
   await gbLoad();gbRender();
 }
+const GB_AR={quiz:"اختبار قصير",test:"اختبار فصل",hw:"الواجبات",proj:"المشروع",part:"المشاركة",term:"اختبار الفترة",qavg:"متوسط الاختبارات القصيرة",tavg:"متوسط اختبارات الفصول",total:"المجموع",sofar:"النسبة حتى الآن"};
 function gbRender(){
   document.querySelectorAll("body > .gbmenu").forEach(x=>x.remove());
+  if(!GB.data){$("gbsheet").innerHTML=GB.fail?`<div class="gbpanel" role="alert"><h3>The marks could not be loaded <span class="ar">تعذّر تحميل الدرجات</span></h3><p class="gbsub">Your saved marks are safe and were not changed. Check the internet, then try again.</p><button class="sbtn pri" id="gbagain">Try again</button></div>`:'<p class="gbsub">Loading…</p>';
+    if($("gbagain"))$("gbagain").onclick=async()=>{$("gbsheet").innerHTML='<p class="gbsub">Loading…</p>';await gbLoad();gbRender();};return;}
+  if(GB.rep)return gbReport();
+  const ae=document.activeElement,at=ae?.classList?.contains("gbin")?[ae.closest("tr").dataset.k,ae.dataset.c,ae.value]:null,ow=$("gbwrap"),sc=ow?[ow.scrollLeft,ow.scrollTop,scrollY]:null;
   const D=GB.data,R=gbRoster(GB.grade),cols=gbColumns();
   const head=cols.map(c=>{const ed=!c.calc,canDel=(c.type==="quiz"&&D.cols.filter(x=>x.type==="quiz").length>1)||(c.type==="test"&&D.cols.filter(x=>x.type==="test").length>1);
     const meta=(c.type==="quiz"||c.type==="test")?`${c.date?`<small class="gbdate">${esc(c.date)}</small>`:""}${c.obj||c.topics?`<small class="gbobj" title="${esc((c.obj||"")+"\n"+(c.topics||""))}">● objectives set</small>`:""}`:"";
-    return `<th class="${c.calc?"calc":""} t-${c.type}" data-col="${c.id}"><div class="gbh"><button class="gbhl" data-menu="${c.id}" title="Column options">${esc(c.label)} <i>⋯</i></button><small>out of ${c.max}${c.calc&&c.type!=="total"?" · average":""}</small>${meta}</div>
-      <div class="gbmenu" id="gbm-${c.id}" hidden><button data-act="rename" data-c="${c.id}">Rename column</button>${c.type==="quiz"||c.type==="test"?`<button data-act="info" data-c="${c.id}">Objectives, topics & date</button><button data-act="report" data-c="${c.id}">Download assessment report (PDF)</button>`:""}${ed?`<button data-act="clear" data-c="${c.id}">Clear this column's marks</button>`:""}${canDel?`<button data-act="del" data-c="${c.id}" class="danger">Delete column</button>`:""}</div></th>`;}).join("");
+    return `<th class="${c.calc?"calc":""} t-${c.type}" data-col="${c.id}"><div class="gbh"><button class="gbhl" data-menu="${c.id}" title="Column options">${esc(c.label)} <i>⋯</i></button><small class="ar">${c.type==="qavg"||c.type==="tavg"?"المتوسط":GB_AR[c.type]}</small><small>out of ${c.max}${c.calc&&c.type!=="total"?" · average":""}</small>${meta}</div>
+      <div class="gbmenu" id="gbm-${c.id}" hidden><button data-act="rename" data-c="${c.id}">Rename column</button>${ed?`<button data-act="fill" data-c="${c.id}">Fill the empty cells with one mark</button>`:""}${c.type==="quiz"||c.type==="test"?`<button data-act="info" data-c="${c.id}">Objectives, topics & date</button><button data-act="report" data-c="${c.id}">Download assessment report (PDF)</button>`:""}${ed?`<button data-act="clear" data-c="${c.id}">Clear this column's marks</button>`:""}${canDel?`<button data-act="del" data-c="${c.id}" class="danger">Delete column</button>`:""}</div></th>`;}).join("")+`<th class="calc t-sofar"><div class="gbh"><b class="gbhl">% so far</b><small class="ar">${GB_AR.sofar}</small><small>of the marks entered</small></div></th>`;
   const body=R.map((s,ri)=>`<tr data-k="${esc(s.k)}"><td class="gbno">${ri+1}</td><td class="gbname" dir="auto">${esc(s.n)}<small>…${esc(s.i)}</small></td>${cols.map(c=>{const v=c.get(s.k);
-    if(c.calc){const p=v!=null?v/c.max:null;return `<td class="calc t-${c.type}${p!=null&&p<GB_PASS?" low":p!=null&&p<GB_RISK?" mid":""}" data-calc="${c.id}">${gbFmt(v)}</td>`;}
-    return `<td class="t-${c.type}"><input class="gbin" inputmode="decimal" autocomplete="off" data-c="${c.id}" data-max="${c.max}" value="${v==null?"":v}" aria-label="${esc(s.n)} · ${esc(c.label)}"></td>`;}).join("")}</tr>`).join("");
-  const foot=`<tr class="gbfoot"><td></td><td>Class mean</td>${cols.map(c=>{const v=R.map(s=>c.get(s.k)).filter(x=>x!=null);return `<td data-mean="${c.id}">${v.length?gbFmt(S.mean(v)):"–"}</td>`;}).join("")}</tr>`;
-  $("gbsheet").innerHTML=`<div class="gbbar"><button class="sbtn" id="gbaddq">+ Quiz</button><button class="sbtn" id="gbaddt">+ Chapter test</button><span class="gbsp"></span><label class="gbchk"><input type="checkbox" id="gbcompact" ${GB.compact?"checked":""}> Fit to window</label><button class="sbtn" id="gbxlsx">⬇ Excel</button><button class="sbtn pri" id="gbsemrep">⬇ Semester report (PDF)</button><span class="gbstat" id="gbstat">${esc(GB.status)}</span></div>
-    <p class="gbsub">Type marks directly; a mark above the column's maximum is not accepted. You can paste a column from Excel. Averages and the total update by themselves. Total = ${esc(D.labels.qavg)} (5) + ${esc(D.labels.tavg)} (10) + Homework (5) + Project (5) + Participation (5) + Term Exam (20) = 50.</p>
+    if(c.calc)return `<td class="${gbCls(c,s.k)}" data-calc="${c.id}">${gbFmt(v)}</td>`;
+    return `<td class="t-${c.type}"><input class="gbin" inputmode="decimal" autocomplete="off" data-c="${c.id}" data-max="${c.max}" value="${v==null?"":v}" aria-label="${esc(s.n)} · ${esc(c.label)}"></td>`;}).join("")}<td class="calc t-sofar" data-sofar>${gbPct(gbSoFar(s.k))}</td></tr>`).join("");
+  const foot=`<tr class="gbfoot"><td></td><td>Class mean</td>${cols.map(c=>{const v=R.map(s=>c.get(s.k)).filter(x=>x!=null);return `<td data-mean="${c.id}">${v.length?gbFmt(S.mean(v)):"–"}</td>`;}).join("")}<td data-mean="sofar">${gbPct(S.mean(R.map(s=>gbSoFar(s.k)).filter(x=>x!=null)))}</td></tr>`;
+  $("gbsheet").innerHTML=`<div class="gbbar"><button class="sbtn" id="gbaddq">+ Quiz</button><button class="sbtn" id="gbaddt">+ Chapter test</button><button class="sbtn" id="gbundo"${GB.undo.length?"":" disabled"}>↶ Undo</button><button class="sbtn" id="gbcopies">Earlier copies</button><span class="gbstat${/^(Not|Could)/.test(GB.status)?" bad":""}" id="gbstat" role="status">${esc(GB.status)}</span><span class="gbsp"></span><button class="sbtn" id="gbrep">Student reports</button><button class="sbtn" id="gbxlsx">⬇ Excel</button><button class="sbtn pri" id="gbsemrep">⬇ Semester report (PDF)</button></div>
+    <div class="gbbar"><input type="search" id="gbfind" placeholder="Find a student · ابحث عن طالب" aria-label="Find a student" value="${esc(GB.find)}"><label class="gbchk"><input type="checkbox" id="gbgaps" ${GB.gaps?"checked":""}> Show missing marks</label><label class="gbchk"><input type="checkbox" id="gbcompact" ${GB.compact?"checked":""}> Smaller cells</label></div>
+    <p class="gbsub">Type marks in the table, or paste them from Excel. If a paper was out of 20, type <b>15/20</b> and the mark is changed to fit the column. The total is out of 50. <b>% so far</b> counts only the marks you have entered.</p>
     ${R.length?`<div class="gbwrap${GB.compact?" compact":""}" id="gbwrap"><table class="gbtbl"><thead><tr><th class="gbno">#</th><th class="gbname">Student · ${esc(GB.grade)}</th>${head}</tr></thead><tbody>${body}</tbody><tfoot>${foot}</tfoot></table></div>`:`<p class="gbsub">No students in ${esc(GB.grade)}.</p>`}
     <div class="gbana" id="gbana"></div>`;
-  gbWire();gbRenderAnalysis();
+  gbWire();gbFilter();gbRenderAnalysis();
+  const nw=$("gbwrap");if(nw&&sc){nw.scrollLeft=sc[0];nw.scrollTop=sc[1];scrollTo(0,sc[2]);}
+  if(at&&nw){const t=[...nw.querySelectorAll(".gbin")].find(x=>x.dataset.c===at[1]&&x.closest("tr").dataset.k===at[0]);if(t){t.focus({preventScroll:true});if(t.value!==at[2]){t.value=at[2];t.setSelectionRange?.(at[2].length,at[2].length);}}}
 }
-function gbRefreshRow(tr){const k=tr.dataset.k;gbColumns().filter(c=>c.calc).forEach(c=>{const td=tr.querySelector(`[data-calc="${c.id}"]`);if(!td)return;const v=c.get(k),p=v!=null?v/c.max:null;td.textContent=gbFmt(v);td.className=`calc t-${c.type}${p!=null&&p<GB_PASS?" low":p!=null&&p<GB_RISK?" mid":""}`;});
+const gbFold=x=>String(x).toLowerCase().replace(/[\u064b-\u0652\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه");
+/* find a student, and mark the empty cells of columns that already have marks */
+function gbFilter(){const w=$("gbwrap");if(!w)return;const q=gbFold(GB.find.trim()),R=gbRoster(GB.grade),on=new Set(GB.data.cols.filter(c=>R.some(s=>gbVal(s.k,c.id)!=null)).map(c=>c.id));w.classList.toggle("gaps",GB.gaps);let n=0;
+  w.querySelectorAll("tbody tr").forEach(tr=>{const s=R.find(x=>x.k===tr.dataset.k),hit=!q||gbFold(s.n).includes(q)||s.i.includes(q);tr.hidden=!hit;if(hit)n++;tr.querySelectorAll(".gbin").forEach(i=>i.parentElement.classList.toggle("gap",on.has(i.dataset.c)&&i.value===""));});
+  let e=$("gbnone");if(!n&&!e){e=document.createElement("p");e.id="gbnone";e.className="gbsub";e.textContent="No student found with this name.";w.after(e);}else if(n&&e)e.remove();}
+function gbRefreshRow(tr){const k=tr.dataset.k;gbColumns().filter(c=>c.calc).forEach(c=>{const td=tr.querySelector(`[data-calc="${c.id}"]`);if(!td)return;td.textContent=gbFmt(c.get(k));td.className=gbCls(c,k);});tr.querySelector("[data-sofar]").textContent=gbPct(gbSoFar(k));
   const R=gbRoster(GB.grade);gbColumns().forEach(c=>{const td=document.querySelector(`[data-mean="${c.id}"]`);if(!td)return;const v=R.map(s=>c.get(s.k)).filter(x=>x!=null);td.textContent=v.length?gbFmt(S.mean(v)):"–";});
+  document.querySelector('[data-mean="sofar"]').textContent=gbPct(S.mean(R.map(s=>gbSoFar(s.k)).filter(x=>x!=null)));if(GB.gaps)gbFilter();
   clearTimeout(GB.anaT);GB.anaT=setTimeout(gbRenderAnalysis,700);}
-function gbSet(inp,raw){const max=+inp.dataset.max,k=inp.closest("tr").dataset.k,c=inp.dataset.c,M=gbMarks(k),prev=M[c]??"";
-  const t=String(raw).trim().replace(",",".").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
-  if(t===""){delete M[c];inp.value="";inp.classList.remove("bad");gbRefreshRow(inp.closest("tr"));gbQueueSave();return true;}
-  const v=Number(t);
-  if(!/^\d+(\.\d+)?$/.test(t)||!isFinite(v)||v<0||v>max){inp.classList.add("bad");lxToast(v>max?`Not accepted: the maximum for this column is ${max}`:"Type a number (for example 4 or 4.5)",true);inp.value=prev;setTimeout(()=>inp.classList.remove("bad"),900);return false;}
-  M[c]=Math.round(v*100)/100;inp.value=M[c];gbRefreshRow(inp.closest("tr"));gbQueueSave();return true;}
+/* text → mark: null = empty, undefined = not accepted. "15/20" is changed to fit the column. */
+function gbRead(raw,max){const t=String(raw).trim().replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[,٫]/g,".").replace(/\s+/g,"");if(t==="")return null;
+  const m=t.match(/^(\d+(?:\.\d+)?|\.\d+)(?:\/(\d+(?:\.\d+)?))?$/);if(!m)return undefined;let v=+m[1];if(m[2]!=null){if(!+m[2]||v>+m[2])return undefined;v=v/+m[2]*max;}return v>max?undefined:Math.round(v*100)/100;}
+function gbSet(inp,raw){const max=+inp.dataset.max,tr=inp.closest("tr"),k=tr.dataset.k,c=inp.dataset.c,prev=GB.data.marks[k]?.[c]??"",v=gbRead(raw,max);
+  if(v===undefined){inp.value=prev;if(!GB.hold){inp.classList.add("bad");lxToast(`Not accepted. Type a mark from 0 to ${max}, or a mark like 15/20.`,true);setTimeout(()=>inp.classList.remove("bad"),900);}return false;}
+  if((v??"")===prev){inp.value=prev;return true;}
+  gbStep();const M=gbMarks(k);if(v===null)delete M[c];else M[c]=v;inp.value=v??"";if(!GB.hold)gbRefreshRow(tr);gbQueueSave();return true;}
 function gbWire(){
   const D=GB.data,wrap=$("gbwrap");
-  $("gbaddq").onclick=()=>{const n=++D.nq,id="q"+Date.now().toString(36);const last=D.cols.map(c=>c.type).lastIndexOf("quiz");D.cols.splice(last+1,0,{id,type:"quiz",label:"Quiz "+(D.cols.filter(c=>c.type==="quiz").length+1),max:5});gbQueueSave();gbRender();};
-  $("gbaddt").onclick=()=>{const id="t"+Date.now().toString(36);const last=D.cols.map(c=>c.type).lastIndexOf("test");D.cols.splice(last+1,0,{id,type:"test",label:"Chapter Test "+(D.cols.filter(c=>c.type==="test").length+1),max:10});gbQueueSave();gbRender();};
+  $("gbaddq").onclick=()=>{gbStep();const id="q"+Date.now().toString(36);const last=D.cols.map(c=>c.type).lastIndexOf("quiz");D.cols.splice(last+1,0,{id,type:"quiz",label:"Quiz "+(D.cols.filter(c=>c.type==="quiz").length+1),max:5});gbQueueSave();gbRender();};
+  $("gbaddt").onclick=()=>{gbStep();const id="t"+Date.now().toString(36);const last=D.cols.map(c=>c.type).lastIndexOf("test");D.cols.splice(last+1,0,{id,type:"test",label:"Chapter Test "+(D.cols.filter(c=>c.type==="test").length+1),max:10});gbQueueSave();gbRender();};
   $("gbcompact").onchange=e=>{GB.compact=e.target.checked;$("gbwrap")?.classList.toggle("compact",GB.compact);};
+  $("gbundo").onclick=gbUndo;$("gbcopies").onclick=gbCopiesDlg;$("gbrep").onclick=()=>{GB.rep={k:""};scrollTo(0,0);gbRender();};
+  $("gbfind").oninput=e=>{GB.find=e.target.value;gbFilter();};$("gbgaps").onchange=e=>{GB.gaps=e.target.checked;gbFilter();};
   $("gbxlsx").onclick=gbExcel;$("gbsemrep").onclick=()=>gbPdf("semester");
   if(!wrap)return;
   wrap.querySelectorAll(".gbin").forEach(inp=>{
-    inp.onchange=()=>gbSet(inp,inp.value);
+    inp.onchange=inp.onblur=()=>{if(inp.isConnected&&GB.data)gbSet(inp,inp.value);};
     inp.onkeydown=e=>{const td=inp.closest("td"),tr=td.closest("tr"),i=[...tr.children].indexOf(td);
-      const go=row=>{const t=row?.children[i]?.querySelector(".gbin");if(t){t.focus();t.select();}};
+      const go=row=>{while(row?.hidden)row=e.key==="ArrowUp"?row.previousElementSibling:row.nextElementSibling;const t=row?.children[i]?.querySelector(".gbin");if(t){t.focus();t.select();}};
       if(e.key==="Enter"||e.key==="ArrowDown"){e.preventDefault();if(gbSet(inp,inp.value)!==false)go(tr.nextElementSibling);}
       else if(e.key==="ArrowUp"){e.preventDefault();if(gbSet(inp,inp.value)!==false)go(tr.previousElementSibling);}};
     inp.onpaste=e=>{const txt=(e.clipboardData||window.clipboardData).getData("text");if(!/[\n\t]/.test(txt.trim()))return;e.preventDefault();
-      const rows=txt.replace(/\r/g,"").split("\n").filter((x,i,a)=>x!==""||i<a.length-1);let tr=inp.closest("tr");const ci=[...tr.children].indexOf(inp.closest("td"));let bad=0;
-      rows.forEach(line=>{if(!tr)return;line.split("\t").forEach((cell,j)=>{const t=tr.children[ci+j]?.querySelector(".gbin");if(t&&gbSet(t,cell)===false)bad++;});tr=tr.nextElementSibling;});
-      if(bad)lxToast(`${bad} pasted value${bad>1?"s were":" was"} above the maximum or not a number and ${bad>1?"were":"was"} skipped`,true);};
+      const rows=txt.replace(/\r/g,"").split("\n").filter((x,i,a)=>x!==""||i<a.length-1);let tr=inp.closest("tr"),bad=0,n=0;const ci=[...tr.children].indexOf(inp.closest("td"));
+      gbStep();GB.hold=true;try{rows.forEach(line=>{while(tr?.hidden)tr=tr.nextElementSibling;if(!tr)return;line.split("\t").forEach((cell,j)=>{const t=tr.children[ci+j]?.querySelector(".gbin");if(!t)return;if(gbSet(t,cell)===false)bad++;else n++;});tr=tr.nextElementSibling;});}finally{GB.hold=false;}
+      inp.blur();gbRender();lxToast(bad?`${n} pasted. ${bad} not accepted: above the maximum, or not a number.`:`${n} pasted`,!!bad);};
     inp.onfocus=()=>inp.select();});
   wrap.querySelectorAll("[data-menu]").forEach(b=>b.onclick=e=>{e.stopPropagation();const m=$("gbm-"+b.dataset.menu),open=m.hidden;document.querySelectorAll(".gbmenu").forEach(x=>x.hidden=true);m.hidden=!open;if(open){if(m.parentElement!==document.body)document.body.appendChild(m);const r=b.getBoundingClientRect();m.style.top=Math.min(innerHeight-m.offsetHeight-8,r.bottom+4)+"px";m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,r.left))+"px";}});
   wrap.querySelectorAll(".gbmenu button").forEach(b=>b.onclick=()=>{b.parentElement.hidden=true;gbColAction(b.dataset.act,b.dataset.c);});
   if(!GB._doc){GB._doc=1;const hide=()=>document.querySelectorAll(".gbmenu").forEach(x=>x.hidden=true);document.addEventListener("click",hide);addEventListener("scroll",hide,true);}
 }
 function gbColAction(act,id){const D=GB.data,c=D.cols.find(x=>x.id===id),calc=["qavg","tavg","total"].includes(id);
-  if(act==="rename"){const cur=calc?D.labels[id]:c.label,n=prompt("New column name:",cur);if(n&&n.trim()){if(calc)D.labels[id]=n.trim().slice(0,40);else c.label=n.trim().slice(0,40);gbQueueSave();gbRender();}}
-  else if(act==="del"){if(confirm(`Delete "${c.label}" and all its marks? This cannot be undone.`)){D.cols=D.cols.filter(x=>x.id!==id);Object.values(D.marks).forEach(m=>delete m[id]);gbQueueSave();gbRender();}}
-  else if(act==="clear"){if(confirm(`Clear every mark in "${c.label}"?`)){Object.values(D.marks).forEach(m=>delete m[id]);gbQueueSave();gbRender();}}
+  if(act==="rename"){const cur=calc?D.labels[id]:c.label,n=prompt("New column name:",cur);if(n&&n.trim()){gbStep();if(calc)D.labels[id]=n.trim().slice(0,40);else c.label=n.trim().slice(0,40);gbQueueSave();gbRender();}}
+  else if(act==="del"){if(confirm(`Delete "${c.label}" and all its marks?`)){gbStep();D.cols=D.cols.filter(x=>x.id!==id);Object.values(D.marks).forEach(m=>delete m[id]);gbQueueSave();gbRender();}}
+  else if(act==="clear"){if(confirm(`Clear every mark in "${c.label}"?`)){gbStep();Object.values(D.marks).forEach(m=>delete m[id]);gbQueueSave();gbRender();}}
+  else if(act==="fill"){const R=gbRoster(GB.grade).filter(s=>gbVal(s.k,id)==null);if(!R.length){lxToast("There are no empty cells in this column.");return;}
+    const t=prompt(`Mark for the ${R.length} students with an empty cell in "${c.label}" (0 to ${c.max}):`,c.max);if(t==null)return;const v=gbRead(t,c.max);if(v==null){lxToast(`Not accepted. Type a mark from 0 to ${c.max}.`,true);return;}
+    gbStep();R.forEach(s=>gbMarks(s.k)[id]=v);gbQueueSave();gbRender();lxToast(`${R.length} marks added. Press Undo to take them back.`);}
   else if(act==="info")gbInfoDlg(c);
   else if(act==="report")gbPdf("assessment",id);}
 function gbInfoDlg(c){let d=$("gbdlg");if(!d){d=document.createElement("dialog");d.id="gbdlg";d.className="gbdlg";document.body.appendChild(d);}
@@ -5550,16 +5614,42 @@ function gbInfoDlg(c){let d=$("gbdlg");if(!d){d=document.createElement("dialog")
     <label>Lesson objectives tested <small>(one per line)</small><textarea id="gbdo" rows="5" dir="auto" placeholder="e.g. Describe the levels of ecological organisation">${esc(c.obj||"")}</textarea></label>
     <label>Lessons / topics <small>(one per line)</small><textarea id="gbdt" rows="4" dir="auto" placeholder="e.g. Module 2 Lesson 1: Organisms and Their Relationships">${esc(c.topics||"")}</textarea></label>
     <div class="gbdlgb"><button value="cancel" class="sbtn">Cancel</button><button value="ok" class="sbtn pri" id="gbdok">Save</button></div></form>`;
-  d.showModal();$("gbdok").onclick=e=>{e.preventDefault();c.date=$("gbdd").value;c.obj=$("gbdo").value.trim().slice(0,3000);c.topics=$("gbdt").value.trim().slice(0,2000);d.close();gbQueueSave();gbRender();};}
+  d.showModal();$("gbdok").onclick=e=>{e.preventDefault();gbStep();c.date=$("gbdd").value;c.obj=$("gbdo").value.trim().slice(0,3000);c.topics=$("gbdt").value.trim().slice(0,2000);d.close();gbQueueSave();gbRender();};}
+
+/* ---------- earlier copies ---------- */
+async function gbCopiesDlg(){let d=$("gbdlg");if(!d){d=document.createElement("dialog");d.id="gbdlg";d.className="gbdlg";document.body.appendChild(d);}
+  const top=`<h3>Earlier copies <span class="ar">نسخ سابقة</span></h3><p class="gbsub">While you work, the website keeps a copy of this book about every 10 minutes, and when many marks are removed at once.</p>`,end=`<div class="gbdlgb"><button type="button" class="sbtn" id="gbcx">Close</button></div>`,put=h=>{d.innerHTML=top+h+end;$("gbcx").onclick=()=>d.close();};
+  put("<p>Loading…</p>");d.showModal();const gen=GB.gen;let L;try{L=gbHosted()?await hrpc("portal_gb_copies",{p_token:HS.token,p_book:gbBook()}):[];}catch(_){put("<p>Could not load the copies. Check the internet and try again.</p>");return;}
+  put(L.length?`<ul class="gbcl">${L.map(x=>`<li><span><b>${new Date(x.at).toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</b><small>${x.n} mark${x.n===1?"":"s"}</small></span><button type="button" class="sbtn" data-cp="${x.id}">Put back</button></li>`).join("")}</ul>`:"<p>There are no earlier copies yet.</p>");
+  d.querySelectorAll("[data-cp]").forEach(b=>b.onclick=async()=>{b.disabled=true;let x=null;try{x=await hrpc("portal_gb_copy",{p_token:HS.token,p_id:+b.dataset.cp});}catch(_){}
+    if(!x?.cols||gen!==GB.gen||!GB.data){lxToast("Could not put this copy back. Try again.",true);b.disabled=false;return;}gbStep();GB.data=x;d.close();gbQueueSave();gbRender();lxToast("The earlier copy is back. Press Undo to return to the newer marks.");});}
+
+/* ---------- student report: one A4 page for each student ---------- */
+const GB_SEMAR={"Semester 1":"الفصل الدراسي الأول","Semester 2":"الفصل الدراسي الثاني","Semester 3":"الفصل الدراسي الثالث"};
+function gbRepSheet(s){const D=GB.data,p=gbSoFar(s.k),b=p==null?null:gbBand(p),note=D.notes?.[s.k]||"",DEF=/^(Quiz|Chapter Test) (\d+)$/;
+  const ar=c=>{const m=c.label.match(DEF);return m?`${GB_AR[c.type]} ${m[2]}`:GB_AR[c.type];};
+  return `<article class="rqa4 gbr${D.cols.length>9?" many":""}" dir="rtl" lang="ar">${A4.head([["الصف",`<bdi dir="ltr">${esc(GB.grade)}</bdi>`],["التاريخ",A4.dAr(new Date().toISOString())]])}<h1>تقرير درجات الطالب<small dir="ltr">Student mark report</small></h1>
+   <p class="gbrw"><span>الطالب: <b dir="auto">${esc(s.n)}</b></span><span>${GB_SEMAR[GB.sem]} <bdi dir="ltr">${esc(GB.sem)}</bdi></span></p>
+   <table><thead><tr><th>التقييم <small>Assessment</small></th><th>الدرجة <small>Mark</small></th><th>من <small>Out of</small></th><th>النسبة <small>%</small></th></tr></thead><tbody>${gbColumns().map(c=>{const v=c.get(s.k);return `<tr class="${c.calc?"c":""}"><td>${ar(c)} <small dir="ltr">${esc(c.label)}</small></td><td>${v==null?"–":gbR(v)}</td><td>${c.max}</td><td>${v==null||c.type==="total"?"–":gbPct(v/c.max)}</td></tr>`;}).join("")}</tbody></table>
+   <div class="gbrs"><div><b>${gbPct(p)}</b><span>النسبة من الدرجات المرصودة حتى الآن</span><small dir="ltr">of the marks entered so far</small></div><div><b>${b?b[3]:"–"}</b><span>المستوى</span><small dir="ltr">${b?b[2]:"Level"}</small></div></div>
+   ${note?`<h2>ملاحظة المعلم<small dir="ltr">Teacher's note</small></h2><div class="rqbd" dir="auto">${esc(note)}</div>`:""}
+   <section class="gbrg">${A4.box("المعلم",CAL.user?.n||"","","","")}${A4.box("ولي الأمر","","","","")}</section></article>`;}
+function gbReport(){const R=gbRoster(GB.grade).filter(s=>gbTotal(s.k)!=null),H=$("gbsheet");if(GB.rep.k&&!R.some(s=>s.k===GB.rep.k))GB.rep.k="";const k=GB.rep.k,one=R.find(s=>s.k===k)||R[0];
+  H.innerHTML=`<div class="gbbar"><button class="sbtn" id="gbrb">← Marks</button><select id="gbrs" aria-label="Student"><option value="">All students (${R.length} page${R.length===1?"":"s"})</option>${R.map(s=>`<option value="${esc(s.k)}"${s.k===k?" selected":""}>${esc(s.n)}</option>`).join("")}</select><button class="sbtn pri" id="gbrp"${R.length?"":" disabled"}>Print or save as PDF</button><span class="gbstat" id="gbstat" role="status">${esc(GB.status)}</span></div>
+   ${!R.length?`<div class="gbpanel"><p class="gbsub">There are no marks yet. Enter marks first, then open the reports.</p></div>`:`${k?`<label class="gbnl">Note for the parents <span class="ar">ملاحظة لولي الأمر</span><textarea id="gbrn" rows="2" maxlength="400" dir="auto">${esc(GB.data.notes?.[k]||"")}</textarea></label>`:`<p class="gbsub">This is the first page. Choose a student to see their page or to add a note for the parents. Students without marks are left out.</p>`}<div class="rqscroll" id="gbrv">${gbRepSheet(one)}</div>`}`;
+  $("gbrb").onclick=()=>{GB.rep=null;gbRender();};$("gbrs").onchange=e=>{GB.rep.k=e.target.value;gbReport();};if(R.length)A4.fit($("gbrv"));
+  $("gbrp").onclick=()=>A4.print((k?[one]:R).map(gbRepSheet).join(""),`Mark report ${k?one.n:GB.grade} ${GB.sem}`);
+  if($("gbrn")){$("gbrn").onfocus=()=>gbStep();$("gbrn").oninput=e=>{const t=e.target.value;GB.data.notes??={};if(t.trim())GB.data.notes[k]=t;else delete GB.data.notes[k];$("gbrv").innerHTML=gbRepSheet(one);A4.fit($("gbrv"));gbQueueSave();};}}
+addEventListener("resize",()=>{if(GB.rep&&$("gbrv")&&window.A4)A4.fit($("gbrv"));});
 
 /* ---------- analysis panel ---------- */
 function gbRenderAnalysis(){const host=$("gbana");if(!host||!GB.data)return;const st=gbStats();
   if(!st.tots.length){host.innerHTML=`<div class="gbpanel"><h3>Data analysis</h3><p class="gbsub">The analysis appears here as soon as marks are entered.</p></div>`;return;}
   const tabs=[["overview","Overview"],["items","Assessment analysis"],["corr","Correlations"],["students","Students"],["trend","Trend"]];
-  const pct=x=>x==null?"–":Math.round(x*100)+"%",f=x=>x==null?"–":gbR(x),T=st.tots.length,pass=st.tots.filter(t=>t/50>=GB_PASS).length,risk=st.tots.filter(t=>t/50<GB_RISK).length;
+  const pct=x=>x==null?"–":Math.round(x*100)+"%",f=x=>x==null?"–":gbR(x),T=st.tots.length,{pass,risk}=st;
   let body="";
   if(GB.tab==="overview"){const bandCounts=GB_BANDS.map(b=>[b[1]+" "+b[2],st.studs.filter(x=>x.band===b).length]);
-    body=`<div class="gbkpi"><div><b>${f(st.mT)}<small>/50</small></b><span>class mean (${pct(st.mT/50)})</span></div><div><b>${f(st.medT)}</b><span>median</span></div><div><b>${f(st.sdT)}</b><span>standard deviation</span></div>
+    body=`<div class="gbkpi"><div><b>${f(st.mT)}<small>/50</small></b><span>class mean total (${pct(st.mP)} of the marks so far)</span></div><div><b>${f(st.medT)}</b><span>median</span></div><div><b>${f(st.sdT)}</b><span>standard deviation</span></div>
       <div><b>${f(Math.min(...st.tots))}–${f(Math.max(...st.tots))}</b><span>lowest – highest</span></div><div><b>${Math.round(pass/T*100)}%</b><span>pass rate (≥ 50%) · ${pass}/${T}</span></div><div class="${risk?"warn":""}"><b>${risk}</b><span>students below 60%</span></div>
       <div><b>${st.alpha==null?"–":st.alpha.toFixed(2)}</b><span>reliability (Cronbach's α)</span></div><div><b>${f(st.sem)}</b><span>standard error of measurement</span></div></div>
       <div class="gbcharts"><div>${gbHist(st.tots,50,{title:"Distribution of totals"})}</div><div>${gbBars(bandCounts,{title:"Grade bands (number of students)",max:Math.max(4,...bandCounts.map(x=>x[1])),suffix:"",colors:GBC.band})}</div>
@@ -5569,7 +5659,7 @@ function gbRenderAnalysis(){const host=$("gbana");if(!host||!GB.data)return;cons
     <p class="gbsub"><b>How to read:</b> difficulty p = mean ÷ maximum (below 0.50 hard, above 0.80 easy). Discrimination D = how much better the top 27% did than the bottom 27% (0.30+ good, below 0.20 the assessment does not separate strong and weak students well). Item–rest r = correlation of the assessment with the rest of the total. Skew below 0 means most students scored high.</p>`;}
   else if(GB.tab==="corr"){body=`<div class="gbcharts"><div class="wide">${gbHeat(st.items.map(c=>c.label),st.corr,{w:Math.min(900,170+st.items.length*52)})}</div></div><p class="gbsub">Pearson correlation between assessments (blue = students who do well on one tend to do well on the other; red = the opposite). Values near 0 mean the two assessments measure different things.</p>`;}
   else if(GB.tab==="students"){const rows=[...st.studs].sort((a,b)=>(b.t??-1)-(a.t??-1));
-    body=`<div class="gbtw"><table class="gbst"><thead><tr><th>Rank</th><th>Student</th><th>Total /50</th><th>%</th><th>Band</th><th>z-score</th><th>Percentile</th><th>Trend (quizzes & tests)</th><th>Missing marks</th><th>Flag</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x.rank||"–"}</td><td dir="auto">${esc(x.s.n)}</td><td>${f(x.t)}</td><td>${pct(x.pct)}</td><td>${x.band?x.band[1]+" · "+x.band[2]:"–"}</td><td class="${x.z==null?"":x.z<-1?"r":x.z>1?"g":""}">${x.z==null?"–":x.z.toFixed(2)}</td><td>${x.pr==null?"–":Math.round(x.pr)}</td><td class="${x.slope==null?"":x.slope<-3?"r":x.slope>3?"g":""}">${x.slope==null?"–":(x.slope>0?"▲ +":x.slope<0?"▼ ":"")+x.slope.toFixed(1)+" pts/assessment"}</td><td>${x.miss||""}</td><td>${x.pct==null?"No marks":x.pct<GB_PASS?"⚠ Below pass":x.pct<GB_RISK?"⚠ At risk":x.slope!=null&&x.slope<-5?"↓ Declining":x.pct>=0.9?"★ Excellent":""}</td></tr>`).join("")}</tbody></table></div>`;}
+    body=`<div class="gbtw"><table class="gbst"><thead><tr><th>Rank</th><th>Student</th><th>Total /50</th><th>% so far</th><th>Band</th><th>z-score</th><th>Percentile</th><th>Trend (quizzes & tests)</th><th>Missing marks</th><th>Flag</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x.rank||"–"}</td><td dir="auto">${esc(x.s.n)}</td><td>${f(x.t)}</td><td>${pct(x.pct)}</td><td>${x.band?x.band[1]+" · "+x.band[2]:"–"}</td><td class="${x.z==null?"":x.z<-1?"r":x.z>1?"g":""}">${x.z==null?"–":x.z.toFixed(2)}</td><td>${x.pr==null?"–":Math.round(x.pr)}</td><td class="${x.slope==null?"":x.slope<-3?"r":x.slope>3?"g":""}">${x.slope==null?"–":(x.slope>0?"▲ +":x.slope<0?"▼ ":"")+x.slope.toFixed(1)+" pts/assessment"}</td><td>${x.miss||""}</td><td>${x.pct==null?"No marks":x.pct<GB_PASS?"⚠ Below pass":x.pct<GB_RISK?"⚠ At risk":x.slope!=null&&x.slope<-5?"↓ Declining":x.pct>=0.9?"★ Excellent":""}</td></tr>`).join("")}</tbody></table></div>`;}
   else{const seq=GB.data.cols.filter(c=>c.type==="quiz"||c.type==="test").map(c=>{const v=st.R.map(s=>gbVal(s.k,c.id)).filter(x=>x!=null);return [c.label,v.length?S.mean(v)/c.max*100:null,c.type];});
     body=`<div class="gbcharts"><div class="wide">${gbLine(seq,{w:900,title:"Class mean on each quiz and chapter test (% of maximum)"})}</div></div>`;}
   host.innerHTML=`<div class="gbpanel"><div class="gbanah"><h3>Data analysis <span class="ar">تحليل البيانات</span></h3><span class="gbsub">${T} of ${st.R.length} students with marks · ${esc(GB.grade)} · ${esc(GB.sem)}</span></div><div class="gbtabs">${tabs.map(([k,n])=>`<button class="${GB.tab===k?"on":""}" data-gbt="${k}">${n}</button>`).join("")}</div>${body}</div>`;
@@ -5598,7 +5688,7 @@ function gbSheet(rows,widths,{freeze}={}){/* rows: arrays of cells: string | num
     return typeof c==="number"?`<c r="${ref}"><v>${c}</v></c>`:`<c r="${ref}" t="inlineStr"><is><t xml:space="preserve">${gbXe(c)}</t></is></c>`;}).join("")}</row>`).join("");
   return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">${freeze?`<sheetViews><sheetView workbookViewId="0"><pane xSplit="${freeze[0]}" ySplit="${freeze[1]}" topLeftCell="${gbColL(freeze[0])}${freeze[1]+1}" activePane="bottomRight" state="frozen"/></sheetView></sheetViews>`:""}<cols>${widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>${xr}</sheetData><pageMargins left="0.5" right="0.5" top="0.75" bottom="0.75" header="0.3" footer="0.3"/>${brandHeaderFooter("Weekly Assessment")}</worksheet>`;}
 async function gbExcel(){const st=gbStats(),D=GB.data,cols=gbColumns(),R=st.R;
-  const H=["#","Student","ID (last 4)",...cols.map(c=>`${c.label} (/${c.max})`),"Total %","Band"];
+  const H=["#","Student","ID (last 4)",...cols.map(c=>`${c.label} (/${c.max})`),"% so far","Band"];
   const idx={};cols.forEach((c,i)=>idx[c.id]=gbColL(3+i));
   const qL=D.cols.filter(c=>c.type==="quiz").map(c=>idx[c.id]),tL=D.cols.filter(c=>c.type==="test").map(c=>idx[c.id]);
   const rows=[H.map(h=>({v:h,s:1}))];
@@ -5606,7 +5696,7 @@ async function gbExcel(){const st=gbStats(),D=GB.data,cols=gbColumns(),R=st.R;
     if(c.id==="qavg")return {f:`IFERROR(AVERAGE(${qL.map(l=>l+r).join(",")}),"")`,v:v==null?"":gbR(v,4),s:3};
     if(c.id==="tavg")return {f:`IFERROR(AVERAGE(${tL.map(l=>l+r).join(",")}),"")`,v:v==null?"":gbR(v,4),s:3};
     if(c.id==="total"){const parts=["qavg","tavg",...D.cols.filter(x=>["hw","proj","part","term"].includes(x.type)).map(x=>x.id)].map(id=>`N(${idx[id]}${r})`);return {f:parts.join("+"),v:v==null?"":gbR(v,4),s:4};}
-    return v==null?null:v;}),{f:`IFERROR(${idx.total}${r}/50,"")`,v:(()=>{const t=gbTotal(s.k);return t==null?"":gbR(t/50,4);})(),s:5},(()=>{const t=gbTotal(s.k);return t==null?"":gbBand(t/50)[1]+" · "+gbBand(t/50)[2];})()]);});
+    return v==null?null:v;}),{f:`IFERROR(${idx.total}${r}/(${[["qavg",5],["tavg",10],...D.cols.filter(x=>["hw","proj","part","term"].includes(x.type)).map(x=>[x.id,x.max])].map(([id,m])=>`IF(ISNUMBER(${idx[id]}${r}),${m},0)`).join("+")}),"")`,v:(()=>{const p=gbSoFar(s.k);return p==null?"":gbR(p,4);})(),s:5},(()=>{const p=gbSoFar(s.k);return p==null?"":gbBand(p)[1]+" · "+gbBand(p)[2];})()]);});
   const last=R.length+1;rows.push([]);rows.push(["","Class mean",""," ".repeat(0),...[]].slice(0,3).concat(cols.map(c=>({f:`IFERROR(AVERAGE(${idx[c.id]}2:${idx[c.id]}${last}),"")`,s:4}))).map((x,i)=>i===1?{v:"Class mean",s:2}:x));
   rows.push(["",{v:"Standard deviation",s:2},"",...cols.map(c=>({f:`IFERROR(STDEV(${idx[c.id]}2:${idx[c.id]}${last}),"")`,s:3}))]);
   const s1=gbSheet(rows,[5,34,10,...cols.map(()=>13),9,18],{freeze:[3,1]});
@@ -5614,7 +5704,7 @@ async function gbExcel(){const st=gbStats(),D=GB.data,cols=gbColumns(),R=st.R;
   const s2=gbSheet([["Assessment","Max","n","Mean","Difficulty p","SD","Median","Q1","Q3","Min","Max mark","Skewness","Pass ≥50% (%)","Mastery ≥80% (%)","Discrimination D","Item–rest r","Missing"].map(v=>({v,s:1})),
     ...st.col.map(x=>[x.c.label,x.c.max,x.n,gbR(x.mean),x.p==null?"":gbR(x.p,3),gbR(x.sd),gbR(x.med),gbR(x.q1),gbR(x.q3),x.min??"",x.max??"",x.skew==null?"":gbR(x.skew,3),pct(x.pass),pct(x.mastery),x.D==null?"":gbR(x.D,3),x.rit==null?"":gbR(x.rit,3),x.missing].map(v=>v==null?"":v)),
     [],[{v:"Cronbach's alpha",s:2},st.alpha==null?"":gbR(st.alpha,3)],[{v:"Standard error of measurement",s:2},st.sem==null?"":gbR(st.sem,3)],[{v:"Class mean total",s:2},gbR(st.mT)],[{v:"Students with marks",s:2},st.tots.length]],[30,6,6,8,11,8,8,8,8,8,9,10,13,15,15,12,8]);
-  const s3=gbSheet([["Rank","Student","Total /50","%","Band","z-score","Percentile","Trend (pts per assessment)","Missing marks"].map(v=>({v,s:1})),...[...st.studs].sort((a,b)=>(b.t??-1)-(a.t??-1)).map(x=>[x.rank||"",x.s.n,x.t==null?"":gbR(x.t),pct(x.pct),x.band?x.band[1]+" · "+x.band[2]:"",x.z==null?"":gbR(x.z,3),x.pr==null?"":Math.round(x.pr),x.slope==null?"":gbR(x.slope,2),x.miss])],[7,34,10,8,18,9,10,22,12]);
+  const s3=gbSheet([["Rank","Student","Total /50","% so far","Band","z-score","Percentile","Trend (pts per assessment)","Missing marks"].map(v=>({v,s:1})),...[...st.studs].sort((a,b)=>(b.t??-1)-(a.t??-1)).map(x=>[x.rank||"",x.s.n,x.t==null?"":gbR(x.t),pct(x.pct),x.band?x.band[1]+" · "+x.band[2]:"",x.z==null?"":gbR(x.z,3),x.pr==null?"":Math.round(x.pr),x.slope==null?"":gbR(x.slope,2),x.miss])],[7,34,10,8,18,9,10,22,12]);
   const s4=gbSheet([["Assessment","Type","Max","Date","Objectives tested","Lessons / topics","Class mean %"].map(v=>({v,s:1})),...D.cols.map(c=>{const v=R.map(s=>gbVal(s.k,c.id)).filter(x=>x!=null);return [c.label,{quiz:"Quiz",test:"Chapter test",hw:"Homework",proj:"Project",part:"Participation",term:"Term exam"}[c.type],c.max,c.date||"",c.obj||"",c.topics||"",v.length?gbR(S.mean(v)/c.max*100,1):""];})],[22,14,6,12,60,50,12]);
   const BC=brandXlsxCover({title:"Weekly Assessment · Marks and statistics",sub:`${GB.sem} · Biology`,label:"Class:",name:GB.grade});
   const sheets=[["Cover",BC.sheet],["Marks",s1],["Statistics",s2],["Students",s3],["Assessments",s4]];
@@ -5680,7 +5770,7 @@ async function gbPdf(kind,colId){
   else{doc=gbDoc("Semester report",`${GB.grade} · ${GB.sem} · ${teacher} · ${new Date().toLocaleDateString()}`);doc.h1(`${GB.sem} assessment report`);
     if(!st.tots.length){doc.p("No marks have been entered yet.");}
     else{const T=st.tots.length;
-      doc.kpis([[`${f(st.mT)} / 50`,"class mean total"],[f(st.medT),"median"],[f(st.sdT),"standard deviation"],[`${Math.round(st.tots.filter(t=>t/50>=GB_PASS).length/T*100)}%`,"pass rate (≥ 50%)"],[String(st.tots.filter(t=>t/50<GB_RISK).length),"students below 60%"]]);
+      doc.kpis([[`${f(st.mT)} / 50`,"class mean total"],[f(st.medT),"median"],[f(st.sdT),"standard deviation"],[`${Math.round(st.pass/T*100)}%`,"pass rate (≥ 50%)"],[String(st.risk),"students below 60%"]]);
       doc.kpis([[st.alpha==null?"–":st.alpha.toFixed(2),"reliability (Cronbach's α)"],[f(st.sem),"std. error of measurement"],[`${T} / ${st.R.length}`,"students with marks"],[String(D.cols.filter(c=>c.type==="quiz").length),"quizzes"],[String(D.cols.filter(c=>c.type==="test").length),"chapter tests"]]);
       doc.p(gbInsight(st).replace(/<[^>]+>/g,""));
       await gbChart(doc,gbHist(st.tots,50,{title:"Distribution of totals (/50)",w:900,h:300}));
@@ -5693,7 +5783,7 @@ async function gbPdf(kind,colId){
       const objs=D.cols.filter(c=>(c.type==="quiz"||c.type==="test")&&(c.obj||c.topics));
       if(objs.length){doc.h2("Objectives and topics by assessment");doc.table(["Assessment","Objectives / topics","Class mean"],objs.flatMap(c=>{const v=st.R.map(s=>gbVal(s.k,c.id)).filter(x=>x!=null),m=v.length?Math.round(S.mean(v)/c.max*100)+"%":"–";return [...(c.obj||"").split("\n"),...(c.topics||"").split("\n")].filter(Boolean).map((o,i)=>[i?"":c.label,o,i?"":m]);}),[3,9,2]);}
       doc.h2("Students ranked by total");
-      doc.table(["Rank","Student","Total","%","Band","z","Trend","Flag"],[...st.studs].sort((a,b)=>(b.t??-1)-(a.t??-1)).map(x=>[x.rank||"–",x.s.n,f(x.t),x.pct==null?"–":Math.round(x.pct*100)+"%",x.band?x.band[1]:"–",x.z==null?"–":x.z.toFixed(2),x.slope==null?"–":(x.slope>0?"+":"")+x.slope.toFixed(1),x.pct==null?"no marks":x.pct<GB_PASS?"below pass":x.pct<GB_RISK?"at risk":x.slope!=null&&x.slope<-5?"declining":""]),[1.2,7,1.4,1.2,1.2,1.2,1.4,2],{colors:(ri,ci,v)=>ci===7&&v&&v!=="no marks"&&v!==""?"#c03c2c":null});
+      doc.table(["Rank","Student","Total","% so far","Band","z","Trend","Flag"],[...st.studs].sort((a,b)=>(b.t??-1)-(a.t??-1)).map(x=>[x.rank||"–",x.s.n,f(x.t),x.pct==null?"–":Math.round(x.pct*100)+"%",x.band?x.band[1]:"–",x.z==null?"–":x.z.toFixed(2),x.slope==null?"–":(x.slope>0?"+":"")+x.slope.toFixed(1),x.pct==null?"no marks":x.pct<GB_PASS?"below pass":x.pct<GB_RISK?"at risk":x.slope!=null&&x.slope<-5?"declining":""]),[1.2,7,1.4,1.2,1.2,1.2,1.4,2],{colors:(ri,ci,v)=>ci===7&&v&&v!=="no marks"&&v!==""?"#c03c2c":null});
       doc.h2("Full mark sheet");const cols=gbColumns();
       doc.table(["Student",...cols.map(c=>c.label.replace("Chapter Test","Test").replace("Average","Avg"))],st.R.map(s=>[s.n,...cols.map(c=>{const v=c.get(s.k);return v==null?"–":gbR(v,1);})]),[5,...cols.map(c=>c.calc?1.4:1.1)]);}
     fname=`Semester-report_${GB.grade.replace(/\s+/g,"")}_${GB.sem.replace(/\s+/g,"")}.pdf`;}
@@ -5704,11 +5794,12 @@ async function gbPdf(kind,colId){
 
 /* wiring */
 $("gbback").onclick=()=>goHome();
-$("gbgrade").onchange=async e=>{await gbSaveNow();GB.grade=e.target.value;$("gbsheet").innerHTML='<p class="gbsub">Loading…</p>';await gbLoad();gbRender();};
-$("gbsem").onchange=async e=>{await gbSaveNow();GB.sem=e.target.value;$("gbsheet").innerHTML='<p class="gbsub">Loading…</p>';await gbLoad();gbRender();};
+async function gbMove(k,e){const v=e.target.value,rep=!!GB.rep;if(!await gbFlush()&&!confirm("The last marks are not saved yet. Leave this book without them?")){e.target.value=GB[k];return;}
+  GB[k]=v;$("gbsheet").innerHTML='<p class="gbsub">Loading…</p>';await gbLoad();if(rep)GB.rep={k:""};gbRender();}
+$("gbgrade").onchange=e=>gbMove("grade",e);$("gbsem").onchange=e=>gbMove("sem",e);
 {const hv=hideAllViews;hideAllViews=function(){const r=hv.apply(this,arguments);const g=$("gbview");if(g)g.style.display="none";return r;};}
 ["openProgress","openCourses","openCalendar","openAnalytics","openLesson"].forEach(n=>{const f=window[n];if(typeof f!=="function")return;window[n]=function(){const g=$("gbview");if(g&&g.style.display==="block"){gbSaveNow();g.style.display="none";}return f.apply(this,arguments);};});
-{const lo=logout;logout=function(){const g=$("gbview");if(g)g.style.display="none";GB.data=null;GB.grade=null;return lo.apply(this,arguments);};if(!window.HOSTED)["out","out2"].forEach(x=>{const e=$(x);if(e){e.removeEventListener("click",lo);e.addEventListener("click",()=>logout());}});}
+{const lo=logout;logout=function(){const g=$("gbview");if(g)g.style.display="none";if(GB.data&&GB.dirty){GB.keep={uid:GB.uid,book:gbBook(),data:JSON.parse(JSON.stringify(GB.data)),base:GB.base};if(gbHosted())gbSaveNow();}clearTimeout(GB.saveT);GB.gen++;$("gbdlg")?.close();Object.assign(GB,{data:null,grade:null,dirty:false,undo:[],rep:null,find:"",status:""});$("gbsheet").innerHTML="";return lo.apply(this,arguments);};if(!window.HOSTED)["out","out2"].forEach(x=>{const e=$(x);if(e){e.removeEventListener("click",lo);e.addEventListener("click",()=>logout());}});}
 /* Weekly Assessment lives inside the Gradebook tile: the tile opens a chooser (Weekly Assessment · McGraw Hill Gradebook) */
 let GB_MH=null;
 {const st0=showTeacher;showTeacher=function(st){if(Array.isArray(st.l)){st.l=st.l.filter(x=>x[1]!=="#gradebook");const g=st.l.find(x=>x[0]==="Gradebook");if(g){if(g[1]!=="#gbhub"){GB_MH=null;g[1]="#gbhub";}}else st.l.push(["Gradebook","#gbhub"]);}return st0.apply(this,arguments);};}
@@ -5718,7 +5809,7 @@ function gbHub(tile){let m=$("gbhub");if(!m){m=document.createElement("div");m.i
   m.querySelector('[data-g=wa]').onclick=()=>{m.hidden=true;openGradebook();};m.querySelectorAll("a").forEach(a=>a.onclick=()=>{m.hidden=true;});
   m.hidden=false;m._sy=scrollY;const r=(tile||document.querySelector('a[href="#gbhub"]')||document.body).getBoundingClientRect(),w=Math.min(340,innerWidth-16);m.style.width=w+"px";
   m.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+"px";const h=m.offsetHeight;if(tile&&tile.closest("#sidenav")&&innerWidth>760){m.style.left=(r.right+8)+"px";m.style.top=Math.max(8,Math.min(innerHeight-h-8,r.top))+"px";}else m.style.top=(r.bottom+8+h<innerHeight?r.bottom+8:Math.max(8,r.top-h-8))+"px";m.querySelector("button").focus();}
-addEventListener("beforeunload",()=>{if(GB.saveT&&GB.data)gbSaveNow();});
+addEventListener("beforeunload",e=>{if(GB.dirty&&GB.data){gbSaveNow();e.preventDefault();e.returnValue="";}});
 
 /* ===== My Profile (الملف الشخصي): email, mobile and photo are editable; name and national ID are not ===== */
 const PF={data:null,photo:null};
