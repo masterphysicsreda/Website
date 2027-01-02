@@ -5396,7 +5396,9 @@ async function gbLoad(){
 }
 /* before every change: keep the marks for Undo */
 function gbStep(){if(GB.hold)return;const t=JSON.stringify(GB.data);if(GB.undo[GB.undo.length-1]!==t)GB.undo.push(t);if(GB.undo.length>50)GB.undo.shift();const b=$("gbundo");if(b)b.disabled=false;}
-function gbUndo(){const t=GB.undo.pop();if(!t)return;GB.data=JSON.parse(t);gbQueueSave();gbRender();}
+/* Undo and earlier copies change the marks, never who can see them */
+function gbSwap(d){const on=GB.data.share===true;GB.data=d;if(on)d.share=true;else delete d.share;}
+function gbUndo(){const t=GB.undo.pop();if(!t)return;gbSwap(JSON.parse(t));gbQueueSave();gbRender();}
 function gbQueueSave(){GB.dirty=true;gbStatus("Saving…");clearTimeout(GB.saveT);GB.saveT=setTimeout(gbSaveNow,900);}
 async function gbSaveNow(){clearTimeout(GB.saveT);GB.saveT=null;if(GB.busy)await GB.busy;if(!GB.data||!GB.dirty)return true;
   const p=GB.busy=gbPut(0);try{return await p;}finally{if(GB.busy===p)GB.busy=null;}}
@@ -5419,6 +5421,7 @@ function gbMerge(b,m,l){const o=JSON.parse(JSON.stringify(l)),by=(L,c)=>L.cols.f
     else if(now)["label","date","obj","topics"].forEach(p=>{if((c[p]||"")!==(was[p]||""))now[p]=c[p];});});
   b.cols.forEach(c=>{if(!by(m,c))o.cols=o.cols.filter(x=>x.id!==c.id);});
   Object.keys(m.labels||{}).forEach(k=>{if(m.labels[k]!==b.labels?.[k])(o.labels??={})[k]=m.labels[k];});
+  if((m.share===true)!==(b.share===true)){if(m.share===true)o.share=true;else delete o.share;}
   const ids=new Set(o.cols.map(c=>c.id));
   new Set([...Object.keys(b.marks||{}),...Object.keys(m.marks||{})]).forEach(k=>{const x=b.marks?.[k]||{},y=m.marks?.[k]||{};new Set([...Object.keys(x),...Object.keys(y)]).forEach(c=>{if(x[c]===y[c]||!ids.has(c))return;if(y[c]==null){if(o.marks[k])delete o.marks[k][c];}else (o.marks[k]??={})[c]=y[c];});});
   new Set([...Object.keys(b.notes||{}),...Object.keys(m.notes||{})]).forEach(k=>{const y=m.notes?.[k]||"";if((b.notes?.[k]||"")!==y){if(y)(o.notes??={})[k]=y;else if(o.notes)delete o.notes[k];}});
@@ -5552,7 +5555,7 @@ function gbRender(){
     return `<td class="t-${c.type}"><input class="gbin" inputmode="decimal" autocomplete="off" data-c="${c.id}" data-max="${c.max}" value="${v==null?"":v}" aria-label="${esc(s.n)} · ${esc(c.label)}"></td>`;}).join("")}<td class="calc t-sofar" data-sofar>${gbPct(gbSoFar(s.k))}</td></tr>`).join("");
   const foot=`<tr class="gbfoot"><td></td><td>Class mean</td>${cols.map(c=>{const v=R.map(s=>c.get(s.k)).filter(x=>x!=null);return `<td data-mean="${c.id}">${v.length?gbFmt(S.mean(v)):"–"}</td>`;}).join("")}<td data-mean="sofar">${gbPct(S.mean(R.map(s=>gbSoFar(s.k)).filter(x=>x!=null)))}</td></tr>`;
   $("gbsheet").innerHTML=`<div class="gbbar"><button class="sbtn" id="gbaddq">+ Quiz</button><button class="sbtn" id="gbaddt">+ Chapter test</button><button class="sbtn" id="gbundo"${GB.undo.length?"":" disabled"}>↶ Undo</button><button class="sbtn" id="gbcopies">Earlier copies</button><span class="gbstat${/^(Not|Could)/.test(GB.status)?" bad":""}" id="gbstat" role="status">${esc(GB.status)}</span><span class="gbsp"></span><button class="sbtn" id="gbrep">Student reports</button><button class="sbtn" id="gbxlsx">⬇ Excel</button><button class="sbtn pri" id="gbsemrep">⬇ Semester report (PDF)</button></div>
-    <div class="gbbar"><input type="search" id="gbfind" placeholder="Find a student · ابحث عن طالب" aria-label="Find a student" value="${esc(GB.find)}"><label class="gbchk"><input type="checkbox" id="gbgaps" ${GB.gaps?"checked":""}> Show missing marks</label><label class="gbchk"><input type="checkbox" id="gbcompact" ${GB.compact?"checked":""}> Smaller cells</label></div>
+    <div class="gbbar"><input type="search" id="gbfind" placeholder="Find a student · ابحث عن طالب" aria-label="Find a student" value="${esc(GB.find)}"><label class="gbchk"><input type="checkbox" id="gbgaps" ${GB.gaps?"checked":""}> Show missing marks</label><label class="gbchk"><input type="checkbox" id="gbcompact" ${GB.compact?"checked":""}> Smaller cells</label><label class="gbchk gbshare"><input type="checkbox" id="gbshare" ${D.share===true?"checked":""}> Parents can see these marks</label></div>
     <p class="gbsub">Type marks in the table, or paste them from Excel. If a paper was out of 20, type <b>15/20</b> and the mark is changed to fit the column. The total is out of 50. <b>% so far</b> counts only the marks you have entered.</p>
     ${R.length?`<div class="gbwrap${GB.compact?" compact":""}" id="gbwrap"><table class="gbtbl"><thead><tr><th class="gbno">#</th><th class="gbname">Student · ${esc(GB.grade)}</th>${head}</tr></thead><tbody>${body}</tbody><tfoot>${foot}</tfoot></table></div>`:`<p class="gbsub">No students in ${esc(GB.grade)}.</p>`}
     <div class="gbana" id="gbana"></div>`;
@@ -5582,6 +5585,8 @@ function gbWire(){
   $("gbaddt").onclick=()=>{gbStep();const id="t"+Date.now().toString(36);const last=D.cols.map(c=>c.type).lastIndexOf("test");D.cols.splice(last+1,0,{id,type:"test",label:"Chapter Test "+(D.cols.filter(c=>c.type==="test").length+1),max:10});gbQueueSave();gbRender();};
   $("gbcompact").onchange=e=>{GB.compact=e.target.checked;$("gbwrap")?.classList.toggle("compact",GB.compact);};
   $("gbundo").onclick=gbUndo;$("gbcopies").onclick=gbCopiesDlg;$("gbrep").onclick=()=>{GB.rep={k:""};scrollTo(0,0);gbRender();};
+  $("gbshare").onchange=e=>{const on=e.target.checked;if(on&&!confirm(`Show the ${GB.grade} marks of ${GB.sem} to parents?\n\nEach parent sees only their own child's marks and your note. New marks appear as soon as they are saved.`)){e.target.checked=false;return;}
+    if(on)D.share=true;else delete D.share;gbQueueSave();lxToast(on?(SITE.parentlogin===true?"Parents can see these marks.":"Parents will see these marks when the parent login is opened."):"These marks are hidden from parents.");};
   $("gbfind").oninput=e=>{GB.find=e.target.value;gbFilter();};$("gbgaps").onchange=e=>{GB.gaps=e.target.checked;gbFilter();};
   $("gbxlsx").onclick=gbExcel;$("gbsemrep").onclick=()=>gbPdf("semester");
   if(!wrap)return;
@@ -5622,7 +5627,7 @@ async function gbCopiesDlg(){let d=$("gbdlg");if(!d){d=document.createElement("d
   put("<p>Loading…</p>");d.showModal();const gen=GB.gen;let L;try{L=gbHosted()?await hrpc("portal_gb_copies",{p_token:HS.token,p_book:gbBook()}):[];}catch(_){put("<p>Could not load the copies. Check the internet and try again.</p>");return;}
   put(L.length?`<ul class="gbcl">${L.map(x=>`<li><span><b>${new Date(x.at).toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</b><small>${x.n} mark${x.n===1?"":"s"}</small></span><button type="button" class="sbtn" data-cp="${x.id}">Put back</button></li>`).join("")}</ul>`:"<p>There are no earlier copies yet.</p>");
   d.querySelectorAll("[data-cp]").forEach(b=>b.onclick=async()=>{b.disabled=true;let x=null;try{x=await hrpc("portal_gb_copy",{p_token:HS.token,p_id:+b.dataset.cp});}catch(_){}
-    if(!x?.cols||gen!==GB.gen||!GB.data){lxToast("Could not put this copy back. Try again.",true);b.disabled=false;return;}gbStep();GB.data=x;d.close();gbQueueSave();gbRender();lxToast("The earlier copy is back. Press Undo to return to the newer marks.");});}
+    if(!x?.cols||gen!==GB.gen||!GB.data){lxToast("Could not put this copy back. Try again.",true);b.disabled=false;return;}gbStep();gbSwap(x);d.close();gbQueueSave();gbRender();lxToast("The earlier copy is back. Press Undo to return to the newer marks.");});}
 
 /* ---------- student report: one A4 page for each student ---------- */
 const GB_SEMAR={"Semester 1":"الفصل الدراسي الأول","Semester 2":"الفصل الدراسي الثاني","Semester 3":"الفصل الدراسي الثالث"};
@@ -9283,8 +9288,8 @@ body.mwfull #mwview{max-width:none}body.mwfull #sidenav,body.mwfull #navhist,bod
 <script src="/requests.js?v=1"></script>
 <script src="/selfeval.js?v=1"></script>
 <script src="/staff.js?v=1"></script>
-<script src="/parents.js?v=1"></script>
-<script src="/roles.js?v=2"></script>
+<script src="/parents.js?v=2"></script>
+<script src="/roles.js?v=3"></script>
 <script src="/qms.js?v=4"></script>
 <script src="/office.js?v=3"></script>
 </body>

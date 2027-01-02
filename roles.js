@@ -74,7 +74,7 @@ const opts=()=>{const cur=look()?`${VA.post}|${VA.branch||""}`:`${VA.mode}|`,o=(
   if(look()){const t=VA.mode==="parent"?["Parent","ولي الأمر"]:title(VA.post,VA.branch);b.innerHTML=`<span>👁️ Viewing as <b>${t[0]}</b> ${ar(t[1])}</span><small>Nothing you do here is saved. Personal lists are empty.</small><button type="button" id="vabk">↩ Back to Admin · رجوع</button>`;$("vabk").onclick=()=>{VA.post=null;viewAs("admin").then(()=>openRoles());};}
   const s=document.createElement("select");s.id="varl";s.setAttribute("aria-label","Role to view");s.innerHTML=opts();s.onchange=()=>{const [p,x]=s.value.split("|");seeAs(p,x);};$("vabk").before(s);return r;};}
 /* reading is allowed, and shows only what the role would get; anything else is stopped here */
-const READ=/^portal_(me|logout|content|events|roster|subs|my_subs|sub_get|lessons|notes|tests|test_get|test_page|test_results|class_results|class_names|school_classes|profile_get|avatar_get|staff|staff_list|front|req_start|req_list|req_get|req_count|self_start|self_get|self_count|abs_students|abs_list|abs_file|gb_list|gb_get|comp_list|comp_get|comp_state|pending|ai_allow|preview|train_start|train_list|train_get|train_count)$/;
+const READ=/^portal_(me|logout|content|events|roster|subs|my_subs|sub_get|lessons|notes|tests|test_get|test_page|test_results|class_results|class_names|school_classes|profile_get|avatar_get|staff|staff_list|front|req_start|req_list|req_get|req_count|self_start|self_get|self_count|abs_students|par_marks|abs_list|abs_file|gb_list|gb_get|comp_list|comp_get|comp_state|pending|ai_allow|preview|train_start|train_list|train_get|train_count)$/;
 const NONE={portal_req_list:[],portal_req_count:0,portal_self_count:0,portal_train_count:0,portal_subs:[],portal_roster:[],portal_pending:[]};
 {const h0=hrpc;hrpc=window.hrpc=async function(fn,args){if(!look())return h0.apply(this,arguments);
   if(!READ.test(fn)){setTimeout(()=>lxToast("This is only a view of the role. Nothing was saved.",true),80);throw new Error("view_only");}
@@ -94,12 +94,12 @@ const NONE={portal_req_list:[],portal_req_count:0,portal_self_count:0,portal_tra
 
 /* ---------- what a parent sees ---------- */
 async function parent(){const v=view("rlparent");v.style.display="block";v.innerHTML=`<div class="panel">Loading… جارٍ التحميل</div>`;const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`,f=new Date();f.setDate(f.getDate()-400);
-  try{[S.kids,S.abs]=await Promise.all([admApi("abs_students"),admApi("abs_list",{p_from:iso(f),p_to:iso(new Date())})]);}
+  try{[S.kids,S.abs]=await Promise.all([admApi("abs_students"),admApi("abs_list",{p_from:iso(f),p_to:iso(new Date())})]);S.mk={};const k=(S.kids||[]).find(x=>x.id===S.kid)||S.kids?.[0];if(k)S.mk[k.id]=await admApi("par_marks",{p_student:k.id});}
   catch(_){if(VA.mode!=="parent")return;v.innerHTML=`<div class="panel"><p>Could not load. Check the internet and try again.</p><button type="button" class="sbtn" id="rlpr">Try again</button></div>`;$("rlpr").onclick=parent;return;}
   if(VA.mode==="parent")child();}
 function child(){const v=view("rlparent"),K=S.kids||[],k=K.find(x=>x.id===S.kid)||K[0];if(!k){v.innerHTML=`<div class="panel"><p>There are no students yet.</p></div>`;return;}
-  v.innerHTML=`<div class="card tbar fade"><div><h2>My children ${ar("أبنائي")}</h2><div class="cls">Attendance and excuses</div></div></div><div class="panel rlpick"><label>Child to check (only you see this box)<select id="rlkid">${K.map((x,i)=>`<option value="${i}"${x===k?" selected":""}>${esc(x.n)} · ${esc(x.g)}</option>`).join("")}</select></label></div>${PAR.kid({n:k.n,g:k.g,abs:(S.abs||[]).filter(a=>a.s===k.id).map(a=>({...a,link:""}))})}`;
-  $("rlkid").onchange=e=>{S.kid=K[+e.target.value].id;child();};}
+  v.innerHTML=`<div class="card tbar fade"><div><h2>My children ${ar("أبنائي")}</h2><div class="cls">Marks, attendance and excuses</div></div></div><div class="panel rlpick"><label>Child to check (only you see this box)<select id="rlkid">${K.map((x,i)=>`<option value="${i}"${x===k?" selected":""}>${esc(x.n)} · ${esc(x.g)}</option>`).join("")}</select></label></div>${PAR.kid({n:k.n,g:k.g,marks:S.mk?.[k.id],abs:(S.abs||[]).filter(a=>a.s===k.id).map(a=>({...a,link:""}))})}`;
+  $("rlkid").onchange=async e=>{const id=S.kid=K[+e.target.value].id;e.target.disabled=true;if(!S.mk[id])try{S.mk[id]=await admApi("par_marks",{p_student:id});}catch(_){lxToast("Could not load the marks. Check the internet and try again.",true);}if(VA.mode==="parent"&&S.kid===id)child();};}
 
 /* ---------- entry points ---------- */
 function openRoles(){if(!can())return;hideAllViews();S.L=null;window.PAR?.reset();view().style.display="block";scrollTo(0,0);draw();}
