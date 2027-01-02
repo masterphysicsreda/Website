@@ -67,12 +67,13 @@ const G=[
  {rep:"att",e:"Attendance report",a:"تقرير الحضور والانصراف"}]],
 ["Evaluation and class visits","التقييم والزيارات الصفية","#8a5fc0",[
  {link:"#selfeval",e:"Self evaluation",a:"التقييم الذاتي"},
+ {link:"#tserv",e:"Teacher services: open to teachers, link names",a:"خدمات المعلم"},
  N("domains","Evaluation domains","مجالات التقييم",["role*:s|For|الفئة|"+ROLES,"n*|Domain|المجال","w*:n|Weight %|الوزن %","sub:m|Sub-domains (one per line)|المجالات الفرعية","by:p|Evaluator|المقيّم"],"act"),
  N("evals","Staff evaluations","تقييم أداء العاملين",[EMP,"role*:s|Evaluated as|الفئة|"+ROLES,DATE,"by:p|Evaluator|المقيّم","good:l|Strengths|نقاط القوة","better:l|To improve|فرص التحسين"],"pub",{score:"role",cl:["Result","النتيجة"]}),
  N("obstools","Observation tools (ELEOT, EREL, TOT)","أدوات الملاحظة",["n*|Tool|الأداة","max*:n|Highest mark|أعلى درجة","items*:m|Items (one per line)|البنود","guide:l|Guidance for observers|إرشادات الملاحظين"],"act",{seed:[{n:"ELEOT",max:"4",items:[["A","Equitable Learning",4],["B","High Expectations",5],["C","Supportive Learning",4],["D","Active Learning",4],["E","Progress Monitoring and Feedback",4],["F","Well-Managed Learning",4],["G","Digital Learning",3]].flatMap(x=>Array.from({length:x[2]},(_,i)=>`${x[0]}${i+1} ${x[1]}`)).join("\n")}]}),
  N("observers","Observers","إسناد الملاحظين",["tool*:r.obstools.n|Tool|الأداة","by*:p|Observer|الملاحظ","emp:p|Teacher (empty = all)|المعلم",SCH],"act"),
  N("visitplan","Visit plan","خطة الزيارات",[DATE,"tool*:r.obstools.n|Tool|الأداة","by*:p|Observer|الملاحظ","emp*:p|Teacher|المعلم","per:r.bells.n|Period|الحصة",GRD,SUB],"plan"),
- N("visits","Class visits","الزيارات الصفية",[DATE,"tool*:r.obstools.n|Tool|الأداة","emp*:p|Teacher|المعلم","by*:p|Observer|الملاحظ","type:s|Visit type|نوع الزيارة|Announced=معلنة;Unannounced=غير معلنة;Peer=تبادلية",GRD,SUB,"good:l|Strengths|نقاط القوة","better:l|To improve|فرص التحسين","read:d|Read by the teacher on|تاريخ الاطلاع"],"pub",{score:"tool",cl:["Result","النتيجة"]}),
+ N("visits","Class visits","الزيارات الصفية",[DATE,"tool*:r.obstools.n|Tool|الأداة","emp*:p|Teacher|المعلم","by*:p|Observer|الملاحظ","type:s|Visit type|نوع الزيارة|Announced=معلنة;Unannounced=غير معلنة;Peer=تبادلية",GRD,SUB,"good:l|Strengths|نقاط القوة","better:l|To improve|فرص التحسين","read:d|Read by the teacher on|تاريخ الاطلاع","reply:l|Teacher's reply|رد المعلم"],"pub",{score:"tool",cl:["Result","النتيجة"]}),
  N("peers","Peer visits","تبادل الزيارات",[DATE,"emp*:p|Visiting teacher|المعلم الزائر","host*:p|Visited teacher|المعلم المزور","per:r.bells.n|Period|الحصة",GRD,SUB,"learn:l|What was learned|الفائدة"],"plan"),
  N("agenda","Supervisor weekly agenda","الأجندة الأسبوعية للمشرف",["by*:p|Supervisor|المشرف",DATE,"per:r.bells.n|Period|الحصة","type:s|Type|النوع|Teaching=تدريس;Fixed activity=نشاط ثابت;Class visit=زيارة صفية;Meeting=اجتماع;Other=أخرى","n*|Activity|النشاط"],"plan"),
  {rep:"obs",e:"Class visit results by teacher",a:"نتائج الزيارات حسب المعلم"}]],
@@ -140,7 +141,7 @@ const G=[
  {link:"#admin",e:"Users and permissions",a:"المستخدمون والصلاحيات"},{link:"#roles",e:"School roles",a:"الأدوار المدرسية"},{link:"#office",e:"Who can open each page",a:"صلاحيات الصفحات"}]]
 ];
 const T={};G.forEach(g=>g[3].forEach(t=>{if(t.k){T[t.k]=t;t.c=g[2];t.F=t.f.map(x=>{const [k,e,a,o]=x.split("|"),m=k.match(/^(\w+)(\*)?(?::(.+))?$/);return {k:m[1],need:!!m[2],t:m[3]||"t",e,a,o:o?o.split(";").map(y=>y.split("=")):null};});if(t.s)t.s=t.s.map(x=>x.split("|"));}}));
-window.QMS_TOOLS=T;
+window.QMS_TOOLS=T;window.QMS_OPEN=k=>{if(can()&&T[k])openTool(k);};
 const Q={D:{},P:[],S:[],n:{},tool:null,q:"",st:"",f:null,home:"",page:1};
 const can=()=>!!CAL.user&&!CAL.user.preview&&isAdmin();
 const ar=s=>`<span class="ar">${s}</span>`,E=s=>esc(s==null?"":s).replace(/'/g,"&#39;");
